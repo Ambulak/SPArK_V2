@@ -13,8 +13,8 @@ DNY.1.nazev	První krok
 DNY.1.sceny[0].id	d1-uvod
 DNY.1.sceny[0].cas	7:05
 DNY.1.sceny[0].nazev	Nový účet
-DNY.1.sceny[0].ukol	Vezmi telefon
-DNY.1.sceny[0].text	Je ráno. Profil na Sparkgramu je prázdný a telefon svítí na nočním stolku. Dnes se to rozjede.
+DNY.1.sceny[0].ukol	Vzít telefon
+DNY.1.sceny[0].text	Je ráno. Profil na Sparkgramu je prázdný a telefon svítí na nočním stolku. Dnes se to vytvoříme účet a začneme naši influ kariéru.
 DNY.1.sceny[0].volby[0].id	d1-telefon
 DNY.1.sceny[0].volby[0].text	Vzít telefon
 DNY.1.sceny[1].id	d1-rodina
