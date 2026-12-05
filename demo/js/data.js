@@ -50,7 +50,7 @@
 // ---------- GEORGE: peníze se zobrazují jen v aplikaci George ----------
 /* Příjmy:
    1) PROVIZE Z PŘÍSPĚVKŮ — engine je počítá automaticky: 1 Kč za každých
-      10 lajků příspěvku (Math.floor(laiky/10), minimum 0). Neumožňuje se.
+      10 lajků příspěvku (Math.floor(laiky/10), minimum 0). Neupravuje se.
    2) MILNÍKY — jednorázové odměny za počty sledujících (udalosti níže).
    Kdykoli přijde platba, engine rozsvítí badge na George + toast. */
 window.GEORGE = {
@@ -60,36 +60,38 @@ window.GEORGE = {
     { popis: "Bonus při registraci", castka: 50, den: "Den 1" }
   ],
   // engine se zeptá po každé volbě: vznikly nějaké další transakce?
+  // „den“ u milníku = rozsah dnů, kdy ho realně lze dosáhnout
+  // (ověřeno vyčerpávající simulací všech her — viz hlavička souboru)
   udalosti: [
     {
       // 10 sledujících — první malý sponzor (jednorázově)
       podminka: (stav) => stav.sledujici >= 10 && !stav._sponzor10,
-      transakce: [{ popis: "První sponzor: Levandule o.s.", castka: 200, den: "Den 1" }],
+      transakce: [{ popis: "První sponzor: Levandule o.s.", castka: 200, den: "Den 1–2" }],
       oznac: "_sponzor10"
     },
     {
       // 25 sledujících — první kampaň
       podminka: (stav) => stav.sledujici >= 25 && !stav._sponzor25,
-      transakce: [{ popis: "Kampaň: Kavárna U Robína", castka: 350, den: "Den 1" }],
+      transakce: [{ popis: "Kampaň: Kavárna U Robína", castka: 350, den: "Den 1–3" }],
       oznac: "_sponzor25"
     },
     {
       // 50 sledujících — agentura
       podminka: (stav) => stav.sledujici >= 50 && !stav._sponzor50,
-      transakce: [{ popis: "Milestone 50: agentura Spark&Co", castka: 500, den: "Den 2" }],
+      transakce: [{ popis: "Milestone 50: agentura Spark&Co", castka: 500, den: "Den 2–3" }],
       oznac: "_sponzor50"
-    },
-    {
-      // 100 sledujících — velký partner (v demu dosáhnutejné jen přes hvězdnou větev)
-      podminka: (stav) => stav.sledujici >= 100 && !stav._sponzor100,
-      transakce: [{ popis: "Milestone 100: velký partner", castka: 1000, den: "Den 2" }],
-      oznac: "_sponzor100"
     },
     {
       // 75 sledujících — poplatek za účast ve Talent Weeku
       podminka: (stav) => stav.sledujici >= 75 && !stav._sponzor75,
-      transakce: [{ popis: "Talent Week: odměna za účast", castka: 600, den: "Den 3" }],
+      transakce: [{ popis: "Talent Week: odměna za účast", castka: 600, den: "Den 2–3" }],
       oznac: "_sponzor75"
+    },
+    {
+      // 100 sledujících — velký partner (v demu dosažitelné až od dne 3)
+      podminka: (stav) => stav.sledujici >= 100 && !stav._sponzor100,
+      transakce: [{ popis: "Milestone 100: velký partner", castka: 1000, den: "Den 3" }],
+      oznac: "_sponzor100"
     },
     {
       // 150 sledujících — velká značka
@@ -125,25 +127,25 @@ window.ZAVER = {
       {
         id: "zlaty-usvit",
         nadpis: "Zlatý úsvit",
-        podminka: (s) => window.POMOCNA.kumulativniStopa(s) < 5 && s.sledujici >= 40,
+        podminka: (s) => window.POMOCNA.kumulativniStopa(s) < window.ZAVER.finale.prahStopa && s.sledujici >= window.ZAVER.finale.prahFanousci,
         text: "Lidé tě znají, tvůj profil hřímí, ale ty jsi si nechal kousek sebe jen pro sebe. Nikdo neví, kde přesně bydlíš, do jaké školy chodíš nebo jak vypadá tvůj pokoj. Podíváš se na svou stopu a lehce se usměješ. Tohle jsi byl ty. A tohle jsi chtěl, aby svět viděl."
       },
       {
         id: "zrcadlo-epilog",
         nadpis: "Zrcadlo",
-        podminka: (s) => window.POMOCNA.kumulativniStopa(s) >= 5 && s.sledujici >= 40,
+        podminka: (s) => window.POMOCNA.kumulativniStopa(s) >= window.ZAVER.finale.prahStopa && s.sledujici >= window.ZAVER.finale.prahFanousci,
         text: "Jsi slavný, ale cena byla vysoká. Tvoje stopa je obrovská – dům, škola, rodina, každý detail tvého života je někde venku. Podíváš se na profil a zavřeš oči. Věděl jsi o tom celou dobu. Jen jsi doufal, že to nikomu tak moc nevadí."
       },
       {
         id: "tichy-proud",
         nadpis: "Tichý proud",
-        podminka: (s) => window.POMOCNA.kumulativniStopa(s) < 5 && s.sledujici < 40,
+        podminka: (s) => window.POMOCNA.kumulativniStopa(s) < window.ZAVER.finale.prahStopa && s.sledujici < window.ZAVER.finale.prahFanousci,
         text: "Žádné tisíce sledujících, žádný velký hluk. Jen pár story, pár fotek pro ty nejbližší. Podíváš se na svůj profil, klidně ho zavřeš a odložíš telefon. Tohle ti stačí. Tvoje tajemství jsou v bezpečí."
       },
       {
         id: "stale-tam",
         nadpis: "Stále tam",
-        podminka: (s) => window.POMOCNA.kumulativniStopa(s) >= 5 && s.sledujici < 40,
+        podminka: (s) => window.POMOCNA.kumulativniStopa(s) >= window.ZAVER.finale.prahStopa && s.sledujici < window.ZAVER.finale.prahFanousci,
         text: "Sleduje tě jen pár lidí, ale tvoje stopa je hluboká. Dům, škola, Ben, maminka… všechno je tam, vyložené na očích. Podíváš se na to a povzdechneš si. I když tě nikdo nesleduje, ty jsi v síti zanechal všechno."
       }
     ],
