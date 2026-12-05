@@ -1,0 +1,116 @@
+/* ============================================================
+   Vlogger Go Life — demo/css/room-art.css
+   Role 1: umělecká vrstva pokoje, postavy a prostředí
+   (větev feat/room-art).
+
+   Přídavná vrstva NAVAZUJÍCÍ na css/style.css — v index.html se
+   připojuje až za ním (order: style.css → room-art.css → apps.css).
+   Principy (stejné jako u apps.css):
+     • nic nepřepisuje funční styl ani ID/třídy enginu — jen při-
+       dává hloubku, světlo a barevné grading stávajícího vizuálu,
+     • dekorativní vrstvy nikdy neblokovají dotyk (pointer-events: none),
+     • CSS pseudoelementy #mistnost zůstávají POD herním UI (lišta,
+       panel, dok, telefon mají z-index ≥ 15, #mistnost ne),
+     • postava zůstává v centru čitelná — nejsilnější efekty jsou
+       jen u hran scény, střed je průhledný,
+     • ambientní animace respektují prefers-reduced-motion (sekce 5).
+
+   Obsah:
+     1) Tokeny
+     2) Hloubka — vigneta + kontaktní stín podlahy (#mistnost::after)
+     3) Světlo z okna — grading podle počasí (#mistnost::before)
+     4) Noc — měsíční záře v okně
+     5) Přístupnost — prefers-reduced-motion
+   ============================================================ */
+
+/* ============================================================
+   1) TOKENY
+   ============================================================ */
+:root {
+  /* hloubka — okraje scény */
+  --art-stin-hran:    rgba(10, 12, 34, .32);
+  --art-stin-podlaha: rgba(10, 12, 34, .28);
+  /* světlo z okna (x≈20 %, y≈19 % viewboxu 430×932 — kde je okno) */
+  --art-svetlo-jadro: rgba(255, 252, 240, .10);
+  /* barevný tint po počasí (transitionable — jen background-color) */
+  --art-tint-rano:   rgba(255, 196, 110, .055);
+  --art-tint-vecer:  rgba(255, 150, 70, .065);
+  --art-tint-noc:    rgba(96, 126, 224, .075);
+}
+
+/* ============================================================
+   2) HLOUBKA — vigneta + kontaktní stín podlahy.
+      Tmavé rohy a spodní hranu; střed (postava) průhledný.
+   ============================================================ */
+#mistnost::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    /* kontaktní stín — přizdí předměty ke spodní hraně scény */
+    radial-gradient(125% 52% at 50% 112%, var(--art-stin-podlaha), transparent 60%),
+    /* ambientní occlusion — tmavnou jen rohy a okraje */
+    radial-gradient(135% 105% at 50% 44%, transparent 56%, var(--art-stin-hran) 100%);
+}
+
+/* ============================================================
+   3) SVĚTLO Z OKNA — jemná paprsková stopa od okna do pokoje.
+      Tvar (background-image) je neměnný; mění se jen barevný
+      tint (background-color — ten přechází plynule jako počasí
+      v style.css, 1.4s).
+   ============================================================ */
+#mistnost::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: transparent; /* den — neutrální, jen bílé jádro */
+  background-image:
+    radial-gradient(72% 52% at 20% 18%, var(--art-svetlo-jadro), transparent 70%);
+  transition: background-color 1.4s ease;
+}
+/* ráno — teplé zlaté tony (ladí se s .rano tintem v style.css) */
+#mistnost.rano::before  { background-color: var(--art-tint-rano); }
+/* večer — jantarové teplo nad amber oblohou */
+#mistnost.vecer::before { background-color: var(--art-tint-vecer); }
+
+/* ============================================================
+   4) NOC — měsíční záře v okně (#okno-mesic) + studený ambient.
+      Grading se přidává k .vecer (engine combines obě třídy).
+   ============================================================ */
+#mistnost.noc::before {
+  background-color: var(--art-tint-noc);
+  background-image:
+    /* měsíční haló přímo v okenní výplni (20 % × 19 %) */
+    radial-gradient(34% 24% at 20% 19%, rgba(214, 226, 255, .17), transparent 72%),
+    /* studený rozptyl světla z okna */
+    radial-gradient(72% 52% at 20% 18%, rgba(190, 208, 255, .06), transparent 70%);
+}
+
+/* ============================================================
+   5) PŘÍSTUPNOST — prefers-reduced-motion.
+      Zastaví ambientní POHYB v pokoji (idle, ocas, prach, jiskry,
+      blikání). Pomalé opacity přechody počasí (1.4s crossfade)
+      zůstávají — nejsou to pohybové animace.
+      Soubor se připojuje za style.css, kaskáda vyhrává bez
+      !important; selektory odpovídají těm v style.css.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  #postava,
+  #postava-oci,
+  #kocka-ocas,
+  #postava-hvezdicka,
+  #monitor-displej,
+  #monitor.monitor-react #monitor-displej,
+  #kruzovkova-svetla,
+  #mistnost.noc #svetlky-zari,
+  #noce-hvezdy circle,
+  #mistnost.noc .hvezdy-okno circle,
+  #prach circle,
+  #mistnost.react #postava,
+  #mistnost.react #postava-jiskry path,
+  #kamera-rec {
+    animation: none;
+  }
+}
