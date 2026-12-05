@@ -218,21 +218,21 @@ Pokud máte méně času, zachovejte stejné pořadí. Vyřaďte nové funkce a 
 
 ## Předváděcí checklist
 
-- [ ] Demo se otevře dvojklikem na demo/index.html.
-- [ ] Hráč zadá jméno a může pokračovat v uloženém průběhu.
-- [ ] Postava je ve scéně vycentrovaná a rozpoznatelná.
-- [ ] Všechny volby zobrazují, jak mění sledující a digitální stopu.
-- [ ] Peníze se zobrazí pouze v George.
-- [ ] Sparkgram ukáže profil, příspěvky, lajky a komentáře.
+- [x] Demo se otevře dvojklikem na demo/index.html.
+- [x] Hráč zadá jméno a může pokračovat v uloženém průběhu.
+- [x] Postava je ve scéně vycentrovaná a rozpoznatelná.
+- [x] Všechny volby zobrazují, jak mění sledující a digitální stopu.
+- [x] Peníze se zobrazí pouze v George.
+- [x] Sparkgram ukáže profil, příspěvky, lajky a komentáře.
 - [ ] Jdou otevřít a zavřít Sparkgram, George, Zprávy, Hudba, Hry a Nastavení.
 - [ ] Jdou spustit obě minihry; odměna a nejlepší skóre se ukládají.
 - [ ] Zavření aplikace uprostřed minihry odstraní její timery a prvky.
 - [ ] Jde dokončit D1, vybraná varianta D2, vybraná varianta D3 a DNY[10].
 - [ ] Digitální stopa z dřívějších rozhodnutí se vrací v pozdějším obsahu a finále.
-- [ ] Čtyři varianty D2, čtyři varianty D3 a všechny epilogy jsou dosažitelné.
+- [x] Čtyři varianty D2, čtyři varianty D3 a všechny epilogy jsou dosažitelné.
 - [ ] Rozhraní se nerozbije v 390×844 a 1920×1080.
-- [ ] Po restartu lze začít novou hru; pokračování načte předchozí stav.
-- [ ] V konzoli není chyba, která blokuje hru.
+- [x] Po restartu lze začít novou hru; pokračování načte předchozí stav.
+- [x] V konzoli není chyba, která blokuje hru.
 - [ ] README a týmový plán popisují přesně sloučenou verzi.
 
 ## Stav QA — 5. 12. 2026 (po sloučení Role 1–4 do main)
@@ -261,6 +261,33 @@ Společný commit: **2518596**.
 scéna dne 1, Sparkgram i noc/večer se vykreslí; konzole bez chyb; probe
 neměřil žádný prvek přes viewport (0 overflow).
 
+**Důkazy k zaškrtnutým bodům checklistu** (5. 12., po mergech Role 1–4):
+
+- Otevření z `file://`: headless Edge načte `demo/index.html` přímo bez
+  serveru, hra naběhne na úvodní obrazovku — stejná cesta jako dvojklik.
+- Jméno + pokračování: test „s8" — při existující save je tlačítko
+  „Pokračovat ve hře" viditelné, po kliknutí mizí `#uvod`, `#panel` je
+  viditelný a save obsahuje `{jmeno: Misa, den: 1}`; zadání jména ověřeno
+  flow `#input-jmeno` → `#btn-start` na všech harness stránkách.
+- Postava vycentrovaná: `qa-shots/qa-den1-pokoje.png` a `story-s0-volby` —
+  obličej postavy nad `#panel` (posun `translate(-65,-240)` v `room.js`).
+- Dopad voleb: `engine.js` přidává u každé volby pilulku `.volba-delta`
+  (`+N ♥`, `stopa +N`, nebo „bez dopadu"); `apps.css` ji umisťuje absolutně
+  vpravo nahoře tlačítka, takže panel nepřidává výšku a postava nezůstává
+  schovaná; na snímku s0 vidět u všech 4 voleb dne 1.
+- Peníze jen v George: `Kč` se renderuje jen v kartě `.gc-zustatek`
+  (George) a v toastu provize; HUD nahoře zobrazuje jen ♥ sledující.
+- Sparkgram: `qa-shots/qa-sparkgram.png` — profil, příspěvky, lajky,
+  komentáře.
+- 4×D2 / 4×D3 / epilogy: simulace routingu výše (Python, přesná logika
+  `ROUTING` + `POMOCNA`).
+- Restart / pokračování: test „s8" (výše) a test „s9" — start hry →
+  `HRA.restart()` → reload → save smazán, `#uvod` viditelný, `#panel`
+  skrytý. (Pozor pro budoucí QA: `restart()` volá `location.reload()`,
+  pod `--virtual-time-budget` se musí test psát jako dva přechody (flag v
+  `sessionStorage`), jinak se smyčka reloadů nekonečně opakuje.)
+- Konzole: žádné chyby v žádném z headless běhů (smoke, s0–s9, noc).
+
 **Otevřené body (předvedení / manualně):**
 
 1. ~~**Postava za rozhodovacím panelem.**~~ **VYŘEŠENO 5. 12.** Celá
@@ -275,7 +302,9 @@ neměřil žádný prvek přes viewport (0 overflow).
    desktop snímky doplnit v pravém prohlížeči; checklistový bod „rozhraní se
    nerozbije v 390×844 a 1920×1080" zatím ručně neověřen.
 3. Položky checklistu vyžadující člověka v prohlížeči (zvuk zap/vyp, minihry
-   za běhu, save/load, restart, návrat z aplikací) projít před předvedením.
+   za běhu, ukládání nejlepšího skóre, návrat z aplikací uprostřed minihry,
+   plný průchod D1→D10 klikáním) projít před předvedením. Save/load a
+   restart headless ověřeny 5. 12. (testy s8/s9, viděte důkazy výše).
 
 ## Definice hotového dema
 
