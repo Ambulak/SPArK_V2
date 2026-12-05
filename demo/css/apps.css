@@ -595,6 +595,13 @@
   -webkit-user-select: none;
   touch-action: manipulation;
   z-index: 1;
+  /* dotykový cíl ≥ 48 px (JS nechává mezeru 72 px od pravého okraje) */
+  box-sizing: border-box;
+  min-width: 48px;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* ============================================================
@@ -681,4 +688,21 @@
     transition-duration: .01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ============================================================
+   18) Opravy QA (minihry, dotykové cíle)
+   ============================================================ */
+/* plátno minihry se přizpůsobí výšce okna (v nízkém okně se dřív
+   musel posouvat celý obsah aplikace, ne jen hrát) */
+#app-obsah:has(> .hry-platno) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#app-obsah > .hry-platno {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 200px;
+  max-height: 420px;
 }

@@ -714,3 +714,27 @@ body.motiv-neon .app-icon { box-shadow: 0 0 14px rgba(34, 211, 238, .45); }
 .tut-nabidka .btn-primary, .tut-nabidka .tut-sek { padding: 8px 14px; font-size: 13px; }
 
 .chat-tab.active .dot { color: #fff; }
+
+/* ============ spodní lišta (swipe) a návrat do pokoje ============ */
+.home-indicator { height: 38px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.home-indicator::after { width: 150px; height: 6px; border-radius: 4px; background: rgba(255, 255, 255, .5); }
+.home-indicator.tah::after { background: #fff; }
+.phone { will-change: transform; }
+.btn-pokoj-dole {
+  display: block; margin: 12px auto 0;
+  background: linear-gradient(135deg, var(--accent), #6d28d9);
+  border: 0; border-radius: 999px; padding: 13px 22px;
+  font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; color: #fff;
+}
+.btn-pokoj-dole.hidden { display: none; }
+#btn-pokoj { font-size: 15px; padding: 6px 12px; }
+.statusbar { font-size: 14px; }
+
+#screen-home { overflow-y: auto; padding-bottom: 12px; }
+
+/* ============ plocha: spodní blok (nápověda, návod, zpět do pokoje) vycentrovaný dole ============ */
+#screen-home:not(.hidden) { display: flex; flex-direction: column; align-items: stretch; }
+#screen-home .home-hint { margin-top: auto; padding-top: 14px; font-size: 13px; }
+#screen-home .help-btn, #screen-home .btn-pokoj-dole { align-self: center; }
+#screen-home .help-btn { margin: 8px auto 0; }
+#screen-home .btn-pokoj-dole { margin: 10px auto 4px; min-width: 220px; text-align: center; }

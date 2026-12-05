@@ -12,12 +12,12 @@
     sceny: [
       {
         id: "d7v1-s1", cas: "07:00", nazev: "Poslední probuzení", ukol: "Jak začneš poslední den?",
-        text: "Sedm hodin ráno. Ležíš v posteli a zíráš do stropu. Před týdnem ses bál zveřejnit i fotku snídaně, dneska máš čísla, o kterých se ti ani nesnilo. Ruka sáhne po telefonu skoro sama.",
+        text: "Sedm hodin ráno. Ležíš v posteli a zíráš do stropu. Před týdnem byla odvaha i fotka snídaně, dneska máš čísla, o kterých se ti ani nesnilo. Ruka sáhne po telefonu skoro sama.",
         volby: [
           {
             id: "d7v1-s1-a", text: "Postnout „Den 7. Stále tady“",
             sledujici: 12, laiky: 72, stopa: 1,
-            footprint: { typ: "rutina", popis: "Ukázal jsi, že jsi ráno online a co děláš." },
+            footprint: { typ: "rutina", popis: "Veřejně prozrazeno, že jsi ráno online a co děláš." },
             vysledek: "Post hned letí do světa. Lidé se v komentářích ptají, jestli je to poslední den, a ty nevíš, co odpovědět.",
             komentar: [{ uzivatel: "ben_h", text: "Poslední den? Tak to ne!" }],
             post: { emoji: "☀️", caption: "Den 7. Stále tady." }
@@ -38,7 +38,7 @@
       },
       {
         id: "d7v1-s2", cas: "07:50", nazev: "Chodba", ukol: "S kým se rozloučíš?",
-        text: "Na chodbě vidíš Bena a maminku u okna. V telefonu zkoušíš vyhledat @mika.v, ale profil je pořád prázdný. Sedm dní a tolik nových lidí. Teď musíš vybrat, s kým se rozloučíš.",
+        text: "Na chodbě vidíš Bena a Mámu u okna. V telefonu zkoušíš vyhledat @mika.v, ale profil je pořád prázdný. Sedm dní a tolik nových lidí. Teď musíš vybrat, s kým se rozloučíš.",
         volby: [
           {
             id: "d7v1-s2-a", text: "Poděkovat Benovi",
@@ -47,15 +47,15 @@
             komentar: []
           },
           {
-            id: "d7v1-s2-b", text: "Ukázat mamince svou timeline",
+            id: "d7v1-s2-b", text: "Ukázat Mámě svou timeline",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "V kuchyni jí otevřeš timeline a vysvětlíš jí úplně všechno. Maminka pozorně poslouchá a na konci řekne: „Díky, že jsi mi to ukázal.“",
+            vysledek: "V kuchyni jí otevřeš timeline a vysvětlíš jí úplně všechno. Máma pozorně poslouchá a na konci řekne: „Díky, že mi to ukazuješ.“",
             komentar: []
           },
           {
             id: "d7v1-s2-c", text: "Napsat zprávu @mika.v",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "Napíšeš: „Díky. Nevím, co se stalo. Jen jsem to chtěl říct.“ Profil je sice prázdný, ale zpráva tam teď je.",
+            vysledek: "Napíšeš: „Díky. Nevím, co se stalo. Jen to chci říct.“ Profil je sice prázdný, ale zpráva tam teď je.",
             komentar: []
           }
         ]
@@ -67,15 +67,15 @@
           {
             id: "d7v1-s3-a", text: "Velké video ze sedmi dnů",
             sledujici: 20, laiky: 140, stopa: 2,
-            footprint: { typ: "kamarád", popis: "Ukázal jsi v jednom videu Bena, maminku i celý svůj týden." },
-            vysledek: "Šedesát vteřin, kde je všechno: snídaně, outfity, trollení, Talent Week, Ben i maminka. Lajky se sypou.",
+            footprint: { typ: "kamarád", popis: "V jednom videu byl Ben, Máma i celý tvůj týden." },
+            vysledek: "Šedesát vteřin, kde je všechno: snídaně, outfity, trollení, Talent Week, Ben i Máma. Lajky se sypou.",
             komentar: [{ uzivatel: "mila_k", text: "Jsem s tebou od prvního dne." }],
             post: { emoji: "🎬", caption: "Můj týden. Všechno v jednom videu." }
           },
           {
             id: "d7v1-s3-b", text: "Fotka oblohy s „Díky“",
             sledujici: 6, laiky: 36, stopa: 1,
-            footprint: { typ: "poloha", popis: "Ukázal jsi oblohu z místa, kde jsi zrovna stál." },
+            footprint: { typ: "poloha", popis: "Obloha vyfocená přímo z tvého místa." },
             vysledek: "Fotka letí a lidé ji lajkují. Je to tiché, ale působí to opravdově.",
             komentar: [],
             post: { emoji: "🌤️", caption: "Díky." }
@@ -83,25 +83,25 @@
           {
             id: "d7v1-s3-c", text: "Neudělat nic",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "Telefon necháš na stole obrazovkou dolů. Ten poslední post, který jsi neudělal, je možná ten nejupřímnější.",
+            vysledek: "Telefon necháš na stole obrazovkou dolů. Ten poslední post, který nevznikl, je možná ten nejupřímnější.",
             komentar: []
           }
         ]
       },
       {
         id: "d7v1-s4", cas: "14:00", nazev: "Poslední hodina", ukol: "Co pro tebe znamená úspěch?",
-        text: "Poslední hodina ve škole. Učitelka mluví, ale ty ji skoro neslyšíš. Koukáš do telefonu na čísla, která před týdnem byla nulová. Dneska se už neptáš na čísla, ale sám sebe, co pro tebe znamená úspěch.",
+        text: "Poslední hodina ve škole. Učitelka mluví, ale ty ji skoro neslyšíš. Koukáš do telefonu na čísla, která před týdnem byla nulová. Dneska se už neptáš na čísla, ale na to, co pro tebe znamená úspěch.",
         volby: [
           {
-            id: "d7v1-s4-a", text: "Čísla, tohle jsem chtěl",
+            id: "d7v1-s4-a", text: "Čísla, o tohle mi šlo",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "Koukneš na čísla a pokýveš. Tohle přesně chtěl. Poprvé ti to skutečně stačí.",
+            vysledek: "Koukneš na čísla a pokýveš. Přesně o tohle ti šlo. Poprvé ti to skutečně stačí.",
             komentar: []
           },
           {
             id: "d7v1-s4-b", text: "Lidé, ne čísla",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "Zavřeš telefon. Úspěch je ta chodba, kde se Ben usmál, a ta kuchyně, kde maminka řekla, že to teď chápe.",
+            vysledek: "Zavřeš telefon. Úspěch je ta chodba, kde se Ben usmál, a ta kuchyně, kde Máma řekla, že to teď chápe.",
             komentar: []
           },
           {
@@ -125,13 +125,13 @@
           {
             id: "d7v1-s5-b", text: "Zavřít aplikaci, nekoukat",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "Obrazovka zhasne. V tichu uslyšíš otázku, kterou sis do teď nikdy nepoložil.",
+            vysledek: "Obrazovka zhasne. V tichu uslyšíš otázku, která se do teď neodvážila zaznít.",
             komentar: []
           },
           {
             id: "d7v1-s5-c", text: "Přidat poslední story",
             sledujici: 0, laiky: 6, stopa: 1,
-            footprint: { typ: "poloha", popis: "Ukázal jsi noční oblohu z místa, kde jsi byl." },
+            footprint: { typ: "poloha", popis: "Noční obloha vyfocená přímo z tvého místa." },
             vysledek: "Napíšeš „Den 7, jdu spát“ a přidáš fotku noční oblohy. Přijde pár reakcí a sedmý den končí.",
             komentar: [],
             post: { emoji: "🌙", caption: "Den 7, jdu spát." }
@@ -147,12 +147,12 @@
     sceny: [
       {
         id: "d7v2-s1", cas: "07:15", nazev: "Poslední probuzení", ukol: "Jak začneš poslední den?",
-        text: "Čtvrt na osm ráno, poslední probuzení. Ležíš v posteli a zíráš do stropu. Před týdnem ses bál zveřejnit i snídani, dneska máš čísla, o kterých se ti ani nesnilo. Přesto sis dával pozor, co ukazuješ.",
+        text: "Čtvrt na osm ráno, poslední probuzení. Ležíš v posteli a zíráš do stropu. Před týdnem byla odvaha i fotka snídaně, dneska máš čísla, o kterých se ti ani nesnilo. Přesto ti pořád záleží na tom, co ukazuješ.",
         volby: [
           {
             id: "d7v2-s1-a", text: "Postnout „Den 7. Stále tady“",
             sledujici: 10, laiky: 60, stopa: 1,
-            footprint: { typ: "rutina", popis: "Ukázal jsi, že jsi ráno online a co děláš." },
+            footprint: { typ: "rutina", popis: "Veřejně prozrazeno, že jsi ráno online a co děláš." },
             vysledek: "Post hned letí do světa. Lidé se ptají, jestli je to poslední den, a ty nevíš, jak odpovědět.",
             komentar: [{ uzivatel: "ben_h", text: "Poslední den? Tak to ne!" }],
             post: { emoji: "☀️", caption: "Den 7. Stále tady." }
@@ -173,7 +173,7 @@
       },
       {
         id: "d7v2-s2", cas: "07:50", nazev: "Chodba", ukol: "S kým se rozloučíš?",
-        text: "Na chodbě vidíš Bena a maminku u okna. V telefonu zkoušíš vyhledat @mika.v, ale profil je pořád prázdný. Sedm dní a tolik nových lidí. Teď musíš vybrat, s kým se rozloučíš.",
+        text: "Na chodbě vidíš Bena a Mámu u okna. V telefonu zkoušíš vyhledat @mika.v, ale profil je pořád prázdný. Sedm dní a tolik nových lidí. Teď musíš vybrat, s kým se rozloučíš.",
         volby: [
           {
             id: "d7v2-s2-a", text: "Poděkovat Benovi",
@@ -182,15 +182,15 @@
             komentar: []
           },
           {
-            id: "d7v2-s2-b", text: "Ukázat mamince svou timeline",
+            id: "d7v2-s2-b", text: "Ukázat Mámě svou timeline",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "V kuchyni jí otevřeš timeline a vysvětlíš jí úplně všechno. Maminka pozorně poslouchá a na konci řekne: „Díky, že jsi mi to ukázal.“",
+            vysledek: "V kuchyni jí otevřeš timeline a vysvětlíš jí úplně všechno. Máma pozorně poslouchá a na konci řekne: „Díky, že mi to ukazuješ.“",
             komentar: []
           },
           {
             id: "d7v2-s2-c", text: "Napsat zprávu @mika.v",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "Napíšeš: „Díky. Nevím, co se stalo. Jen jsem to chtěl říct.“ Profil je sice prázdný, ale zpráva tam teď je.",
+            vysledek: "Napíšeš: „Díky. Nevím, co se stalo. Jen to chci říct.“ Profil je sice prázdný, ale zpráva tam teď je.",
             komentar: []
           }
         ]
@@ -202,15 +202,15 @@
           {
             id: "d7v2-s3-a", text: "Velké video ze sedmi dnů",
             sledujici: 15, laiky: 105, stopa: 2,
-            footprint: { typ: "kamarád", popis: "Ukázal jsi v jednom videu Bena, partu i celý svůj týden." },
-            vysledek: "Šedesát vteřin, kde je všechno: snídaně, outfit, trollení, Talent Week, Ben i maminka. Lajky přibývají.",
+            footprint: { typ: "kamarád", popis: "V jednom videu byl Ben, parta i celý tvůj týden." },
+            vysledek: "Šedesát vteřin, kde je všechno: snídaně, outfit, trollení, Talent Week, Ben i Máma. Lajky přibývají.",
             komentar: [{ uzivatel: "mila_k", text: "Jsem s tebou od prvního dne." }],
             post: { emoji: "🎬", caption: "Můj týden. Všechno v jednom videu." }
           },
           {
             id: "d7v2-s3-b", text: "Fotka oblohy s „Díky“",
             sledujici: 8, laiky: 48, stopa: 1,
-            footprint: { typ: "poloha", popis: "Ukázal jsi oblohu z místa, kde jsi zrovna stál." },
+            footprint: { typ: "poloha", popis: "Obloha vyfocená přímo z tvého místa." },
             vysledek: "Fotka letí a lidé ji lajkují. Je to tiché, ale působí to opravdově.",
             komentar: [],
             post: { emoji: "🌤️", caption: "Díky." }
@@ -218,19 +218,19 @@
           {
             id: "d7v2-s3-c", text: "Neudělat nic",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "Telefon necháš na stole obrazovkou dolů. Ten poslední post, který jsi neudělal, je možná ten nejupřímnější.",
+            vysledek: "Telefon necháš na stole obrazovkou dolů. Ten poslední post, který nevznikl, je možná ten nejupřímnější.",
             komentar: []
           }
         ]
       },
       {
         id: "d7v2-s4", cas: "14:00", nazev: "Poslední hodina", ukol: "Co pro tebe znamená úspěch?",
-        text: "Poslední hodina ve škole. Učitelka mluví, ale ty ji skoro neslyšíš. Koukáš do telefonu na čísla, která před týdnem byla nulová. Dneska se už neptáš na čísla, ale sám sebe, co pro tebe znamená úspěch.",
+        text: "Poslední hodina ve škole. Učitelka mluví, ale ty ji skoro neslyšíš. Koukáš do telefonu na čísla, která před týdnem byla nulová. Dneska se už neptáš na čísla, ale na to, co pro tebe znamená úspěch.",
         volby: [
           {
-            id: "d7v2-s4-a", text: "Čísla, tohle jsem chtěl",
+            id: "d7v2-s4-a", text: "Čísla, o tohle mi šlo",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "Koukneš na čísla a pokýveš. Tohle přesně chtěl. Poprvé ti to skutečně stačí.",
+            vysledek: "Koukneš na čísla a pokýveš. Přesně o tohle ti šlo. Poprvé ti to skutečně stačí.",
             komentar: []
           },
           {
@@ -260,13 +260,13 @@
           {
             id: "d7v2-s5-b", text: "Zavřít aplikaci, nekoukat",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "Obrazovka zhasne. V tichu uslyšíš otázku, kterou sis do teď nikdy nepoložil.",
+            vysledek: "Obrazovka zhasne. V tichu uslyšíš otázku, která se do teď neodvážila zaznít.",
             komentar: []
           },
           {
             id: "d7v2-s5-c", text: "Přidat poslední story",
             sledujici: 0, laiky: 6, stopa: 1,
-            footprint: { typ: "poloha", popis: "Ukázal jsi noční oblohu z místa, kde jsi byl." },
+            footprint: { typ: "poloha", popis: "Noční obloha vyfocená přímo z tvého místa." },
             vysledek: "Napíšeš „Den 7, jdu spát“ a přidáš fotku noční oblohy. Přijde pár reakcí a sedmý den končí.",
             komentar: [],
             post: { emoji: "🌙", caption: "Den 7, jdu spát." }
@@ -282,14 +282,14 @@
     sceny: [
       {
         id: "d7v3-s1", cas: "07:15", nazev: "Poslední ráno", ukol: "Jak začneš poslední den?",
-        text: "Čtvrt na osm, stejný čas jako první den, jen o týden dál. Budík teprve cvakne a telefon už máš v ruce. Dneska je poslední den a ten pocit z každého rána je nějak jiný.",
+        text: "Čtvrt na osm, stejný čas jako první den, jen o týden dál. Budík teprve cvakne a telefon už máš v ruce. Dneska je poslední den a ranní pocit je jiný než dřív.",
         volby: [
           {
             id: "d7v3-s1-a", text: "Postnout „Den 7. Poslední den“",
             sledujici: 4, laiky: 24, stopa: 1,
-            footprint: { typ: "rutina", popis: "Ukázal jsi, že jsi ráno online a co děláš." },
-            vysledek: "Post letí a lidé ho vidí. Někdo napíše: „už se to nebudu smát.“ Vidíš, že to myslí vážně.",
-            komentar: [{ uzivatel: "tomas_88", text: "už se to nebudu smát." }],
+            footprint: { typ: "rutina", popis: "Veřejně prozrazeno, že jsi ráno online a co děláš." },
+            vysledek: "Post letí a lidé ho vidí. Někdo napíše: „už se ti nebudu smát.“ Vidíš, že to myslí vážně.",
+            komentar: [{ uzivatel: "tomas_88", text: "už se ti nebudu smát." }],
             post: { emoji: "☀️", caption: "Den 7. Poslední den." }
           },
           {
@@ -301,7 +301,7 @@
           {
             id: "d7v3-s1-c", text: "Postnout rozloučení",
             sledujici: 6, laiky: 36, stopa: 1,
-            footprint: { typ: "rutina", popis: "Ukázal jsi, jak sis svůj týden sám shrnul." },
+            footprint: { typ: "rutina", popis: "Veřejné shrnutí tvého týdne." },
             vysledek: "„Sedm dní. Tohle byl můj týden.“ V komentářích najdeš: „díky za tenhle týden.“",
             komentar: [{ uzivatel: "mila_k", text: "Díky za tenhle týden." }],
             post: { emoji: "📝", caption: "Sedm dní. Tohle byl můj týden." }
@@ -310,7 +310,7 @@
       },
       {
         id: "d7v3-s2", cas: "13:00", nazev: "Po obědě", ukol: "Komu řekneš díky?",
-        text: "Je po obědě a ty zůstáváš u stolu. Týden končí a cítíš, že bys někomu měl říct díky.",
+        text: "Je po obědě a ty zůstáváš u stolu. Týden končí a cítíš, že by někomu stálo za to říct díky.",
         volby: [
           {
             id: "d7v3-s2-a", text: "Říct Benovi, že zůstáváš",
@@ -319,15 +319,15 @@
             komentar: []
           },
           {
-            id: "d7v3-s2-b", text: "Napsat mamince zprávu",
+            id: "d7v3-s2-b", text: "Napsat Mámě zprávu",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "„Mami, měl jsem dobrý týden.“ Odpověď přijde hned: „Vidím. Mám z tebe radost.“ To je to jediné pravé číslo.",
+            vysledek: "„Mami, byl to dobrý týden.“ Odpověď přijde hned: „Vidím. Mám z tebe radost.“ To je to jediné pravé číslo.",
             komentar: []
           },
           {
             id: "d7v3-s2-c", text: "Napsat @mika.v a neodeslat",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "Profil je prázdný, jako by tu nikdy nebyl. Napíšeš: „Díky, že ses na mě díval.“ Zprávu necháš v konceptech. Poprvé ses rozloučil i s něčím, co se nevrátí.",
+            vysledek: "Profil je prázdný, jako by tu nikdy nebyl. Napíšeš: „Díky za každý pohled.“ Zprávu necháš v konceptech. Poprvé se loučíš i s něčím, co se nevrátí.",
             komentar: []
           }
         ]
@@ -339,7 +339,7 @@
           {
             id: "d7v3-s3-a", text: "Velký reel ze sedmi dnů",
             sledujici: 10, laiky: 70, stopa: 2,
-            footprint: { typ: "dům", popis: "Ukázal jsi svůj dům, ulici, školu i partu v jednom videu." },
+            footprint: { typ: "dům", popis: "V jednom videu byl tvůj dům, ulice, škola i parta." },
             vysledek: "Snídaně, dvůr, oběd, Ben, ulice před domem. Za hodinu ho vidí spousta lidí. Víš, že v něm je všechno.",
             komentar: [{ uzivatel: "ben_h", text: "Tohle je celý ty." }],
             post: { emoji: "🎬", caption: "Sedm dní v jednom reelu." }
@@ -347,7 +347,7 @@
           {
             id: "d7v3-s3-b", text: "Tichý vzkaz „Díky“",
             sledujici: 5, laiky: 30, stopa: 1,
-            footprint: { typ: "rutina", popis: "Ukázal jsi, jak ses se svým týdnem rozloučil." },
+            footprint: { typ: "rutina", popis: "Veřejné rozloučení s týdnem." },
             vysledek: "Napíšeš: „Díky. Za tenhle týden.“ Někdo odpoví: „drž to, Sparky.“",
             komentar: [{ uzivatel: "tomas_88", text: "Drž to, Sparky." }],
             post: { emoji: "🙏", caption: "Díky. Za tenhle týden." }
@@ -362,24 +362,24 @@
       },
       {
         id: "d7v3-s4", cas: "17:00", nazev: "Pět hodin", ukol: "Byl to úspěch?",
-        text: "Je pět hodin odpoledne a sedíš u stolu. Otevřeš svůj profil. Čísla ti připadají malá, stejná, jako když sis myslel, že tohle není pro tebe. Ptáš se, jestli to byl úspěch.",
+        text: "Je pět hodin odpoledne a sedíš u stolu. Otevřeš svůj profil. Čísla ti připadají malá, jako na začátku, když ti něco našeptávalo, že tohle není pro tebe. Ptáš se, jestli to byl úspěch.",
         volby: [
           {
             id: "d7v3-s4-a", text: "Přiznat si, že ne",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "Čísla jsou prostě malá. Zavřeš aplikaci a den končí s pocitem, že sis něco nedodal.",
+            vysledek: "Čísla jsou prostě malá. Zavřeš aplikaci a den končí s pocitem, že tomu něco chybělo.",
             komentar: []
           },
           {
             id: "d7v3-s4-b", text: "Soustředit se na pocit",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "„Jo. Byl jsem.“ Zavřeš aplikaci. Cítíš, že jsi udělal něco, co jsi dřív nedokázal.",
+            vysledek: "„Jo. Byl to úspěch.“ Zavřeš aplikaci. Cítíš, že se ti povedlo něco, co dřív nešlo.",
             komentar: []
           },
           {
             id: "d7v3-s4-c", text: "Postnout „Úspěch není číslo“",
             sledujici: 3, laiky: 18, stopa: 1,
-            footprint: { typ: "rutina", popis: "Ukázal jsi, co si myslíš o úspěchu a číslech." },
+            footprint: { typ: "rutina", popis: "Veřejně sdílený názor na úspěch a čísla." },
             vysledek: "Napíšeš: „Úspěch není číslo. Ale číslo je úspěch taky.“ Někdo odpoví: „poprvé někdo řekl to, co si myslím.“",
             komentar: [{ uzivatel: "mila_k", text: "Poprvé někdo řekl to, co si myslím." }],
             post: { emoji: "💭", caption: "Úspěch není číslo. Ale číslo je úspěch taky." }
@@ -393,7 +393,7 @@
           {
             id: "d7v3-s5-a", text: "Postnout „Dobrou noc“",
             sledujici: 2, laiky: 12, stopa: 1,
-            footprint: { typ: "rutina", popis: "Ukázal jsi, kdy chodíš spát a že budeš online i zítra." },
+            footprint: { typ: "rutina", popis: "Veřejně prozrazeno, kdy chodíš spát a že budeš online i zítra." },
             vysledek: "Zůstaneš online ještě deset minut. Pak obrazovka zhasne.",
             komentar: [],
             post: { emoji: "🌙", caption: "Dobrou noc. Vidíme se zítra." }
@@ -426,7 +426,7 @@
           {
             id: "d7v4-s1-a", text: "Postnout „Den 7“",
             sledujici: 3, laiky: 18, stopa: 1,
-            footprint: { typ: "rutina", popis: "Ukázal jsi, že jsi ráno online a co děláš." },
+            footprint: { typ: "rutina", popis: "Veřejně prozrazeno, že jsi ráno online a co děláš." },
             vysledek: "Jsou to jen dvě slova. Ale je to tam.",
             komentar: [],
             post: { emoji: "☀️", caption: "Den 7." }
@@ -440,7 +440,7 @@
           {
             id: "d7v4-s1-c", text: "Postnout rozloučení",
             sledujici: 5, laiky: 30, stopa: 1,
-            footprint: { typ: "rutina", popis: "Ukázal jsi, jak sis svůj týden sám shrnul." },
+            footprint: { typ: "rutina", popis: "Veřejné shrnutí tvého týdne." },
             vysledek: "„Sedm dní. Tohle bylo ticho.“ V komentářích najdeš: „ticho bylo nejlepší.“",
             komentar: [{ uzivatel: "mila_k", text: "Ticho bylo nejlepší." }],
             post: { emoji: "🤫", caption: "Sedm dní. Tohle bylo ticho." }
@@ -449,7 +449,7 @@
       },
       {
         id: "d7v4-s2", cas: "13:00", nazev: "Po obědě", ukol: "Komu řekneš díky?",
-        text: "Je po obědě a ty zůstáváš u stolu. Týden je u konce a cítíš, že bys někomu měl říct díky.",
+        text: "Je po obědě a ty zůstáváš u stolu. Týden je u konce a cítíš, že by někomu stálo za to říct díky.",
         volby: [
           {
             id: "d7v4-s2-a", text: "Říct Benovi, že zůstáváš",
@@ -458,15 +458,15 @@
             komentar: []
           },
           {
-            id: "d7v4-s2-b", text: "Napsat mamince zprávu",
+            id: "d7v4-s2-b", text: "Napsat Mámě zprávu",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "„Mami, měl jsem klidný týden.“ Za minutu přijde odpověď: „Vidím. Mám z tebe radost.“ To je to jediné pravé číslo.",
+            vysledek: "„Mami, byl to klidný týden.“ Za minutu přijde odpověď: „Vidím. Mám z tebe radost.“ To je to jediné pravé číslo.",
             komentar: []
           },
           {
             id: "d7v4-s2-c", text: "Napsat @mika.v a neodeslat",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "Profil je prázdný, jako by tu nikdy nebyl. Napíšeš: „Díky, že ses díval.“ Zprávu necháš v konceptech. Poprvé ses rozloučil i s něčím, co se nevrátí.",
+            vysledek: "Profil je prázdný, jako by tu nikdy nebyl. Napíšeš: „Díky za každý pohled.“ Zprávu necháš v konceptech. Poprvé se loučíš i s něčím, co se nevrátí.",
             komentar: []
           }
         ]
@@ -478,7 +478,7 @@
           {
             id: "d7v4-s3-a", text: "Velký reel ze sedmi dnů",
             sledujici: 8, laiky: 56, stopa: 2,
-            footprint: { typ: "dům", popis: "Ukázal jsi svůj dům, ulici, školu i partu v jednom videu." },
+            footprint: { typ: "dům", popis: "V jednom videu byl tvůj dům, ulice, škola i parta." },
             vysledek: "Snídaně, dvůr, oběd, Ben, tvoje ulice. Sedm dní smrštěných do dvanácti vteřin. Víš, že v tom videu je všechno, včetně tebe.",
             komentar: [{ uzivatel: "ben_h", text: "Tohle je celý ty." }],
             post: { emoji: "🎬", caption: "Sedm dní v jednom reelu." }
@@ -486,10 +486,10 @@
           {
             id: "d7v4-s3-b", text: "Tichý vzkaz „Díky“",
             sledujici: 4, laiky: 24, stopa: 1,
-            footprint: { typ: "rutina", popis: "Ukázal jsi, jak ses se svým týdnem rozloučil." },
-            vysledek: "Napíšeš: „Díky. Za tyhle týdny.“ Někdo odpoví: „drž to, Sparky.“",
+            footprint: { typ: "rutina", popis: "Veřejné rozloučení s týdnem." },
+            vysledek: "Napíšeš: „Díky. Za tenhle týden.“ Někdo odpoví: „drž to, Sparky.“",
             komentar: [{ uzivatel: "tomas_88", text: "Drž to, Sparky." }],
-            post: { emoji: "🙏", caption: "Díky. Za tyhle týdny." }
+            post: { emoji: "🙏", caption: "Díky. Za tenhle týden." }
           },
           {
             id: "d7v4-s3-c", text: "Nepostnout nic",
@@ -501,24 +501,24 @@
       },
       {
         id: "d7v4-s4", cas: "17:00", nazev: "Pět hodin", ukol: "Byl to úspěch?",
-        text: "Je pět hodin odpoledne a sedíš u stolu. Otevřeš svůj profil. Čísla ti připadají malá, stejná, jako když sis myslel, že tohle není pro tebe. Ptáš se, jestli to byl úspěch.",
+        text: "Je pět hodin odpoledne a sedíš u stolu. Otevřeš svůj profil. Čísla ti připadají malá, jako na začátku, když ti něco našeptávalo, že tohle není pro tebe. Ptáš se, jestli to byl úspěch.",
         volby: [
           {
             id: "d7v4-s4-a", text: "Přiznat si, že ne",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "Čísla jsou prostě malá. Zavřeš aplikaci a den končí s pocitem, že sis něco nedodal.",
+            vysledek: "Čísla jsou prostě malá. Zavřeš aplikaci a den končí s pocitem, že tomu něco chybělo.",
             komentar: []
           },
           {
             id: "d7v4-s4-b", text: "Soustředit se na pocit",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "„Jo. Byl jsem.“ Zavřeš aplikaci. Cítíš, že jsi udělal to, co jsi dřív nedokázal.",
+            vysledek: "„Jo. Byl to úspěch.“ Zavřeš aplikaci. Cítíš, že se ti povedlo to, co dřív nešlo.",
             komentar: []
           },
           {
             id: "d7v4-s4-c", text: "Postnout „Úspěch není číslo“",
             sledujici: 3, laiky: 18, stopa: 1,
-            footprint: { typ: "rutina", popis: "Ukázal jsi, co si myslíš o úspěchu a číslech." },
+            footprint: { typ: "rutina", popis: "Veřejně sdílený názor na úspěch a čísla." },
             vysledek: "Napíšeš: „Úspěch není číslo. Ale číslo je úspěch taky.“ Někdo odpoví: „poprvé někdo řekl to, co si myslím.“",
             komentar: [{ uzivatel: "mila_k", text: "Poprvé někdo řekl to, co si myslím." }],
             post: { emoji: "💭", caption: "Úspěch není číslo. Ale číslo je úspěch taky." }
@@ -532,7 +532,7 @@
           {
             id: "d7v4-s5-a", text: "Postnout „Dobrou noc“",
             sledujici: 2, laiky: 12, stopa: 1,
-            footprint: { typ: "rutina", popis: "Ukázal jsi, kdy chodíš spát a že budeš online i zítra." },
+            footprint: { typ: "rutina", popis: "Veřejně prozrazeno, kdy chodíš spát a že budeš online i zítra." },
             vysledek: "Zůstaneš online ještě deset minut. Pak obrazovka zhasne.",
             komentar: [],
             post: { emoji: "🌙", caption: "Dobrou noc. Vidíme se zítra." }

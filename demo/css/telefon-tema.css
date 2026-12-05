@@ -65,3 +65,16 @@
 /* telefon = kolegova aplikace v iframe přes celé pódium */
 #telefon { background: #0d0b14; padding: 0; }
 #telefon-okno { flex: 1 1 auto; width: 100%; height: 100%; border: 0; display: block; background: #0d0b14; }
+
+/* dotykové cíle v aplikacích ≥ 44 px (George „Koupit", Nastavení „Zařízení") */
+#app-obsah .gc-koupit, #app-obsah .gc-zrusit { min-height: 44px; }
+#app-obsah .nst-zar { min-height: 44px; }
+
+/* oddělovače řádků na tmavém podkladu (dřív jasně bílé linky) */
+#app-obsah .hud-skladba,
+#app-obsah .nst-radek,
+#app-obsah .gc-radek { border-bottom-color: #35304c; }
+#app-obsah .sg-komentare, #app-obsah .nst-radek:has(.nst-zarizeni) { border-top-color: #35304c; }
+/* vypnutý přepínač: tmavý, bílý knoflík je na něm vidět */
+#app-obsah .prepinac:not(.zap) { background: #4a4566; }
+#app-obsah .prepinac:not(.zap):hover { background: #5a5480; }

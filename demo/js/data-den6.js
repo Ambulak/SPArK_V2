@@ -20,7 +20,7 @@
         cas: "8:00",
         nazev: "Vítěz týdne",
         ukol: "Zareaguj na výsledky",
-        text: "Sedíš v kuchyni u snídaně a telefon na stole pořád svítí. Přišlo oznámení ze SPARKGRAMU: Talent Week skončil a ty jsi vítězem týdne. Ve dveřích stojí maminka a všechno to viděla. Tichým hlasem řekne, že jsi vyhrál.",
+        text: "Sedíš v kuchyni u snídaně a telefon na stole pořád svítí. Přišlo oznámení ze Sparkgramu: Talent Week skončil a ty jsi vítězem týdne. Ve dveřích stojí Máma a všechno to viděla. Tichým hlasem řekne, že je to výhra.",
         volby: [
           {
             id: "d6v1-s1-a",
@@ -28,8 +28,8 @@
             sledujici: 30,
             laiky: 180,
             stopa: 1,
-            footprint: { typ: "rutina", popis: "Veřejně jsi sdílel, co zrovna prožíváš." },
-            vysledek: "Post letí jako nic jiného a lidé ti posílají srdíčka. Maminka pořád stojí ve dveřích se sklenicí v ruce a jen kouká.",
+            footprint: { typ: "rutina", popis: "Veřejně sdílené, co zrovna prožíváš." },
+            vysledek: "Post letí jako nic jiného a lidé ti posílají srdíčka. Máma pořád stojí ve dveřích se sklenicí v ruce a jen kouká.",
             komentar: [{ uzivatel: "nina_k", text: "Gratulace, ty vítězi! 🏆" }],
             post: { emoji: "🏆", caption: "VÝHRA!" }
           },
@@ -39,8 +39,8 @@
             sledujici: 8,
             laiky: 48,
             stopa: 1,
-            footprint: { typ: "rutina", popis: "Veřejně jsi napsal, jak ses cítil po výsledcích." },
-            vysledek: "Maminka jen pokývne, jako by to čekala. Něco v tobě je z toho spokojenější.",
+            footprint: { typ: "rutina", popis: "Veřejný příspěvek o tom, jak se cítíš po výsledcích." },
+            vysledek: "Máma jen pokývne, jako by to čekala. Něco v tobě je z toho spokojenější.",
             komentar: [{ uzivatel: "tom_r", text: "Super, klobouk dolů." }],
             post: { emoji: "📝", caption: "Talent Week byl super." }
           },
@@ -51,7 +51,7 @@
             laiky: 0,
             stopa: 0,
             footprint: null,
-            vysledek: "Dosnídáš a telefon odložíš. Maminka se na tebe divně podívá a zeptá se, proč k tomu nic neřekneš.",
+            vysledek: "Dosnídáš a telefon odložíš. Máma se na tebe divně podívá a zeptá se, proč k tomu nic neřekneš.",
             komentar: [],
             post: null
           }
@@ -62,7 +62,7 @@
         cas: "11:00",
         nazev: "První poděkování",
         ukol: "Zareaguj na komentář",
-        text: "Při svačině ti v kapse pípne telefon. Nový komentář: někdo píše, že díky tobě začal postovat taky, a že to bylo první, co kdy udělal pro sebe. Přečteš si to třikrát. Přesně kvůli tomuhle jsi s tím vůbec začal.",
+        text: "Při svačině ti v kapse pípne telefon. Nový komentář: někdo píše, že díky tobě začal postovat taky, a že to bylo první, co kdy udělal pro sebe. Přečteš si to třikrát. Přesně kvůli tomuhle to celé stálo za to.",
         volby: [
           {
             id: "d6v1-s2-a",
@@ -104,7 +104,7 @@
         cas: "13:00",
         nazev: "Prázdný profil",
         ukol: "Odpověz Benovi",
-        text: "Na obědě ti Ben předloží telefon s vyhledáváním @mika.v. Profil je prázdný. Ben chce dát story, jen fotku a jednu větu, protože si mika nezasloužil zmizet jen tak. Díváš se na vyhledávání a pak na Bena.",
+        text: "Na obědě ti Ben předloží telefon s vyhledáváním @mika.v. Profil je pořád prázdný. Ben chce dát story, jen fotku a jednu větu, protože si @mika.v nezasloužil zmizet jen tak. Díváš se na vyhledávání a pak na Bena.",
         volby: [
           {
             id: "d6v1-s3-a",
@@ -112,10 +112,10 @@
             sledujici: 6,
             laiky: 36,
             stopa: 1,
-            footprint: { typ: "kamarád", popis: "Veřejně jsi zmínil Bena a účet @mika.v." },
-            vysledek: "Přijde komentář, kdo to vlastně je. Ben ztichne. Je mu to líto, ale zároveň je mu to dobře. Obojí najednou.",
-            komentar: [{ uzivatel: "ben_h", text: "Díky, že jsi do toho šel se mnou." }],
-            post: { emoji: "📖", caption: "První den s mikou." }
+            footprint: { typ: "kamarád", popis: "Veřejná zmínka o Benovi a účtu @mika.v." },
+            vysledek: "Přijde komentář, kdo to vlastně je. Ben ztichne. Je mu to líto, ale zároveň se mu uleví. Obojí najednou.",
+            komentar: [{ uzivatel: "ben_h", text: "Díky, že v tom nejsem sám." }],
+            post: { emoji: "📖", caption: "Pro @mika.v. Někdo se díval." }
           },
           {
             id: "d6v1-s3-b",
@@ -144,9 +144,9 @@
       {
         id: "d6v1-s4",
         cas: "16:30",
-        nazev: "Maminka ve dveřích",
-        ukol: "Reaguj na maminku",
-        text: "Maminka stojí ve dveřích tvého pokoje. Nevchází, jen tam stojí. Řekne, že by se chtěla podívat, co přesně děláš, a zeptá se, co je tvoje práce. Slovo práce vysloví divně, jako bys ho slyšel poprvé.",
+        nazev: "Máma ve dveřích",
+        ukol: "Reaguj na Mámu",
+        text: "Máma stojí ve dveřích tvého pokoje. Nevchází, jen tam stojí. Řekne, že by se chtěla podívat, co přesně děláš, a zeptá se, co je tvoje práce. Slovo práce vysloví divně, jako by ho slyšela poprvé.",
         volby: [
           {
             id: "d6v1-s4-a",
@@ -155,7 +155,7 @@
             laiky: 0,
             stopa: 0,
             footprint: null,
-            vysledek: "Sednete si vedle sebe a maminka listuje tvou timeline, všechno od první snídaně. Nakonec řekne, že teď už to chápe.",
+            vysledek: "Sednete si vedle sebe a Máma listuje tvou timeline, všechno od první snídaně. Nakonec řekne, že teď už to chápe.",
             komentar: [],
             post: null
           },
@@ -166,7 +166,7 @@
             laiky: 0,
             stopa: 0,
             footprint: null,
-            vysledek: "Maminka na chvíli ztichne, řekne jen „jasně“ a tiše zavře dveře. To ticho zní nejhlasitěji.",
+            vysledek: "Máma na chvíli ztichne, řekne jen „jasně“ a tiše zavře dveře. To ticho zní nejhlasitěji.",
             komentar: [],
             post: null
           },
@@ -177,7 +177,7 @@
             laiky: 0,
             stopa: 0,
             footprint: null,
-            vysledek: "Maminka se podívá na čísla a pak na tebe. Zeptá se, jestli jsou tohle ta důležitá. Neumíš jí odpovědět.",
+            vysledek: "Máma se podívá na čísla a pak na tebe. Zeptá se, jestli jsou tohle ta důležitá. Neumíš jí odpovědět.",
             komentar: [],
             post: null
           }
@@ -188,7 +188,7 @@
         cas: "19:30",
         nazev: "Konec dne",
         ukol: "Zakonči den",
-        text: "Sedíš v pokoji s telefonem v ruce. Dnes jsi udělal všechno správně: čísla, výhra, maminka. Najednou ti dojde, že dneska nemusíš nic postovat. Ne proto, že jsi unavený, ale protože nechceš.",
+        text: "Sedíš v pokoji s telefonem v ruce. Dnes šlo všechno podle plánu: čísla, výhra, Máma. Najednou ti dojde, že dneska nemusíš nic postovat. Ne z únavy, ale protože nechceš.",
         volby: [
           {
             id: "d6v1-s5-a",
@@ -196,7 +196,7 @@
             sledujici: 5,
             laiky: 30,
             stopa: 1,
-            footprint: { typ: "rutina", popis: "Veřejně jsi shrnul, jaký byl tvůj den." },
+            footprint: { typ: "rutina", popis: "Veřejné shrnutí toho, jaký byl tvůj den." },
             vysledek: "Je to jednoduchý post. Cítíš, že to vlastně nebylo potřeba. Ale je to tam.",
             komentar: [{ uzivatel: "nina_k", text: "Dobrá noc! 🌙" }],
             post: { emoji: "📝", caption: "Dnešek byl dobrý." }
@@ -229,30 +229,30 @@
         id: "d6v2-s1",
         cas: "8:00",
         nazev: "Druhé místo",
-        ukol: "Odpověz mamince",
-        text: "Sedíš v kuchyni u snídaně. Přišlo oznámení ze SPARKGRAMU: Talent Week skončil a ty jsi druhý. Ve dveřích stojí maminka a právě to viděla. Zeptá se tě, proč jsi nebyl první.",
+        ukol: "Odpověz Mámě",
+        text: "Sedíš v kuchyni u snídaně. Přišlo oznámení ze Sparkgramu: Talent Week skončil a tvoje místo je druhé. Ve dveřích stojí Máma a právě to viděla. Zeptá se tě, proč to není první místo.",
         volby: [
           {
             id: "d6v2-s1-a",
-            text: "Říct pravdu, že jsi neukázal víc",
+            text: "Říct pravdu: víc ukazovat nechceš",
             sledujici: 0,
             laiky: 0,
             stopa: 0,
             footprint: null,
-            vysledek: "Maminka ztichne a pak řekne, že to je správně. Sedíš tam a víš, že je to pravda.",
+            vysledek: "Máma ztichne a pak řekne, že to je správně. Sedíš tam a víš, že je to pravda.",
             komentar: [],
             post: null
           },
           {
             id: "d6v2-s1-b",
-            text: "Postnout, že jsi šťastný z druhého místa",
+            text: "Postnout, že druhé místo tě těší",
             sledujici: 10,
             laiky: 60,
             stopa: 1,
-            footprint: { typ: "rutina", popis: "Veřejně jsi napsal, jak ses cítil po výsledcích." },
-            vysledek: "Post letí. Maminka ve dveřích jen přikývne.",
+            footprint: { typ: "rutina", popis: "Veřejný příspěvek o tom, jak se cítíš po výsledcích." },
+            vysledek: "Post letí. Máma ve dveřích jen přikývne.",
             komentar: [{ uzivatel: "tom_r", text: "Tohle je jiný level." }],
-            post: { emoji: "🥈", caption: "Druhé místo a jsem šťastný!" }
+            post: { emoji: "🥈", caption: "Druhé místo a mám radost!" }
           },
           {
             id: "d6v2-s1-c",
@@ -261,7 +261,7 @@
             laiky: 0,
             stopa: 0,
             footprint: null,
-            vysledek: "Dosnídáš a telefon odložíš. Maminka se na tebe podívá, zopakuje druhé místo a zeptá se, proč k tomu nic neřekneš.",
+            vysledek: "Dosnídáš a telefon odložíš. Máma se na tebe podívá, zopakuje druhé místo a zeptá se, proč k tomu nic neřekneš.",
             komentar: [],
             post: null
           }
@@ -272,7 +272,7 @@
         cas: "11:00",
         nazev: "Respekt",
         ukol: "Zareaguj na komentář",
-        text: "Při svačině ti pípne telefon. Někdo ve SPARKGRAMU píše, že respektuje, že sis neukázal všechno. Prý jsi byl jediný, kdo to tak udělal, a děkuje ti, že jsi zůstal sám sebou. Přečteš si to třikrát.",
+        text: "Při svačině ti pípne telefon. Někdo ve Sparkgramu píše, že respektuje, že tvůj profil neukazuje všechno. Prý to nikdo jiný neudělal tak jako ty, a děkuje ti, že zůstáváš sebou. Přečteš si to třikrát.",
         volby: [
           {
             id: "d6v2-s2-a",
@@ -314,7 +314,7 @@
         cas: "13:00",
         nazev: "Prázdný profil",
         ukol: "Odpověz Benovi",
-        text: "Na obědě ti Ben předloží telefon s vyhledáváním @mika.v. Profil je prázdný. Ben chce dát story, jen fotku a jednu větu, protože si mika nezasloužil zmizet jen tak. Víš, že je to víc, než jsi čekal.",
+        text: "Na obědě ti Ben předloží telefon s vyhledáváním @mika.v. Profil je pořád prázdný. Ben chce dát story, jen fotku a jednu větu, protože si @mika.v nezasloužil zmizet jen tak. Víš, že tohle je těžší, než to vypadá.",
         volby: [
           {
             id: "d6v2-s3-a",
@@ -322,10 +322,10 @@
             sledujici: 6,
             laiky: 36,
             stopa: 1,
-            footprint: { typ: "kamarád", popis: "Veřejně jsi zmínil Bena a účet @mika.v." },
-            vysledek: "Přijde komentář, kdo to vlastně je. Ben ztichne. Je mu to líto, ale zároveň je mu to dobře. Obojí najednou.",
-            komentar: [{ uzivatel: "ben_h", text: "Díky, že jsi do toho šel se mnou." }],
-            post: { emoji: "📖", caption: "První den s mikou." }
+            footprint: { typ: "kamarád", popis: "Veřejná zmínka o Benovi a účtu @mika.v." },
+            vysledek: "Přijde komentář, kdo to vlastně je. Ben ztichne. Je mu to líto, ale zároveň se mu uleví. Obojí najednou.",
+            komentar: [{ uzivatel: "ben_h", text: "Díky, že v tom nejsem sám." }],
+            post: { emoji: "📖", caption: "Pro @mika.v. Někdo se díval." }
           },
           {
             id: "d6v2-s3-b",
@@ -354,9 +354,9 @@
       {
         id: "d6v2-s4",
         cas: "16:30",
-        nazev: "Maminka ve dveřích",
-        ukol: "Reaguj na maminku",
-        text: "Maminka stojí ve dveřích tvého pokoje. Nevchází, jen tam stojí. Řekne, že by se chtěla podívat, co přesně děláš, a zeptá se, co je tvoje práce. Slovo práce vysloví divně, jako bys ho slyšel poprvé.",
+        nazev: "Máma ve dveřích",
+        ukol: "Reaguj na Mámu",
+        text: "Máma stojí ve dveřích tvého pokoje. Nevchází, jen tam stojí. Řekne, že by se chtěla podívat, co přesně děláš, a zeptá se, co je tvoje práce. Slovo práce vysloví divně, jako by ho slyšela poprvé.",
         volby: [
           {
             id: "d6v2-s4-a",
@@ -365,7 +365,7 @@
             laiky: 0,
             stopa: 0,
             footprint: null,
-            vysledek: "Sednete si vedle sebe a maminka listuje tvou timeline, všechno od první snídaně. Nakonec řekne, že teď už to chápe.",
+            vysledek: "Sednete si vedle sebe a Máma listuje tvou timeline, všechno od první snídaně. Nakonec řekne, že teď už to chápe.",
             komentar: [],
             post: null
           },
@@ -376,7 +376,7 @@
             laiky: 0,
             stopa: 0,
             footprint: null,
-            vysledek: "Maminka na chvíli ztichne, řekne jen „jasně“ a tiše zavře dveře. To ticho zní nejhlasitěji.",
+            vysledek: "Máma na chvíli ztichne, řekne jen „jasně“ a tiše zavře dveře. To ticho zní nejhlasitěji.",
             komentar: [],
             post: null
           },
@@ -387,7 +387,7 @@
             laiky: 0,
             stopa: 0,
             footprint: null,
-            vysledek: "Maminka se podívá na čísla a pak na tebe. Zeptá se, jestli jsou tohle ta důležitá. Neumíš jí odpovědět.",
+            vysledek: "Máma se podívá na čísla a pak na tebe. Zeptá se, jestli jsou tohle ta důležitá. Neumíš jí odpovědět.",
             komentar: [],
             post: null
           }
@@ -398,7 +398,7 @@
         cas: "19:30",
         nazev: "Konec dne",
         ukol: "Zakonči den",
-        text: "Sedíš v pokoji s telefonem v ruce. Dnes jsi udělal všechno správně: čísla, hranice, maminka. Najednou ti dojde, že dneska nemusíš nic postovat. Ne proto, že jsi unavený, ale protože nechceš.",
+        text: "Sedíš v pokoji s telefonem v ruce. Dnes šlo všechno podle plánu: čísla, hranice, Máma. Najednou ti dojde, že dneska nemusíš nic postovat. Ne z únavy, ale protože nechceš.",
         volby: [
           {
             id: "d6v2-s5-a",
@@ -406,7 +406,7 @@
             sledujici: 5,
             laiky: 30,
             stopa: 1,
-            footprint: { typ: "rutina", popis: "Veřejně jsi shrnul, jaký byl tvůj den." },
+            footprint: { typ: "rutina", popis: "Veřejné shrnutí toho, jaký byl tvůj den." },
             vysledek: "Je to jednoduchý post. Cítíš, že to vlastně nebylo potřeba. Ale je to tam.",
             komentar: [{ uzivatel: "nina_k", text: "Dobrá noc! 🌙" }],
             post: { emoji: "📝", caption: "Dnešek byl dobrý." }
@@ -440,7 +440,7 @@
         cas: "7:30",
         nazev: "Divoká karta",
         ukol: "Zareaguj na výsledky",
-        text: "Telefon ti hoří dřív, než se stihneš probudit. Přišly výsledky Talent Weeku: na stupních vítězů jsou @velka_liga, @city_girl a @dance_machine. Ty tam nejsi, ale dostal jsi titul WILDCARD týdne. Oslavit to, nebo spát dál?",
+        text: "Telefon ti hoří dřív, než se stihneš probudit. Přišly výsledky Talent Weeku: na stupních vítězů jsou @velka_liga, @city_girl a @dance_machine. Ty tam nejsi, ale máš titul WILDCARD týdne. Oslavit to, nebo spát dál?",
         volby: [
           {
             id: "d6v3-s1-a",
@@ -448,7 +448,7 @@
             sledujici: 8,
             laiky: 48,
             stopa: 2,
-            footprint: { typ: "dům", popis: "Do reelu jsi dal záběry z pokoje, dvora, ulice a cesty do školy." },
+            footprint: { typ: "dům", popis: "V reelu byly záběry z pokoje, dvora, ulice a cesty do školy." },
             vysledek: "Napíšeš, že ti Talent Week dal divokou kartu. Reel z pokoje, dvora, ulice a cesty do školy se začne ihned přehrávat.",
             komentar: [{ uzivatel: "cizi_ucet_882", text: "Tuhle ulici znám!" }],
             post: { emoji: "🎬", caption: "Talent Week mi dal divokou kartu! 🃏" }
@@ -459,7 +459,7 @@
             sledujici: 4,
             laiky: 24,
             stopa: 1,
-            footprint: { typ: "rutina", popis: "Veřejně jsi poděkoval za výsledky Talent Weeku." },
+            footprint: { typ: "rutina", popis: "Veřejné poděkování za výsledky Talent Weeku." },
             vysledek: "Post letí. V komentářích někdo napíše, ať to držíš.",
             komentar: [{ uzivatel: "nina_k", text: "Jen tak dál!" }],
             post: { emoji: "📝", caption: "Talent Week končí. Děkuju všem." }
@@ -482,7 +482,7 @@
         cas: "9:15",
         nazev: "Ne o číslech",
         ukol: "Zareaguj na komentář",
-        text: "V hodině ti pod lavicí zahučí telefon. Nový komentář pod včerejším postem: díky tobě si někdo uvědomil, že postovat není o číslech. Začal prý postovat taky, ale jen pro sebe. Tuhle větu jsi dnes potřeboval víc než lajky.",
+        text: "V hodině ti pod lavicí zahučí telefon. Nový komentář pod včerejším postem: díky tobě si někdo uvědomil, že postovat není o číslech. Začal prý postovat taky, ale jen pro sebe. Tuhle větu dnes potřebuješ víc než lajky.",
         volby: [
           {
             id: "d6v3-s2-a",
@@ -490,7 +490,7 @@
             sledujici: 5,
             laiky: 0,
             stopa: 1,
-            footprint: { typ: "rutina", popis: "Veřejně jsi odpověděl cizímu člověku v komentářích." },
+            footprint: { typ: "rutina", popis: "Veřejná odpověď cizímu člověku v komentářích." },
             vysledek: "Tvoje odpověď hned zaplave komentáře. Ten člověk ti napíše, že na to jde.",
             komentar: [{ uzivatel: "tichy_ctenar", text: "Zkusím to po svém." }],
             post: null
@@ -512,7 +512,7 @@
             sledujici: 6,
             laiky: 36,
             stopa: 1,
-            footprint: { typ: "rutina", popis: "Veřejně jsi poděkoval za zprávu od cizího člověka." },
+            footprint: { typ: "rutina", popis: "Veřejné poděkování za zprávu od cizího člověka." },
             vysledek: "Post letí. Někdo napíše, že on taky.",
             komentar: [{ uzivatel: "nina_k", text: "Já taky!" }],
             post: { emoji: "🙏", caption: "Vaše slova mi pomohla. Díky." }
@@ -554,19 +554,19 @@
             sledujici: 6,
             laiky: 36,
             stopa: 1,
-            footprint: { typ: "pokoj", popis: "Ukázal jsi svůj pokoj na fotce v zrcadle." },
+            footprint: { typ: "pokoj", popis: "Na fotce v zrcadle byl vidět tvůj pokoj." },
             vysledek: "Večer post letí: zrcadlo, tvůj pokoj a ty. Poprvé ti dojde, že fotku z tvého pokoje může vidět celá země.",
             komentar: [{ uzivatel: "tom_r", text: "Vypadáš fajn." }],
-            post: { emoji: "🪞", caption: "Tady jsem začal." }
+            post: { emoji: "🪞", caption: "Tady to začalo." }
           }
         ]
       },
       {
         id: "d6v3-s4",
         cas: "18:00",
-        nazev: "Maminka u dveří",
-        ukol: "Reaguj na maminku",
-        text: "Přijdeš domů a maminka stojí u dveří tvého pokoje s rukama v kapsách. Ptá se, jestli může dovnitř, a prosí tě, ať jí ukážeš, co přesně děláš. Víš, že kdybys jí ukázal celý profil, uviděla by všechno: pokoj, školu, ulici i Bena.",
+        nazev: "Máma u dveří",
+        ukol: "Reaguj na Mámu",
+        text: "Přijdeš domů a Máma stojí u dveří tvého pokoje s rukama v kapsách. Ptá se, jestli může dovnitř, a prosí tě, ať jí ukážeš, co přesně děláš. Víš, že na celém profilu by uviděla všechno: pokoj, školu, ulici i Bena.",
         volby: [
           {
             id: "d6v3-s4-a",
@@ -575,7 +575,7 @@
             laiky: 0,
             stopa: 0,
             footprint: null,
-            vysledek: "Maminka si v tichu proscrolluje celý tvůj profil. Pak se zeptá, jestli víš, že tohle všechno vidí úplně každý. Na chvíli nemáš co říct.",
+            vysledek: "Máma si v tichu proscrolluje celý tvůj profil. Pak se zeptá, jestli víš, že tohle všechno vidí úplně každý. Na chvíli nemáš co říct.",
             komentar: [],
             post: null
           },
@@ -597,7 +597,7 @@
             laiky: 0,
             stopa: 0,
             footprint: null,
-            vysledek: "Maminka se podívá na čísla a zeptá se, jestli je to pro tebe hodně, nebo málo. Nevíš, jak odpovědět.",
+            vysledek: "Máma se podívá na čísla a zeptá se, jestli je to pro tebe hodně, nebo málo. Nevíš, jak odpovědět.",
             komentar: [],
             post: null
           }
@@ -628,7 +628,7 @@
             laiky: 0,
             stopa: 0,
             footprint: null,
-            vysledek: "Telefon dáš na nabíječku displejem dolů. Poprvé za týdny jsi do rána nekontroloval čísla.",
+            vysledek: "Telefon dáš na nabíječku displejem dolů. Poprvé za týdny nekontroluješ čísla až do rána.",
             komentar: [],
             post: null
           },
@@ -661,7 +661,7 @@
         cas: "7:30",
         nazev: "Nejklidnější účet",
         ukol: "Zareaguj na výsledky",
-        text: "Telefon ti hoří dřív, než se stihneš probudit. Přišly výsledky Talent Weeku: na stupních vítězů jsou @velka_liga, @city_girl a @dance_machine. Ty tam nejsi, ale dostal jsi titul nejklidnější účet týdne. Oslavit to, nebo spát dál?",
+        text: "Telefon ti hoří dřív, než se stihneš probudit. Přišly výsledky Talent Weeku: na stupních vítězů jsou @velka_liga, @city_girl a @dance_machine. Ty tam nejsi, ale máš titul nejklidnější účet týdne. Oslavit to, nebo spát dál?",
         volby: [
           {
             id: "d6v4-s1-a",
@@ -669,10 +669,10 @@
             sledujici: 4,
             laiky: 24,
             stopa: 1,
-            footprint: { typ: "rutina", popis: "Veřejně jsi poděkoval za zmínku v Talent Weeku." },
+            footprint: { typ: "rutina", popis: "Veřejné poděkování za zmínku v Talent Weeku." },
             vysledek: "Post letí. V komentářích někdo napíše, ať to držíš.",
             komentar: [{ uzivatel: "nina_k", text: "Jen tak dál!" }],
-            post: { emoji: "📝", caption: "Dostal jsem special mention. Děkuju!" }
+            post: { emoji: "📝", caption: "Mám special mention. Děkuju!" }
           },
           {
             id: "d6v4-s1-b",
@@ -680,10 +680,10 @@
             sledujici: 6,
             laiky: 36,
             stopa: 1,
-            footprint: { typ: "rutina", popis: "Veřejně jsi oslavil výsledek Talent Weeku." },
+            footprint: { typ: "rutina", popis: "Veřejná oslava výsledku Talent Weeku." },
             vysledek: "Post letí. Sedíš tam a víš, že ti ta oslava dneska nějak nesedí. Ale je to tam.",
             komentar: [{ uzivatel: "tom_r", text: "Gratuluju!" }],
-            post: { emoji: "🎉", caption: "Jsem na to hrdý!" }
+            post: { emoji: "🎉", caption: "Mám z toho radost!" }
           },
           {
             id: "d6v4-s1-c",
@@ -703,7 +703,7 @@
         cas: "9:15",
         nazev: "Pro sebe",
         ukol: "Zareaguj na komentář",
-        text: "V hodině ti pod lavicí zahučí telefon. Nový komentář pod tím tichým postem: díky tobě začal někdo postovat taky. Byla to první věc, kterou kdy udělal pro sebe. Přesně to slovo sis celý týden hledal.",
+        text: "V hodině ti pod lavicí zahučí telefon. Nový komentář pod tím tichým postem: díky tobě začal někdo postovat taky. Byla to první věc, kterou kdy udělal pro sebe. Přesně to slovo celý týden hledáš.",
         volby: [
           {
             id: "d6v4-s2-a",
@@ -711,7 +711,7 @@
             sledujici: 4,
             laiky: 0,
             stopa: 1,
-            footprint: { typ: "rutina", popis: "Veřejně jsi odpověděl cizímu člověku v komentářích." },
+            footprint: { typ: "rutina", popis: "Veřejná odpověď cizímu člověku v komentářích." },
             vysledek: "Tvoje odpověď se objeví pod jeho komentářem. Ten člověk ti napíše, že to drží.",
             komentar: [{ uzivatel: "tichy_ctenar", text: "Držím se toho." }],
             post: null
@@ -733,7 +733,7 @@
             sledujici: 4,
             laiky: 24,
             stopa: 1,
-            footprint: { typ: "rutina", popis: "Veřejně jsi poděkoval za zprávu od cizího člověka." },
+            footprint: { typ: "rutina", popis: "Veřejné poděkování za zprávu od cizího člověka." },
             vysledek: "Post letí. Někdo napíše, že on taky.",
             komentar: [{ uzivatel: "nina_k", text: "Já taky." }],
             post: { emoji: "🙏", caption: "Děkuju za tohle." }
@@ -745,7 +745,7 @@
         cas: "11:30",
         nazev: "Vzpomínka na mika.v",
         ukol: "Odpověz Benovi",
-        text: "Na obědě ti Ben podstrčí talíř a řekne, že @mika.v je tam pořád. Vzpomíná, že tě sledoval, když tě nikdo jiný nesledoval. Chtěl by o něm dát krátký, tichý post, aby to nebyl jen prázdný profil. Sedíš tam a víš, že v tom je kus tebe.",
+        text: "Na obědě ti Ben podstrčí talíř a řekne, že @mika.v mu nejde z hlavy. Vzpomíná, že tě sledoval, když tě skoro nikdo nesledoval. Chtěl by o něm dát krátký, tichý post, aby po něm nezůstal jen prázdný profil. Sedíš tam a víš, že v tom je kus tebe.",
         volby: [
           {
             id: "d6v4-s3-a",
@@ -753,9 +753,9 @@
             sledujici: 4,
             laiky: 24,
             stopa: 1,
-            footprint: { typ: "kamarád", popis: "Veřejně jsi zmínil účet @mika.v a Bena." },
+            footprint: { typ: "kamarád", popis: "Veřejná zmínka o účtu @mika.v a o Benovi." },
             vysledek: "Večer post letí, krátký a tichý. V komentářích někdo píše, že on měl takového taky.",
-            komentar: [{ uzivatel: "ben_h", text: "Díky, že jsi na něj nezapomněl." }],
+            komentar: [{ uzivatel: "ben_h", text: "Díky, že na něj někdo myslí." }],
             post: { emoji: "🕊️", caption: "Byl tu někdo, kdo se díval. Díky." }
           },
           {
@@ -785,9 +785,9 @@
       {
         id: "d6v4-s4",
         cas: "18:00",
-        nazev: "Maminka u dveří",
-        ukol: "Reaguj na maminku",
-        text: "Přijdeš domů a maminka stojí u dveří tvého pokoje s rukama v kapsách. Ptá se, jestli může dovnitř. Chce se podívat na to, co přesně děláš.",
+        nazev: "Máma u dveří",
+        ukol: "Reaguj na Mámu",
+        text: "Přijdeš domů a Máma stojí u dveří tvého pokoje s rukama v kapsách. Ptá se, jestli může dovnitř. Chce se podívat na to, co přesně děláš.",
         volby: [
           {
             id: "d6v4-s4-a",
@@ -796,7 +796,7 @@
             laiky: 0,
             stopa: 0,
             footprint: null,
-            vysledek: "Maminka si v tichu proscrolluje tvůj profil. Pak řekne, že je toho málo, a zeptá se, jestli je to pro tebe málo, nebo dost. Na chvíli nemáš co říct.",
+            vysledek: "Máma si v tichu proscrolluje tvůj profil. Pak řekne, že je toho málo, a zeptá se, jestli je to pro tebe málo, nebo dost. Na chvíli nemáš co říct.",
             komentar: [],
             post: null
           },
@@ -818,7 +818,7 @@
             laiky: 0,
             stopa: 0,
             footprint: null,
-            vysledek: "Maminka se podívá na čísla a zeptá se, jestli je to pro tebe hodně, nebo málo. Nevíš, jak odpovědět.",
+            vysledek: "Máma se podívá na čísla a zeptá se, jestli je to pro tebe hodně, nebo málo. Nevíš, jak odpovědět.",
             komentar: [],
             post: null
           }
@@ -849,7 +849,7 @@
             laiky: 0,
             stopa: 0,
             footprint: null,
-            vysledek: "Telefon dáš na nabíječku displejem dolů. Poprvé si to ticho nevyžádal nikdo jiný. Vyžádal sis ho sám.",
+            vysledek: "Telefon dáš na nabíječku displejem dolů. Poprvé ti to ticho nikdo nenařídil. Je to tvoje volba.",
             komentar: [],
             post: null
           }

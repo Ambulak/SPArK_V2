@@ -35,7 +35,7 @@
     const radky = Object.keys(poDnech).map(Number).sort((a, b) => a - b).map((den) => {
       const a = poDnech[den];
       const prvni = a[0];
-      const navic = a.length > 1 ? ` (a ${a.length - 1} dalších)` : "";
+      const navic = a.length > 1 ? ` (a ${a.length - 1} ${a.length - 1 <= 4 ? "další" : "dalších"})` : "";
       const kdyz = prvni.volba ? `„${prvni.volba}“ → ` : "";
       return `Den ${den}: ${kdyz}${prvni.popis}${navic}`;
     });
@@ -60,7 +60,7 @@
       },
       {
         id: "zav-2", cas: "21:52", nazev: "Zpráva", ukol: "Přečti zprávu",
-        text: (stav) => `Na obrazovce naskočí zpráva: „Tvoje cesta nekončí tady, ${stav.jmeno}. Všechno, co jsi do sítě pustil, tam zůstává. Podívej se, co z toho je vidět.“`,
+        text: (stav) => `Na obrazovce vyskočí zpráva: „Tvoje cesta nekončí tady, ${stav.jmeno}. Všechno, co se dostalo do sítě, tam zůstává. Podívej se, co z toho je vidět.“`,
         volby: [
           neutralni("zav-2-citaj", "Číst dál", "Pomalu posouváš sedm dní zpátky."),
           neutralni("zav-2-oci", "Zavřít oči", "Nepomůže to. Displej svítí dál.")
@@ -75,10 +75,10 @@
         ]
       },
       {
-        id: "zav-4", cas: "21:58", nazev: "Co je vidět", ukol: "Projdi, co jsi prozradil",
+        id: "zav-4", cas: "21:58", nazev: "Co je vidět", ukol: "Projdi, co bylo prozrazeno",
         text: (stav) => prozrazeno(stav),
         volby: [
-          neutralni("zav-4-dal", "Dočíst závěr", "Většinu z toho jsi nepovažoval za důležité. Dávalo to smysl, dokud ses nezastavil."),
+          neutralni("zav-4-dal", "Dočíst závěr", "Většina z toho nepřipadala důležitá. Dávalo to smysl, než se čas zastavil."),
           neutralni("zav-4-zpet", "Vrátit se na začátek", "Vrátit se nejde. Jde jen jít dál.")
         ]
       },

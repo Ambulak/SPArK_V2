@@ -16,10 +16,17 @@
   // ---------- stav ----------
   let stav = null;
 
+  let vybranyVzhled = "kluk";
+  function aplikujVzhled() {
+    const v = stav && stav.vzhled === "holka" ? "holka" : "kluk";
+    document.body.dataset.vzhled = v;
+  }
+
   function novyStav(jmeno) {
     const g = window.GEORGE;
     return {
       jmeno,
+      vzhled: vybranyVzhled,    // kluk (modrá) | holka (růžová)
       den: 1,                   // interní ID dne (key ve window.DNY)
       stopaZacatekDne: 0,       // pro routing „přírůstek stopy během dne"
       scenaIdx: 0,
@@ -140,7 +147,7 @@
   // ---------- nastavení mimo uloženou hru (zvuk, tutorial) ----------
   // Přežije restart i novou hru; zvukové efekty jsou výchozně zapnuté.
   const PREFS_KEY = "spark-prefs";
-  const prefs = { zvuk: true, tutorialHotovy: false };
+  const prefs = { zvuk: true, tutorialHotovy: false, zarizeni: null, uvodHotovy: false };
   try { Object.assign(prefs, JSON.parse(localStorage.getItem(PREFS_KEY) || "{}")); } catch (e) {}
   function ulozPrefs() {
     try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) {}
@@ -152,7 +159,7 @@
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return null;
     audioCtx = audioCtx || new AC();
-    if (audioCtx.state === "suspended") audioCtx.resume();
+    if (audioCtx.state === "suspended") { const pr = audioCtx.resume(); if (pr && pr.catch) pr.catch(() => {}); }
     return audioCtx;
   }
   function baterieVybita() { return !!stav && stav.baterie <= 0; }
@@ -197,6 +204,7 @@
     if (f) {
       f.textContent = (v <= 0 ? "🪫 " : "🔋 ") + v + " %";
       f.classList.toggle("nizka", v <= 20);
+      f.title = v <= 0 ? "Baterie 0 %: ticho, žádná hudba. Zavři telefon, nabije se." : "Baterie";
     }
     const h = $("hud-bat");
     if (h) h.textContent = "Baterie " + v + " %";
@@ -215,7 +223,7 @@
     if (stav.baterie <= 0 && pred > 0) {
       stopHudba();
       stav._hudba = null;
-      toast("🪫", "Baterie je vybitá. Zvuky a hudba jsou vypnuté. Zavři telefon, v pokoji se nabije.");
+      toast("🪫", "Baterie 0 %: ticho, žádná hudba. Zavři telefon, nabije se.");
     } else if (stav.baterie <= 20 && pred > 20 && !stav._bat20) {
       stav._bat20 = true;
       toast("🔋", "Baterie pod 20 %. Nabije se v pokoji, nebo kup powerbanku v aplikaci George.");
@@ -242,6 +250,7 @@
     return NALADY.filter((n) => !n.plus || (stav && stav.nakupy.indexOf("hudbaplus") >= 0));
   }
   function ton(f, dur, vlna, vol) {
+    if (!prefs.zvuk || baterieVybita()) return;
     const c = zvukCtx();
     if (!c) return;
     const o = c.createOscillator();
@@ -408,6 +417,11 @@
       $("panel-react").classList.add("skryto");
       volbyBox.classList.remove("skryto");
       panel.classList.remove("prechod");
+      // nová scéna se vždy ukáže, i když hráč panel předtím schoval tlačítkem Úkol
+      if (stav.mode !== "zaver") {
+        panel.classList.remove("skryto");
+        $("ukol-badge").classList.add("skryto");
+      }
     }, 180);
   }
 
@@ -490,10 +504,10 @@
   }
 
   // ---------- závěr dne + routing ----------
-  function zaverDne() {
+  function zaverDne(bezZvuku) {
     stav.mode = "zaver";
     const d = dataDne();
-    ukolebavka();
+    if (!bezZvuku) ukolebavka();
     const z = d.zaver || window.ZAVER;
     $("zaver-nadpis").textContent = d.id === 10 ? "Konec" : `Den ${d.den} skončil`;
     // skryté dopady: interní denní záznam pro závěrečný přehled (nezobrazuje se)
@@ -508,6 +522,8 @@
     const routing = window.ROUTING.poDni[stav.den];
     const dalsiId = routing ? routing(stav) : null;
     const btnDalsiDen = $("btn-zaver-dalsi-den");
+    // den se nedá zopakovat: „Hrát znovu“ je na konci dne jen po posledním dni
+    $("btn-restart").classList.toggle("skryto", !!(dalsiId && window.DNY[dalsiId]));
     if (dalsiId && window.DNY[dalsiId]) {
       const nd = window.DNY[dalsiId];
       // název verze dne se nezobrazuje — prozrazoval by, jak se hráči dařilo
@@ -522,6 +538,7 @@
     }
 
     $("panel").classList.add("skryto");
+    $("ukol-badge").classList.add("skryto");
     const pre = $("overlay-zaver");
     pre.classList.remove("skryto");
     zkontrolujNotifikace();
@@ -560,10 +577,15 @@
 
   // ---------- George: peníze + malý obchod ----------
   const OBCHOD = [
-    { id: "rostlina", ikona: "🪴", nazev: "Rostlina do pokoje", popis: "Ozdobí pokoj. Jen pro radost.", cena: 30 },
-    { id: "powerbanka", ikona: "🔋", nazev: "Powerbanka", popis: "Hned dobije 50 % baterie. Jde koupit i víckrát.", cena: 40, opakovane: true },
-    { id: "motiv", ikona: "🎨", nazev: "Neonový motiv telefonu", popis: "Barevnější vzhled telefonu.", cena: 60 },
-    { id: "hudbaplus", ikona: "🎹", nazev: "Hudba+", popis: "Odemkne v Hudbě náladu Neon.", cena: 80 }
+    { skup: "Ozdoby do pokoje", id: "plysak", ikona: "🧸", nazev: "Plyšák", popis: "Hlídá pokoj, když nehraješ.", cena: 25 },
+    { skup: "Ozdoby do pokoje", id: "rostlina", ikona: "🪴", nazev: "Rostlina", popis: "Ozdobí pokoj. Jen pro radost.", cena: 30 },
+    { skup: "Ozdoby do pokoje", id: "ramecek", ikona: "🖼️", nazev: "Rámeček s fotkou", popis: "Rodinná fotka na zdi.", cena: 35 },
+    { skup: "Ozdoby do pokoje", id: "retez", ikona: "💡", nazev: "Světelný řetěz", popis: "Teplá světýlka pod stropem.", cena: 45 },
+    { skup: "Ozdoby do pokoje", id: "plakat", ikona: "🌟", nazev: "Plakát SPArK", popis: "Velká hvězda na zdi.", cena: 55 },
+    { skup: "Ozdoby do pokoje", id: "lampa", ikona: "🔮", nazev: "Lávová lampa", popis: "Pomalu se vlní a hezky svítí.", cena: 70 },
+    { skup: "Vychytávky", id: "powerbanka", ikona: "🔋", nazev: "Powerbanka", popis: "Hned dobije 50 % baterie. Jde koupit i víckrát.", cena: 40, opakovane: true },
+    { skup: "Vychytávky", id: "motiv", ikona: "🎨", nazev: "Neonový motiv telefonu", popis: "Barevnější vzhled telefonu.", cena: 60 },
+    { skup: "Vychytávky", id: "hudbaplus", ikona: "🎹", nazev: "Hudba+", popis: "Odemkne v Hudbě náladu Neon.", cena: 80 }
   ];
   let nakupCeka = null;
   let nakupZprava = "";
@@ -578,7 +600,7 @@
     } else {
       stav.nakupy.push(p.id);
     }
-    if (p.id === "rostlina") ukazKulisu();
+    ukazKulisu();
     if (p.id === "motiv") telefonPosli({ type: "motiv", zap: true });
     nakupCeka = null;
     nakupZprava = `Koupeno: ${p.nazev}. Nový zůstatek: ${stav.georgeZustatek} Kč.`;
@@ -599,7 +621,15 @@
       z.textContent = nakupZprava;
       box.appendChild(z);
     }
+    let skupina = "";
     for (const p of OBCHOD) {
+      if (p.skup !== skupina) {
+        skupina = p.skup;
+        const hs = document.createElement("div");
+        hs.className = "gc-skupina";
+        hs.textContent = skupina;
+        box.appendChild(hs);
+      }
       const koupeno = !p.opakovane && stav.nakupy.indexOf(p.id) >= 0;
       const r = document.createElement("div");
       r.className = "gc-polozka";
@@ -652,6 +682,9 @@
   function ukazKulisu() {
     const k = $("kulisa");
     if (k) k.classList.toggle("skryto", !(stav && stav.nakupy.indexOf("rostlina") >= 0));
+    document.querySelectorAll("#ozdoby [data-id]").forEach((el) => {
+      el.classList.toggle("skryto", !(stav && stav.nakupy.indexOf(el.dataset.id) >= 0));
+    });
   }
 
   function renderGeorge() {
@@ -1039,6 +1072,24 @@
         if (prefs.zvuk) pip(660, 0.1);
       }
     ));
+    const zar = document.createElement("div");
+    zar.className = "nst-radek";
+    zar.innerHTML = '<div><div class="nst-popis">Zařízení</div><div class="nst-vpopis">Podle toho se uspořádá hra.</div></div>';
+    const zb = document.createElement("div");
+    zb.className = "nst-zarizeni";
+    [["telefon", "📱 Telefon"], ["pc", "🖥️ Počítač"]].forEach(([id, txt]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "nst-zar" + (prefs.zarizeni === id ? " vybrano" : "");
+      b.textContent = txt;
+      b.addEventListener("click", () => {
+        nastavZarizeni(id);
+        zb.querySelectorAll(".nst-zar").forEach((x) => x.classList.toggle("vybrano", x === b));
+      });
+      zb.appendChild(b);
+    });
+    zar.appendChild(zb);
+    karta.appendChild(zar);
     if (stav) {
       karta.appendChild(radek(
         "Vždy večer",
@@ -1128,6 +1179,8 @@
       tutorial: !prefs.tutorialHotovy,
       motivNeon: stav.nakupy.indexOf("motiv") >= 0,
       jmeno: stav.jmeno,
+      vzhled: stav.vzhled === "holka" ? "holka" : "kluk",
+      denCislo: Math.min(7, dataDne().den || 1),   // 1–7 pro Sparkbook a SnapSpark
       sledujici: stav.sledujiciZobr,
       cas: scena.cas,
       posty: stav.posty.filter((p) => !p._den1).map((p) => ({
@@ -1231,11 +1284,97 @@
     $("lihta").classList.remove("skryto");
     $("panel").classList.remove("skryto");
     $("dock").classList.remove("skryto");
+    document.body.classList.add("hra");
+    aplikujVzhled();
     $("telefon-fab").classList.remove("skryto");
     $("lihta-jmeno").textContent = stav.jmeno;
     ukazKulisu();
     ukazBaterii();
     aktualizujListu();
+  }
+
+  // ---------- prolog a návod se šipkami ----------
+  const PROLOG = [
+    ["Jsi Sparky", "Dnes ráno máš na telefonu nový profil na Sparkgramu. Všichni kolem tam něco sdílejí. Teď je řada na tobě."],
+    ["Sedm dní", "Čeká tě sedm dní. Každý den přinese pár rozhodnutí: co poslat, komu odpovědět, na co kliknout."],
+    ["Nic se nehodnotí hned", "Hra ti neřekne, jestli jsi vybral dobře. Až na konci uvidíš, co po sobě na síti zůstalo."],
+    ["Vybírej po svém", "Nespěchej a vol tak, jak bys to udělal doopravdy. Teď ti ukážu, kde co je."]
+  ];
+  const NAVOD = [
+    { cil: "#panel", text: "Tady se píše, co se děje. Přečti si text a vyber, co uděláš." },
+    { cil: '.ikona[data-dok="ukol"]', text: "Úkol: tady si připomeneš, co máš dnes udělat." },
+    { cil: '.ikona[data-dok="telefon"]', text: "Telefon: foť, piš zprávy a čti komentáře. Pod ikonou vidíš baterii." },
+    { cil: '.ikona[data-dok="menu"]', text: "Menu: nastavení, zvuk a návrat do hlavního menu." },
+    { cil: "#toasty", text: "Nahoře vyskočí oznámení: nová zpráva, nová scéna nebo upozornění na baterii." }
+  ];
+  let prologIdx = 0, navodIdx = 0, poNavodu = null;
+
+  function ukazProlog(dal) {
+    poNavodu = dal;
+    prologIdx = 0;
+    $("prolog").classList.remove("skryto");
+    vykresliProlog();
+  }
+  function vykresliProlog() {
+    const p = PROLOG[prologIdx];
+    $("prolog-nadpis").textContent = p[0];
+    $("prolog-text").textContent = p[1];
+    $("prolog-tecky").innerHTML = PROLOG.map((_, i) => `<i class="${i === prologIdx ? "on" : ""}"></i>`).join("");
+    $("prolog-dal").textContent = prologIdx === PROLOG.length - 1 ? "Ukaž mi to" : "Dál";
+  }
+  function konecProlog() {
+    $("prolog").classList.add("skryto");
+    const dal = poNavodu; poNavodu = null;
+    if (dal) dal();
+  }
+  function ukazNavod() {
+    navodIdx = 0;
+    $("navod").classList.remove("skryto");
+    vykresliNavod();
+  }
+  function vykresliNavod() {
+    const k = NAVOD[navodIdx];
+    const el = document.querySelector(k.cil);
+    const sv = $("navod-sv"), sip = $("navod-sipka"), bub = $("navod-bublina");
+    $("navod-krok").textContent = `${navodIdx + 1} / ${NAVOD.length}`;
+    $("navod-text").textContent = k.text;
+    $("navod-dal").textContent = navodIdx === NAVOD.length - 1 ? "Hotovo" : "Dál";
+    const W = window.innerWidth, H = window.innerHeight;
+    let r = el ? el.getBoundingClientRect() : null;
+    // prázdný box oznámení nemá výšku: zvýrazni místo, kde se oznámení objeví
+    if (el && el.id === "toasty" && (!r.width || !r.height)) {
+      const sr = $("stage").getBoundingClientRect();
+      const w = Math.min(300, sr.width - 20);
+      r = { left: sr.left + 10, top: sr.top + 66, width: w, height: 54, right: sr.left + 10 + w, bottom: sr.top + 120 };
+    }
+    if (!r || !r.width) { sv.style.display = "none"; sip.style.display = "none"; bub.style.top = "40%"; bub.style.left = (W - bub.offsetWidth) / 2 + "px"; return; }
+    const pad = 6;
+    sv.style.display = "block";
+    sv.style.left = r.left - pad + "px"; sv.style.top = r.top - pad + "px";
+    sv.style.width = r.width + pad * 2 + "px"; sv.style.height = r.height + pad * 2 + "px";
+    const dole = r.top + r.height / 2 > H / 2;       // cíl dole → bublina nad ním, šipka dolů
+    sip.style.display = "block";
+    sip.textContent = dole ? "⬇" : "⬆";
+    sip.style.left = r.left + r.width / 2 - 18 + "px";
+    sip.style.top = dole ? r.top - pad - 44 + "px" : r.bottom + pad + 4 + "px";
+    const bw = Math.min(300, W - 24);
+    bub.style.width = bw + "px";
+    bub.style.left = Math.max(12, Math.min(W - bw - 12, r.left + r.width / 2 - bw / 2)) + "px";
+    const bh = bub.offsetHeight;
+    bub.style.top = Math.max(8, dole ? r.top - pad - 44 - bh - 6 : r.bottom + pad + 48) + "px";
+  }
+  function dalNavod() {
+    if (navodIdx < NAVOD.length - 1) { navodIdx++; vykresliNavod(); } else konecNavod();
+  }
+  function konecNavod() {
+    $("navod").classList.add("skryto");
+    prefs.uvodHotovy = true; ulozPrefs();
+  }
+  function zacniHruSUvodem() {
+    // dvojklik / dvojité Enter: hra už běží, nebo se právě ukazuje prolog
+    if (stav || !$("prolog").classList.contains("skryto")) return;
+    if (prefs.uvodHotovy) { startHry(); return; }
+    ukazProlog(() => { startHry(); setTimeout(ukazNavod, 400); });
   }
 
   function startHry() {
@@ -1251,6 +1390,7 @@
 
   // doplní výchozí hodnoty do uložené hry ze starší verze
   function opravStav(s) {
+    if (s.vzhled !== "holka") s.vzhled = "kluk";
     s._zpravyPrectene = s._zpravyPrectene || [];
     s._zpravyVidenoPocet = s._zpravyVidenoPocet || 0;
     s._nastaveni = Object.assign({ vecerForce: false }, s._nastaveni);
@@ -1263,6 +1403,14 @@
     if (s.den1Hotovo === undefined) s.den1Hotovo = s.den !== 1;
     if (s.telefon === undefined) s.telefon = null;
     s.denniHistorie = s.denniHistorie || [];
+    // chybějící pole ze starší nebo poškozené uložené hry
+    const g = window.GEORGE;
+    if (typeof s.jmeno !== "string" || !s.jmeno) s.jmeno = "Sparky";
+    ["volby", "posty", "footprint"].forEach((k) => { if (!Array.isArray(s[k])) s[k] = []; });
+    if (!Array.isArray(s.transakce)) s.transakce = g.transakce.slice();
+    ["sledujici", "stopa", "stopaZacatekDne", "scenaIdx"].forEach((k) => { if (typeof s[k] !== "number") s[k] = 0; });
+    if (typeof s.georgeZustatek !== "number") s.georgeZustatek = g.pocatecniZustatek;
+    if (s.sledujiciZobr === undefined || typeof s.sledujiciZobr !== "number") s.sledujiciZobr = s.sledujici;
     return s;
   }
 
@@ -1270,9 +1418,14 @@
     const ulozena = nactiUlozenouHru();
     if (!ulozena) return;
     stav = opravStav(ulozena);
+    const ulozenyMod = stav.mode;
     stav.mode = "scena";
     zobrazHerniUI();
-    zobrazScenu(stav.scenaIdx);
+    // uložený konec dne ani už zvolené rozhodnutí se nepřehrávají znovu
+    if (ulozenyMod === "zaver") zaverDne(true);
+    else if (ulozenyMod === "reakce") dalsi();
+    else if (!dataDne().sceny[stav.scenaIdx]) zaverDne(true);   // poškozený index scény
+    else zobrazScenu(stav.scenaIdx);
     zkontrolujNotifikace();
     toast("📂", "Načtena uložená hra.");
   }
@@ -1309,12 +1462,42 @@
   }
   function otevriJak() { $("jak-hrat").classList.remove("skryto"); }
 
+  // zařízení: „telefon“ = úzké svislé pódium, „pc“ = širší rozložení (pokoj + telefon vedle sebe)
+  function aplikujZarizeni() {
+    document.body.classList.toggle("zar-pc", prefs.zarizeni === "pc");
+    document.body.classList.toggle("zar-telefon", prefs.zarizeni === "telefon");
+  }
+  function nastavZarizeni(z) {
+    prefs.zarizeni = z;
+    ulozPrefs();
+    aplikujZarizeni();
+    $("volba-zarizeni").classList.add("skryto");
+  }
+
   function init() {
-    $("btn-start").addEventListener("click", startHry);
+    aplikujZarizeni();
+    if (!prefs.zarizeni) {
+      $("volba-zarizeni").classList.remove("skryto");
+      // nápověda: dotykové zařízení = telefon
+      const dotyk = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+      $(dotyk ? "zar-telefon" : "zar-pc").classList.add("doporuceno");
+    }
+    $("zar-telefon").addEventListener("click", () => nastavZarizeni("telefon"));
+    $("zar-pc").addEventListener("click", () => nastavZarizeni("pc"));
+    document.querySelectorAll("#vzhled-volba .vzhled-tl").forEach((b) => b.addEventListener("click", () => {
+      vybranyVzhled = b.dataset.vzhled === "holka" ? "holka" : "kluk";
+      document.body.dataset.vzhled = vybranyVzhled;
+      document.querySelectorAll("#vzhled-volba .vzhled-tl").forEach((x) => {
+        const on = x === b; x.classList.toggle("vybrano", on); x.setAttribute("aria-pressed", on);
+      });
+    }));
+    document.body.dataset.vzhled = "kluk";
+    $("btn-start").addEventListener("click", zacniHruSUvodem);
     $("input-jmeno").addEventListener("keydown", (e) => {
-      if (e.key === "Enter") startHry();
+      if (e.key === "Enter") zacniHruSUvodem();
     });
-    $("btn-dalsi").addEventListener("click", dalsi);
+    // dvojklik na Pokračovat nesmí přeskočit scénu (tlačítko je ještě 180 ms vidět)
+    $("btn-dalsi").addEventListener("click", () => { if (stav && stav.mode === "reakce") dalsi(); });
     potvrzene($("btn-restart"), "Opravdu? Smaže postup", restart);
     $("btn-app-zpet").addEventListener("click", zavriApp);
 
@@ -1324,7 +1507,7 @@
       const b = $("btn-pokracovat");
       b.classList.remove("skryto");
       b.textContent = `Pokračovat · ${ulozena.jmeno}, ${stitekDne(window.DNY[ulozena.den])}`;
-      b.addEventListener("click", pokracovat);
+      b.addEventListener("click", () => { if (!stav) pokracovat(); });
       $("uvod-potvrzeni-text").textContent =
         `Máš uloženou hru (${ulozena.jmeno}, ${stitekDne(window.DNY[ulozena.den])}). Nová hra ji přepíše.`;
     }
@@ -1356,6 +1539,12 @@
     // menu
     $("btn-menu-pokracovat").addEventListener("click", zavriMenu);
     $("btn-menu-zavrit").addEventListener("click", zavriMenu);
+    $("prolog-dal").addEventListener("click", () => { if (prologIdx < PROLOG.length - 1) { prologIdx++; vykresliProlog(); } else konecProlog(); });
+    $("prolog-preskocit").addEventListener("click", () => { prefs.uvodHotovy = true; ulozPrefs(); konecProlog(); });
+    $("navod-dal").addEventListener("click", dalNavod);
+    $("navod-preskocit").addEventListener("click", konecNavod);
+    window.addEventListener("resize", () => { if (!$("navod").classList.contains("skryto")) vykresliNavod(); });
+    $("btn-menu-navod").addEventListener("click", () => { zavriMenu(); ukazNavod(); });
     potvrzene($("btn-menu-restart"), "Opravdu? Smaže postup", restart);
     $("btn-menu-hlavni").addEventListener("click", () => { ulozHru(); location.reload(); });
 
@@ -1365,7 +1554,7 @@
       startHry, pokracovat, zvol, dalsi, zacitDen, restart,
       otevriApp, zavriApp, bateriePosun, ukolebavka,
       get prefs() { return prefs; },
-      otevriTelefon, zavriTelefon, otevriMenu, zavriMenu, prepinUkol
+      otevriTelefon, zavriTelefon, otevriMenu, zavriMenu, prepinUkol, ukazNavod
     };
   }
 

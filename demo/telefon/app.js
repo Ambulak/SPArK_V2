@@ -262,7 +262,16 @@ const state = {
   zobr: 0,            // zobrazený počet sledujících (posílá hra)
   hostPosty: [],      // příspěvky z dalších dnů (posílá hra)
   hostZpravy: [],     // zprávy z dalších dnů (posílá hra)
+  vzhled: "kluk",     // vzhled Sparkyho ze hry: "kluk" | "holka"
+  denCislo: 1,        // číslo dne 1–7 (pro SparkBook a SnapSpark)
 };
+
+/* profilovka Sparkyho: výchozí kreslená postava, vlastní emoji jen když ho hráč vybral (mazlíček…) */
+function avatarSparkyHtml(vel) {
+  const a = state.avatar;
+  if (a === "🧑🏻" || a === "🧑🏻‍🎤" || !a) return window.avatarSvg({ typ: "sparky", vzhled: state.vzhled, velikost: vel });
+  return a;
+}
 
 /* ================= ZVUK (Web Audio API) ================= */
 
@@ -352,8 +361,21 @@ function toast(html, ms = 2600, tone = "") {
 }
 
 function showScreen(id) {
+  // odchod z formuláře bez odeslání: moment v DM dál čeká na volbu
+  if (id !== "form" && formPending) {
+    state.current = formPending.m;
+    formPending = null;
+  }
   $$(".screen").forEach((s) => s.classList.add("hidden"));
   $("#screen-" + id).classList.remove("hidden");
+}
+
+// na ploše vede lišta zpět do pokoje, jinde na plochu
+function domuNeboPokoj() {
+  const vis = (id) => !$("#screen-" + id).classList.contains("hidden");
+  // na ploše, na úvodu a na závěru dne vede lišta zpět do pokoje
+  if (HOST && (vis("home") || vis("start") || vis("zaver"))) toHost({ type: "zavrit" });
+  else if (!vis("start")) goHome();
 }
 
 function goHome() {
@@ -367,8 +389,19 @@ function goHome() {
 }
 
 function openApp(app) {
+  if ((app === "sparkbook" || app === "snapspark") && hostRezim !== "volny") {
+    toast("🔒 Odemkne se po prvním dni.", 2400);
+    return;
+  }
   soundOpen();
-  if (app === "kamera") renderCameraIdle();
+  if (app === "sparkbook") window.SOCIALNI.renderBook(state.denCislo, state.vzhled);
+  if (app === "snapspark") window.SOCIALNI.renderSnap(state.denCislo, state.vzhled);
+  if (app === "kamera") {
+    // běží-li fotící moment, scéna s objekty se musí obnovit (jinak by zůstal viset)
+    const c = state.current;
+    if (c && c.typ === "kamera") { loadScene(c.scene, c.hint); $("#cam-mode").textContent = c.cas; }
+    else renderCameraIdle();
+  }
   if (app === "instaspark") renderFeed();
   if (app === "zpravy") renderChat();
   if (app === "den") renderDay();
@@ -445,7 +478,7 @@ function renderFeed() {
     row.innerHTML = "";
   }
 
-  $("#ig-avatar").textContent = state.avatar;
+  $("#ig-avatar").innerHTML = avatarSparkyHtml(48);
 
   for (const p of state.posty.concat([])) {
     const art = document.createElement("article");
@@ -453,15 +486,17 @@ function renderFeed() {
     const comments = (p.komentare || [])
       .map(
         (c) =>
-          '<div class="ig-comment' + (c.newy ? " new" : "") + '"><b>' + c.user + "</b>" + c.text + "</div>"
+          '<div class="ig-comment' + (c.newy ? " new" : "") + '">' + window.avatarPodleJmena(c.user, 22, state.vzhled) +
+          '<span class="ig-ctext"><b>' + c.user + "</b>" + c.text + "</span></div>"
       )
       .join("");
     const reply = p.reply
-      ? '<div class="ig-comment mine"><b>@sparky</b>' + p.reply + "</div>"
+      ? '<div class="ig-comment mine">' + window.avatarSvg({ typ: "sparky", vzhled: state.vzhled, velikost: 22 }) +
+        '<span class="ig-ctext"><b>@sparky</b>' + p.reply + "</span></div>"
       : "";
     art.innerHTML =
       '<div class="ig-post-head">' +
-      '<span class="ig-post-avatar">' + state.avatar + "</span>" +
+      '<span class="ig-post-avatar">' + avatarSparkyHtml(34) + "</span>" +
       '<span class="ig-post-nick">@sparky<small>ty · dnes, ' + p.cas + "</small></span>" +
       "</div>" +
       '<div class="ig-post-img ' + (FOTKY[p.foto] ? FOTKY[p.foto].bg : "") + '">' +
@@ -483,11 +518,12 @@ function renderFeed() {
     const art = document.createElement("article");
     art.className = "ig-post";
     const comments = (p.komentare || [])
-      .map((c) => '<div class="ig-comment"><b>@' + c.uzivatel + "</b>" + c.text + "</div>")
+      .map((c) => '<div class="ig-comment">' + window.avatarPodleJmena(c.uzivatel, 22, state.vzhled) +
+        '<span class="ig-ctext"><b>@' + c.uzivatel + "</b>" + c.text + "</span></div>")
       .join("");
     art.innerHTML =
       '<div class="ig-post-head">' +
-      '<span class="ig-post-avatar">' + state.avatar + "</span>" +
+      '<span class="ig-post-avatar">' + avatarSparkyHtml(34) + "</span>" +
       '<span class="ig-post-nick">@sparky<small>ty</small></span>' +
       "</div>" +
       '<div class="ig-post-img"><span style="font-size:64px">' + (p.emoji || "📷") + "</span></div>" +
@@ -531,36 +567,44 @@ const CHAT_EXTRA = {
 };
 
 function renderChat(activeChat) {
+  if (activeChat === "fanclub" && (state.fanBlokovan || !state.fanClubAktivni)) activeChat = "ben";
   // pokud právě řešíme DM, výchozí konverzace je ta s podvodníkem
   if (!activeChat && state.current && state.current.typ === "dm") activeChat = "fanclub";
   const tabs = $("#chat-tabs");
   tabs.innerHTML = "";
   const chats = [
-    { id: "ben", label: "Ben" },
+    { id: "ben", label: "Ben", jmeno: "Ben" },
   ];
   if (state.fanClubAktivni && !state.fanBlokovan) {
-    chats.push({ id: "fanclub", label: "FanClub_Official ⚠️", newy: !state.ended && hostRezim !== "volny" });
+    chats.push({ id: "fanclub", label: "FanClub_Official ⚠️", jmeno: "FanClub_Official", newy: !state.ended && hostRezim !== "volny" });
   }
   const hostOdesilatele = [];
   for (const z of state.hostZpravy) {
     if (z.od !== "Ben" && hostOdesilatele.indexOf(z.od) < 0) hostOdesilatele.push(z.od);
   }
-  for (const od of hostOdesilatele) chats.push({ id: "host:" + od, label: od });
+  for (const od of hostOdesilatele) chats.push({ id: "host:" + od, label: od, jmeno: od });
   for (const c of chats) {
     const b = document.createElement("button");
     b.className = "chat-tab" + (c.id === (activeChat || "ben") ? " active" : "");
-    b.innerHTML = c.label + (c.newy ? ' <span class="dot">●</span>' : "");
+    b.innerHTML = window.avatarPodleJmena(c.jmeno, 24, state.vzhled) + c.label + (c.newy ? ' <span class="dot">●</span>' : "");
     b.addEventListener("click", () => renderChat(c.id));
     tabs.appendChild(b);
   }
 
   const log = $("#chat-log");
   log.innerHTML = "";
-  if (activeChat === "fanclub" && state.fanBlokovan) activeChat = "ben";
   const isFan = activeChat === "fanclub";
   const isHost = !!activeChat && activeChat.indexOf("host:") === 0;
   const hostOd = isHost ? activeChat.slice(5) : null;
   $("#chat-title").textContent = isFan ? "FanClub_Official" : isHost ? hostOd : "Zprávy · Ben";
+
+  const kontaktJm = isFan ? "FanClub_Official" : isHost ? hostOd : "Ben";
+  const kontaktPod = isFan ? "neověřený účet" : window.avatarTypZJmena(kontaktJm) === "mama" || window.avatarTypZJmena(kontaktJm) === "tata" ? "rodina"
+    : /^@|o\.s\.|Upozornění|troll/.test(kontaktJm) ? "kontakt" : "kámoš";
+  const kont = document.createElement("div");
+  kont.className = "chat-kontakt";
+  kont.innerHTML = window.avatarPodleJmena(kontaktJm, 40, state.vzhled) + "<div><b>" + kontaktJm + "</b><small>" + kontaktPod + "</small></div>";
+  log.appendChild(kont);
 
   const hostMsgs = (od) => [{ sep: "dnes" }].concat(
     state.hostZpravy.filter((z) => z.od === od).map((z) => ({ who: "theirs", text: z.text, time: "" }))
@@ -736,7 +780,7 @@ function openPhotoViewer(foto, moment, volba) {
 
   const actions = $("#photo-actions");
   actions.innerHTML = "";
-  if (moment.typ === "kamera" && moment.volbyPoFotce) {
+  if (moment && moment.typ === "kamera" && moment.volbyPoFotce) {
     // volby přímo nad fotkou (m4, m5)
     for (const v of moment.volbyPoFotce) {
       const b = document.createElement("button");
@@ -752,7 +796,7 @@ function openPhotoViewer(foto, moment, volba) {
     }
     actions.style.flexDirection = "column";
     actions.style.alignItems = "stretch";
-  } else if (volba && volba.post) {
+  } else if (moment && volba && volba.post) {
     const b = document.createElement("button");
     b.className = "btn-primary";
     b.textContent = moment.id === "m2" ? "✔️ Uplatnit jako profilovku" : "📤 Zveřejnit na Sparkgramu";
@@ -849,7 +893,7 @@ function renderDay() {
     const aktivni = !volny && state.current && state.current.id === m.id;
     const cil = KAL_CIL[m.typ] || "galerie";
     list.appendChild(radekKalendare(m.cas, m.emoji, m.title,
-      hotovo ? () => otevriZKalendare(cil) : null, hotovo, aktivni));
+      hotovo ? () => otevriZKalendare(m.id === "m5" ? "galerie" : cil) : null, hotovo, aktivni));
   });
   // další dny: příspěvky z pokoje (posílá hra)
   const dny = {};
@@ -1180,6 +1224,7 @@ function applyVisuals(m, v) {
     $("#ig-panels").innerHTML = "";
   } else if (m.id === "m7") {
     $("#chat-actions").classList.add("hidden");
+    if (v.blokuj) renderChat("ben");
     if (v.story) {
       state.story = v.story; // varování nahradí kávu
       renderFeed();
@@ -1233,6 +1278,7 @@ function submitForm() {
 function closeFormToChat() {
   // zpět bez odeslání: vrátil jsi se, ale volby v DM pořád čekají
   showScreen("zpravy");
+  renderChat("fanclub");
 }
 
 /* ================= KONEC DNE ================= */
@@ -1272,11 +1318,40 @@ function bind() {
       else goHome();
     })
   );
+  // spodní lišta jako na iPhonu: tažení nahoru nebo klepnutí = domů,
+  // na ploše = zpět do pokoje
   const homeBar = $("#home-indicator");
-  homeBar.addEventListener("click", goHome);
-  homeBar.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" || e.key === " ") goHome();
+  let tahStart = null, tahDy = 0;
+  const phone = $("#phone");
+  function tahKonec() {
+    homeBar.classList.remove("tah");
+    phone.style.transition = "transform .22s ease";
+    phone.style.transform = "";
+    setTimeout(() => { phone.style.transition = ""; }, 260);
+  }
+  homeBar.addEventListener("pointerdown", (e) => {
+    tahStart = e.clientY; tahDy = 0;
+    try { homeBar.setPointerCapture(e.pointerId); } catch (x) { /* nevadí */ }
+    homeBar.classList.add("tah");
+    phone.style.transition = "none";
   });
+  homeBar.addEventListener("pointermove", (e) => {
+    if (tahStart == null) return;
+    tahDy = Math.min(0, e.clientY - tahStart);
+    phone.style.transform = "translateY(" + Math.round(tahDy * 0.5) + "px)";
+  });
+  homeBar.addEventListener("pointerup", () => {
+    if (tahStart == null) return;
+    const akce = tahDy < -36 || Math.abs(tahDy) < 6;
+    tahStart = null;
+    tahKonec();
+    if (akce) domuNeboPokoj();
+  });
+  homeBar.addEventListener("pointercancel", () => { tahStart = null; tahKonec(); });
+  homeBar.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") domuNeboPokoj();
+  });
+  $("#btn-pokoj-dole").addEventListener("click", () => toHost({ type: "zavrit" }));
 
   $("#btn-mute").addEventListener("click", () => {
     nastavZvuk(state.muted); // přepnout
@@ -1333,6 +1408,9 @@ function aplikujHostRezim(d) {
   state.hostZpravy = d.zpravy || [];
   if (d.cas) setClock(d.cas);
   const volny = d.mode === "volny";
+  state.vzhled = d.vzhled === "holka" ? "holka" : "kluk";
+  state.denCislo = Math.max(1, Math.min(7, parseInt(d.denCislo, 10) || 1));
+  $$(".social-app").forEach((e) => e.classList.toggle("zamceno", !volny));
   // po dni 1: žádný průvodce notifikacemi; domů se vrací kdykoli
   if (volny && hostRezim !== "volny") {
     const sn = d.snapshot;
@@ -1355,12 +1433,16 @@ function aplikujHostRezim(d) {
   $$(".app[data-app='kamera']").forEach((e) => e.classList.toggle("hidden", volny));
   $$(".app.host-app").forEach((e) => e.classList.toggle("hidden", false));
   $("#btn-pokoj").classList.remove("hidden");
+  $("#btn-pokoj-dole").classList.remove("hidden");
   $("#ig-handle").textContent = volny ? "sedm dní na síti" : "první den na síti";
   $("#home-hint").textContent = volny
     ? "Aplikace, zprávy a fotky. Do pokoje se vrátíš tlačítkem nahoře."
     : "Klikni na aplikaci. Notifikace tě dovedou k dalšímu momentu.";
   renderFeed();
   updateStatsUI();
+  const vid = (id) => !$("#screen-" + id).classList.contains("hidden");
+  if (vid("sparkbook")) window.SOCIALNI.renderBook(state.denCislo, state.vzhled);
+  if (vid("snapspark")) window.SOCIALNI.renderSnap(state.denCislo, state.vzhled);
 }
 
 window.addEventListener("message", (e) => {

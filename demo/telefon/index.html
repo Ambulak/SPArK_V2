@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SPArK — telefon</title>
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="socialni.css" />
 </head>
 <body>
   <div class="backdrop" aria-hidden="true">
@@ -66,6 +67,12 @@
           <button class="app" data-app="den" type="button">
             <span class="app-icon tasks">📅</span><span class="app-name" id="den-app-name">Kalendář</span>
           </button>
+          <button class="app social-app" data-app="sparkbook" type="button">
+            <span class="app-icon sb">📘</span><span class="app-name">SparkBook</span>
+          </button>
+          <button class="app social-app" data-app="snapspark" type="button">
+            <span class="app-icon sn">👻</span><span class="app-name">SnapSpark</span>
+          </button>
           <button class="app host-app hidden" data-host="george" type="button">
             <span class="app-icon host-george">💶</span><span class="app-name">George</span>
           </button>
@@ -81,6 +88,7 @@
         </div>
         <p class="home-hint" id="home-hint">Klikni na aplikaci. Notifikace tě dovedou k dalšímu momentu.</p>
         <button id="btn-pomoc" class="help-btn" type="button">❓ Jak to funguje</button>
+        <button id="btn-pokoj-dole" class="btn-pokoj-dole hidden" type="button">🏠 Zpět do pokoje</button>
         <div id="tut-nabidka" class="tut-nabidka hidden" role="group" aria-label="Nabídka návodu">
           <span>Chceš krátký návod?</span>
           <button id="tut-ano" class="btn-primary" type="button">Ukázat</button>
@@ -110,6 +118,46 @@
           <div id="ig-story-row" class="ig-story-row hidden"></div>
           <div id="ig-panels"><!-- kontextové panely (follow-back, ad)… --></div>
           <div id="ig-posts"><!-- tvoje posty + komentáře --></div>
+        </div>
+      </section>
+
+      <!-- ============ SPARKBOOK ============ -->
+      <section id="screen-sparkbook" class="screen hidden">
+        <header class="appbar appbar-sb">
+          <button class="back-btn" data-app="home" type="button">←</button>
+          <span class="appbar-title">SparkBook</span>
+          <span class="appbar-badge">rodina</span>
+        </header>
+        <div class="app-scroll sb-scroll">
+          <div id="sb-feed"></div>
+        </div>
+      </section>
+
+      <!-- ============ SNAPSPARK ============ -->
+      <section id="screen-snapspark" class="screen hidden">
+        <header class="appbar appbar-sn">
+          <button class="back-btn" data-app="home" type="button">←</button>
+          <span class="appbar-title">SnapSpark</span>
+          <span class="appbar-badge">kámoši</span>
+        </header>
+        <div class="app-scroll sn-scroll">
+          <div id="sn-kruhy" class="sn-kruhy"></div>
+          <div id="sn-feed"></div>
+        </div>
+        <div id="sn-viewer" class="sn-viewer hidden" aria-label="Story">
+          <div id="sn-v-bars" class="sn-v-bars"></div>
+          <div class="sn-v-top"><div id="sn-v-who" class="sn-v-who"></div>
+            <button id="sn-v-zavrit" class="sn-v-x" type="button" aria-label="Zavřít">✕</button></div>
+          <div id="sn-v-scena" class="sn-v-scena"></div>
+          <button id="sn-v-prev" class="sn-v-zona sn-v-l" type="button" aria-label="Předchozí"></button>
+          <button id="sn-v-next" class="sn-v-zona sn-v-p" type="button" aria-label="Další"></button>
+          <div class="sn-v-dole">
+            <p id="sn-v-text" class="sn-v-text"></p>
+            <div id="sn-v-rea" class="sn-v-rea">
+              <button type="button" class="sn-r" data-e="🔥">🔥</button><button type="button" class="sn-r" data-e="😂">😂</button>
+              <button type="button" class="sn-r" data-e="💀">💀</button><button type="button" class="sn-r" data-e="❤️">❤️</button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -171,7 +219,7 @@
     </main>
 
     <!-- lišta domů -->
-    <div class="home-indicator" id="home-indicator" title="Domů" role="button" tabindex="0" aria-label="Zpět na hlavní obrazovku"></div>
+    <div class="home-indicator" id="home-indicator" title="Klepni nebo táhni nahoru: domů / do pokoje" role="button" tabindex="0" aria-label="Domů, na ploše zpět do pokoje"></div>
 
     <!-- blesk -->
     <div id="flash" class="flash" aria-hidden="true"></div>
@@ -241,6 +289,8 @@
     </div>
   </div>
 
+  <script src="avatary.js"></script>
+  <script src="socialni.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
