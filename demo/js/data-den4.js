@@ -120,7 +120,7 @@
       },
       {
         id: "d4v2-s3", cas: "11:30", nazev: "Otázka od @mika.v", ukol: "Odpověz @mika.v",
-        text: "Je půl dvanácté a jsi na obědě. Telefon pípne a píše ti @mika.v. Ptá se, jak vypadá tvůj pokoj. Díváš se na tu větu třikrát. Není to lajk ani sledování, je to přímá otázka.",
+        text: "Je půl dvanácté a jsi na obědě. Telefon pípne: píše ti @mika.v a ptá se, jak vypadá tvůj pokoj. Není to lajk ani sledování, je to přímá otázka.",
         volby: [
           { id: "d4v2-s3-a", text: "Neodpovíš", sledujici: 0, laiky: 0, stopa: 0, footprint: null,
             vysledek: "Zpráva zůstane nečtená. Sedíš u oběda jako nikdo a právě tohle je tvoje obrana.", komentar: [] },
@@ -132,7 +132,7 @@
       },
       {
         id: "d4v2-s4", cas: "13:30", nazev: "Příliš dokonalý", ukol: "Odpověz Benovi",
-        text: "Je půl druhé a pořád jsi na obědě. Ben ti přiloží telefon k obličeji s tvým profilem. Říká, že jsi příliš dokonalý. Navrhuje, ať postneš něco lidského, co ukáže, že jsi normální. Přesně to tvému profilu chybí, ale zároveň se toho nejvíc bojíš.",
+        text: "Je půl druhé a pořád jsi na obědě. Ben ti pod nos strčí tvůj profil a říká, že jsi příliš dokonalý. Navrhuje, ať postneš něco lidského. Přesně to tvému profilu chybí, ale taky se toho nejvíc bojíš.",
         volby: [
           { id: "d4v2-s4-a", text: "Postneš selfie s Benem", sledujici: 15, laiky: 90, stopa: 2,
             footprint: { typ: "kamarád", popis: "Ukázal jsi, jak vypadá tvůj kamarád Ben." },
@@ -188,7 +188,7 @@
       },
       {
         id: "d4v3-s2", cas: "09:15", nazev: "Komentáře", ukol: "Reaguj na komentáře",
-        text: "Je čtvrt na deset a sedíš v hodině. Pod stolem ti zahučí telefon. Pod fotkou ze školního dvora se někdo ptá, jestli jsi ten kluk, co chodí do školy pěšky. Další píše, že jsi král trapasu. Nikdo nepíše o samotném obsahu.",
+        text: "Je čtvrt na deset a sedíš v hodině. Pod stolem ti zahučí telefon. Pod fotkou ze školního dvora se někdo ptá, jestli jsi ten kluk, co chodí pěšky. Další píše, že jsi král trapasu.",
         volby: [
           { id: "d4v3-s2-a", text: "Pojedeš v tom dál", sledujici: 6, laiky: 36, stopa: 1,
             footprint: { typ: "škola", popis: "Ukázal jsi, před jakou školou stojíš." },
@@ -221,7 +221,7 @@
       },
       {
         id: "d4v3-s4", cas: "14:15", nazev: "Fotka z domu", ukol: "Rozhodni o fotce",
-        text: "Je čtvrt na třetí a jdeš s Benem domů. Ulice je tichá. Ben říká, že ta fotka, jak vycházíš z domu, už není vtipná. Lidi se prý nesmějí s tebou, ale z tebe. Možná bys ji měl smazat.",
+        text: "Je čtvrt na třetí a jdeš s Benem domů. Ben říká, že ta fotka, jak vycházíš z domu, už není vtipná. Lidi se prý nesmějí s tebou, ale z tebe. Možná bys ji měl smazat.",
         volby: [
           { id: "d4v3-s4-a", text: "Smažeš ji", sledujici: -3, laiky: 0, stopa: 0, footprint: null,
             vysledek: "Profil je teď čistší. Stojíš na rohu ulice a nevíš, jestli jsi smazal ránu, nebo jizvu.", komentar: [] },
@@ -236,7 +236,7 @@
       },
       {
         id: "d4v3-s5", cas: "18:00", nazev: "Celý den v telefonu", ukol: "Odpověz mamince",
-        text: "Je šest hodin večer a jsi doma. Maminka stojí u dveří se sklenicí vody. Říká, že viděla, že jsi dneska postoval. Je to prý už hodně a jsi celý den v telefonu. Mlčíš, protože víš, že má pravdu.",
+        text: "Je šest večer a jsi doma. Máma stojí u dveří se sklenicí vody a říká, že jsi dnes postoval hodně. Mlčíš, protože víš, že má pravdu.",
         volby: [
           { id: "d4v3-s5-a", text: "Řekneš jí pravdu", sledujici: 0, laiky: 0, stopa: 0, footprint: null,
             vysledek: "Řekneš jí o Talent Weeku a že tě nikdo nesleduje. Maminka odpoví, že to ví a že ji právě to trápí. Odejde a ta věta zůstane viset v chodbě.", komentar: [] },
@@ -255,7 +255,7 @@
     sceny: [
       {
         id: "d4v4-s1", cas: "07:15", nazev: "První den", ukol: "Rozhodni, zda postnout",
-        text: "Je čtvrt na osm ráno a jsi ve svém pokoji. Včera jsi přijal výzvu a dnes je první den Talent Weeku. SPARKGRAM ti píše, ať ukážeš, co umíš. Otevřeš kameru, zavřeš ji a otevřeš znovu. Ptáš se sám sebe, jestli vůbec postovat.",
+        text: "Je čtvrt na osm ráno a jsi ve svém pokoji. Dnes je první den Talent Weeku a SPARKGRAM ti píše, ať ukážeš, co umíš. Otevřeš kameru, zavřeš ji a otevřeš znovu. Máš postovat, nebo ne?",
         volby: [
           { id: "d4v4-s1-a", text: "Jeden malý post", sledujici: 4, laiky: 24, stopa: 1,
             footprint: { typ: "poloha", popis: "Ukázal jsi lavičku v parku, kam chodíš." },
@@ -283,7 +283,7 @@
       },
       {
         id: "d4v4-s3", cas: "14:15", nazev: "Pomalu, ale jdeš", ukol: "Odpověz Benovi",
-        text: "Je čtvrt na třetí a jdeš s Benem domů. Ulice je tichá. Ben říká, že postuješ tak málo, až to vypadá, jako bys to chtěl nechat. Možná to prostě není pro tebe. Víš, že je v té větě kus pravdy.",
+        text: "Je čtvrt na třetí a jdeš s Benem domů. Ben říká, že postuješ tak málo, jako bys to chtěl nechat. Možná to prostě není pro tebe. Víš, že v tom je kus pravdy.",
         volby: [
           { id: "d4v4-s3-a", text: "Souhlasíš s ním", sledujici: 0, laiky: 0, stopa: 0, footprint: null,
             vysledek: "Řekneš, že to tak může být. Ben odpoví, že je to v pohodě a že nejde o to postovat. Jdeš dál a cítíš se o kus lehčí.", komentar: [] },

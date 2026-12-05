@@ -133,7 +133,7 @@ window.ZAVER = {
         id: "tichy-proud",
         nadpis: "Tichý proud",
         podminka: (s) => window.POMOCNA.kumulativniStopa(s) < window.ZAVER.finale.prahStopa && s.sledujici < window.ZAVER.finale.prahFanousci,
-        text: "Žádné tisíce sledujících, žádný velký hluk. Jen pár story, pár fotek pro ty nejbližší. Podíváš se na svůj profil, klidně ho zavřeš a odložíš telefon. Tohle ti stačí. Tvoje tajemství jsou v bezpečí."
+        text: "Žádné tisíce sledujících, žádný velký hluk. Jen pár story a fotek pro ty nejbližší. Profil klidně zavřeš a odložíš telefon. Tohle ti stačí, tvoje tajemství jsou v bezpečí."
       },
       {
         id: "stale-tam",
@@ -178,6 +178,20 @@ window.ZPRAVY = [
   { id: "z-levandule", od: "Levandule o.s.",
     podminka: (s) => !!s._sponzor10,
     text: "Děkujeme za spolupráci! Ať se daří. 🌿" },
+
+  // --- Rodina: Máma (starostlivá), Táta (stručný a suchý) ---
+  { id: "z-mama-rano", od: "Máma",
+    podminka: (s) => s.den !== 1,
+    text: "Broučku, snědl jsi snídani? Pusu! 💛" },
+  { id: "z-tata-bat", od: "Táta",
+    podminka: (s) => s.den !== 1,
+    text: "Telefon nabíjej. Nic víc, nic míň. 🔋" },
+  { id: "z-mama-d3", od: "Máma",
+    podminka: (s) => s.den >= 6 && s.den <= 9,
+    text: "Držíme ti palce. Táta taky, jen to neřekne." },
+  { id: "z-tata-d3", od: "Táta",
+    podminka: (s) => s.den >= 6 && s.den <= 9,
+    text: "Hodně štěstí. Nerozdýchávej to." },
 
   // --- Den 3 („Sedm minut slávy") ---
   { id: "z-ben-d3", od: "Ben",
@@ -545,7 +559,7 @@ window.DEN1_KATALOG = (function () {
     { tag: "d1-tag", beztagu: "d1-beztagu", blazeni: "d1-blazeni", smazat: "d1-smazat" },
     { tagrovnou: "d1-tagrovnou", zeptat: "d1-zeptat", oriznout: "d1-oriznout", beznic: "d1-beznic" },
     { hromadne: "d1-hromadne", realni: "d1-realni", nepostovat: "d1-nepostovat", koupit: "d1-koupit" },
-    { klik: "d1-klik", ignor: "d1-ignor-dm", varovat: "d1-varovat", poslat: "d1-poslat" }
+    { klik: "d1-klik", ignor: "d1-ignor-dm", blok: "d1-ignor-dm", varovat: "d1-varovat", poslat: "d1-poslat" }
   ];
   const kat = {};
   window.DEN1_SCENY.forEach((scena, i) => {
@@ -578,7 +592,7 @@ window.DNY = {
         cas: "7:05",
         nazev: "Nový účet",
         ukol: "Vezmi telefon",
-        text: "Ráno. Profil na Sparkgramu je prázdný a telefon svítí na nočním stolku. Dnes se to rozjede.",
+        text: "Je ráno. Profil na Sparkgramu je prázdný a telefon svítí na nočním stolku. Dnes se to rozjede.",
         volby: [
           {
             id: "d1-telefon",
@@ -586,6 +600,43 @@ window.DNY = {
             telefon: true,
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
             vysledek: "", komentar: [], post: null
+          }
+        ]
+      },
+      {
+        id: "d1-rodina",
+        cas: "19:30",
+        nazev: "Rodina ve dveřích",
+        ukol: "Rodinná fotka",
+        rodina: true,
+        text: "Máma: „Broučku, pojď, uděláme fotku!“\nTáta: „Rychle, čaj mi stydne.“\nBen: „Já fotím.“",
+        volby: [
+          {
+            id: "d1-rodina-tag",
+            text: "🧡 Dát fotku na Sparkgram a označit je",
+            sledujici: 3, laiky: 24, stopa: 1,
+            footprint: { typ: "rodina", popis: "Označil jsi rodinu a Bena na veřejné fotce." },
+            vysledek: "Máma píše, že je to nejhezčí fotka z celého týdne.",
+            komentar: [
+              { uzivatel: "mama_sparkova", text: "Moji broučci ❤️" },
+              { uzivatel: "tata_s", text: "Fajn." }
+            ],
+            post: { emoji: "👪", caption: "Moji nejbližší 🧡" }
+          },
+          {
+            id: "d1-rodina-bez",
+            text: "📷 Dát ji bez označení",
+            sledujici: 2, laiky: 15, stopa: 0, footprint: null,
+            vysledek: "Táta jen kývne. Prý hlavně ať se nikdo nesměje.",
+            komentar: [{ uzivatel: "ben_k", text: "Kdo to fotil? 😄" }],
+            post: { emoji: "👪", caption: "Doma 🧡" }
+          },
+          {
+            id: "d1-rodina-soukroma",
+            text: "🔒 Nechat ji jen pro rodinu",
+            sledujici: 0, laiky: 0, stopa: 0, footprint: null,
+            vysledek: "Fotku pošleš do rodinné skupiny. Máma pošle tři srdíčka.",
+            komentar: [], post: null
           }
         ]
       },

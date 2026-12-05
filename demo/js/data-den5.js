@@ -12,7 +12,7 @@
     sceny: [
       {
         id: "d5v1-s1", cas: "7:30", nazev: "Starý post letí", ukol: "Zareaguj na starý post",
-        text: "Ležíš v posteli a hned sáhneš po mobilu. Tvůj úplně první post, ta snídaně z prvního rána, se najednou šíří dál. V komentářích se píše: „Tak tady to začalo? Byl jsi už tehdy!“ Lidé se ptají, kde jsi byl všechny ty dny.",
+        text: "Ležíš v posteli a hned sáhneš po mobilu. Tvůj úplně první post, ta snídaně z prvního rána, se najednou šíří dál. V komentářích: „Tak tady to začalo? Byl jsi už tehdy!“",
         volby: [
           {
             id: "d5v1-s1-a", text: "Poděkovat: „Tady to začalo“",
@@ -40,7 +40,7 @@
       },
       {
         id: "d5v1-s2", cas: "9:00", nazev: "Prázdný profil", ukol: "Odpověz Benovi",
-        text: "V hlučné školní chodbě tě dohoní Ben. Mluví skoro šeptem: „Co je s @mika.v?“ Ukáže ti jeho profil, je úplně prázdný. „Prostě zmizel. Bez slova. Nevíš nic?“ Ty víš, že ti ten účet napsal poslední zprávu.",
+        text: "V hlučné školní chodbě tě dohoní Ben a šeptá: „Co je s @mika.v?“ Ukáže ti jeho prázdný profil: „Zmizel bez slova. Nevíš nic?“ Ty víš, že ti ten účet napsal poslední zprávu.",
         volby: [
           {
             id: "d5v1-s2-a", text: "Popřít: „Nevím nic“",
@@ -92,7 +92,7 @@
       },
       {
         id: "d5v1-s4", cas: "16:00", nazev: "Nabídka Partnera", ukol: "Rozhodni o nabídce",
-        text: "V hodině ti v kapse zahučí telefon. SPARKGRAM: „Gratulujeme! Na základě tvých čísel ti nabízíme status SPARKGRAM Partner. Přijímáš?“ To slovo zní nějak těžce, jako oficiální razítko na tvém životě.",
+        text: "V hodině ti zahučí telefon. SPARKGRAM: „Nabízíme ti status SPARKGRAM Partner. Přijímáš?“ To slovo zní těžce, jako oficiální razítko.",
         volby: [
           {
             id: "d5v1-s4-a", text: "Přijmout",
@@ -150,7 +150,7 @@
     sceny: [
       {
         id: "d5v2-s1", cas: "7:15", nazev: "Starý výhled z okna", ukol: "Zareaguj na starý post",
-        text: "Probudíš se a ruka sama sáhne po telefonu. Tvůj starý post s výhledem z okna z druhého dne se najednou šíří dál. Někdo píše: „Tohle jsi ty? Mysleli jsme, že jsi jiný.“ Okno, ulice, dům naproti. Tohle je víc, než jsi chtěl ukázat.",
+        text: "Probudíš se a ruka sama sáhne po telefonu. Tvůj starý post s výhledem z okna se najednou šíří dál. Někdo píše: „Tohle jsi ty? Mysleli jsme, že jsi jiný.“ Okno, ulice, dům naproti. Tohle jsi nechtěl ukázat.",
         volby: [
           {
             id: "d5v2-s1-a", text: "Odpovědět: „Ano. A už bych to nepostoval“",
@@ -177,7 +177,7 @@
       },
       {
         id: "d5v2-s2", cas: "9:00", nazev: "Prázdný profil", ukol: "Odpověz Benovi",
-        text: "V hlučné školní chodbě tě dohoní Ben a mluví tiše: „Co je s @mika.v?“ Ukáže ti jeho prázdný profil. „Prostě zmizel. Bez slova. Nevíš nic?“ Ty víš, že ti ten účet napsal poslední zprávu.",
+        text: "V hlučné školní chodbě tě dohoní Ben a tiše se ptá: „Co je s @mika.v?“ Ukáže ti jeho prázdný profil: „Zmizel bez slova. Nevíš nic?“ Ty víš, že ti ten účet napsal poslední zprávu.",
         volby: [
           {
             id: "d5v2-s2-a", text: "Popřít: „Nevím nic“",
@@ -201,7 +201,7 @@
       },
       {
         id: "d5v2-s3", cas: "12:30", nazev: "Finále Talent Weeku", ukol: "Vyber finální post",
-        text: "Sedíš na obědě. Talent Week má poslední den a poslední post rozhodne o vítězi týdne. Všichni kolem chystají něco velkolepého. A ty víš, co uděláš. Nebo ne.",
+        text: "Sedíš na obědě a Talent Week má poslední den. Poslední post rozhodne o vítězi a všichni chystají něco velkolepého. A ty víš, co uděláš, nebo ne?",
         volby: [
           {
             id: "d5v2-s3-a", text: "Ukázat víc: selfie s Benem a partou",
@@ -229,7 +229,7 @@
       },
       {
         id: "d5v2-s4", cas: "16:00", nazev: "Nabídka Partnera", ukol: "Rozhodni o nabídce",
-        text: "V hodině ti v kapse zahučí telefon. SPARKGRAM: „Gratulujeme! Na základě tvých čísel ti nabízíme status SPARKGRAM Partner. Přijímáš?“ Zní to jako razítko. A razítko znamená víc pozornosti, tedy i víc otázek.",
+        text: "V hodině ti v kapse zahučí telefon. SPARKGRAM: „Nabízíme ti status SPARKGRAM Partner. Přijímáš?“ Zní to jako razítko a razítko znamená víc pozornosti i víc otázek.",
         volby: [
           {
             id: "d5v2-s4-a", text: "Přijmout",
@@ -314,7 +314,7 @@
       },
       {
         id: "d5v3-s2", cas: "10:00", nazev: "Prázdný profil", ukol: "Odpověz Benovi",
-        text: "Na svačině se Ben podívá do telefonu a tvář mu ztuhne. „Ten @mika.v, co ti psal o collabu. Pojď se podívat.“ Profil je prázdný, žádné posty ani story. Jen jméno a šedá obrazovka tam, kde ještě včera byl velký účet. „Co to s ním je?“",
+        text: "Na svačině se Ben podívá do telefonu a ztuhne: „Ten @mika.v, co ti psal o collabu. Pojď se podívat.“ Profil je prázdný, jen šedá obrazovka tam, kde ještě včera byl velký účet.",
         volby: [
           {
             id: "d5v3-s2-a", text: "Popřít: „Kdo to je? Já ho neznám“",
@@ -366,7 +366,7 @@
       },
       {
         id: "d5v3-s4", cas: "17:00", nazev: "Wildcard", ukol: "Rozhodni o nabídce",
-        text: "Cestou domů ti zahučí telefon. Žádný lajk, ale oznámení. SPARKGRAM: „Blahopřejeme. Na základě tvého příběhu jsi vybrán do programu SPARKGRAM Partner jako wildcard Talent Weeku. Přijímáš?“ Přečteš si to dvakrát. Ne proto, že jsi slavný, ale proto, že jsi jiný.",
+        text: "Cestou domů ti zahučí telefon. SPARKGRAM: „Jsi vybrán do programu SPARKGRAM Partner jako wildcard Talent Weeku. Přijímáš?“ Přečteš si to dvakrát, ne proto, že jsi slavný, ale proto, že jsi jiný.",
         volby: [
           {
             id: "d5v3-s4-a", text: "Přijmout",
@@ -453,7 +453,7 @@
       },
       {
         id: "d5v4-s2", cas: "10:00", nazev: "Prázdný profil", ukol: "Odpověz Benovi",
-        text: "Na svačině se Ben podívá do telefonu a tvář mu ztuhne. „Ten @mika.v, ten velký, co tě sledoval. Pojď se podívat.“ Profil je prázdný, žádné posty ani story. Jen jméno a šedá obrazovka tam, kde ještě včera byl velký účet. „Co to s ním je?“",
+        text: "Na svačině se Ben podívá do telefonu a ztuhne: „Ten @mika.v, co tě sledoval. Pojď se podívat.“ Profil je prázdný, jen šedá obrazovka tam, kde ještě včera byl velký účet.",
         volby: [
           {
             id: "d5v4-s2-a", text: "Popřít: „Kdo to je? Já ho neznám“",
@@ -477,7 +477,7 @@
       },
       {
         id: "d5v4-s3", cas: "15:00", nazev: "Konec Talent Weeku", ukol: "Vyber závěrečný post",
-        text: "Stojíš na školním dvoře. Talent Week má poslední hodinu. Všude kolem je hluk, videa a poslední šance. A ty máš za celý týden jediný tichý post. Co poletí na závěr?",
+        text: "Stojíš na školním dvoře a Talent Week má poslední hodinu. Všude je hluk, videa a poslední šance. A ty máš za celý týden jediný tichý post. Co poletí na závěr?",
         volby: [
           {
             id: "d5v4-s3-a", text: "Tichý: „TW končí. Dík.“",
@@ -505,7 +505,7 @@
       },
       {
         id: "d5v4-s4", cas: "17:00", nazev: "Tichý a autentický", ukol: "Rozhodni o nabídce",
-        text: "Cestou domů ti zahučí telefon. Žádný lajk, ale oznámení. SPARKGRAM: „Na základě tvého příběhu jsi vybrán do programu SPARKGRAM Partner. Důvod: tichý a autentický. Přijímáš?“ Poprvé ti někdo říká, že tvoje ticho něco znamená.",
+        text: "Cestou domů ti zahučí telefon. SPARKGRAM: „Jsi vybrán do programu Partner za tichý a autentický styl. Přijímáš?“ Poprvé ti někdo říká, že tvoje ticho něco znamená.",
         volby: [
           {
             id: "d5v4-s4-a", text: "Přijmout",
@@ -531,7 +531,7 @@
       },
       {
         id: "d5v4-s5", cas: "20:00", nazev: "Konec dne", ukol: "Zakonči den",
-        text: "Jsi ve svém pokoji a sedíš nad čísly zhlédnutí. Malá, nebo velká? Záleží, odkud se díváš. Poprvé za tyhle týdny ti to v hlavě nesedí zle. Jak dnešek skončí?",
+        text: "Jsi ve svém pokoji a díváš se na čísla zhlédnutí. Malá, nebo velká? Záleží, odkud se díváš. Jak dnešek skončí?",
         volby: [
           {
             id: "d5v4-s5-a", text: "Postnout: „den byl klidný. a to je dobře.“",

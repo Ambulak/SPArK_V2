@@ -131,3 +131,14 @@
 .nst-sekce h3 { color: #d8d4f2; }
 .nst-sekce p { color: #c9c4e8; }
 .hud-play { color: #b9a4ff; }
+
+/* ---------- rodina u dveří (scéna Rodinná fotka) ---------- */
+#rodina { display: none; }
+#mistnost.rodina #rodina { display: block; animation: rodina-vchod .6s ease-out; }
+@keyframes rodina-vchod { from { opacity: 0; transform: translateX(26px); } to { opacity: 1; transform: none; } }
+
+/* oznámení: pomalejší, čitelný nástup */
+.toast { animation: toast-vjezd .55s cubic-bezier(.21, 1.02, .55, 1.1) .1s backwards; }
+
+/* ve scéně s rodinou ikona nezakrývá postavy u dveří (telefon se tam nepoužívá) */
+#mistnost.rodina ~ #telefon-fab { display: none; }

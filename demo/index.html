@@ -52,10 +52,6 @@
 
   <!-- Spodní dok: 3 kulatá tlačítka (telefon · úkol · menu) -->
   <nav id="dock" class="skryto" aria-label="Herní nabídka">
-    <button class="ikona ikona--telefon" data-dok="telefon" aria-label="Telefon">
-      <svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><line x1="10" y1="18.5" x2="14" y2="18.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <span>Telefon</span><i id="telefon-badge" class="badge-dok skryto"></i>
-    </button>
     <button class="ikona ikona--ukol" data-dok="ukol" aria-label="Úkol">
       <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <span>Úkol</span><i id="ukol-badge" class="badge-dok skryto"></i>
@@ -139,7 +135,7 @@
       <h2>Jak hrát</h2>
       <ul>
         <li>📱 Telefon otevřeš velkým tlačítkem v pokoji.</li>
-        <li>🔔 Klepni na notifikaci a hra tě povede dál.</li>
+        <li>🔔 Vyskočí oznámení. Klepni na ně a hra tě povede dál.</li>
         <li>📷 Foť, posílej příspěvky a čti komentáře.</li>
         <li>📅 V Kalendáři se vrátíš k dřívějším chvílím.</li>
         <li>🔋 Telefon spotřebovává baterii a nabíjí se v pokoji.</li>
@@ -161,6 +157,7 @@
 </div>
 
 <script src="js/room.js"></script>
+<script src="js/room-postava.js"></script>
 <script src="js/data.js"></script>
 <script src="js/data-den4.js"></script>
 <script src="js/data-den5.js"></script>

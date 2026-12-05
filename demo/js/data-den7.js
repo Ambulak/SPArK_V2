@@ -315,7 +315,7 @@
           {
             id: "d7v3-s2-a", text: "Říct Benovi, že zůstáváš",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "„Týden je hotový. Ale já zůstávám.“ Ben odpoví: „Tohle je na tobě nejlepší. Že zůstáváš.“ Tohle pro tebe znamená víc než jakékoli lajky.",
+            vysledek: "„Týden je hotový. Ale já zůstávám.“ Ben odpoví: „Tohle je na tobě nejlepší.“ To pro tebe znamená víc než lajky.",
             komentar: []
           },
           {
@@ -454,7 +454,7 @@
           {
             id: "d7v4-s2-a", text: "Říct Benovi, že zůstáváš",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "„Týden je hotový. Ale já zůstávám.“ Ben odpoví: „Tohle je na tobě nejlepší. Že zůstáváš.“ Tohle je víc než jakékoli lajky.",
+            vysledek: "„Týden je hotový. Ale já zůstávám.“ Ben odpoví: „Tohle je na tobě nejlepší.“ To je víc než lajky.",
             komentar: []
           },
           {

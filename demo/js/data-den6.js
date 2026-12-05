@@ -440,7 +440,7 @@
         cas: "7:30",
         nazev: "Divoká karta",
         ukol: "Zareaguj na výsledky",
-        text: "Telefon ti hoří dřív, než se stihneš probudit. Přišly výsledky Talent Weeku. Na stupních vítězů jsou @velka_liga, @city_girl a @dance_machine. Ty tam nejsi, ale dostal jsi titul WILDCARD týdne. Nevíš, jestli to oslavit, nebo zavřít oči a spát dál.",
+        text: "Telefon ti hoří dřív, než se stihneš probudit. Přišly výsledky Talent Weeku: na stupních vítězů jsou @velka_liga, @city_girl a @dance_machine. Ty tam nejsi, ale dostal jsi titul WILDCARD týdne. Oslavit to, nebo spát dál?",
         volby: [
           {
             id: "d6v3-s1-a",
@@ -482,7 +482,7 @@
         cas: "9:15",
         nazev: "Ne o číslech",
         ukol: "Zareaguj na komentář",
-        text: "V hodině ti pod lavicí zahučí telefon. Nový komentář pod včerejším postem: díky tobě si někdo uvědomil, že postovat není o číslech. Začal prý postovat taky, ale jen pro sebe. Ruka ti ztuhne nad obrazovkou. Tuhle větu jsi dneska potřeboval víc než jakékoli lajky.",
+        text: "V hodině ti pod lavicí zahučí telefon. Nový komentář pod včerejším postem: díky tobě si někdo uvědomil, že postovat není o číslech. Začal prý postovat taky, ale jen pro sebe. Tuhle větu jsi dnes potřeboval víc než lajky.",
         volby: [
           {
             id: "d6v3-s2-a",
@@ -661,7 +661,7 @@
         cas: "7:30",
         nazev: "Nejklidnější účet",
         ukol: "Zareaguj na výsledky",
-        text: "Telefon ti hoří dřív, než se stihneš probudit. Přišly výsledky Talent Weeku. Na stupních vítězů jsou @velka_liga, @city_girl a @dance_machine. Ty tam nejsi, ale dostal jsi titul nejklidnější účet týdne. Nevíš, jestli to oslavit, nebo zavřít oči a spát dál.",
+        text: "Telefon ti hoří dřív, než se stihneš probudit. Přišly výsledky Talent Weeku: na stupních vítězů jsou @velka_liga, @city_girl a @dance_machine. Ty tam nejsi, ale dostal jsi titul nejklidnější účet týdne. Oslavit to, nebo spát dál?",
         volby: [
           {
             id: "d6v4-s1-a",
@@ -703,7 +703,7 @@
         cas: "9:15",
         nazev: "Pro sebe",
         ukol: "Zareaguj na komentář",
-        text: "V hodině ti pod lavicí zahučí telefon. Nový komentář pod tím tichým postem: díky tobě začal někdo postovat taky. Byla to první věc, kterou kdy udělal pro sebe. Ruka ti ztuhne nad obrazovkou. Pro sebe. Přesně to slovo sis celý týden hledal.",
+        text: "V hodině ti pod lavicí zahučí telefon. Nový komentář pod tím tichým postem: díky tobě začal někdo postovat taky. Byla to první věc, kterou kdy udělal pro sebe. Přesně to slovo sis celý týden hledal.",
         volby: [
           {
             id: "d6v4-s2-a",

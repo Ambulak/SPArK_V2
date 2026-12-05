@@ -686,3 +686,31 @@ button { color: var(--text); }
 body.motiv-neon { --accent: #22d3ee; --accent-2: #f0abfc; }
 body.motiv-neon .phone { box-shadow: 0 0 0 2px #22d3ee66, 0 0 28px #22d3ee55; }
 body.motiv-neon .app-icon { box-shadow: 0 0 14px rgba(34, 211, 238, .45); }
+
+/* ============ OPRAVY zpráv a nabídky návodu ============ */
+.chat-scroll { display: flex; flex-direction: column; }
+.chat-log { flex: 0 0 auto; }
+.chat-actions { flex: 0 0 auto; }
+.chat-tabs { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 8px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.chat-tab { flex: 0 0 auto; white-space: nowrap; }
+.chat-tabs::-webkit-scrollbar { height: 5px; }
+.chat-tabs::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+.bubble { overflow-wrap: anywhere; min-width: 0; }
+.bubble .link { overflow-wrap: anywhere; word-break: break-all; display: inline; }
+.chat-block {
+  align-self: center; margin-top: 4px;
+  background: #3a1d22; border: 1px solid #b91c1c; color: #fecaca;
+  font: inherit; font-size: 13px; font-weight: 700;
+  border-radius: 999px; padding: 10px 16px; cursor: pointer;
+}
+.chat-block:hover { background: #4d2329; }
+.tut-nabidka {
+  position: absolute; left: 12px; right: 12px; bottom: 34px;
+  display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+  background: var(--card); border: 1px solid var(--accent); border-radius: 16px;
+  padding: 10px 12px; font-size: 13px; box-shadow: 0 8px 24px rgba(0,0,0,.45);
+}
+.tut-nabidka.hidden { display: none; }
+.tut-nabidka .btn-primary, .tut-nabidka .tut-sek { padding: 8px 14px; font-size: 13px; }
+
+.chat-tab.active .dot { color: #fff; }

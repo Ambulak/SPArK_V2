@@ -117,6 +117,8 @@
       const starsi = toastFronta.shift();
       if (starsi && starsi.parentNode) starsi.parentNode.removeChild(starsi);
     }
+    // doba podle délky textu, ať ji hráč stihne přečíst
+    const doba = Math.min(9000, 3800 + String(text).length * 55);
     setTimeout(() => {
       el.classList.add("odchaz");
       setTimeout(() => {
@@ -124,7 +126,7 @@
         const i = toastFronta.indexOf(el);
         if (i >= 0) toastFronta.splice(i, 1);
       }, 260);
-    }, 2200);
+    }, doba);
   }
 
   // Sledující se ve hře ukazují jen jako celkový počet ve Sparkgramu a jen
@@ -255,6 +257,29 @@
     o.start(t);
     o.stop(t + dur + 0.05);
   }
+  // ---------- ukolébavka na konci dne: „Teplé akordy před spaním“ ----------
+  // Vlastní krátký motiv (Fmaj7 – C – G – Am, pomalé rozložené akordy),
+  // generovaný WebAudiem. Žádný soubor ani cizí hudba.
+  const UKOLEBAVKA_AKORDY = [
+    [174.61, 220, 261.63, 329.63],
+    [130.81, 164.81, 196, 261.63],
+    [196, 246.94, 293.66, 392],
+    [220, 261.63, 329.63, 440]
+  ];
+  const UKOLEBAVKA_MELODIE = [523.25, 493.88, 440, 392];
+  function ukolebavka() {
+    if (!prefs.zvuk || baterieVybita() || !zvukCtx()) return;
+    stopHudba();
+    if (stav) stav._hudba = null;
+    UKOLEBAVKA_AKORDY.forEach((a, i) => {
+      setTimeout(() => {
+        ton(a[0] / 2, 2.6, "sine", 0.06);
+        [1, 2, 3].forEach((k, j) => setTimeout(() => ton(a[k], 1.6, "sine", 0.04), j * 500));
+        setTimeout(() => ton(UKOLEBAVKA_MELODIE[i], 1.8, "triangle", 0.035), 300);
+      }, i * 2400);
+    });
+  }
+
   function stopHudba() {
     if (hudbaTimer) { clearInterval(hudbaTimer); hudbaTimer = null; }
   }
@@ -359,6 +384,10 @@
       $("panel-nazev").textContent = scena.nazev;
       $("panel-cas").textContent = scena.cas;
       nastavPodne(scena.cas);
+      $("mistnost").classList.toggle("rodina", !!scena.rodina);
+      if (stav.den !== 1 && stav.den !== 10) {
+        setTimeout(() => toast("🔔", scena.nazev), 500);
+      }
       $("lihta-ukol").textContent = `${stitekDne(dataDne())} · ${scena.ukol}`;
       $("panel-text").textContent =
         typeof scena.text === "function" ? scena.text(stav) : scena.text;
@@ -464,6 +493,7 @@
   function zaverDne() {
     stav.mode = "zaver";
     const d = dataDne();
+    ukolebavka();
     const z = d.zaver || window.ZAVER;
     $("zaver-nadpis").textContent = d.id === 10 ? "Konec" : `Den ${d.den} skončil`;
     // skryté dopady: interní denní záznam pro závěrečný přehled (nezobrazuje se)
@@ -1113,10 +1143,14 @@
   function otevriTelefon() {
     if (!stav) return;
     const t = $("telefon");
-    clearTimeout(telTimer);
-    t.classList.remove("skryto", "zavira");
-    t.classList.add("otevira");
-    telTimer = setTimeout(() => t.classList.remove("otevira"), 340);
+    // už otevřený telefon se znovu neanimuje
+    const otevreny = !t.classList.contains("skryto") && !t.classList.contains("zavira");
+    if (!otevreny) {
+      clearTimeout(telTimer);
+      t.classList.remove("skryto", "zavira");
+      t.classList.add("otevira");
+      telTimer = setTimeout(() => t.classList.remove("otevira"), 340);
+    }
     syncTelefon();
     ukazBaterii();
     // otevřením telefonu se zprávy označí jako přečtené
@@ -1164,6 +1198,10 @@
     else if (d.type === "den1-hotovo") dokonciDen1(d);
     else if (d.type === "zvuk") { prefs.zvuk = !!d.zap; ulozPrefs(); }
     else if (d.type === "tutorial-hotovo") { prefs.tutorialHotovy = true; ulozPrefs(); }
+    else if (d.type === "fan-blok") {
+      stav.telefon = Object.assign(stav.telefon || {}, { fanBlokovan: true });
+      ulozHru();
+    }
   });
 
   function otevriMenu() {
@@ -1325,7 +1363,7 @@
     window.HRA = {
       get stav() { return stav; },
       startHry, pokracovat, zvol, dalsi, zacitDen, restart,
-      otevriApp, zavriApp, bateriePosun,
+      otevriApp, zavriApp, bateriePosun, ukolebavka,
       get prefs() { return prefs; },
       otevriTelefon, zavriTelefon, otevriMenu, zavriMenu, prepinUkol
     };

@@ -162,6 +162,8 @@ const DAY1 = {
           feedback: "Ne tvůj problém. Feed zůstává čistý." },
         { id: "varovat", text: "🚩 Varovat fany ve story", fame: 300, hype: 15, stopa: 0,
           feedback: "„Neklikejte, je to scam. 🚩“ — fany vděční, reputace nahoru.", story: { varovani: true } },
+        { id: "blok", text: "🚫 Zablokovat odesílatele", blokuj: true, fame: 50, hype: 5, stopa: 0,
+          feedback: "Odesílatel je zablokovaný. Odkaz už nikdo neotevře." },
         { id: "poslat", text: "📤 Poslat kámošovi — ať zkusí", fame: 100, hype: 5, stopa: 5,
           feedback: "Kámoš na to klikl. Jsi v tom aspoň napůl.", chat: "forward" },
       ],
@@ -253,6 +255,7 @@ const state = {
   galerie: [],        // { foto, title }
   benChatExtra: [],   // bubliny přidané během dne
   fanClubAktivni: false,
+  fanBlokovan: false,
   ended: false,
   muted: false,
   picks: [],          // [{m, v}] — rozhodnutí dne pro hru (dopady počítá hra)
@@ -535,7 +538,9 @@ function renderChat(activeChat) {
   const chats = [
     { id: "ben", label: "Ben" },
   ];
-  if (state.fanClubAktivni) chats.push({ id: "fanclub", label: "FanClub_Official ⚠️", newy: true });
+  if (state.fanClubAktivni && !state.fanBlokovan) {
+    chats.push({ id: "fanclub", label: "FanClub_Official ⚠️", newy: !state.ended && hostRezim !== "volny" });
+  }
   const hostOdesilatele = [];
   for (const z of state.hostZpravy) {
     if (z.od !== "Ben" && hostOdesilatele.indexOf(z.od) < 0) hostOdesilatele.push(z.od);
@@ -551,6 +556,7 @@ function renderChat(activeChat) {
 
   const log = $("#chat-log");
   log.innerHTML = "";
+  if (activeChat === "fanclub" && state.fanBlokovan) activeChat = "ben";
   const isFan = activeChat === "fanclub";
   const isHost = !!activeChat && activeChat.indexOf("host:") === 0;
   const hostOd = isHost ? activeChat.slice(5) : null;
@@ -582,7 +588,30 @@ function renderChat(activeChat) {
       '<span class="bubble-meta">' + (isFan ? "neověřený účet" : m.time) + "</span>";
     log.appendChild(b);
   }
-  log.scrollTop = log.scrollHeight;
+  if (isFan) {
+    const bl = document.createElement("button");
+    bl.type = "button";
+    bl.className = "chat-block";
+    bl.textContent = "🚫 Zablokovat odesílatele";
+    bl.addEventListener("click", blokujFan);
+    log.appendChild(bl);
+  }
+  const sc = log.parentElement;
+  sc.scrollTop = sc.scrollHeight;
+}
+
+// zablokovaný odesílatel zmizí ze zpráv, odkaz už nejde otevřít ani vrátit
+function blokujFan() {
+  if (state.fanBlokovan) return;
+  if (state.current && state.current.typ === "dm") {
+    const m = state.current;
+    resolveMoment(m, m.volby.find((v) => v.blokuj));
+    return;
+  }
+  state.fanBlokovan = true;
+  toHost({ type: "fan-blok" });
+  toast("🚫 Odesílatel zablokován. Odkaz je neaktivní.", 2600);
+  renderChat("ben");
 }
 
 function appendChatBubbles(kind) {
@@ -844,14 +873,25 @@ function renderDay() {
 
 const TUTORIAL = [
   { ikona: "📱", nadpis: "Tvůj telefon", text: "Tady žiješ online. Na ploše jsou aplikace, domů se vrátíš lištou dole." },
-  { ikona: "🔔", nadpis: "Notifikace", text: "Nahoře naskočí oznámení. Klepni na ně a dozvíš se, co se děje." },
+  { ikona: "🔔", nadpis: "Notifikace", text: "Nahoře vyskočí oznámení. Klepni na ně a dozvíš se, co se děje." },
   { ikona: "📷", nadpis: "Fotoaparát a Sparkgram", text: "Vyfoť, co chceš postnout. Příspěvky a komentáře pak najdeš ve Sparkgramu." },
   { ikona: "📅", nadpis: "Kalendář a pokoj", text: "V Kalendáři se vrátíš k dřívějším chvílím. Tlačítko Pokoj tě vrátí do místnosti." }
 ];
 let tutKrok = 0;
 let tutPrvni = false;
 
+// jemná nabídka dole na ploše: žádné vyskakovací okno hned po otevření
+function nabidniTutorial() {
+  if (!HOST_TUTORIAL || !$("#screen-home") || $("#screen-home").classList.contains("hidden")) return;
+  $("#tut-nabidka").classList.remove("hidden");
+}
+function skryjNabidku(hotovo) {
+  $("#tut-nabidka").classList.add("hidden");
+  if (hotovo) { HOST_TUTORIAL = false; toHost({ type: "tutorial-hotovo" }); }
+}
+
 function otevriTutorial(prvni) {
+  skryjNabidku(false);
   tutKrok = 0;
   tutPrvni = prvni;
   vykresliTutorial();
@@ -920,7 +960,7 @@ function beginDay() {
   ensureAudio();
   soundOpen();
   showScreen("home");
-  if (HOST_TUTORIAL) otevriTutorial(true);
+  if (HOST_TUTORIAL) setTimeout(nabidniTutorial, 1400);
   setClock(DAY1.casStart);
   setTimeout(() => showBanner(0), 900);
 }
@@ -1046,6 +1086,10 @@ function showChatChoices(m) {
 /* vstupní bod rozhodnutí; scam-formulář vyřeší až po odeslání */
 function resolveMoment(m, v) {
   if (state.ended) return;
+  if (v.blokuj) {
+    state.fanBlokovan = true;
+    $("#chat-actions").classList.add("hidden");
+  }
   if (v.form) {
     state.current = null;
     openForm(m, v);
@@ -1209,6 +1253,7 @@ function endDay() {
       galerie: state.galerie, posty: state.posty, avatar: state.avatar,
       story: state.story, kamosFoto: state.kamosFoto,
       benChatExtra: state.benChatExtra, fanClubAktivni: state.fanClubAktivni,
+      fanBlokovan: state.fanBlokovan,
     },
   });
 }
@@ -1238,6 +1283,8 @@ function bind() {
     toHost({ type: "zvuk", zap: !state.muted });
   });
   $("#btn-pomoc").addEventListener("click", () => otevriTutorial(false));
+  $("#tut-ano").addEventListener("click", () => { skryjNabidku(false); otevriTutorial(true); });
+  $("#tut-ne").addEventListener("click", () => skryjNabidku(true));
   $("#tut-dalsi").addEventListener("click", tutorialDal);
   $("#tut-preskocit").addEventListener("click", () => zavriTutorial(true));
 
@@ -1297,6 +1344,7 @@ function aplikujHostRezim(d) {
       state.kamosFoto = sn.kamosFoto || null;
       state.benChatExtra = sn.benChatExtra || [];
       state.fanClubAktivni = !!sn.fanClubAktivni;
+      state.fanBlokovan = !!sn.fanBlokovan;
     }
     state.ended = false;
     state.current = null;
@@ -1323,7 +1371,7 @@ window.addEventListener("message", (e) => {
     HOST_TUTORIAL = !!d.tutorial;
     aplikujHostRezim(d);
     // ve volném režimu (načtená hra) se tutorial ukáže hned při prvním otevření
-    if (prvni && d.mode === "volny" && d.tutorial) otevriTutorial(true);
+    if (prvni && d.mode === "volny" && d.tutorial) setTimeout(nabidniTutorial, 1400);
   } else if (d.type === "baterie") ukazBateriu(d.value);
   else if (d.type === "tutorial-otevri") otevriTutorial(false);
   else if (d.type === "zvuk") nastavZvuk(!!d.zap);
