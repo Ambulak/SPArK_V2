@@ -263,14 +263,15 @@ neměřil žádný prvek přes viewport (0 overflow).
 
 **Otevřené body (předvedení / manualně):**
 
-1. **Postava za rozhodovacím panelem.** `#panel` (bottom 108px, výška ~375px)
-   překrývá viewBox y≈350–650; postava sedí u stolu v 454–648 → během
-   rozhodování není vidět (popírá misi Role 1 „postava viditelná během
-   hraní"). Dvě řešení: (a) posunout postavu+stůl o ~140 jednotek nahoru
-   v room.js (Role 1), nebo (b) sbalitelný panel na chip (otevírání přes
-   dok „Úkol") — úprava engine + CSS. Rozhoduje tým/Role 1.
+1. ~~**Postava za rozhodovacím panelem.**~~ **VYŘEŠENO 5. 12.** Celá
+   pracovní zóna (kroužkovka, stůl, monitor, klávesnice, postava, kamera)
+   je v `room.js` zabalená do `<g id="pracovni-zona" transform="translate(-65,-240)">`
+   — postava, obličej i monitor jsou nad `#panel` i na nejtěsnějším
+   viewportu (headless 496×704; snímky v `qa-shots/`). Kompozice u stolu
+   se nezměnila, jen je posunutá výš a doleva vedle police (x ≥ 236);
+   okno a police zůstávají nedotčené.
 2. **Snímky 390×844 a 1920×1080.** Headless Edge tohoto buildu ignoruje
-   `--window-size` (layout 496×704, screenshot ořezaný) — pixelové mobílní/
+   `--window-size` (layout 496×704, screenshot ořezaný) — pixelové mobilní/
    desktop snímky doplnit v pravém prohlížeči; checklistový bod „rozhraní se
    nerozbije v 390×844 a 1920×1080" zatím ručně neověřen.
 3. Položky checklistu vyžadující člověka v prohlížeči (zvuk zap/vyp, minihry
