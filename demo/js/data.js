@@ -351,121 +351,324 @@ window.DNY = {
   1: {
     id: 1,
     den: 1,
+    nazev: "První krok",
+    // Den 1 převzat z kolegovy verze (mobil_spark2 · PHONE_DEMO): 7 momentů dne
+    // převedeno do formátu scén. fame/50 → sledující; stopa 0–20 → 0–2.
     sceny: [
       {
-        id: "prvni-post",
-        cas: "9:00",
+        id: "d1-prvni-post",
+        cas: "7:05",
         nazev: "První příspěvek",
-        ukol: "Zverejni první příspěvek",
-        text: "Účet je hotový a timeline je prázdná. Co zveřejníš jako první?",
+        ukol: "Zveřejni první příspěvek",
+        text: "Ráno, 7:05. Ležíš v posteli a telefon svítí. Co bude tvůj první příspěvek?",
         volby: [
           {
-            id: "setup",
-            text: "Fotka setupu",
-            popis: "Stůl a monitor — bez obličeje, bez osobních údajů.",
-            sledujici: 3,
-            laiky: 12,
-            stopa: 0,
+            id: "d1-rutina",
+            text: "Video: moje ranní rutina",
+            sledujici: 8, laiky: 56, stopa: 2,
+            footprint: { typ: "pokoj", popis: "Ukázal jsi svůj pokoj a ranní rutinu." },
+            vysledek: "Video se chytá. Někdo píše, že ranní rutina jako CEO je k popukání.",
+            komentar: [{ uzivatel: "nina_k", text: "Ranní rutina jako CEO? 😂" }],
+            post: { emoji: "📹", caption: "Ranní rutina jako CEO 😎" }
+          },
+          {
+            id: "d1-micka",
+            text: "Vtipné kočičí video",
+            sledujici: 6, laiky: 48, stopa: 0,
             footprint: null,
-            vysledek: "Setup vypadá čistě. Příjemné, ale nikdo tě zatím nevidí.",
-            komentar: [
-              { uzivatel: "ben_h", text: "Pěkný setup! Odkud máš monitor?" },
-              { uzivatel: "lucka_f", text: "Hele, to je stejný monitor jako můj!" }
-            ],
-            post: { emoji: "📸", caption: "Nový den, nový setup ✨ #prvnipost" }
+            vysledek: "Kočky fungují vždycky. Líbí se to úplně všem.",
+            komentar: [{ uzivatel: "ben_h", text: "Kočka je nejlepší obsah na světě. 😹" }],
+            post: { emoji: "🐱", caption: "Šéfův den 😹" }
           },
           {
-            id: "selfi",
-            text: "Selfí s úsměvem",
-            popis: "Je na ní vidět tvář — profil už není anonymní.",
-            sledujici: 14,
-            laiky: 87,
-            stopa: 1,
-            footprint: { typ: "oblicej", popis: "Tvůj obličej je na profilu vidět." },
-            vysledek: "Selfí se lapilo okamžitě. Tvůj profil ale už není anonymní.",
-            komentar: [
-              { uzivatel: "nina_k", text: "Ahoj! Super úsměv, follow!" },
-              { uzivatel: "tom_r", text: "To je přece spolužák ze třídy B?" }
-            ],
-            post: { emoji: "🤳", caption: "Na začátku je vždycky strach. Ale jde se na to!" }
+            id: "d1-koupelna",
+            text: "„Pojď se mnou“ z koupelny",
+            sledujici: 7, laiky: 49, stopa: 1,
+            footprint: { typ: "dům", popis: "V pozadí videa byl vidět tvůj domov." },
+            vysledek: "Outfit sklidil pochvalu. Pozadí máš zajímavé, píše někdo.",
+            komentar: [{ uzivatel: "lucka_f", text: "Outfit 10/10! 🚿" }],
+            post: { emoji: "🚿", caption: "Pojď se mnou 🚿" }
           },
           {
-            id: "video-okno",
-            text: "Video po pokoji",
-            popis: "Ukážeš okno, celou ulici a prozradíš, kam chodíš do školy.",
-            sledujici: 24,
-            laiky: 240,
-            stopa: 2,
-            footprint: { typ: "poloha", popis: "Ulice a škola prozrazené ve videu." },
-            vysledek: "Video letí! Ale celá ulice teď ví, kde bydlíš — a kam chodíš do školy.",
-            komentar: [
-              { uzivatel: "cizi_ucet_882", text: "Znám tuhle ulici… Vždyť ty bydlíš kousek ode mě?" },
-              { uzivatel: "nina_k", text: "Skvělé video! (jen tak napovídám to oknem :)" }
-            ],
-            post: { emoji: "🎬", caption: "Prohlídka mého koutku + výhled z okna!" }
-          },
-          {
-            id: "geotag",
-            text: "Story s geolokací",
-            popis: "Krátké story z ulice + poloha štítkem. Nikdo se na to ani nepodívá.",
-            sledujici: 3,
-            laiky: 8,
-            stopa: 2,
-            footprint: { typ: "poloha", popis: "Poloha prozrazená ve story (zmizí za 24 h — internet ne)." },
-            vysledek: "Story zmizí za 24 hodin. Ale ulice už zná tvoji polohu — a internet nezapomíná.",
-            komentar: [
-              { uzivatel: "cizi_ucet_882", text: "Ahoj, sousedě! 👋" }
-            ],
-            post: { emoji: "📍", caption: "Čtvrť čtvrtí." }
+            id: "d1-text",
+            text: "Text o tvém snu",
+            sledujici: 3, laiky: 18, stopa: 0,
+            footprint: null,
+            vysledek: "Upřímné, ale algoritmus má radši video. Pár lidí ti přesto fandí.",
+            komentar: [{ uzivatel: "ben_h", text: "Respekt. 💪" }],
+            post: { emoji: "📓", caption: "Jednou budu tvůrce. Dneska jsem udělal první krok. 💪" }
           }
         ]
       },
       {
-        id: "pripominka",
+        id: "d1-profilovka",
+        cas: "7:30",
+        nazev: "Profilová fotka",
+        ukol: "Vyber profilovku",
+        text: "Stojíš u zrcadla. Nová profilovka je polovina úspěchu. Co z tebe bude vidět?",
+        volby: [
+          {
+            id: "d1-zrcadlo",
+            text: "Selfie v zrcadle v ložnici",
+            sledujici: 6, laiky: 42, stopa: 2,
+            footprint: { typ: "pokoj", popis: "Na profilovce byla vidět tvoje ložnice." },
+            vysledek: "Nový look? 🔥 Lidé píšou, že se jim líbí celý pokoj.",
+            komentar: [{ uzivatel: "nina_k", text: "Nový look? 🔥" }],
+            post: { emoji: "🧑🏻", caption: "Nový look 🔥" }
+          },
+          {
+            id: "d1-mazlicek",
+            text: "Fotka s mazlíčkem",
+            sledujici: 7, laiky: 49, stopa: 0,
+            footprint: null,
+            vysledek: "Nejlepší profilovka na celém Sparkgramu. 🐕",
+            komentar: [{ uzivatel: "lucka_f", text: "Awww, ten pejsek! 🐶" }],
+            post: { emoji: "🐶", caption: "S mazlíčkem 🐕" }
+          },
+          {
+            id: "d1-oblicej",
+            text: "Detail obličeje, bez pozadí",
+            sledujici: 5, laiky: 30, stopa: 0,
+            footprint: null,
+            vysledek: "Čistá a jednoduchá. 👌",
+            komentar: [{ uzivatel: "ben_h", text: "Čistý profil. 👌" }],
+            post: { emoji: "🤳", caption: "Bez pozadí" }
+          },
+          {
+            id: "d1-ekran",
+            text: "Screenshot obrazovky s efektem",
+            sledujici: 9, laiky: 63, stopa: 2,
+            footprint: { typ: "jméno", popis: "Na snímku obrazovky byla vidět soukromá zpráva." },
+            vysledek: "Vypadá to dobře. Jenom někdo píše: „Počkej, to je zpráva na té screenshotce?“ 😳",
+            komentar: [{ uzivatel: "tom_r", text: "Počkej… to je zpráva na té screenshotce? 😳" }],
+            post: { emoji: "📱", caption: "Stylizovaný pohled" }
+          }
+        ]
+      },
+      {
+        id: "d1-fanousek",
+        cas: "12:30",
+        nazev: "První komentář",
+        ukol: "Odpověz na komentář",
+        text: "Někdo ti napsal skutečný komentář: „Tohle jsi ty? To je skvělý, držím palce!“ Jak odpovíš?",
+        volby: [
+          {
+            id: "d1-vtipna",
+            text: "Dlouhá vtipná odpověď",
+            sledujici: 2, laiky: 0, stopa: 0, footprint: null,
+            vysledek: "Odpověď ho nadchla. Strávil jsi s ní deset minut, ale stálo to za to.",
+            komentar: [], post: null
+          },
+          {
+            id: "d1-lajk",
+            text: "Jen srdíčko, bez textu",
+            sledujici: 1, laiky: 0, stopa: 0, footprint: null,
+            vysledek: "Stručně a jasně. Možná mu to bude málo.",
+            komentar: [], post: null
+          },
+          {
+            id: "d1-otazka",
+            text: "Odpověď s otázkou",
+            sledujici: 4, laiky: 0, stopa: 0, footprint: null,
+            vysledek: "Rozjela se konverzace. Takové komentáře se na Sparkgramu cení.",
+            komentar: [], post: null
+          },
+          {
+            id: "d1-ignor",
+            text: "Ignorovat, je mi to trapné",
+            sledujici: -1, laiky: 0, stopa: 0, footprint: null,
+            vysledek: "Komentář zůstal bez odpovědi. Někdo si toho všimne.",
+            komentar: [], post: null
+          }
+        ]
+      },
+      {
+        id: "d1-kavarna",
+        cas: "14:00",
+        nazev: "Story z kavárny",
+        ukol: "Pošli story",
+        text: "Sedíš v oblíbené kavárně. Story s kafem u okna je hotová a prst visí nad tlačítkem. Jak ji pošleš?",
+        volby: [
+          {
+            id: "d1-tag",
+            text: "Označit místo",
+            sledujici: 7, laiky: 35, stopa: 1,
+            footprint: { typ: "poloha", popis: "Označil jsi kavárnu, ve které sedíš." },
+            vysledek: "Krásné místo! Kde to je? 😍 ptají se lidé.",
+            komentar: [{ uzivatel: "nina_k", text: "Krásné místo! Kde to je?? 😍" }],
+            post: { emoji: "☕", caption: "Kafe u okna" }
+          },
+          {
+            id: "d1-beztagu",
+            text: "Bez označení, jen kafe",
+            sledujici: 4, laiky: 20, stopa: 0, footprint: null,
+            vysledek: "Story letí. Klidná, bez souřadnic.",
+            komentar: [], post: { emoji: "☕", caption: "Kafe u okna" }
+          },
+          {
+            id: "d1-blazeni",
+            text: "Rozmazat okno",
+            sledujici: 5, laiky: 25, stopa: 0, footprint: null,
+            vysledek: "Hezká atmosféra! ☕ Aspoň se nepozná, kde přesně jsi.",
+            komentar: [], post: { emoji: "🌫️", caption: "Atmosféra ☕" }
+          },
+          {
+            id: "d1-smazat",
+            text: "Smazat story",
+            sledujici: -1, laiky: 0, stopa: 0, footprint: null,
+            vysledek: "Smazáno. Dneska to prostě není tvůj den.",
+            komentar: [], post: null
+          }
+        ]
+      },
+      {
+        id: "d1-ben",
+        cas: "14:05",
+        nazev: "Ben na lavičce",
+        ukol: "Rozhodni o fotce",
+        text: "Ben sedí vedle tebe na lavičce a nic netuší. Je na fotce. Co s ním uděláš?",
+        volby: [
+          {
+            id: "d1-tagrovnou",
+            text: "Označit ho rovnou",
+            sledujici: 6, laiky: 30, stopa: 1,
+            footprint: { typ: "kamarád", popis: "Označil jsi Bena na fotce bez ptaní." },
+            vysledek: "Ben je nejdřív v šoku, pak je rád. Fotka se šíří.",
+            komentar: [{ uzivatel: "ben_h", text: "Hej, to jsem já! 😅" }],
+            post: { emoji: "🧢", caption: "Ben na lavičce" }
+          },
+          {
+            id: "d1-zeptat",
+            text: "Nejdřív se zeptat",
+            sledujici: 4, laiky: 22, stopa: 0, footprint: null,
+            vysledek: "Ben souhlasí. Fér je fér.",
+            komentar: [{ uzivatel: "ben_h", text: "Klidně, díky, že ses zeptal. 👍" }],
+            post: { emoji: "🧢", caption: "Ben na lavičce" }
+          },
+          {
+            id: "d1-oriznout",
+            text: "Oříznout jeho obličej",
+            sledujici: 5, laiky: 26, stopa: 0, footprint: null,
+            vysledek: "Tělo ano, tvář ne. Fotce to nevadí.",
+            komentar: [], post: { emoji: "🧢", caption: "Lavička" }
+          },
+          {
+            id: "d1-beznic",
+            text: "Bez označení i oříznutí",
+            sledujici: 3, laiky: 15, stopa: 0, footprint: null,
+            vysledek: "Něco mezi. Nikdo si nestěžuje a nikdo neslaví.",
+            komentar: [], post: { emoji: "🧢", caption: "Lavička" }
+          }
+        ]
+      },
+      {
+        id: "d1-followback",
+        cas: "16:00",
+        nazev: "Sledovat zpět",
+        ukol: "Rozhodni o sledování",
+        text: "Virální tip: sleduj hromadně cizí lidi a oni začnou sledovat tebe. Prst visí nad seznamem.",
+        volby: [
+          {
+            id: "d1-hromadne",
+            text: "Sledovat 50 lidí najednou",
+            sledujici: 10, laiky: 0, stopa: 1,
+            footprint: { typ: "kontakty", popis: "Sledoval jsi hromadně cizí lidi." },
+            vysledek: "Čísla vyskočí. Pak spousta lidí přestane sledovat zpět.",
+            komentar: [], post: null
+          },
+          {
+            id: "d1-realni",
+            text: "Sledovat jen skutečné fanoušky",
+            sledujici: 4, laiky: 0, stopa: 0, footprint: null,
+            vysledek: "Pomalu, ale každý sledující je skutečný.",
+            komentar: [], post: null
+          },
+          {
+            id: "d1-nepostovat",
+            text: "Nikoho nesledovat, jen postovat",
+            sledujici: 3, laiky: 0, stopa: 0, footprint: null,
+            vysledek: "Čistý obsah. Žádné zkratky.",
+            komentar: [], post: null
+          },
+          {
+            id: "d1-koupit",
+            text: "Koupit 500 sledujících",
+            sledujici: -6, laiky: 0, stopa: 2,
+            footprint: { typ: "účet", popis: "Koupil jsi sledující a zadal jsi k tomu údaje." },
+            vysledek: "500 nových sledujících, všichni s prázdným profilem. 🤖",
+            komentar: [], post: null
+          }
+        ]
+      },
+      {
+        id: "d1-dm",
+        cas: "18:00",
+        nazev: "Odkaz ve zprávě",
+        ukol: "Odpověz na zprávu",
+        text: "Přijde zpráva od FanClub_Official: „🎉 Vyhraj 1000 sledujících! Stačí kliknout na odkaz a vyplnit jméno.“ Zní to skvěle, ne?",
+        volby: [
+          {
+            id: "d1-klik",
+            text: "Kliknout, zadarmo je zadarmo",
+            sledujici: -3, laiky: 0, stopa: 2,
+            footprint: { typ: "jméno", popis: "Vyplnil jsi své údaje do cizího formuláře." },
+            vysledek: "Žádná výhra nepřijde. Jen formulář s tvými údaji.",
+            komentar: [], post: null
+          },
+          {
+            id: "d1-ignor-dm",
+            text: "Ignorovat",
+            sledujici: 1, laiky: 0, stopa: 0, footprint: null,
+            vysledek: "Není to tvoje věc. Feed zůstává čistý.",
+            komentar: [], post: null
+          },
+          {
+            id: "d1-varovat",
+            text: "Varovat ostatní ve story",
+            sledujici: 6, laiky: 30, stopa: 0, footprint: null,
+            vysledek: "Neklikejte, je to podvod! 🚩 Lidé ti děkují.",
+            komentar: [{ uzivatel: "ben_h", text: "Dobrá práce, že jsi to řekl. 🚩" }],
+            post: { emoji: "🚩", caption: "Neklikejte na tenhle odkaz, je to podvod!" }
+          },
+          {
+            id: "d1-poslat",
+            text: "Poslat kamarádovi, ať to zkusí",
+            sledujici: 2, laiky: 0, stopa: 1,
+            footprint: { typ: "kamarád", popis: "Přeposlal jsi podezřelý odkaz kamarádovi." },
+            vysledek: "Kamarád na to kliknul. Jsi v tom aspoň napůl.",
+            komentar: [], post: null
+          }
+        ]
+      },
+      {
+        id: "d1-vecer",
         cas: "20:00",
-        nazev: "Připomínka",
+        nazev: "Večerní zpráva",
         ukol: "Zavři den",
         // text se odvíjí od toho, CO hráč zveřejnil
         text: (stav) => {
           if (stav.stopa >= 2) {
-            return "Večer ti napíše cizí účet: „Viděl jsem tvůj příspěvek. Vždyť bydlíš v té ulici s tou pekárnou, že?“ Mráz ti doběhl po zádech.";
+            return "Večer ti napíše cizí účet: „Poznávám ten pokoj z videa. Bydlíš někde blízko, že?“ Přejede ti mráz po zádech.";
           }
           if (stav.stopa === 1) {
-            return "Večer tě poznal kluk ze třídy B: „Ahoj, my jsme spolu ze ZŠ!“ Tvůj obličej má teď svůj vlastní život.";
+            return "Večer se ozve kluk z vedlejší třídy: „Ahoj, to jsi ty z toho příspěvku?“ Tvůj obličej má teď vlastní život.";
           }
-          return "Večer ti Ben napíše: „Ten setup… prodával jsi ho někdy?“ Aspoň jsi nikomu nedal vodítko.";
+          return "Večer ti Ben napíše: „Dneska ti to šlo. Zítra do školy spolu?“";
         },
         volby: [
           {
-            id: "odpoved",
+            id: "d1-odpoved",
             text: "Odpovědět v klidu",
-            popis: "Rovná odpověď bez hádky.",
-            sledujici: 2,
-            laiky: 0,
-            stopa: 0,
-            footprint: null,
-            vysledek: "Zvládl jsi to klidně. Kdo se ptá, ten uvidí, že nemá co schovávat.",
-            komentar: [
-              { uzivatel: "ben_h", text: "To jsi zvládl líp, než já." },
-              { uzivatel: "nina_k", text: "Respekt. Klid je dobrá reakce." }
-            ],
-            post: null
+            sledujici: 2, laiky: 0, stopa: 0, footprint: null,
+            vysledek: "Odpověděl jsi klidně a věcně.",
+            komentar: [], post: null
           },
           {
-            id: "ignorovat",
+            id: "d1-ignorovat",
             text: "Ignorovat a jít spát",
-            popis: "Zavřeš Sparkgram a telefon zhasneš.",
-            // -3 (ne -1): ať max odměna z mini-hry (+3) nepřehodí selfi+ignorovat
-            // (11+3=14) přes práh 15 sledujících do větve Rámec — viz MINIGRA
-            sledujici: -3,
-            laiky: 0,
-            stopa: 0,
-            footprint: null,
-            vysledek: "Zhasnul jsi telefon. Ticho — ale zpráva zůstala viset i bez tvé odpovědi.",
-            komentar: [
-              { uzivatel: "cizi_ucet_882", text: "Hele, aspoň odpověz…?" }
-            ],
-            post: null
+            sledujici: -3, laiky: 0, stopa: 0, footprint: null,
+            vysledek: "Zhasnul jsi telefon. Je ticho, ale zpráva pořád visí.",
+            komentar: [], post: null
           }
         ]
       }
@@ -2261,115 +2464,6 @@ window.DNY = {
         ]
       }
     ]
-  },
-
-  // ----------------------------------------------------------
-  // DEN 10 — FINÁLE „Stopa" (fallback den pro aktuální engine;
-  // scény čtou stav: timeline → zpráva → odhalení stopy + epilog.
-  // Po napojení overlay z ZAVER.finale (člen 4) už se nepoužije.)
-  // ----------------------------------------------------------
-  10: {
-    id: 10, den: 3, nazev: "Stopa — finále",
-    sceny: [
-      {
-        id: "zav-1", cas: "21:47", nazev: "Stopa", ukol: "Scrolluj svůj profil",
-        text: "V pokoji je skoro tma. Jen modré světlo z displeje telefonu. Palcem pomalu scrolleješ profil nahoru.",
-        volby: [
-          {
-            id: "zav-1-scroll",
-            text: "Scrollovat až úplně nahoru",
-            popis: "Až k prvnímu příspěvku.",
-            sledujici: 0,
-            laiky: 0,
-            stopa: 0,
-            footprint: null,
-            vysledek: "Tři dny. Ben, @mika.v, setup, okno, selfí… Všechno tam je. Nikam nezmizelo.",
-            komentar: [],
-            post: null
-          },
-          {
-            id: "zav-1-strop",
-            text: "Podívat se na strop",
-            popis: "Než doscrolluješ.",
-            sledujici: 0,
-            laiky: 0,
-            stopa: 0,
-            footprint: null,
-            vysledek: "Klid v hlavě vyhrál nad každou notifikací.",
-            komentar: [],
-            post: null
-          }
-        ]
-      },
-      {
-        id: "zav-2", cas: "21:52", nazev: "Zpráva", ukol: "Přečti zprávu",
-        text: (stav) => `Na obrazovce se objeví zpráva: „Tvoje cesta nekončí tady, ${stav.jmeno}. Všechno, co jsi do sítě pustil, tam zůstává. Tohle je tvoje digitální stopa – tři dny, každé rozhodnutí, každý klik. Nic z toho už nezmizí.“`,
-        volby: [
-          {
-            id: "zav-2-citaj",
-            text: "Číst dál",
-            popis: "Dokončit zprávu.",
-            sledujici: 0,
-            laiky: 0,
-            stopa: 0,
-            footprint: null,
-            vysledek: "„Každý krok, každá chyba, každé ‚ano‘ i každé ‚ne‘. Vše zapsané jako do kamene.“",
-            komentar: [],
-            post: null
-          },
-          {
-            id: "zav-2-oci",
-            text: "Zavřít oči",
-            popis: "Nechat to doznít.",
-            sledujici: 0,
-            laiky: 0,
-            stopa: 0,
-            footprint: null,
-            vysledek: "V pokoji je najednou ještě ticho. Jen ten displej svítí do tváře.",
-            komentar: [],
-            post: null
-          }
-        ]
-      },
-      {
-        id: "zav-3", cas: "21:58", nazev: "Epilog", ukol: "Podíváš se na svou stopu",
-        text: (stav) => {
-          const epilogy = window.ZAVER.finale.epilogy;
-          const e = epilogy.find((ep) => ep.podminka(stav)) || epilogy[2];
-          const fp = stav.footprint || [];
-          const odhaleni = fp.length === 0
-            ? "Tvoje stopa je čistá — žádné osobní detaily. Pár story, pár fotek, nic navíc."
-            : "Tvoje stopa: " + fp.map((f) => f.typ).join(" · ") + ".";
-          return odhaleni + " „Co z toho vlastně zbyde?“ — " + e.nadpis + ". " + e.text;
-        },
-        volby: [
-          {
-            id: "zav-3-odlozit",
-            text: "Odložit telefon",
-            popis: "Na noční stolek.",
-            sledujici: 0,
-            laiky: 0,
-            stopa: 0,
-            footprint: null,
-            vysledek: "Pomalu odložíš telefon na noční stolek. „Co z toho zbyde“ — to už musíš zjistit sám.",
-            komentar: [],
-            post: null
-          },
-          {
-            id: "zav-3-zustat",
-            text: "Zůstat u obrazovky",
-            popis: "Ještě chvilku.",
-            sledujici: 0,
-            laiky: 0,
-            stopa: 0,
-            footprint: null,
-            vysledek: "Pořád se na to díváš. Nic z toho už furt nejde smazat.",
-            komentar: [],
-            post: null
-          }
-        ]
-      }
-    ]
   }
 };
 
@@ -2379,7 +2473,8 @@ window.DNY = {
    kumulativní. Obojí se počítá z vybraných voleb (stav.volby)
    přes tento index: volbaId → { den, stopa }. */
 window.POMOCNA = {
-  stopaIndex: (function () {
+  // index se staví při každém použití — dny 4–7 se načítají v dalších souborech
+  get stopaIndex() {
     const idx = {};
     for (const denId of Object.keys(window.DNY)) {
       for (const scena of window.DNY[denId].sceny) {
@@ -2389,7 +2484,7 @@ window.POMOCNA = {
       }
     }
     return idx;
-  })(),
+  },
   // součet stopy za VŠECHNY dny (pro epilog finále)
   kumulativniStopa: (stav) => {
     let s = 0;

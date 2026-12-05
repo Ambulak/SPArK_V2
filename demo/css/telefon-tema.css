@@ -1,0 +1,63 @@
+/* ============================================================
+   SPArK — telefon-tema.css
+   Tmavé téma telefonu a aplikací převzaté z kolegovy verze
+   (mobil_spark2 · PHONE_DEMO/style.css: --bg-1/--card/--line/--accent…),
+   aby aplikace působily jako jeden telefon s domovskou obrazovkou.
+   Přídavná vrstva: načítá se jako poslední, nic nemaže.
+   ============================================================ */
+#app-prekryti {
+  --ui-karta:   #1e1b2e;
+  --ui-text:    #f2f0ff;
+  --ui-ramecek: #35304c;
+  --apps-text-svetly: #a49ec4;
+  --tema-bg:    #12101f;
+  --tema-card-2:#262238;
+  color: var(--ui-text);
+}
+
+#app-prekryti #app-zahlavi {
+  background: #1d1736;
+  border-bottom: 1px solid #35304c;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .35);
+}
+#app-prekryti #app-obsah {
+  background:
+    radial-gradient(110% 50% at 50% 0%, rgba(139, 92, 246, .16), transparent 62%),
+    #12101f !important;
+  color: #f2f0ff;
+  scrollbar-color: rgba(255, 255, 255, .25) transparent;
+}
+#app-obsah::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .22); }
+
+/* hlavičky jednotlivých aplikací: světlejší akcenty na tmavém */
+#app-prekryti:has(.sg-profil) #app-nazev { color: #ff7a9c; }
+#app-prekryti:has(.gc-zustatek) #app-nazev { color: #34d399; }
+#app-prekryti:has(.msg-seznam) #app-nazev { color: #7db2ff; }
+#app-prekryti:has(.hud-hlava) #app-nazev { color: #b9a4ff; }
+#app-prekryti:has(:is(.hry-uvod, .hry-konec, .hry-platno)) #app-nazev { color: #ff8a94; }
+#app-prekryti:has(.nst-karta) #app-nazev { color: #c4cad8; }
+#app-prekryti #btn-app-zpet { background: rgba(255, 255, 255, .10) !important; color: #f2f0ff !important; }
+
+/* karty a řádky */
+.sg-prispevek, .sg-profil, .gc-transakce, .hud-seznam, .nst-karta, .nst-sekce,
+.hry-uvod, .hry-konec, .msg-bubble {
+  background: #1e1b2e;
+  border-color: #35304c;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, .35);
+}
+.msg-text { color: #f2f0ff; }
+.sg-komentare { border-top-color: #35304c; }
+#app-obsah > .sg-prispevek:nth-child(odd) .sg-thumb  { background: linear-gradient(160deg, #3a2748, #4b2a45); }
+#app-obsah > .sg-prispevek:nth-child(even) .sg-thumb { background: linear-gradient(160deg, #262a52, #3a2a5c); }
+.gc-radek:hover, .hud-skladba:hover { background: #262238; }
+.gc-radek .castka.plus  { background: rgba(52, 211, 153, .16); }
+.gc-radek .castka.minus { background: rgba(248, 113, 113, .16); }
+.hud-cover { background: linear-gradient(145deg, #2d2a4a, #3a2f66); box-shadow: inset 0 0 0 1px rgba(139, 92, 246, .25); }
+.msg-avatar { box-shadow: 0 0 0 2px #1e1b2e, 0 3px 8px rgba(0, 0, 0, .4); }
+
+/* panel rozhodnutí v pokoji: tmavý skleněný panel jako telefon */
+#panel { background: rgba(29, 23, 54, .94); color: #f2f0ff; border: 1px solid #35304c; }
+#panel #panel-text { color: #f2f0ff; }
+#panel #panel-nazev { color: #f2f0ff; }
+#panel #panel-cas { background: rgba(255, 255, 255, .12); color: #cfc8f5; }
+#panel #panel-text { white-space: pre-line; }

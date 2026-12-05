@@ -173,7 +173,7 @@
     if (castka <= 0) return;
     stav.transakce.push({
       novy: true,
-      popis: `Provize z příspěvku (${v.laiky} lajků)`,
+      popis: "Provize z příspěvku",
       castka,
       den: `Den ${dataDne().den}`
     });
@@ -244,12 +244,7 @@
         const b = document.createElement("span");
         b.textContent = v.text;
         btn.appendChild(b);
-        if (v.popis) {
-          const p = document.createElement("span");
-          p.className = "volba-popis";
-          p.textContent = v.popis;
-          btn.appendChild(p);
-        }
+        // v.popis se záměrně nevykresluje: popisky voleb často napovídaly dopad
         btn.addEventListener("click", () => zvol(v, btn));
         volbyBox.appendChild(btn);
       }
@@ -269,7 +264,13 @@
     stav.sledujici = Math.max(0, stav.sledujici + v.sledujici);
     stav.stopa = Math.max(stav.stopa, v.stopa);
     stav.volby.push(v.id);
-    if (v.footprint) stav.footprint.push(v.footprint);
+    if (v.footprint) {
+      // skryté: u každé položky si pamatujeme den a volbu pro závěrečný přehled
+      stav.footprint.push(Object.assign({}, v.footprint, {
+        den: dataDne().den,
+        volba: v.text
+      }));
+    }
     if (v.post) {
       stav.posty.push(Object.assign(
         {
@@ -422,13 +423,9 @@
       const text = document.createElement("div");
       text.className = "sg-prispevek-text";
       text.textContent = p.caption;
-      const laiky = document.createElement("div");
-      laiky.className = "sg-prispevek-laiky";
-      laiky.textContent = `♥ ${p.laiky ?? 0} lajků`;
       karta.appendChild(hlava);
       karta.appendChild(thumb);
       karta.appendChild(text);
-      karta.appendChild(laiky);
 
       // komentáře k příspěvku (z volby, která příspěvek vytvořila);
       // příspěvky přežívají mezi dny, takže hledáme ve všech dnech
