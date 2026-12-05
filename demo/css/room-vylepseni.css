@@ -1,0 +1,96 @@
+/* ============================================================
+   room-vylepseni.css — vzhled postavy (kluk modrá / holka růžová)
+   a drobná vylepšení pokoje. Načítá se jako poslední stylesheet.
+   Hra nastavuje body[data-vzhled="kluk"|"holka"] (výchozí kluk).
+   ============================================================ */
+
+/* ---------- barvy postavy (CSS proměnné) ---------- */
+:root,
+body[data-vzhled="kluk"] {
+  --mikina: #2f6df0;
+  --mikina-sv: #6fa3ff;
+  --mikina-tm: #1d46b8;
+  --mikina-obrys: #14307f;
+  --kapsa: #3a79f5;
+  --vlasy: #ff7a00;
+  --vlasy-sv: #ffb347;
+  --vlasy-obrys: #a84a00;
+  --oboci: #b34700;
+  --iris: #3c6fd8;
+  --tvare: #ff9fb4;
+  --usta: #b5503a;
+  --masle: #ff6fb1;
+}
+body[data-vzhled="holka"] {
+  --mikina: #ff5fa8;
+  --mikina-sv: #ff9ccb;
+  --mikina-tm: #d12a7c;
+  --mikina-obrys: #8a1456;
+  --kapsa: #ff74b4;
+  --vlasy: #a8451a;
+  --vlasy-sv: #e0813a;
+  --vlasy-obrys: #6b2a0e;
+  --oboci: #6b2a0e;
+  --iris: #b0488f;
+  --tvare: #ff7fa6;
+  --usta: #d1366a;
+  --masle: #ff4f9a;
+}
+
+/* ---------- třídy použité v SVG postavy ---------- */
+#postava .m-mik      { fill: var(--mikina); }
+#postava .m-sv       { fill: var(--mikina-sv); }
+#postava .m-tm       { fill: var(--mikina-tm); }
+#postava .m-kapsa    { fill: var(--kapsa); }
+#postava .m-obrys    { stroke: var(--mikina-obrys); }
+#postava .m-mik-c    { stroke: var(--mikina); }
+#postava .m-sv-c     { stroke: var(--mikina-sv); }
+#postava .m-tm-c     { stroke: var(--mikina-tm); }
+#postava .m-obrys-c  { stroke: var(--mikina-obrys); }
+#postava .v-vlasy    { fill: var(--vlasy); }
+#postava .v-vlasy-sv-c { stroke: var(--vlasy-sv); }
+#postava .v-oboci-c  { stroke: var(--oboci); }
+#postava .vl-obrys   { stroke: var(--vlasy-obrys); }
+#postava .vl-obrys-g { stroke: var(--vlasy-obrys); }
+#postava .b-iris     { fill: var(--iris); }
+#postava .b-tvare    { fill: var(--tvare); opacity: .7; }
+#postava .b-usta     { stroke: var(--usta); }
+#postava .b-masle    { fill: var(--masle); }
+#postava .b-masle-tm { fill: #ffd1e6; }
+
+/* varianty účesu / obličeje */
+#postava .jen-holka { display: none; }
+body[data-vzhled="holka"] #postava .jen-holka { display: inline; }
+body[data-vzhled="holka"] #postava .jen-kluk  { display: none; }
+
+/* postava: jemný kontaktní stín na židli, ať neutíká do modré zdi */
+#postava-zidle { filter: drop-shadow(0 3px 4px rgba(10, 12, 34, .35)); }
+#postava-telo { filter: drop-shadow(0 2px 3px rgba(10, 12, 34, .3)); }
+
+/* dekorace pokoje nikdy neblokují klepnutí */
+.rv-dek { pointer-events: none; }
+#dvere-nove { pointer-events: none; }
+
+/* ---------- nohy a houpání postavy ---------- */
+:root, body[data-vzhled="kluk"] { --kalhoty: #2c3e6b; --podrazka: #3b82f6; --tkanicka: #3b82f6; }
+body[data-vzhled="holka"] { --kalhoty: #5a2d7a; --podrazka: #ff6fb1; --tkanicka: #ff6fb1; }
+.m-kalhoty { fill: var(--kalhoty); }
+.m-podrazka { fill: var(--podrazka); }
+.m-tkanicka { stroke: var(--tkanicka); }
+#postava-houpani, #postava-nohy, #noha-l, #noha-p { transform-box: fill-box; }
+#postava-houpani { transform-origin: 50% 100%; }
+#noha-l, #noha-p { transform-origin: 50% 0; }
+/* houpání ze strany na stranu: tělo a hlava se kývají v pase, nohy poklepávají */
+#mistnost.houpe #postava-houpani, #mistnost.react #postava-houpani, #mistnost.nadsene #postava-houpani {
+  animation: houpani-stran .9s ease-in-out infinite alternate;
+}
+#mistnost.houpe #noha-l { animation: noha-klep .45s ease-in-out infinite alternate; }
+#mistnost.houpe #noha-p { animation: noha-klep .45s ease-in-out .22s infinite alternate; }
+@keyframes houpani-stran {
+  from { transform: translateX(-7px) rotate(-4deg); }
+  to   { transform: translateX(7px) rotate(4deg); }
+}
+@keyframes noha-klep { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) {
+  #mistnost.houpe #postava-houpani, #mistnost.houpe #noha-l, #mistnost.houpe #noha-p { animation: none; }
+}

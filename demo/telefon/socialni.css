@@ -1,0 +1,95 @@
+/* SparkBook (modrý) + SnapSpark (žlutý/fialový) + profilovky */
+.av { box-shadow: 0 0 0 1.5px rgba(255,255,255,.12); }
+
+/* ikony na ploše */
+.app-icon.sb { background: linear-gradient(135deg, #4f8df7, #1d4ed8); }
+.app-icon.sn { background: linear-gradient(135deg, #fde047, #c026d3); }
+.app { position: relative; }
+.app.zamceno .app-icon { filter: grayscale(.85) brightness(.7); }
+.app.zamceno .app-icon::after {
+  content: "🔒"; position: absolute; right: 2px; top: 0; font-size: 18px; filter: none;
+}
+.app.zamceno .app-name { color: var(--muted); }
+
+/* SparkBook */
+.appbar-sb { background: #12254d; border-bottom-color: #1e3a8a; }
+.appbar-sb .appbar-badge { color: #93c5fd; }
+.sb-scroll { background: #0e1730; }
+.sb-post { background: #17233f; border: 1px solid #263a66; border-radius: 14px; margin-bottom: 12px; overflow: hidden; }
+.sb-head { display: flex; gap: 10px; align-items: center; padding: 10px 12px 4px; }
+.sb-who b { display: block; font-size: 14px; color: #e6eeff; }
+.sb-who small { color: #8fa6d6; font-size: 11px; }
+.sb-text { margin: 4px 12px 10px; font-size: 14px; line-height: 1.45; color: #eaf0ff; }
+.sb-scena { height: 130px; display: flex; align-items: center; justify-content: center; font-size: 64px; }
+.sb-bg0 { background: linear-gradient(135deg, #3b6fd8, #1e3a8a); }
+.sb-bg1 { background: linear-gradient(135deg, #2f9bd6, #1e4e8a); }
+.sb-bg2 { background: linear-gradient(135deg, #5b7ee6, #2e2f86); }
+.sb-bg3 { background: linear-gradient(135deg, #3aa6b9, #1f4e79); }
+.sb-rodina { display: flex; }
+.sb-rodina .av { margin-left: -8px; border: 2px solid #0e1730; box-shadow: none; }
+.sb-rodina .av:first-child { margin-left: 0; }
+.sb-count { display: flex; justify-content: space-between; padding: 8px 12px; font-size: 12px; color: #9db4e6; border-bottom: 1px solid #263a66; }
+.sb-akce { display: flex; }
+.sb-btn { flex: 1; background: none; border: 0; padding: 10px 4px; font: inherit; font-size: 12.5px; font-weight: 700; color: #9db4e6; cursor: pointer; }
+.sb-btn:hover { background: rgba(79,141,247,.12); }
+.sb-btn.on { color: #60a5fa; }
+.sb-koms { padding: 6px 12px 12px; display: flex; flex-direction: column; gap: 8px; border-top: 1px solid #263a66; }
+.sb-kom { display: flex; gap: 8px; align-items: flex-start; }
+.sb-kom-b { background: #223256; border-radius: 14px; padding: 6px 10px; font-size: 12.5px; line-height: 1.35; color: #e6eeff; overflow-wrap: anywhere; }
+.sb-prazdno { color: var(--muted); text-align: center; }
+
+/* SnapSpark */
+.appbar-sn { background: #2a1240; border-bottom-color: #6b21a8; }
+.appbar-sn .appbar-badge { color: #fde047; }
+.sn-scroll { background: #160a24; }
+.sn-kruhy { display: flex; gap: 12px; overflow-x: auto; padding: 2px 2px 12px; }
+.sn-kruh { background: none; border: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; flex: 0 0 auto; }
+.sn-ring { padding: 3px; border-radius: 50%; background: linear-gradient(135deg, #fde047, #d946ef); display: block; }
+.sn-ring .av { border: 2px solid #160a24; box-shadow: none; }
+.sn-kruh.videno .sn-ring { background: #4b3a63; }
+.sn-jm { font-size: 11px; color: #e9d5ff; max-width: 62px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sn-post { background: #231338; border: 1px solid #4a2670; border-radius: 16px; margin-bottom: 12px; overflow: hidden; }
+.sn-head { display: flex; gap: 10px; align-items: center; padding: 10px 12px; }
+.sn-head b { display: block; font-size: 14px; color: #fdf4ff; }
+.sn-head small { color: #c4a6e6; font-size: 11px; }
+.sn-scena { height: 150px; position: relative; display: flex; align-items: center; justify-content: center; }
+.sn-emoji { font-size: 70px; filter: drop-shadow(0 4px 8px rgba(0,0,0,.35)); }
+.sn-emoji.big { font-size: 130px; }
+.sn-deco { position: absolute; top: 10px; right: 14px; font-size: 22px; opacity: .85; letter-spacing: 4px; }
+.sn-deco.big { top: 18%; right: 12%; font-size: 34px; }
+.sn-t { margin: 10px 12px 6px; font-size: 14px; line-height: 1.4; color: #fdf4ff; }
+.sn-rea { display: flex; gap: 6px; padding: 4px 12px 12px; }
+.sn-r { background: #34204f; border: 1px solid #5b3a85; border-radius: 999px; padding: 4px 12px; font-size: 16px; cursor: pointer; }
+.sn-r.on { background: #6b21a8; border-color: #fde047; transform: scale(1.08); }
+
+.sn-viewer { position: absolute; inset: 0; z-index: 30; display: flex; flex-direction: column; color: #fff; }
+.sn-viewer.hidden { display: none; }
+.sn-v-bars { display: flex; gap: 4px; padding: 12px 12px 0; }
+.sn-v-bars i { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,.3); }
+.sn-v-bars i.hotovo, .sn-v-bars i.ted { background: #fff; }
+.sn-v-top { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; position: relative; z-index: 2; }
+.sn-v-who { display: flex; gap: 8px; align-items: center; }
+.sn-v-who b { display: block; font-size: 14px; }
+.sn-v-who small { opacity: .8; font-size: 11px; }
+.sn-v-x { background: rgba(0,0,0,.3); border: 0; color: #fff; width: 34px; height: 34px; border-radius: 50%; font-size: 16px; cursor: pointer; }
+.sn-v-scena { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; }
+.sn-v-zona { position: absolute; top: 60px; bottom: 120px; width: 50%; background: none; border: 0; cursor: pointer; z-index: 1; }
+.sn-v-l { left: 0; } .sn-v-p { right: 0; }
+.sn-v-dole { padding: 0 16px 24px; position: relative; z-index: 2; }
+.sn-v-text { background: rgba(0,0,0,.4); border-radius: 14px; padding: 10px 14px; margin: 0 0 12px; font-size: 15px; line-height: 1.4; text-align: center; }
+.sn-v-rea { display: flex; justify-content: center; gap: 10px; }
+.sn-v-rea .sn-r { font-size: 22px; background: rgba(0,0,0,.35); border-color: rgba(255,255,255,.3); }
+
+/* profilovky ve Zprávách a Sparkgramu */
+.chat-tab .av { display: inline-block; vertical-align: middle; margin: -2px 6px -2px -8px; box-shadow: none; }
+.chat-tab { display: inline-flex; align-items: center; }
+.chat-kontakt { display: flex; align-items: center; gap: 10px; padding: 4px 0 10px; }
+.chat-kontakt b { display: block; font-size: 14px; }
+.chat-kontakt small { color: var(--muted); font-size: 11px; }
+.ig-avatar, .ig-post-avatar { overflow: hidden; padding: 0; }
+.ig-avatar .av, .ig-post-avatar .av { box-shadow: none; }
+.ig-comment { display: flex; gap: 6px; align-items: flex-start; flex-wrap: wrap; }
+.ig-comment .av { margin-top: 1px; }
+.ig-comment > .ig-ctext { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ig-comment > .ig-ctext b { margin-right: 4px; }
+.sugg-av .av { display: inline-block; }

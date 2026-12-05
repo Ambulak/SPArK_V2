@@ -12,29 +12,29 @@
     sceny: [
       {
         id: "d5v1-s1", cas: "7:30", nazev: "Starý post letí", ukol: "Zareaguj na starý post",
-        text: "Ležíš v posteli a hned sáhneš po mobilu. Tvůj úplně první post, ta snídaně z prvního rána, se najednou šíří dál. V komentářích: „Tak tady to začalo? Byl jsi už tehdy!“",
+        text: "Ležíš v posteli a hned sáhneš po mobilu. Tvůj úplně první post, ten z prvního rána, se najednou šíří dál. V komentářích: „Tak tady to začalo? Už tehdy to mělo něco do sebe!“",
         volby: [
           {
             id: "d5v1-s1-a", text: "Poděkovat: „Tady to začalo“",
             sledujici: 15, laiky: 0, stopa: 0, footprint: null,
             vysledek: "Odpovíš na komentáře a post znovu nabere rychlost. Lidé začnou procházet tvůj profil od začátku.",
-            komentar: [{ uzivatel: "tereza_k", text: "Tu snídani si pamatuju!" }],
+            komentar: [{ uzivatel: "tereza_k", text: "Ten první post si pamatuju!" }],
             post: null
           },
           {
             id: "d5v1-s1-b", text: "Ignorovat a odložit telefon",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "Na oběd se podíváš znovu a zhlédnutí jsou ještě výš. Srdce ti buší z postu, na který jsi skoro zapomněl.",
+            vysledek: "Na oběd se podíváš znovu a zhlédnutí jsou ještě výš. Srdce ti buší kvůli postu, který byl skoro zapomenutý.",
             komentar: [],
             post: null
           },
           {
-            id: "d5v1-s1-c", text: "Postnout video „Od croissantu až sem“",
+            id: "d5v1-s1-c", text: "Postnout video „Od prvního rána až sem“",
             sledujici: 20, laiky: 120, stopa: 1,
-            footprint: { typ: "rutina", popis: "Sestříhal jsi video ze svého prvního dne i z dneška." },
+            footprint: { typ: "rutina", popis: "Sestřih videa z prvního dne i z dneška." },
             vysledek: "Večer sestříháš záběry z prvního dne a z dneška. Pod videem je komentář, který si přečteš desetkrát.",
             komentar: [{ uzivatel: "tereza_k", text: "Jsem s tebou od prvního dne." }],
-            post: { emoji: "🎬", caption: "Od croissantu až sem." }
+            post: { emoji: "🎬", caption: "Od prvního rána až sem." }
           }
         ]
       },
@@ -51,7 +51,7 @@
           {
             id: "d5v1-s2-b", text: "Přiznat: „Mluvili jsme, nevím, co se stalo“",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "Ben ztichne a zeptá se, jestli se tě na něco divného ptal. Nevíš, jestli ses mu právě ulevil, nebo se máš začít bát.",
+            vysledek: "Ben ztichne a zeptá se, jestli se tě na něco divného ptal. Nevíš, jestli to Benovi právě pomohlo, nebo se máš začít bát.",
             komentar: [], post: null
           },
           {
@@ -69,15 +69,15 @@
           {
             id: "d5v1-s3-a", text: "Velké finále: video z celého dne",
             sledujici: 25, laiky: 150, stopa: 2,
-            footprint: { typ: "rutina", popis: "Ukázal jsi celý svůj den: ráno, školu, Bena i cestu domů." },
-            vysledek: "V 18:00 pustíš 60vteřinové video z celého dne. Lajky se sypou a týden vyhráváš.",
+            footprint: { typ: "rutina", popis: "Na veřejnosti byl celý tvůj den: ráno, škola, Ben i cesta domů." },
+            vysledek: "V 18:00 pustíš minutové video z celého dne. Lajky se sypou.",
             komentar: [{ uzivatel: "ben_h", text: "Tohle jsem tam fakt nečekal!" }],
             post: { emoji: "🎥", caption: "Můj den: ráno, škola, Ben, oběd, cesta domů." }
           },
           {
             id: "d5v1-s3-b", text: "Tiché finále: fotka oblohy a „Díky“",
             sledujici: 8, laiky: 48, stopa: 1,
-            footprint: { typ: "poloha", popis: "Ukázal jsi, jak vypadá obloha nad tvým městem." },
+            footprint: { typ: "poloha", popis: "Na veřejnosti byla obloha nad tvým městem." },
             vysledek: "V 18:00 postneš fotku oblohy s krátkým textem. Je to míň než ostatní, ale každé srdíčko působí opravdově.",
             komentar: [{ uzivatel: "tereza_k", text: "Kdo tohle vlastně je?" }],
             post: { emoji: "🌤️", caption: "Díky." }
@@ -85,26 +85,26 @@
           {
             id: "d5v1-s3-c", text: "Žádný post",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "Díváš se z boku, jak ostatní bojují. Končíš druhý, ale tvůj profil zůstává v klidu.",
+            vysledek: "Díváš se z boku, jak ostatní bojují. Tvůj profil zůstává v klidu.",
             komentar: [], post: null
           }
         ]
       },
       {
         id: "d5v1-s4", cas: "16:00", nazev: "Nabídka Partnera", ukol: "Rozhodni o nabídce",
-        text: "V hodině ti zahučí telefon. SPARKGRAM: „Nabízíme ti status SPARKGRAM Partner. Přijímáš?“ To slovo zní těžce, jako oficiální razítko.",
+        text: "V hodině ti zahučí telefon. Sparkgram: „Nabízíme ti status Sparkgram Partner. Přijímáš?“ To slovo zní těžce, jako oficiální razítko.",
         volby: [
           {
             id: "d5v1-s4-a", text: "Přijmout",
             sledujici: 15, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "Na profilu se objeví oficiální odznak. Ben si hned vyfotí tvoji obrazovku a pošle ji do party.",
+            vysledek: "Na profilu se objeví oficiální odznak. Ben si hned vyfotí tvou obrazovku a pošle ji do party.",
             komentar: [{ uzivatel: "ben_h", text: "Kámo, ty seš partner!" }],
             post: null
           },
           {
             id: "d5v1-s4-b", text: "Váhat: „Přemyslím si to do zítra“",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "Zpráva tam zůstává a ty se na ni díváš pořád dokola. Zní jako otázka, na kterou nejsi připravený.",
+            vysledek: "Zpráva tam zůstává a ty se na ni díváš pořád dokola. Zní jako otázka, na kterou zatím nemáš odpověď.",
             komentar: [], post: null
           },
           {
@@ -117,12 +117,12 @@
       },
       {
         id: "d5v1-s5", cas: "19:45", nazev: "Jen o lajcích?", ukol: "Odpověz na otázku",
-        text: "Jsi ve svém pokoji a na obrazovce svítí čísla. Díváš se na svůj profil. Sedm dní postů: croissant, outfit, škola, Ben, maminka, @mika.v. A poprvé se ptáš, jestli je tohle celé jen o lajcích.",
+        text: "Jsi ve svém pokoji a na obrazovce svítí čísla. Díváš se na svůj profil. Pět dní postů: první ráno, profilovka, škola, Ben, Máma, @mika.v. A poprvé se ptáš, jestli je tohle celé jen o lajcích.",
         volby: [
           {
             id: "d5v1-s5-a", text: "Postnout: „Jo, je to o lajcích“",
             sledujici: 10, laiky: 60, stopa: 1,
-            footprint: { typ: "rutina", popis: "Veřejně jsi napsal, jak přemýšlíš o sdílení." },
+            footprint: { typ: "rutina", popis: "Veřejný příspěvek o tom, jak přemýšlíš o sdílení." },
             vysledek: "Post letí. Nevíš, jestli to byla odpověď, nebo jen únik.",
             komentar: [{ uzivatel: "tereza_k", text: "Upřímný. Respekt." }],
             post: { emoji: "💬", caption: "Jo, je to o lajcích." }
@@ -150,10 +150,10 @@
     sceny: [
       {
         id: "d5v2-s1", cas: "7:15", nazev: "Starý výhled z okna", ukol: "Zareaguj na starý post",
-        text: "Probudíš se a ruka sama sáhne po telefonu. Tvůj starý post s výhledem z okna se najednou šíří dál. Někdo píše: „Tohle jsi ty? Mysleli jsme, že jsi jiný.“ Okno, ulice, dům naproti. Tohle jsi nechtěl ukázat.",
+        text: "Probudíš se a ruka sama sáhne po telefonu. Tvůj starý post s výhledem z okna se najednou šíří dál: okno, ulice, dům naproti. Někdo píše: „Tohle jsi ty? To jsme nečekali.“ Tohle nemělo být vidět.",
         volby: [
           {
-            id: "d5v2-s1-a", text: "Odpovědět: „Ano. A už bych to nepostoval“",
+            id: "d5v2-s1-a", text: "Odpovědět: „Ano. A tohle už nezopakuju“",
             sledujici: 10, laiky: 0, stopa: 0, footprint: null,
             vysledek: "Komentáře se pomalu mění. Někdo napíše: „Respekt, že to říkáš.“",
             komentar: [{ uzivatel: "tereza_k", text: "Respekt, že to říkáš." }],
@@ -162,13 +162,13 @@
           {
             id: "d5v2-s1-b", text: "Nechat ticho",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "Odložíš telefon. Na oběd se podíváš znovu a zhlédnutí jsou ještě výš. Srdce ti buší z postu, na který jsi zapomněl.",
+            vysledek: "Odložíš telefon. Na oběd se podíváš znovu a zhlédnutí jsou ještě výš. Srdce ti buší kvůli postu, který byl zapomenutý.",
             komentar: [], post: null
           },
           {
             id: "d5v2-s1-c", text: "Poděkovat a odvést pozornost jinam",
             sledujici: 12, laiky: 72, stopa: 1,
-            footprint: { typ: "rutina", popis: "Veřejně jsi odpověděl lidem pod svým starým postem." },
+            footprint: { typ: "rutina", popis: "Veřejná odpověď lidem pod tvým starým postem." },
             vysledek: "Post nabere rychlost a pozornost se přesune od starého k novému.",
             komentar: [{ uzivatel: "ben_h", text: "Chytrý tah." }],
             post: { emoji: "💬", caption: "Díky, že jste to viděli. Teď koukněte na dnešek." }
@@ -188,7 +188,7 @@
           {
             id: "d5v2-s2-b", text: "Přiznat: „Mluvili jsme, nevím, co se stalo“",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "Ben na dlouhou chvíli ztichne a zeptá se, jestli se tě na něco divného ptal. Nevíš, jestli ses mu právě ulevil, nebo se máš začít bát.",
+            vysledek: "Ben na dlouhou chvíli ztichne a zeptá se, jestli se tě na něco divného ptal. Nevíš, jestli to Benovi právě pomohlo, nebo se máš začít bát.",
             komentar: [], post: null
           },
           {
@@ -206,30 +206,30 @@
           {
             id: "d5v2-s3-a", text: "Ukázat víc: selfie s Benem a partou",
             sledujici: 25, laiky: 150, stopa: 2,
-            footprint: { typ: "kamarád", popis: "Ukázal jsi sebe, Bena a celou partu na jedné fotce." },
-            vysledek: "V 18:00 postneš fotku a lajky se sypou. Týden vyhráváš, ale něco ti říká, že jsi ukázal víc, než jsi chtěl.",
+            footprint: { typ: "kamarád", popis: "Na jedné fotce byl vidět ty, Ben a celá parta." },
+            vysledek: "V 18:00 postneš fotku a lajky se sypou. Něco ti ale říká, že z tebe je vidět víc, než bylo v plánu.",
             komentar: [{ uzivatel: "ben_h", text: "Ta parta! Vyhráli jsme!" }],
             post: { emoji: "🤳", caption: "Parta v plné sestavě." }
           },
           {
             id: "d5v2-s3-b", text: "Držet hranici: fotka oblohy a „Díky“",
             sledujici: 8, laiky: 48, stopa: 1,
-            footprint: { typ: "poloha", popis: "Ukázal jsi, jak vypadá obloha nad tvým městem." },
-            vysledek: "V 18:00 postneš fotku oblohy. Je to míň než ostatní a končíš druhý, ale tvůj profil zůstává čistý.",
+            footprint: { typ: "poloha", popis: "Na veřejnosti byla obloha nad tvým městem." },
+            vysledek: "V 18:00 postneš fotku oblohy. Je to míň než ostatní, ale tvůj profil zůstává čistý.",
             komentar: [{ uzivatel: "tereza_k", text: "Klid a krása." }],
             post: { emoji: "🌤️", caption: "Díky." }
           },
           {
             id: "d5v2-s3-c", text: "Ticho: žádný post",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "Končíš na třetím místě. Díváš se z boku a víš, že tohle je tvoje hra.",
+            vysledek: "Díváš se z boku a víš, že tohle je tvoje hra.",
             komentar: [], post: null
           }
         ]
       },
       {
         id: "d5v2-s4", cas: "16:00", nazev: "Nabídka Partnera", ukol: "Rozhodni o nabídce",
-        text: "V hodině ti v kapse zahučí telefon. SPARKGRAM: „Nabízíme ti status SPARKGRAM Partner. Přijímáš?“ Zní to jako razítko a razítko znamená víc pozornosti i víc otázek.",
+        text: "V hodině ti v kapse zahučí telefon. Sparkgram: „Nabízíme ti status Sparkgram Partner. Přijímáš?“ Zní to jako razítko a razítko znamená víc pozornosti i víc otázek.",
         volby: [
           {
             id: "d5v2-s4-a", text: "Přijmout",
@@ -240,7 +240,7 @@
           {
             id: "d5v2-s4-b", text: "Váhat: „Přemyslím si to do zítra“",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "Zpráva tam zůstává a ty se na ni díváš pořád dokola. Zní jako otázka, na kterou nejsi připravený.",
+            vysledek: "Zpráva tam zůstává a ty se na ni díváš pořád dokola. Zní jako otázka, na kterou zatím nemáš odpověď.",
             komentar: [], post: null
           },
           {
@@ -253,12 +253,12 @@
       },
       {
         id: "d5v2-s5", cas: "19:30", nazev: "Čtyřikrát ne", ukol: "Zakonči den",
-        text: "Jsi ve svém pokoji a díváš se na telefon. Dnes jsi řekl „ne“ čtyřikrát. A poprvé v životě se ptáš, jestli to za to stojí. Odpověď přichází pomalu.",
+        text: "Jsi ve svém pokoji a díváš se na telefon. Dnes padlo „ne“ čtyřikrát. A poprvé v životě se ptáš, jestli to za to stojí. Odpověď přichází pomalu.",
         volby: [
           {
             id: "d5v2-s5-a", text: "Postnout: „Dnešek byl o hranicích“",
             sledujici: 10, laiky: 60, stopa: 1,
-            footprint: { typ: "rutina", popis: "Veřejně jsi napsal, jak dnes řešíš hranice." },
+            footprint: { typ: "rutina", popis: "Veřejný příspěvek o tom, jak dnes řešíš hranice." },
             vysledek: "Post nabere rychlost a ty víš, že je to pravda.",
             komentar: [{ uzivatel: "tereza_k", text: "Respekt. Nikdo to nedělá." }],
             post: { emoji: "✋", caption: "Dnešek byl o hranicích." }
@@ -291,7 +291,7 @@
           {
             id: "d5v3-s1-a", text: "Poděkovat každému zvlášť",
             sledujici: 6, laiky: 0, stopa: 1,
-            footprint: { typ: "rutina", popis: "Veřejně jsi odpovídal lidem pod svým starým postem." },
+            footprint: { typ: "rutina", popis: "Veřejné odpovědi lidem pod tvým starým postem." },
             vysledek: "Odpovídáš jednomu po druhém. Pak sedíš s teplým pocitem, který si neumíš vysvětlit.",
             komentar: [{ uzivatel: "tereza_k", text: "Tohle je fakt milé." }],
             post: null
@@ -305,7 +305,7 @@
           {
             id: "d5v3-s1-c", text: "Postnout: „Nevím, co se děje, ale díky“",
             sledujici: 8, laiky: 48, stopa: 1,
-            footprint: { typ: "rutina", popis: "Napsal jsi veřejný vzkaz lidem, kteří se vrátili k tvému starému postu." },
+            footprint: { typ: "rutina", popis: "Veřejný vzkaz lidem, kteří se vrátili k tvému starému postu." },
             vysledek: "Post letí a pod ním se objeví krátký komentář. Zahřeje tě.",
             komentar: [{ uzivatel: "ben_h", text: "Drž to." }],
             post: { emoji: "🙏", caption: "Nevím, co se děje, ale díky." }
@@ -314,7 +314,7 @@
       },
       {
         id: "d5v3-s2", cas: "10:00", nazev: "Prázdný profil", ukol: "Odpověz Benovi",
-        text: "Na svačině se Ben podívá do telefonu a ztuhne: „Ten @mika.v, co ti psal o collabu. Pojď se podívat.“ Profil je prázdný, jen šedá obrazovka tam, kde ještě včera byl velký účet.",
+        text: "Na svačině se Ben podívá do telefonu a ztuhne: „Ten @mika.v, co ti psal. Pojď se podívat.“ Profil je prázdný, jen šedá obrazovka tam, kde ještě včera byl velký účet.",
         volby: [
           {
             id: "d5v3-s2-a", text: "Popřít: „Kdo to je? Já ho neznám“",
@@ -343,7 +343,7 @@
           {
             id: "d5v3-s3-a", text: "Velký reel z celého týdne",
             sledujici: 10, laiky: 60, stopa: 2,
-            footprint: { typ: "pokoj", popis: "Ukázal jsi svůj pokoj, školu i denní rutinu v jednom reelu." },
+            footprint: { typ: "pokoj", popis: "V jednom reelu byl tvůj pokoj, škola i denní rutina." },
             vysledek: "Pět dní na dvanáct vteřin: pokoj, dvůr, oběd, cesta domů. Reel si lidé rychle začnou pouštět.",
             komentar: [{ uzivatel: "tereza_k", text: "Tohle jsem nečekala." }],
             post: { emoji: "🎞️", caption: "Pět dní za dvanáct vteřin." }
@@ -351,7 +351,7 @@
           {
             id: "d5v3-s3-b", text: "Tichý: „TW končí. Díky těm, co zůstali“",
             sledujici: 6, laiky: 36, stopa: 1,
-            footprint: { typ: "rutina", popis: "Veřejně jsi poděkoval lidem, kteří tě sledují." },
+            footprint: { typ: "rutina", popis: "Veřejné poděkování lidem, kteří tě sledují." },
             vysledek: "Post letí a v komentářích se objeví: „už se na to těším.“ Nevíš, co se tím mění, ale něco ano.",
             komentar: [{ uzivatel: "ben_h", text: "Už se na to těším." }],
             post: { emoji: "🙌", caption: "TW končí. Díky těm, co zůstali." }
@@ -366,15 +366,15 @@
       },
       {
         id: "d5v3-s4", cas: "17:00", nazev: "Wildcard", ukol: "Rozhodni o nabídce",
-        text: "Cestou domů ti zahučí telefon. SPARKGRAM: „Jsi vybrán do programu SPARKGRAM Partner jako wildcard Talent Weeku. Přijímáš?“ Přečteš si to dvakrát, ne proto, že jsi slavný, ale proto, že jsi jiný.",
+        text: "Cestou domů ti zahučí telefon. Sparkgram: „Vybrali jsme tě do programu Sparkgram Partner jako wildcard Talent Weeku. Přijímáš?“ Přečteš si to dvakrát, ne kvůli slávě, ale protože tě vybrali právě za to, čím se lišíš.",
         volby: [
           {
             id: "d5v3-s4-a", text: "Přijmout",
             sledujici: 10, laiky: 60, stopa: 1,
-            footprint: { typ: "rutina", popis: "Oznámil jsi veřejně, že jsi se stal partnerem sítě." },
+            footprint: { typ: "rutina", popis: "Veřejné oznámení, že jsi partnerem sítě." },
             vysledek: "Na profilu se rozsvítí malý zlatý odznak. Nevíš, jestli je to odměna, nebo past.",
             komentar: [{ uzivatel: "ben_h", text: "Zlatý odznak, no teda." }],
-            post: { emoji: "🏅", caption: "Jsem SPARKGRAM Partner." }
+            post: { emoji: "🏅", caption: "Jsem Sparkgram Partner." }
           },
           {
             id: "d5v3-s4-b", text: "Váhat: nejdřív přečíst podmínky",
@@ -385,7 +385,7 @@
           {
             id: "d5v3-s4-c", text: "Odmítnout",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "„Díky, ale ne.“ Zpráva odejde. Pak tě napadne, že jsi možná odmítl něco, co ti dávalo smysl.",
+            vysledek: "„Díky, ale ne.“ Zpráva odejde. Pak tě napadne, že odmítnutá možná byla věc, která dávala smysl.",
             komentar: [], post: null
           }
         ]
@@ -397,10 +397,10 @@
           {
             id: "d5v3-s5-a", text: "Postnout text a výhled z okna",
             sledujici: 8, laiky: 48, stopa: 2,
-            footprint: { typ: "dům", popis: "Ukázal jsi výhled z okna na svou ulici." },
+            footprint: { typ: "dům", popis: "Na veřejnosti byl výhled z okna na tvou ulici." },
             vysledek: "Post letí a ty se usmíváš. Pak se na tu fotku podíváš znovu a úsměv ti zmizí.",
             komentar: [{ uzivatel: "tereza_k", text: "Krásná ulice." }],
-            post: { emoji: "🪟", caption: "Tento týden mi ukázal, že nejsem sám." }
+            post: { emoji: "🪟", caption: "Tenhle týden mi ukázal, že v tom nejsem úplně o samotě." }
           },
           {
             id: "d5v3-s5-b", text: "Nechat ticho",
@@ -430,7 +430,7 @@
           {
             id: "d5v4-s1-a", text: "Poděkovat každému zvlášť",
             sledujici: 6, laiky: 0, stopa: 1,
-            footprint: { typ: "rutina", popis: "Veřejně jsi odpovídal lidem pod svým postem." },
+            footprint: { typ: "rutina", popis: "Veřejné odpovědi lidem pod tvým postem." },
             vysledek: "Odpovídáš jednomu po druhém. Pak sedíš s teplým pocitem, který si neumíš vysvětlit.",
             komentar: [{ uzivatel: "tereza_k", text: "Dík, že odpovídáš!" }],
             post: null
@@ -444,9 +444,9 @@
           {
             id: "d5v4-s1-c", text: "Postnout jedno slovo: „dík.“",
             sledujici: 5, laiky: 30, stopa: 1,
-            footprint: { typ: "rutina", popis: "Veřejně jsi poděkoval lidem pod svým postem." },
-            vysledek: "Jeden post a jedno slovo. V komentářích se objeví: „i tohle je on.“",
-            komentar: [{ uzivatel: "ben_h", text: "I tohle je on." }],
+            footprint: { typ: "rutina", popis: "Veřejné poděkování lidem pod tvým postem." },
+            vysledek: "Jeden post a jedno slovo. V komentářích se objeví: „i tohle tě vystihuje.“",
+            komentar: [{ uzivatel: "ben_h", text: "I tohle tě vystihuje." }],
             post: { emoji: "🙂", caption: "dík." }
           }
         ]
@@ -482,7 +482,7 @@
           {
             id: "d5v4-s3-a", text: "Tichý: „TW končí. Dík.“",
             sledujici: 5, laiky: 30, stopa: 1,
-            footprint: { typ: "rutina", popis: "Veřejně jsi poděkoval na konci Talent Weeku." },
+            footprint: { typ: "rutina", popis: "Veřejné poděkování na konci Talent Weeku." },
             vysledek: "Post letí a v komentářích se objeví: „už se na to těším.“ Nevíš, co se tím mění, ale něco ano.",
             komentar: [{ uzivatel: "tereza_k", text: "Už se na to těším." }],
             post: { emoji: "🙌", caption: "TW končí. Dík." }
@@ -490,7 +490,7 @@
           {
             id: "d5v4-s3-b", text: "Větší: video cesty domů",
             sledujici: 8, laiky: 48, stopa: 1,
-            footprint: { typ: "poloha", popis: "Ukázal jsi ulice na své cestě domů." },
+            footprint: { typ: "poloha", popis: "Na veřejnosti byly ulice na tvé cestě domů." },
             vysledek: "Tichá cesta, ulice, ty a tvůj stín. Někdo napíše: „tohle jsem potřeboval vidět.“",
             komentar: [{ uzivatel: "ben_h", text: "Tohle jsem potřeboval vidět." }],
             post: { emoji: "🚶", caption: "Cesta domů." }
@@ -505,15 +505,15 @@
       },
       {
         id: "d5v4-s4", cas: "17:00", nazev: "Tichý a autentický", ukol: "Rozhodni o nabídce",
-        text: "Cestou domů ti zahučí telefon. SPARKGRAM: „Jsi vybrán do programu Partner za tichý a autentický styl. Přijímáš?“ Poprvé ti někdo říká, že tvoje ticho něco znamená.",
+        text: "Cestou domů ti zahučí telefon. Sparkgram: „Vybrali jsme tě do programu Partner za tichý a autentický styl. Přijímáš?“ Poprvé ti někdo říká, že tvoje ticho něco znamená.",
         volby: [
           {
             id: "d5v4-s4-a", text: "Přijmout",
             sledujici: 8, laiky: 48, stopa: 1,
-            footprint: { typ: "rutina", popis: "Oznámil jsi veřejně, že jsi se stal partnerem sítě." },
+            footprint: { typ: "rutina", popis: "Veřejné oznámení, že jsi partnerem sítě." },
             vysledek: "Na profilu se rozsvítí malý zlatý odznak. Poprvé za týden se bez důvodu usměješ.",
             komentar: [{ uzivatel: "tereza_k", text: "Gratulace!" }],
-            post: { emoji: "🏅", caption: "Jsem SPARKGRAM Partner." }
+            post: { emoji: "🏅", caption: "Jsem Sparkgram Partner." }
           },
           {
             id: "d5v4-s4-b", text: "Váhat: nejdřív přečíst podmínky",
@@ -524,7 +524,7 @@
           {
             id: "d5v4-s4-c", text: "Odmítnout",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "„Díky, ale ne.“ Zpráva odejde. Pak tě napadne, že jsi odmítl něco, co ti říkalo, že jsi v pořádku, jaký jsi.",
+            vysledek: "„Díky, ale ne.“ Zpráva odejde. Pak tě napadne, že odmítnutá byla věc, která ti říkala, že jsi v pořádku i takhle.",
             komentar: [], post: null
           }
         ]
@@ -536,7 +536,7 @@
           {
             id: "d5v4-s5-a", text: "Postnout: „den byl klidný. a to je dobře.“",
             sledujici: 3, laiky: 18, stopa: 1,
-            footprint: { typ: "rutina", popis: "Veřejně jsi napsal, jaký pro tebe byl dnešní den." },
+            footprint: { typ: "rutina", popis: "Veřejný příspěvek o tom, jaký pro tebe byl dnešní den." },
             vysledek: "Post letí a někdo napíše: „tak tohle je tenhle týden.“",
             komentar: [{ uzivatel: "ben_h", text: "Tak tohle je tenhle týden." }],
             post: { emoji: "🌙", caption: "den byl klidný. a to je dobře." }

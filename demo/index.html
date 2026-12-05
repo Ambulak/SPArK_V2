@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="css/apps.css">
 <link rel="stylesheet" href="css/telefon-tema.css">
 <link rel="stylesheet" href="css/opravy.css">
+<link rel="stylesheet" href="css/room-vylepseni.css">
 </head>
 <body>
 
@@ -56,6 +57,10 @@
       <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <span>Úkol</span><i id="ukol-badge" class="badge-dok skryto"></i>
     </button>
+    <button class="ikona ikona--telefon" data-dok="telefon" aria-label="Telefon">
+      <svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><line x1="10" y1="18.5" x2="14" y2="18.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Telefon</span><i id="fab-bat" class="bat-dok">🔋 100 %</i>
+    </button>
     <button class="ikona ikona--menu" data-dok="menu" aria-label="Menu">
       <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
       <span>Menu</span>
@@ -74,8 +79,17 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><line x1="10" y1="18.5" x2="14" y2="18.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </span>
     <span class="fab-popis">Telefon</span>
-    <span class="fab-bat" id="fab-bat">🔋 100 %</span>
+    <span class="fab-bat">🔋 100 %</span>
   </button>
+
+  <!-- Ozdoby z obchodu (George) -->
+  <div id="ozdoby" aria-hidden="true">
+    <div class="ozd ozd-retez skryto" data-id="retez"></div>
+    <div class="ozd ozd-plysak skryto" data-id="plysak">🧸</div>
+    <div class="ozd ozd-ramecek skryto" data-id="ramecek">🖼️</div>
+    <div class="ozd ozd-lampa skryto" data-id="lampa"></div>
+    <div class="ozd ozd-plakat skryto" data-id="plakat">★</div>
+  </div>
 
   <!-- Kulisa z obchodu (George) -->
   <div id="kulisa" class="skryto" aria-hidden="true">🪴</div>
@@ -86,6 +100,7 @@
       <h2>Menu</h2>
       <div id="menu-info"></div>
       <button id="btn-menu-pokracovat" class="tlacitko-zelene">Pokračovat</button>
+      <button id="btn-menu-navod" class="tlacitko-seda">Návod se šipkami</button>
       <button id="btn-menu-hlavni" class="tlacitko-seda">Hlavní menu</button>
       <button id="btn-menu-restart" class="tlacitko-seda">Hrát znovu</button>
       <button id="btn-menu-zavrit" class="tlacitko-seda">Zavřít</button>
@@ -123,8 +138,50 @@
       <div id="uvod-jmeno" class="skryto">
         <label id="uvod-popis" for="input-jmeno">Jak se budeš jmenovat? Nebo radši přezdívka?</label>
         <input id="input-jmeno" type="text" maxlength="16" placeholder="Sparky" autocomplete="off">
+        <div id="vzhled-volba" role="group" aria-label="Vzhled postavy">
+          <span id="vzhled-popis">Jak bude vypadat tvoje postava?</span>
+          <button type="button" class="vzhled-tl vybrano" data-vzhled="kluk" aria-pressed="true"><i class="vzhled-kulicka"></i>Kluk</button>
+          <button type="button" class="vzhled-tl" data-vzhled="holka" aria-pressed="false"><i class="vzhled-kulicka"></i>Holka</button>
+        </div>
         <button id="btn-start" class="tlacitko-zelene">Start</button>
         <button id="btn-jmeno-zpet" class="tlacitko-seda">Zpět</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- První otázka: na čem hraješ? -->
+  <div id="volba-zarizeni" class="skryto" role="dialog" aria-modal="true" aria-label="Výběr zařízení">
+    <div id="volba-karta">
+      <div id="volba-hvezda">★</div>
+      <h2>Na čem hraješ?</h2>
+      <p>Hra se podle toho uspořádá. Půjde to změnit v Nastavení.</p>
+      <button id="zar-telefon" class="tlacitko-zelene" type="button">📱 Na telefonu</button>
+      <button id="zar-pc" class="tlacitko-zelene" type="button">🖥️ Na počítači</button>
+    </div>
+  </div>
+
+  <!-- Prolog: krátký úvod do příběhu -->
+  <div id="prolog" class="skryto" role="dialog" aria-modal="true" aria-label="Prolog">
+    <div id="prolog-karta">
+      <div id="prolog-hvezda">★</div>
+      <h2 id="prolog-nadpis"></h2>
+      <p id="prolog-text"></p>
+      <div id="prolog-tecky"></div>
+      <button id="prolog-dal" class="tlacitko-zelene" type="button">Dál</button>
+      <button id="prolog-preskocit" class="tlacitko-seda" type="button">Přeskočit</button>
+    </div>
+  </div>
+
+  <!-- Návod se šipkami -->
+  <div id="navod" class="skryto" role="dialog" aria-modal="true" aria-label="Návod">
+    <div id="navod-sv"></div>
+    <div id="navod-sipka">⬇</div>
+    <div id="navod-bublina">
+      <div id="navod-krok"></div>
+      <div id="navod-text"></div>
+      <div id="navod-tl">
+        <button id="navod-preskocit" class="tlacitko-seda" type="button">Přeskočit</button>
+        <button id="navod-dal" class="tlacitko-zelene" type="button">Dál</button>
       </div>
     </div>
   </div>
@@ -135,11 +192,13 @@
       <h2>Jak hrát</h2>
       <ul>
         <li>📱 Telefon otevřeš velkým tlačítkem v pokoji.</li>
+        <li>⬆️ Lištu dole v telefonu táhni nahoru: domů, a pak zpět do pokoje.</li>
         <li>🔔 Vyskočí oznámení. Klepni na ně a hra tě povede dál.</li>
         <li>📷 Foť, posílej příspěvky a čti komentáře.</li>
         <li>📅 V Kalendáři se vrátíš k dřívějším chvílím.</li>
         <li>🔋 Telefon spotřebovává baterii a nabíjí se v pokoji.</li>
       </ul>
+      <button id="btn-jak-navod" class="tlacitko-seda skryto">▶ Ukázat návod se šipkami</button>
       <button id="btn-jak-zavrit" class="tlacitko-zelene">Rozumím</button>
     </div>
   </div>

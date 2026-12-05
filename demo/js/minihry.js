@@ -42,6 +42,37 @@
 
   let aktivni = null; // { platno, stav, onKonec, skore, zbyva, hotova, timery }
 
+  // Pípnutí při chycení trolla. js/zvuk.js se v index.html nenačítá, takže
+  // vlastní krátký pípák (stejně jako engine.pip): respektuje Nastavení →
+  // Zvukové efekty (HRA.prefs.zvuk) a vybitou baterii; vše v try/catch.
+  let pipCtx = null;
+  function pipChyceni() {
+    try {
+      if (window.ZVUK && typeof window.ZVUK.play === "function" && window.ZVUK.jeZaply && window.ZVUK.jeZaply()) {
+        window.ZVUK.play("klik");
+        return;
+      }
+      const hra = window.HRA;
+      if (!hra || !hra.prefs || !hra.prefs.zvuk) return;
+      if (hra.stav && hra.stav.baterie <= 0) return;
+      const Ac = window.AudioContext || window.webkitAudioContext;
+      if (!Ac) return;
+      pipCtx = pipCtx || new Ac();
+      if (pipCtx.state === "suspended") { const p = pipCtx.resume(); if (p && p.catch) p.catch(function () {}); }
+      const t = pipCtx.currentTime;
+      const osc = pipCtx.createOscillator();
+      const g = pipCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.value = 600 + Math.random() * 400;
+      g.gain.setValueAtTime(0.09, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+      osc.connect(g);
+      g.connect(pipCtx.destination);
+      osc.start(t);
+      osc.stop(t + 0.07);
+    } catch (e) { /* zvuk je nepovinný */ }
+  }
+
   function cistTimery(h) {
     for (const t of h.timery) { try { clearInterval(t); } catch (e) {} }
     h.timery = [];
@@ -116,7 +147,10 @@
       troll.textContent = TROLLI[Math.floor(Math.random() * TROLLI.length)];
       troll.style.position = "absolute";
       troll.style.bottom = "-48px";
-      troll.style.left = (5 + Math.random() * 80) + "%";
+      // vodorovně v px podle skutečné šířky plátna, ať troll (~60 px) nevyčnívá
+      const sirka = h.platno.clientWidth || 300;
+      const vyska = h.platno.clientHeight || 420;
+      troll.style.left = Math.round(6 + Math.random() * Math.max(0, sirka - 72)) + "px";
       troll.style.fontSize = "30px";
       troll.style.cursor = "pointer";
       troll.style.willChange = "transform, opacity";
@@ -130,8 +164,8 @@
         const lete = troll.animate([
           { transform: "translateY(0) scale(.5) rotate(-6deg)", opacity: 0 },
           { transform: "translateY(-30px) scale(1) rotate(0deg)", opacity: 1, offset: 0.12 },
-          { transform: "translateY(-380px) scale(1) rotate(6deg)", opacity: 1, offset: 0.82 },
-          { transform: "translateY(-440px) scale(.85)", opacity: 0 }
+          { transform: "translateY(-" + Math.round(vyska - 40) + "px) scale(1) rotate(6deg)", opacity: 1, offset: 0.82 },
+          { transform: "translateY(-" + Math.round(vyska + 20) + "px) scale(.85)", opacity: 0 }
         ], { duration: dur, easing: "linear" });
         lete.onfinish = () => { if (!chyceny.hodnota) troll.remove(); };
       } else {
@@ -146,9 +180,7 @@
         chyceny.hodnota = true;
         h.skore++;
         skoreEl.textContent = String(h.skore);
-        if (window.ZVUK && typeof window.ZVUK.play === "function") {
-          try { window.ZVUK.play("klik"); } catch (err) {}
-        }
+        pipChyceni();
         if (typeof troll.animate === "function") {
           const pry = troll.animate([
             { transform: "scale(1.4)", opacity: 1 },
