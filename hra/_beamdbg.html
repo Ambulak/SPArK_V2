@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head><meta charset="utf-8"><title>beam debug</title></head>
+<body>
+<pre id="report"></pre>
+<script>window.SKIP_MAIN = true;</script>
+<script src="js/story1.js"></script>
+<script src="js/story2.js"></script>
+<script src="js/story3.js"></script>
+<script src="js/story4.js"></script>
+<script src="js/story5.js"></script>
+<script src="js/story6.js"></script>
+<script src="js/story7.js"></script>
+<script src="js/zaver.js"></script>
+<script src="js/engine.js"></script>
+<script src="test.js"></script>
+<script>
+(function () {
+  var pre = document.getElementById("report");
+  var r = nejlepsiTichaCesta();
+  pre.textContent = "maxS=" + r.maxS + " maxF=" + r.maxF + " total=" + r.total + " kroky=" + r.kroky + "\n";
+  pre.textContent += (r.popis || []).join("\n") + "\n";
+})();
+</script>
+</body>
+</html>

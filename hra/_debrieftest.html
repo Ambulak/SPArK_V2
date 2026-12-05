@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+  <div id="hra">
+    <div id="scena">
+      <div id="hud">
+        <div id="hud-horni">
+          <div id="avatar">S</div>
+          <div id="profil-text"><div id="uzivatel">@sparky</div><div id="obdobi">Den 1</div></div>
+          <div id="znacka">Instaspark</div>
+        </div>
+        <div id="linky"></div>
+        <div id="hud-stat">
+          <div id="fan-box"><div class="popis">FANOUŠCI</div><div id="pocet-fan">0</div></div>
+          <div id="meter-box"><div class="popis">VIRÁL</div><div id="viral-bar"><div id="viral-fill"></div></div></div>
+        </div>
+        <div id="tap-tip"></div>
+      </div>
+      <div id="particle-layer"></div>
+      <div id="tap-kamera" tabindex="0" role="button"></div>
+    </div>
+    <div id="panel"><main id="obrazovka"></main></div>
+  </div>
+
+  <script src="js/story1.js"></script>
+  <script src="js/story2.js"></script>
+  <script src="js/story3.js"></script>
+  <script src="js/story4.js"></script>
+  <script src="js/story5.js"></script>
+  <script src="js/story6.js"></script>
+  <script src="js/story7.js"></script>
+  <script src="js/zaver.js"></script>
+  <script src="js/debrief.js"></script>
+  <script src="js/engine2.js"></script>
+  <script>
+  (function () {
+    function clickFirst() {
+      var b = document.querySelectorAll('#obrazovka button');
+      if (b.length) { b[0].click(); return true; }
+      return false;
+    }
+    var steps = 0;
+    while (steps++ < 400) {
+      if (document.querySelector('#obrazovka .debrief')) break;
+      if (!clickFirst()) break;
+    }
+    var reached = !!document.querySelector('#obrazovka .debrief');
+    var cards = document.querySelectorAll('#obrazovka .rozhodnuti-karta').length;
+    var hist = stav ? stav.history.length : -1;
+    var lepe = document.querySelectorAll('#obrazovka .rk-lepe').length;
+    var pre = document.createElement('pre');
+    pre.id = 'debrief-out';
+    pre.textContent = 'REACHED=' + reached + ' CARDS=' + cards + ' LEPSE=' + lepe + ' HIST=' + hist + ' STEPS=' + steps;
+    document.body.appendChild(pre);
+  })();
+  </script>
+</body>
+</html>
