@@ -51,14 +51,18 @@ a on ji provede. Tím se předejde konfliktům při mergování.
       → připomínka podle stopy → závěr dne s digitální stopou (1)
 - [x] Den ↔ večer atmosféra podle času scény (2)
 - [x] Reakce postavy: idle, blikání, react (skok+jiskry), sad (chmouř) (2)
+- [x] Multi-day engine: `window.DNY` + routing po dni (`window.ROUTING`) (1)
+- [x] DEN 2 obsažen ve dvou verzích: „Zrcadlo" (velká stopa) a
+      „Ticho" (malá stopa) — podle `příběh/shrnuti.md` (1)
+- [x] Ukládání/postup do `localStorage` + tlačítko „Pokračovat ve hře" (1)
 
 ## Další úkoly
 
 ### Člen 1 — logika a obsah (`js/engine.js`, `js/data.js`, `index.html`)
-1. **DEN 2**: routing více dnů — `data.js` rozšířit o `DEN2` stejným
-   formátem; engine projde dny za sebou (`window.DENY[den]`).
-2. **DEN 2 obsah**: scény dle `příběh/den2*.txt` (repliky max 1–2 věty).
-3. Ukládání postupu do `localStorage` + obnovení po reloadu.
+1. ~~**DEN 2 routing**~~ ✓ hotovo (`window.DNY` + `window.ROUTING.poDni`).
+2. ~~**DEN 2 obsah**~~ ✓ hotovo (verze „Zrcadlo" + „Ticho"); zbývá napsat
+   verze „Horečka" (v1) a „Rámec" (v2) pro vyšší čísla.
+3. ~~Ukládání do `localStorage`~~ ✓ hotovo (+ „Pokračovat ve hře").
 4. Více transakcí/událostí v George + notifikace (badge na Úkol/Telefon).
 5. Obsah placeholder aplikací (Hudba / Zprávy / Hry / Nastavení) —
    mini-obrazovky místo „Již brzy".
