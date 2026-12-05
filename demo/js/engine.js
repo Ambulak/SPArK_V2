@@ -25,6 +25,8 @@
       scenaIdx: 0,
       mode: "scena",            // scena |reakce| zaver
       sledujici: 0,
+      sledujiciZobr: 0,
+      denniHistorie: [],
       stopa: 0,                 // 0 čistá · 1 osobní · 2 odhalující
       footprint: [],
       volby: [],                // id vybraných voleb
@@ -120,20 +122,13 @@
     }, 2200);
   }
 
-  // count-up čítače sledujících
-  function animujPocet(el, od, na, trvaMs) {
-    const start = performance.now();
-    function krok(now) {
-      const t = Math.min(1, (now - start) / trvaMs);
-      el.textContent = Math.round(od + (na - od) * (1 - Math.pow(1 - t, 3)));
-      if (t < 1) requestAnimationFrame(krok);
-    }
-    requestAnimationFrame(krok);
+  // Sledující se ve hře ukazují jen jako celkový počet ve Sparkgramu a jen
+  // „zpožděně": snímek se obnoví až na začátku dne, ne hned po volbě.
+  function obnovZobrazeneSledujici() {
+    stav.sledujiciZobr = stav.sledujici;
   }
 
-  function aktualizujListu() {
-    $("lihta-pocet").textContent = stav.sledujici;
-  }
+  function aktualizujListu() { /* HUD žádný počet neukazuje */ }
 
   // ---------- zvuk (WebAudio, žádné soubory; přepínač v Nastavení) ----------
   let audioCtx = null;
@@ -157,14 +152,6 @@
     } catch (e) { /* zvuk je nepovinný — hra běží dál */ }
   }
 
-  // animace chipu sledujících (+/−)
-  function animujChip(plus) {
-    const chip = $("lihta-vpravo");
-    chip.classList.remove("pop", "minus");
-    void chip.offsetWidth;
-    chip.classList.add(plus ? "pop" : "minus");
-  }
-
   // ---------- George: události + provize ----------
   function zkontrolujGeorge() {
     for (const u of window.GEORGE.udalosti) {
@@ -174,11 +161,6 @@
           stav.georgeZustatek += t.castka;
         }
         if (u.oznac) stav[u.oznac] = true;
-        $("telefon-badge").classList.remove("skryto");
-        $("ap-george-badge").classList.remove("skryto");
-        toast("💸", "Přišla platba do George.");
-        pip(523, 0.09);
-        setTimeout(() => pip(784, 0.13), 110);
       }
     }
   }
@@ -196,10 +178,6 @@
       den: `Den ${dataDne().den}`
     });
     stav.georgeZustatek += castka;
-    $("telefon-badge").classList.remove("skryto");
-    $("ap-george-badge").classList.remove("skryto");
-    toast("💸", `Provize +${castka} Kč do George.`);
-    pip(784, 0.1);
   }
 
   // ---------- Zprávy: badge + toast ----------
@@ -272,15 +250,6 @@
           p.textContent = v.popis;
           btn.appendChild(p);
         }
-        // náhled dopadu přímo ve volbě — checklist „všechny volby zobrazují,
-        // jak mění sledující a digitální stopu" (pill styluje apps.css)
-        const pill = document.createElement("span");
-        pill.className = "volba-delta";
-        const tokenu = [];
-        if (v.sledujici) tokenu.push((v.sledujici > 0 ? "+" : "") + v.sledujici + " ♥");
-        if (v.stopa) tokenu.push("stopa +" + v.stopa);
-        pill.textContent = tokenu.length ? tokenu.join(" · ") : "bez dopadu";
-        btn.appendChild(pill);
         btn.addEventListener("click", () => zvol(v, btn));
         volbyBox.appendChild(btn);
       }
@@ -294,10 +263,9 @@
   function zvol(v, btn) {
     if (stav.mode !== "scena") return;
     stav.mode = "reakce";
-    pip(v.sledujici < 0 ? 330 : 660, 0.08, "triangle");
+    pip(520, 0.08, "triangle");
 
     // aplikace delta
-    const staryPocet = stav.sledujici;
     stav.sledujici = Math.max(0, stav.sledujici + v.sledujici);
     stav.stopa = Math.max(stav.stopa, v.stopa);
     stav.volby.push(v.id);
@@ -323,44 +291,20 @@
     });
     btn.classList.add("vybrana");
 
-    // animace postavy + výraz (kontrakt člena 1: .react/.sad + výraz
-    // .nadsene / .decidovany / .unaveny podle typu volby a času scény)
+    // animace postavy: pro všechny volby stejná neutrální reakce
+    // (výraz nesmí prozradit dopad volby)
     const mistnost = $("mistnost");
     const vyskladaneVyrazy = ["react", "sad", "nadsene", "decidovany", "unaveny"];
     mistnost.classList.remove(...vyskladaneVyrazy);
     void mistnost.offsetWidth; // restart animace
-    if (v.sledujici < 0) {
-      mistnost.classList.add("sad");
-    } else {
-      mistnost.classList.add("react");
-      const hSceny = parseInt(String((dataDne().sceny[stav.scenaIdx] || {}).cas || "9:00"), 10);
-      if (v.stopa > 0) {
-        mistnost.classList.add("decidovany");   // odvážná volba s stopou
-      } else if (hSceny >= 21) {
-        mistnost.classList.add("unaveny");      // pozitivní, ale pozdní noc
-      } else {
-        mistnost.classList.add("nadsene");      // radost z růstu
-      }
-    }
+    mistnost.classList.add("react");
     setTimeout(() => mistnost.classList.remove(...vyskladaneVyrazy), 1200);
-
-    // čítač + lišta
-    animujChip(v.sledujici >= 0);
-    animujPocet($("lihta-pocet"), staryPocet, stav.sledujici, 600);
 
     // reakce: komentáře + delta + následek
     const komBox = $("react-komentare");
     komBox.innerHTML = "";
     (v.komentar || []).forEach((k, i) => komBox.appendChild(renderKomentar(k, i)));
 
-    const delta = $("react-delta");
-    delta.classList.remove("skryto", "plus", "minus");
-    if (v.sledujici === 0) {
-      delta.classList.add("skryto");
-    } else {
-      delta.classList.add(v.sledujici > 0 ? "plus" : "minus");
-      delta.textContent = `${v.sledujici > 0 ? "+" : ""}${v.sledujici} ♥ sledujících`;
-    }
     $("react-vysledek").textContent = v.vysledek;
 
     setTimeout(() => {
@@ -368,7 +312,6 @@
       $("panel-react").classList.remove("skryto");
     }, 250);
 
-    zkontrolujNotifikace();
     ulozHru();
   }
 
@@ -388,8 +331,13 @@
     const d = dataDne();
     const z = d.zaver || window.ZAVER;
     $("zaver-nadpis").textContent = `Den ${d.den} skončil`;
-    $("zaver-pocet").textContent = "0";
-    $("zaver-george").textContent = z.georgeRadek(stav);
+    // skryté dopady: interní denní záznam pro závěrečný přehled (nezobrazuje se)
+    stav.denniHistorie = stav.denniHistorie || [];
+    stav.denniHistorie = stav.denniHistorie.filter((h) => h.denId !== stav.den);
+    stav.denniHistorie.push({
+      denId: stav.den, den: d.den, sledujici: stav.sledujici,
+      stopa: stav.stopa, footprint: stav.footprint.length
+    });
 
     // routing: existuje další den pro tuto variantu?
     const routing = window.ROUTING.poDni[stav.den];
@@ -408,24 +356,10 @@
       $("zaver-deny").textContent = z.dalsiDen;
     }
 
-    const stopaBox = $("zaver-stopa");
-    stopaBox.innerHTML = "";
-    if (stav.footprint.length === 0) {
-      stopaBox.textContent = z.stopaCista;
-    } else {
-      for (const f of stav.footprint) {
-        const radek = document.createElement("div");
-        radek.className = "stopa-polozka";
-        radek.innerHTML = `<span class="stopa-ikona">👣</span><span></span>`;
-        radek.lastChild.textContent = f.popis;
-        stopaBox.appendChild(radek);
-      }
-    }
-
     $("panel").classList.add("skryto");
     const pre = $("overlay-zaver");
     pre.classList.remove("skryto");
-    animujPocet($("zaver-pocet"), 0, stav.sledujici, 900);
+    zkontrolujNotifikace();
     ulozHru();
   }
 
@@ -434,6 +368,7 @@
     stav.den = denId;
     stav.scenaIdx = 0;
     stav.stopaZacatekDne = stav.stopa;
+    obnovZobrazeneSledujici();
     $("overlay-zaver").classList.add("skryto");
     $("panel").classList.remove("skryto");
     const d = dataDne();
@@ -458,7 +393,7 @@
         <div class="sg-prezdivka"></div>
         <div class="sg-statistiky">
           <span><b>${stav.posty.length}</b>příspěvků</span>
-          <span><b>${stav.sledujici}</b>sledujících</span>
+          <span><b>${stav.sledujiciZobr}</b>sledujících</span>
         </div>
       </div>`;
     profil.querySelector(".sg-jmeno").textContent = stav.jmeno;
@@ -753,9 +688,6 @@
     const odmena = Math.min(m2.maxOdmena, Math.floor(skore / m2.odmenaNaBod));
     if (odmena > 0) {
       stav.sledujici += odmena;
-      aktualizujListu();
-      animujChip(true);
-      toast("👺", `+${odmena} sledujících z Troll lovce!`);
     }
 
     o.innerHTML = "";
@@ -848,9 +780,6 @@
     const odmena = Math.min(mg.maxOdmena, Math.floor(skore / mg.odmenaNaBod));
     if (odmena > 0) {
       stav.sledujici += odmena;
-      aktualizujListu();
-      animujChip(true);
-      toast("♥", `+${odmena} sledujících z mini-hry!`);
     }
 
     o.innerHTML = "";
@@ -990,7 +919,7 @@
     if (!stav) return;
     const d = dataDne();
     $("menu-info").textContent =
-      `Den ${d.den}${d.nazev ? " · " + d.nazev : ""} · ${stav.jmeno} · ♥ ${stav.sledujici}`;
+      `Den ${d.den}${d.nazev ? " · " + d.nazev : ""} · ${stav.jmeno}`;
     $("menu").classList.remove("skryto");
   }
 
@@ -1035,6 +964,8 @@
     s._nastaveni = Object.assign({ zvuk: false, vecerForce: false }, s._nastaveni);
     s._nejlepsiSkore = s._nejlepsiSkore || 0;
     s._nejlepsiSkore2 = s._nejlepsiSkore2 || 0;
+    if (s.sledujiciZobr === undefined) s.sledujiciZobr = s.sledujici;
+    s.denniHistorie = s.denniHistorie || [];
     return s;
   }
 
