@@ -603,3 +603,86 @@ body.host .phone {
 .app-icon.host-hry    { background: linear-gradient(135deg, #f77062, #e2404f); }
 .app-icon.host-nast   { background: linear-gradient(135deg, #8b94a8, #6b7488); }
 #btn-pokoj { font-size: 11px; padding: 3px 8px; }
+
+/* ============================================================
+   OPRAVY: kontrast, klikací plochy, tutorial, kalendář, baterie
+   ============================================================ */
+/* tlačítka bez vlastní barvy dědila černou (názvy aplikací na tmavém) */
+button { color: var(--text); }
+.app .app-name { color: var(--text); font-weight: 600; }
+.home-hint { color: #c9c4e8; }
+
+/* baterie */
+.batt { color: var(--text); font-weight: 600; }
+.batt.nizka { color: var(--warn); }
+.batt.kriticka { color: var(--bad); animation: bat-blik 1s ease-in-out infinite alternate; }
+@keyframes bat-blik { from { opacity: 1; } to { opacity: .45; } }
+
+/* fotoaparát: větší klikací plochy a popisky vždy vidět */
+.scene-obj {
+  min-width: 84px; min-height: 84px;
+  justify-content: center;
+  padding: 4px 6px;
+  border: 0; background: none;
+  font-family: inherit;
+  touch-action: manipulation;
+}
+.scene-obj:hover { transform: translate(-50%, -50%) scale(1.06); }
+.scene-obj-emoji { pointer-events: none; }
+.scene-obj-label {
+  opacity: 1;
+  pointer-events: none;
+  max-width: 120px; white-space: normal; text-align: center;
+  line-height: 1.2; padding: 3px 9px;
+  background: rgba(0, 0, 0, .72);
+}
+.scene-obj:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 16px; }
+
+/* kalendář */
+.moment { cursor: pointer; width: 100%; text-align: left; font: inherit; color: var(--text); }
+.moment:hover { border-color: var(--accent); }
+.moment:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.moment .m-go { font-size: 14px; color: #c4b5fd; }
+.den-nadpis { list-style: none; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 10px 2px 0; }
+.den-nadpis:first-child { margin-top: 0; }
+.ig-post.zvyrazni { animation: zvyrazni 1.6s ease-out; }
+@keyframes zvyrazni { 0%, 60% { box-shadow: 0 0 0 3px var(--accent-2); } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+/* tlačítko nápovědy */
+.help-btn {
+  display: block; margin: 14px auto 0;
+  padding: 9px 16px; border-radius: 999px;
+  background: rgba(139, 92, 246, .22);
+  border: 1px solid var(--accent);
+  font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.help-btn:hover { background: rgba(139, 92, 246, .38); }
+
+/* tutorial */
+.tutorial {
+  position: absolute; inset: 0; z-index: 80;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(8, 6, 16, .82);
+  padding: 20px;
+}
+.tutorial.hidden { display: none; }
+.tut-karta {
+  width: 100%; max-width: 320px; text-align: center;
+  background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+  padding: 22px 20px 18px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .5);
+}
+.tut-ikona { font-size: 46px; margin-bottom: 6px; }
+.tut-karta h3 { font-size: 18px; margin-bottom: 8px; }
+.tut-karta p { font-size: 14px; line-height: 1.45; color: #d8d4f2; min-height: 62px; }
+.tut-tecky { display: flex; justify-content: center; gap: 6px; margin: 12px 0 14px; }
+.tut-tecky i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.tut-tecky i.on { background: var(--accent-2); }
+.tut-tlacitka { display: flex; gap: 10px; justify-content: center; align-items: center; }
+.tut-sek { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; font: inherit; font-size: 13px; cursor: pointer; color: #c9c4e8; }
+.tut-sek:hover { border-color: var(--accent); color: var(--text); }
+
+/* motiv z obchodu (George) */
+body.motiv-neon { --accent: #22d3ee; --accent-2: #f0abfc; }
+body.motiv-neon .phone { box-shadow: 0 0 0 2px #22d3ee66, 0 0 28px #22d3ee55; }
+body.motiv-neon .app-icon { box-shadow: 0 0 14px rgba(34, 211, 238, .45); }

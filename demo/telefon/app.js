@@ -179,7 +179,7 @@ const SCENY = {
       { emoji: "🎸", x: "12%", y: "40%", size: 34 },
     ],
     objekty: [
-      { id: "rutina", emoji: "📹", label: "stativ s kamerou", x: "24%", y: "58%" },
+      { id: "rutina", emoji: "📹", label: "stativ s kamerou", x: "19%", y: "60%" },
       { id: "micka", emoji: "🐱", label: "kočka na posteli", x: "52%", y: "80%" },
       { id: "koupelna", emoji: "🚪", label: "dveře do koupelny", x: "86%", y: "40%" },
       { emoji: "📓", id: "text", label: "sešit s myšlenkami", x: "45%", y: "48%" },
@@ -263,6 +263,9 @@ const state = {
 
 /* ================= ZVUK (Web Audio API) ================= */
 
+let hostBaterie = 100;
+function ticho() { return state.muted || hostBaterie <= 0; }
+
 let audioCtx = null;
 function ensureAudio() {
   if (!audioCtx) {
@@ -275,7 +278,7 @@ function ensureAudio() {
 
 function beep(freq, dur, type = "sine", gain = 0.15, when = 0) {
   const ctx = ensureAudio();
-  if (!ctx || state.muted) return;
+  if (!ctx || ticho()) return;
   const t0 = ctx.currentTime + when;
   const osc = ctx.createOscillator();
   const g = ctx.createGain();
@@ -290,7 +293,7 @@ function beep(freq, dur, type = "sine", gain = 0.15, when = 0) {
 
 function soundShutter() {
   const ctx = ensureAudio();
-  if (!ctx || state.muted) return;
+  if (!ctx || ticho()) return;
   const len = 0.06;
   const buf = ctx.createBuffer(1, ctx.sampleRate * len, ctx.sampleRate);
   const d = buf.getChannelData(0);
@@ -351,6 +354,7 @@ function showScreen(id) {
 }
 
 function goHome() {
+  state.zpet = null;
   if (state.ended) {
     showScreen("zaver");
     return;
@@ -629,7 +633,9 @@ function loadScene(key, hint) {
   const s = SCENY[key];
   addDecor(s);
   for (const o of s.objekty) {
-    const el = document.createElement("div");
+    const el = document.createElement("button");
+    el.type = "button";
+    el.setAttribute("aria-label", "Vyfotit: " + o.label);
     el.className = "scene-obj";
     el.style.left = o.x;
     el.style.top = o.y;
@@ -763,22 +769,126 @@ function renderGallery() {
 
 /* ================= DEN (timeline) ================= */
 
+const KAL_CIL = { kamera: "instaspark", komentar: "instaspark", followback: "instaspark", dm: "zpravy" };
+
+function otevriZKalendare(app, postIdx) {
+  openApp(app);
+  state.zpet = "den";
+  if (app === "instaspark" && postIdx != null) {
+    const post = $$("#ig-posts .ig-post")[postIdx];
+    if (post) {
+      post.scrollIntoView({ block: "center" });
+      post.classList.remove("zvyrazni");
+      void post.offsetWidth;
+      post.classList.add("zvyrazni");
+    }
+  }
+}
+
+function radekKalendare(cas, emoji, titul, jdeKam, hotovo, aktivni) {
+  const li = document.createElement("li");
+  li.className = "moment" + (hotovo ? " done" : "") + (aktivni ? " active" : "");
+  li.tabIndex = 0;
+  li.setAttribute("role", "button");
+  li.innerHTML =
+    '<span class="m-time">' + cas + "</span>" +
+    '<span class="m-emoji">' + emoji + "</span>" +
+    '<span class="m-title">' + titul + "</span>" +
+    '<span class="m-state">' + (jdeKam ? '<span class="m-go">›</span>' : hotovo ? "✓" : aktivni ? "●" : "⏳") + "</span>";
+  const klik = () => {
+    if (jdeKam) jdeKam();
+    else toast(aktivni ? "Tenhle moment právě běží." : "Tenhle moment teprve přijde.", 1800);
+  };
+  li.addEventListener("click", klik);
+  li.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); klik(); }
+  });
+  return li;
+}
+
 function renderDay() {
   const list = $("#moment-list");
   list.innerHTML = "";
+  const volny = hostRezim === "volny";
+  $("#den-title").textContent = "Kalendář";
+  const h1 = document.createElement("li");
+  h1.className = "den-nadpis";
+  h1.textContent = "Den 1";
+  list.appendChild(h1);
   DAY1.momenty.forEach((m, i) => {
-    const li = document.createElement("li");
-    const done = i < state.momentIdx || state.ended;
-    const active = state.current && state.current.id === m.id;
-    li.className = "moment" + (done ? " done" : "") + (active ? " active" : "");
-    li.innerHTML =
-      '<span class="m-time">' + m.cas + "</span>" +
-      '<span class="m-emoji">' + m.emoji + "</span>" +
-      '<span class="m-title">' + m.title + "</span>" +
-      '<span class="m-state">' + (done ? "✓" : active ? "●" : "⏳") + "</span>";
-    list.appendChild(li);
+    const hotovo = volny || i < state.momentIdx || state.ended;
+    const aktivni = !volny && state.current && state.current.id === m.id;
+    const cil = KAL_CIL[m.typ] || "galerie";
+    list.appendChild(radekKalendare(m.cas, m.emoji, m.title,
+      hotovo ? () => otevriZKalendare(cil) : null, hotovo, aktivni));
   });
-  $("#den-title").textContent = "Den 1";
+  // další dny: příspěvky z pokoje (posílá hra)
+  const dny = {};
+  state.hostPosty.forEach((p, k) => {
+    const d = p.den || 2;
+    (dny[d] = dny[d] || []).push({ p, idx: state.posty.length + k });
+  });
+  Object.keys(dny).map(Number).sort((a, b) => a - b).forEach((d) => {
+    const h = document.createElement("li");
+    h.className = "den-nadpis";
+    h.textContent = "Den " + d;
+    list.appendChild(h);
+    dny[d].forEach(({ p, idx }) => {
+      list.appendChild(radekKalendare("📌", p.emoji || "📷", p.caption || "Příspěvek",
+        () => otevriZKalendare("instaspark", idx), true, false));
+    });
+  });
+}
+
+/* ================= TUTORIAL ================= */
+
+const TUTORIAL = [
+  { ikona: "📱", nadpis: "Tvůj telefon", text: "Tady žiješ online. Na ploše jsou aplikace, domů se vrátíš lištou dole." },
+  { ikona: "🔔", nadpis: "Notifikace", text: "Nahoře naskočí oznámení. Klepni na ně a dozvíš se, co se děje." },
+  { ikona: "📷", nadpis: "Fotoaparát a Sparkgram", text: "Vyfoť, co chceš postnout. Příspěvky a komentáře pak najdeš ve Sparkgramu." },
+  { ikona: "📅", nadpis: "Kalendář a pokoj", text: "V Kalendáři se vrátíš k dřívějším chvílím. Tlačítko Pokoj tě vrátí do místnosti." }
+];
+let tutKrok = 0;
+let tutPrvni = false;
+
+function otevriTutorial(prvni) {
+  tutKrok = 0;
+  tutPrvni = prvni;
+  vykresliTutorial();
+  $("#tutorial").classList.remove("hidden");
+}
+function vykresliTutorial() {
+  const k = TUTORIAL[tutKrok];
+  $("#tut-ikona").textContent = k.ikona;
+  $("#tut-nadpis").textContent = k.nadpis;
+  $("#tut-text").textContent = k.text;
+  $("#tut-dalsi").textContent = tutKrok === TUTORIAL.length - 1 ? "Rozumím" : "Dál";
+  $("#tut-tecky").innerHTML = TUTORIAL.map((_, i) => '<i class="' + (i === tutKrok ? "on" : "") + '"></i>').join("");
+}
+function tutorialDal() {
+  if (tutKrok >= TUTORIAL.length - 1) { zavriTutorial(false); return; }
+  tutKrok++;
+  vykresliTutorial();
+}
+function zavriTutorial() {
+  $("#tutorial").classList.add("hidden");
+  if (tutPrvni) toHost({ type: "tutorial-hotovo" });
+  tutPrvni = false;
+}
+
+/* ================= ZVUK A BATERIE (stav drží hra) ================= */
+
+function nastavZvuk(zap) {
+  state.muted = !zap;
+  $("#btn-mute").textContent = zap ? "🔊" : "🔇";
+}
+function ukazBateriu(v) {
+  hostBaterie = v;
+  const b = $("#batt");
+  b.textContent = (v <= 0 ? "🪫 " : "🔋 ") + Math.round(v) + " %";
+  b.classList.toggle("nizka", v <= 20 && v > 5);
+  b.classList.toggle("kriticka", v <= 5);
+  b.title = v <= 0 ? "Vybito: zvuky a hudba jsou vypnuté. V pokoji se telefon nabíjí." : "Baterie";
 }
 
 /* ================= ENGINE DNE ================= */
@@ -810,6 +920,7 @@ function beginDay() {
   ensureAudio();
   soundOpen();
   showScreen("home");
+  if (HOST_TUTORIAL) otevriTutorial(true);
   setClock(DAY1.casStart);
   setTimeout(() => showBanner(0), 900);
 }
@@ -1111,7 +1222,10 @@ function bind() {
     btn.addEventListener("click", () => openApp(btn.dataset.app))
   );
   $$(".back-btn[data-app]").forEach((btn) =>
-    btn.addEventListener("click", goHome)
+    btn.addEventListener("click", () => {
+      if (state.zpet === "den") { state.zpet = null; openApp("den"); }
+      else goHome();
+    })
   );
   const homeBar = $("#home-indicator");
   homeBar.addEventListener("click", goHome);
@@ -1119,10 +1233,13 @@ function bind() {
     if (e.key === "Enter" || e.key === " ") goHome();
   });
 
-  $("#btn-mute").addEventListener("click", (e) => {
-    state.muted = !state.muted;
-    e.currentTarget.textContent = state.muted ? "🔇" : "🔊";
+  $("#btn-mute").addEventListener("click", () => {
+    nastavZvuk(state.muted); // přepnout
+    toHost({ type: "zvuk", zap: !state.muted });
   });
+  $("#btn-pomoc").addEventListener("click", () => otevriTutorial(false));
+  $("#tut-dalsi").addEventListener("click", tutorialDal);
+  $("#tut-preskocit").addEventListener("click", () => zavriTutorial(true));
 
   $("#btn-restart").addEventListener("click", () => {
     if (HOST) toHost({ type: "zavrit" });
@@ -1158,10 +1275,14 @@ function toHost(msg) {
 }
 
 let hostRezim = null; // "den1" | "volny"
+let HOST_TUTORIAL = false;
 
 function aplikujHostRezim(d) {
+  if (d.zvuk !== undefined) nastavZvuk(d.zvuk);
+  if (d.baterie !== undefined) ukazBateriu(d.baterie);
+  document.body.classList.toggle("motiv-neon", !!d.motivNeon);
   state.zobr = d.sledujici || 0;
-  state.hostPosty = d.posty || [];
+  state.hostPosty = (d.posty || []).map((p) => p);
   state.hostZpravy = d.zpravy || [];
   if (d.cas) setClock(d.cas);
   const volny = d.mode === "volny";
@@ -1183,7 +1304,7 @@ function aplikujHostRezim(d) {
     showScreen("home");
   }
   hostRezim = d.mode;
-  $$(".app[data-app='kamera'], .app[data-app='den']").forEach((e) => e.classList.toggle("hidden", volny));
+  $$(".app[data-app='kamera']").forEach((e) => e.classList.toggle("hidden", volny));
   $$(".app.host-app").forEach((e) => e.classList.toggle("hidden", false));
   $("#btn-pokoj").classList.remove("hidden");
   $("#ig-handle").textContent = volny ? "sedm dní na síti" : "první den na síti";
@@ -1197,7 +1318,16 @@ function aplikujHostRezim(d) {
 window.addEventListener("message", (e) => {
   const d = e.data;
   if (!d || !d.spark) return;
-  if (d.type === "sync") aplikujHostRezim(d);
+  if (d.type === "sync") {
+    const prvni = !hostRezim;
+    HOST_TUTORIAL = !!d.tutorial;
+    aplikujHostRezim(d);
+    // ve volném režimu (načtená hra) se tutorial ukáže hned při prvním otevření
+    if (prvni && d.mode === "volny" && d.tutorial) otevriTutorial(true);
+  } else if (d.type === "baterie") ukazBateriu(d.value);
+  else if (d.type === "tutorial-otevri") otevriTutorial(false);
+  else if (d.type === "zvuk") nastavZvuk(!!d.zap);
+  else if (d.type === "motiv") document.body.classList.toggle("motiv-neon", !!d.zap);
 });
 
 bind();

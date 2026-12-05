@@ -1,0 +1,133 @@
+/* ============================================================
+   SPArK — opravy.css
+   Ikona telefonu v pokoji, animace telefonu, hlavní menu,
+   obchod v George, hudba, kulisa. Načítá se jako poslední.
+   ============================================================ */
+
+/* ---------- ikona telefonu v pokoji ---------- */
+#telefon-fab {
+  position: absolute;
+  right: 12px; top: 72px;
+  z-index: 25;
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  background: none; border: 0; padding: 4px;
+  font-family: inherit; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+#telefon-fab .fab-ikona {
+  position: relative;
+  width: 68px; height: 68px; border-radius: 50%;
+  display: grid; place-items: center;
+  color: #fff;
+  background: linear-gradient(135deg, #4facfe, #7357d6);
+  border: 3px solid #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .5);
+  animation: fab-puls 2.2s ease-out infinite;
+  transition: transform .12s;
+}
+#telefon-fab .fab-ikona svg { width: 34px; height: 34px; }
+#telefon-fab:hover .fab-ikona { transform: scale(1.08); }
+#telefon-fab:active .fab-ikona { transform: scale(.94); }
+#telefon-fab:focus-visible .fab-ikona { outline: 3px solid #ffd166; outline-offset: 3px; }
+#telefon-fab .fab-popis, #telefon-fab .fab-bat {
+  font-size: 11.5px; font-weight: 800; color: #fff;
+  background: rgba(12, 14, 34, .85);
+  padding: 2px 9px; border-radius: 999px;
+  text-shadow: none; white-space: nowrap;
+}
+#telefon-fab .fab-bat { font-weight: 700; font-size: 10.5px; }
+#telefon-fab .fab-bat.nizka { color: #ffd166; }
+@keyframes fab-puls {
+  0%   { box-shadow: 0 6px 18px rgba(0, 0, 0, .5), 0 0 0 0 rgba(79, 172, 254, .75); }
+  70%  { box-shadow: 0 6px 18px rgba(0, 0, 0, .5), 0 0 0 16px rgba(79, 172, 254, 0); }
+  100% { box-shadow: 0 6px 18px rgba(0, 0, 0, .5), 0 0 0 0 rgba(79, 172, 254, 0); }
+}
+
+/* ---------- animace otevření a zavření telefonu ---------- */
+#telefon { transform-origin: 88% 18%; }
+#telefon.otevira { animation: tel-in .3s cubic-bezier(.2, .9, .3, 1) both; }
+#telefon.zavira  { animation: tel-out .22s ease-in both; pointer-events: none; }
+@keyframes tel-in  { from { transform: scale(.25); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes tel-out { from { transform: scale(1); opacity: 1; } to { transform: scale(.25); opacity: 0; } }
+
+/* ---------- kulisa z obchodu ---------- */
+#kulisa {
+  position: absolute; left: 22%; top: 31%;
+  z-index: 3; font-size: 38px; pointer-events: none;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .4));
+}
+
+/* ---------- hlavní menu: tmavá karta jako zbytek hry ---------- */
+#uvod-karta {
+  background:
+    linear-gradient(#1b1d3f, #12142e) padding-box,
+    linear-gradient(120deg, var(--spark-svetla), var(--srdce) 55%, #7357d6) border-box;
+  color: #f2f0ff;
+}
+#uvod-subtitle { color: #cfd3ff; background: rgba(255, 255, 255, .12); }
+#uvod-menu, #uvod-jmeno, #uvod-potvrzeni { display: flex; flex-direction: column; gap: 10px; }
+#uvod-menu.skryto, #uvod-jmeno.skryto, #uvod-potvrzeni.skryto { display: none !important; }
+#uvod-karta .tlacitko-zelene, #uvod-karta .tlacitko-seda { width: 100%; margin: 0; }
+#uvod-karta .tlacitko-seda { background: rgba(255, 255, 255, .12); color: #f2f0ff; }
+#uvod-karta .tlacitko-seda:hover { background: rgba(255, 255, 255, .2); }
+#uvod-popis { color: #cfd3ff; margin-bottom: 0; }
+#input-jmeno { background: #0d0f26; color: #f2f0ff; border-color: #3a3f78; margin-bottom: 4px; }
+#input-jmeno::placeholder { color: #8c91c4; }
+#uvod-potvrzeni p { font-size: 14px; line-height: 1.45; color: #e4e6ff; margin-bottom: 4px; }
+
+#jak-hrat {
+  position: absolute; inset: 0; z-index: 62;
+  background: rgba(8, 10, 28, .8);
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+#jak-karta {
+  width: min(330px, 100%); background: #1b1d3f; color: #f2f0ff;
+  border-radius: 22px; padding: 22px 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .08);
+  display: flex; flex-direction: column; gap: 12px;
+}
+#jak-karta h2 { font-size: 20px; text-align: center; }
+#jak-karta ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.4; }
+
+/* menu v průběhu hry: tlačítka ať jsou čitelná */
+#menu-karta .tlacitko-seda { background: #eef0f8; color: #1d2150; }
+#menu-karta { display: flex; flex-direction: column; gap: 10px; }
+
+/* ---------- obchod v George ---------- */
+.gc-obchod { margin: 12px 0; }
+.gc-obchod h3 { font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: #a49ec4; margin: 0 2px 8px; }
+.gc-zprava {
+  font-size: 13px; font-weight: 600; color: #34d399;
+  background: rgba(52, 211, 153, .12); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px;
+}
+.gc-polozka {
+  display: flex; align-items: center; gap: 10px;
+  background: #1e1b2e; border: 1px solid #35304c; border-radius: 14px;
+  padding: 10px 12px; margin-bottom: 8px;
+}
+.gc-ikona { font-size: 28px; flex: 0 0 auto; }
+.gc-texty { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.gc-texty b { color: #f2f0ff; font-size: 14px; }
+.gc-texty span { color: #b9b4d8; font-size: 12px; line-height: 1.3; }
+.gc-pravo { display: flex; flex-direction: column; gap: 5px; align-items: stretch; flex: 0 0 auto; }
+.gc-koupit, .gc-zrusit {
+  font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  border-radius: 999px; padding: 8px 12px; border: 0; white-space: nowrap;
+}
+.gc-koupit { background: #34d399; color: #062b1d; }
+.gc-koupit.potvrdit { background: #fbbf24; color: #2b1d02; }
+.gc-koupit:disabled { background: #35304c; color: #c9c4e8; cursor: not-allowed; }
+.gc-zrusit { background: rgba(255, 255, 255, .12); color: #f2f0ff; }
+.gc-koupeno { color: #34d399; font-weight: 700; font-size: 12.5px; }
+
+/* ---------- hudba ---------- */
+.hud-hlava span#hud-bat { display: block; margin-top: 2px; font-weight: 700; }
+.hud-stop { display: block; margin: 12px auto 0; background: rgba(255, 255, 255, .12); color: #f2f0ff; }
+.nst-jak { display: block; margin: 12px auto; background: rgba(255, 255, 255, .12); color: #f2f0ff; }
+.hud-skladba:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+
+/* ---------- kontrast textů v tmavých aplikacích ---------- */
+.nst-sekce h3 { color: #d8d4f2; }
+.nst-sekce p { color: #c9c4e8; }
+.hud-play { color: #b9a4ff; }

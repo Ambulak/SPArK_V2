@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="css/room-art.css">
 <link rel="stylesheet" href="css/apps.css">
 <link rel="stylesheet" href="css/telefon-tema.css">
+<link rel="stylesheet" href="css/opravy.css">
 </head>
 <body>
 
@@ -71,12 +72,25 @@
     <iframe id="telefon-okno" src="telefon/index.html" title="Telefon"></iframe>
   </div>
 
+  <!-- Ikona telefonu v pokoji: velká, dobře vidět, mimo postavu -->
+  <button id="telefon-fab" class="skryto" type="button" aria-label="Otevřít telefon">
+    <span class="fab-ikona">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><line x1="10" y1="18.5" x2="14" y2="18.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </span>
+    <span class="fab-popis">Telefon</span>
+    <span class="fab-bat" id="fab-bat">🔋 100 %</span>
+  </button>
+
+  <!-- Kulisa z obchodu (George) -->
+  <div id="kulisa" class="skryto" aria-hidden="true">🪴</div>
+
   <!-- Menu hry -->
   <div id="menu" class="skryto" role="dialog" aria-modal="true">
     <div id="menu-karta">
       <h2>Menu</h2>
       <div id="menu-info"></div>
       <button id="btn-menu-pokracovat" class="tlacitko-zelene">Pokračovat</button>
+      <button id="btn-menu-hlavni" class="tlacitko-seda">Hlavní menu</button>
       <button id="btn-menu-restart" class="tlacitko-seda">Hrát znovu</button>
       <button id="btn-menu-zavrit" class="tlacitko-seda">Zavřít</button>
     </div>
@@ -99,10 +113,38 @@
         <h1>SPArK</h1>
         <div id="uvod-subtitle">Sedm dní</div>
       </div>
-      <label id="uvod-popis" for="input-jmeno">Jak se budeš jmenovat? Nebo radši přezdívka?</label>
-      <input id="input-jmeno" type="text" maxlength="16" placeholder="Sparky" autocomplete="off">
-      <button id="btn-pokracovat" class="tlacitko-zelene skryto">Pokračovat ve hře</button>
-      <button id="btn-start" class="tlacitko-zelene">Start</button>
+      <div id="uvod-menu">
+        <button id="btn-pokracovat" class="tlacitko-zelene skryto">Pokračovat</button>
+        <button id="btn-nova" class="tlacitko-zelene">Nová hra</button>
+        <button id="btn-uvod-nastaveni" class="tlacitko-seda">⚙️ Nastavení</button>
+        <button id="btn-uvod-jak" class="tlacitko-seda">❓ Jak hrát</button>
+      </div>
+      <div id="uvod-potvrzeni" class="skryto">
+        <p id="uvod-potvrzeni-text"></p>
+        <button id="btn-prepsat" class="tlacitko-zelene">Přepsat a začít znovu</button>
+        <button id="btn-zrusit-prepis" class="tlacitko-seda">Zrušit</button>
+      </div>
+      <div id="uvod-jmeno" class="skryto">
+        <label id="uvod-popis" for="input-jmeno">Jak se budeš jmenovat? Nebo radši přezdívka?</label>
+        <input id="input-jmeno" type="text" maxlength="16" placeholder="Sparky" autocomplete="off">
+        <button id="btn-start" class="tlacitko-zelene">Start</button>
+        <button id="btn-jmeno-zpet" class="tlacitko-seda">Zpět</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Jak hrát (z hlavního menu) -->
+  <div id="jak-hrat" class="skryto" role="dialog" aria-modal="true">
+    <div id="jak-karta">
+      <h2>Jak hrát</h2>
+      <ul>
+        <li>📱 Telefon otevřeš velkým tlačítkem v pokoji.</li>
+        <li>🔔 Klepni na notifikaci a hra tě povede dál.</li>
+        <li>📷 Foť, posílej příspěvky a čti komentáře.</li>
+        <li>📅 V Kalendáři se vrátíš k dřívějším chvílím.</li>
+        <li>🔋 Telefon spotřebovává baterii a nabíjí se v pokoji.</li>
+      </ul>
+      <button id="btn-jak-zavrit" class="tlacitko-zelene">Rozumím</button>
     </div>
   </div>
 

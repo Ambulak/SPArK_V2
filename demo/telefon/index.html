@@ -20,7 +20,7 @@
       <span class="status-right">
         <button id="btn-mute" class="mute-btn" type="button" title="Zvuk" aria-label="Zvuk">🔊</button>
         <span class="sig">📶</span>
-        <span class="batt" title="Baterka">🔋 87 %</span>
+        <span class="batt" id="batt" title="Baterie">🔋 100 %</span>
       </span>
     </div>
 
@@ -64,7 +64,7 @@
             <span class="app-icon gal">🖼️</span><span class="app-name">Galerie</span>
           </button>
           <button class="app" data-app="den" type="button">
-            <span class="app-icon tasks">📅</span><span class="app-name">Den 1</span>
+            <span class="app-icon tasks">📅</span><span class="app-name" id="den-app-name">Kalendář</span>
           </button>
           <button class="app host-app hidden" data-host="george" type="button">
             <span class="app-icon host-george">💶</span><span class="app-name">George</span>
@@ -80,6 +80,7 @@
           </button>
         </div>
         <p class="home-hint" id="home-hint">Klikni na aplikaci. Notifikace tě dovedou k dalšímu momentu.</p>
+        <button id="btn-pomoc" class="help-btn" type="button">❓ Jak to funguje</button>
       </section>
 
       <!-- ============ INSTASPARK ============ -->
@@ -155,7 +156,7 @@
       <section id="screen-den" class="screen hidden">
         <header class="appbar">
           <button class="back-btn" data-app="home" type="button">←</button>
-          <span class="appbar-title" id="den-title">Den 1</span>
+          <span class="appbar-title" id="den-title">Kalendář</span>
           <span class="appbar-badge"></span>
         </header>
         <div class="app-scroll">
@@ -208,6 +209,20 @@
         <div class="zaver-icon" id="zaver-icon">🌙</div>
         <h2 class="zaver-title" id="zaver-title"></h2>
         <button id="btn-restart" class="btn-primary" type="button">Zpět do pokoje</button>
+      </div>
+    </div>
+
+    <!-- tutorial (malé kroky, jde přeskočit i znovu otevřít) -->
+    <div id="tutorial" class="tutorial hidden" role="dialog" aria-modal="true" aria-label="Jak to funguje">
+      <div class="tut-karta">
+        <div class="tut-ikona" id="tut-ikona">📱</div>
+        <h3 id="tut-nadpis"></h3>
+        <p id="tut-text"></p>
+        <div class="tut-tecky" id="tut-tecky"></div>
+        <div class="tut-tlacitka">
+          <button id="tut-preskocit" class="tut-sek" type="button">Přeskočit</button>
+          <button id="tut-dalsi" class="btn-primary" type="button">Dál</button>
+        </div>
       </div>
     </div>
 
