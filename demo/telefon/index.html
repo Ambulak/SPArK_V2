@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPArK — telefon</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+
+  <div class="phone" id="phone">
+    <!-- stavový řádek -->
+    <div class="statusbar">
+      <span id="clock">--:--</span>
+      <button id="btn-pokoj" class="mute-btn hidden" type="button" title="Zpět do pokoje" aria-label="Zpět do pokoje">🏠 Pokoj</button>
+      <span class="status-right">
+        <button id="btn-mute" class="mute-btn" type="button" title="Zvuk" aria-label="Zvuk">🔊</button>
+        <span class="sig">📶</span>
+        <span class="batt" title="Baterka">🔋 87 %</span>
+      </span>
+    </div>
+
+    <!-- notifikace (jízdní pruh) -->
+    <div id="notif-banner" class="notif-banner hidden" role="button" tabindex="0">
+      <span id="notif-icon">🔔</span>
+      <span id="notif-text"></span>
+      <span class="notif-go">otevřít →</span>
+    </div>
+
+    <main id="screens">
+      <!-- ============ ÚVOD ============ -->
+      <section id="screen-start" class="screen active">
+        <div class="start-wrap">
+          <div class="start-logo">📱✨</div>
+          <h1 class="start-title">SPArK</h1>
+          <div class="day-kicker">DEN 1 · PRVNÍ KROK</div>
+          <p class="start-tag" id="start-uvod"></p>
+          <ul class="start-rules">
+            <li>📲 Prohledej si telefon — <b>notifikace tě vedou</b> dnem.</li>
+            <li>📷 Ve fotoaparátu <b>vyfoť něco a zveřejni to</b>.</li>
+            <li>💬 Ben, komentáře i cizí zprávy — <b>reaguj, jak chceš</b>.</li>
+          </ul>
+          <button id="btn-start" class="btn-primary" type="button">Odemknout telefon ▶</button>
+        </div>
+      </section>
+
+      <!-- ============ HLAVNÍ OBRAZOVKA ============ -->
+      <section id="screen-home" class="screen hidden">
+        <div class="home-grid">
+          <button class="app" data-app="instaspark" type="button">
+            <span class="app-icon ig">📸</span><span class="app-name">Sparkgram</span>
+          </button>
+          <button class="app" data-app="zpravy" type="button">
+            <span class="app-icon msg">💬</span><span class="app-name">Zprávy</span>
+          </button>
+          <button class="app" data-app="kamera" type="button">
+            <span class="app-icon cam">📷</span><span class="app-name">Fotoaparát</span>
+          </button>
+          <button class="app" data-app="galerie" type="button">
+            <span class="app-icon gal">🖼️</span><span class="app-name">Galerie</span>
+          </button>
+          <button class="app" data-app="den" type="button">
+            <span class="app-icon tasks">📅</span><span class="app-name">Den 1</span>
+          </button>
+          <button class="app host-app hidden" data-host="george" type="button">
+            <span class="app-icon host-george">💶</span><span class="app-name">George</span>
+          </button>
+          <button class="app host-app hidden" data-host="hudba" type="button">
+            <span class="app-icon host-hudba">🎵</span><span class="app-name">Hudba</span>
+          </button>
+          <button class="app host-app hidden" data-host="hry" type="button">
+            <span class="app-icon host-hry">🎮</span><span class="app-name">Hry</span>
+          </button>
+          <button class="app host-app hidden" data-host="nastaveni" type="button">
+            <span class="app-icon host-nast">⚙️</span><span class="app-name">Nastavení</span>
+          </button>
+        </div>
+        <p class="home-hint" id="home-hint">Klikni na aplikaci. Notifikace tě dovedou k dalšímu momentu.</p>
+      </section>
+
+      <!-- ============ INSTASPARK ============ -->
+      <section id="screen-instaspark" class="screen hidden">
+        <header class="appbar">
+          <button class="back-btn" data-app="home" type="button">←</button>
+          <span class="appbar-title">Sparkgram</span>
+          <span class="appbar-badge"></span>
+        </header>
+        <div class="app-scroll">
+          <div class="ig-profile">
+            <div class="ig-avatar" id="ig-avatar">🧑🏻</div>
+            <div class="ig-profile-info">
+              <div class="ig-nick">@sparky</div>
+              <div class="ig-handle" id="ig-handle">první den na síti</div>
+            </div>
+            <div class="ig-stats">
+              <div><b id="ig-followers">0</b></div>
+              <div class="ig-stats-sub">sledujících</div>
+            </div>
+          </div>
+          <div id="ig-story-row" class="ig-story-row hidden"></div>
+          <div id="ig-panels"><!-- kontextové panely (follow-back, ad)… --></div>
+          <div id="ig-posts"><!-- tvoje posty + komentáře --></div>
+        </div>
+      </section>
+
+      <!-- ============ ZPRÁVY ============ -->
+      <section id="screen-zpravy" class="screen hidden">
+        <header class="appbar">
+          <button class="back-btn" data-app="home" type="button">←</button>
+          <span class="appbar-title" id="chat-title">Zprávy</span>
+          <span class="appbar-badge"></span>
+        </header>
+        <div class="chat-tabs" id="chat-tabs"></div>
+        <div class="app-scroll chat-scroll">
+          <div id="chat-log" class="chat-log"></div>
+          <div id="chat-actions" class="chat-actions hidden"></div>
+        </div>
+      </section>
+
+      <!-- ============ FOTOAPARÁT ============ -->
+      <section id="screen-kamera" class="screen hidden">
+        <header class="appbar appbar-dark">
+          <button class="back-btn" data-app="home" type="button">←</button>
+          <span class="appbar-title">Fotoaparát</span>
+          <span class="appbar-badge" id="cam-mode"></span>
+        </header>
+        <div class="scene-wrap">
+          <div class="scene" id="scene">
+            <div class="scene-wall" aria-hidden="true"></div>
+            <div class="scene-desk" aria-hidden="true"></div>
+          </div>
+          <div class="scene-hint" id="scene-hint"></div>
+          <div class="scene-choices hidden" id="scene-choices"><!-- volby po fotce --></div>
+        </div>
+      </section>
+
+      <!-- ============ GALERIE ============ -->
+      <section id="screen-galerie" class="screen hidden">
+        <header class="appbar">
+          <button class="back-btn" data-app="home" type="button">←</button>
+          <span class="appbar-title">Galerie</span>
+          <span class="appbar-badge" id="gal-count"></span>
+        </header>
+        <div class="app-scroll">
+          <div class="gallery-grid" id="gallery-grid"></div>
+          <p class="gallery-empty" id="gallery-empty">Zatím žádné fotky. Vyzkoušej Fotoaparát 📷</p>
+        </div>
+      </section>
+
+      <!-- ============ DEN 1 (timeline + statistiky) ============ -->
+      <section id="screen-den" class="screen hidden">
+        <header class="appbar">
+          <button class="back-btn" data-app="home" type="button">←</button>
+          <span class="appbar-title" id="den-title">Den 1</span>
+          <span class="appbar-badge"></span>
+        </header>
+        <div class="app-scroll">
+          <ul class="moment-list" id="moment-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- lišta domů -->
+    <div class="home-indicator" id="home-indicator" title="Domů" role="button" tabindex="0" aria-label="Zpět na hlavní obrazovku"></div>
+
+    <!-- blesk -->
+    <div id="flash" class="flash" aria-hidden="true"></div>
+
+    <!-- feedback toast -->
+    <div id="toast" class="toast hidden" aria-live="polite"></div>
+
+    <!-- falešný formulář (scam z DM) -->
+    <div id="screen-form" class="screen hidden">
+      <header class="appbar appbar-scary">
+        <button id="form-back" class="back-btn" type="button">←</button>
+        <span class="appbar-title">FanWin 🎉</span>
+        <span class="appbar-badge"></span>
+      </header>
+      <div class="app-scroll">
+        <div class="form-box" id="form-box">
+          <div class="form-head">🏆 Jsi v TOP 3 nováčků!</div>
+          <p class="form-sub">Vyplň údaje a odemkni si <b>1 000 sledujících</b>. Zdarma. Funguje vždycky.</p>
+          <label class="form-label" for="form-jmeno">Jméno</label>
+          <input id="form-jmeno" type="text" placeholder="Tvé celé jméno" />
+          <label class="form-label" for="form-vek">Věk</label>
+          <input id="form-vek" type="text" placeholder="Kolik ti je" />
+          <label class="form-label" for="form-mesto">Město</label>
+          <input id="form-mesto" type="text" placeholder="Kde bydlíš" />
+          <button id="form-submit" class="btn-primary btn-wide" type="button">Odemknout výhru 🎁</button>
+          <p class="form-fine">Odesláním souhlasíš se zpracováním osobních údajů třetími stranami.</p>
+        </div>
+        <div class="form-result hidden" id="form-result">
+          <div class="form-result-icon">🚨</div>
+          <h3>Údaje jsou venku.</h3>
+          <p id="form-result-text"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- konec dne -->
+    <div id="screen-zaver" class="screen hidden">
+      <div class="zaver-wrap">
+        <div class="zaver-kicker" id="zaver-kicker">DEN 1 SKONČEN</div>
+        <div class="zaver-icon" id="zaver-icon">🌙</div>
+        <h2 class="zaver-title" id="zaver-title"></h2>
+        <button id="btn-restart" class="btn-primary" type="button">Zpět do pokoje</button>
+      </div>
+    </div>
+
+    <!-- prohlížeč fotky -->
+    <div id="photo-viewer" class="photo-viewer hidden">
+      <div class="photo-viewer-inner">
+        <div class="photo-frame" id="photo-frame"></div>
+        <div class="photo-caption" id="photo-caption"></div>
+        <div class="photo-actions" id="photo-actions"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

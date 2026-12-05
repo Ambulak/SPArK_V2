@@ -109,3 +109,12 @@ CSS: `style.css` → `room-art.css` → `apps.css` → `telefon-tema.css`.
 - `window.HRA` — debug kontrakt enginu.
 
 Týmový plán sprintu: viz [SPRINT.md](../SPRINT.md) v kořenu repozitáře.
+## Telefon (demo/telefon/)
+
+Den 1 se hraje celý v kolegově telefonu (kopie `mobil_spark2/SPArK/PHONE_DEMO`, upravená: bez cíle dne, bez viditelných dopadů, Sparkgram místo Instasparku). Je vložený jako `<iframe id="telefon-okno">` a se hrou mluví přes `postMessage`:
+
+- telefon → hra: `ready`, `zavrit`, `otevriApp` (george/hudba/hry/nastaveni), `den1-hotovo` {picks, snapshot}
+- hra → telefon: `sync` {mode: "den1" | "volny", jméno, sledující (zobrazení), čas, posty, zprávy, snapshot}
+
+Dopady voleb dne 1 počítá hra z `DEN1_KATALOG` v `js/data.js`, telefon žádná čísla neukazuje. Ve dnech 2–7 je telefon v režimu „volny“ (Sparkgram, Zprávy, Galerie z telefonu; George, Hudba, Hry a Nastavení otevírá hra).
+Telefon v iframu vyžaduje běh přes `file://` s povoleným přístupem k souborům jen pro automatické testy; hra samotná funguje normálně.

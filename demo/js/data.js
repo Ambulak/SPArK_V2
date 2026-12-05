@@ -245,19 +245,11 @@ window.MINIGRA = {
 // ---------- ROUTING: pravidla a prahy jsou v data-routing.js ----------
 window.ROUTING = {};
 
-// ============================================================
-window.DNY = {
-
-  // ----------------------------------------------------------
-  // DEN 1 — „První krok" (společný úvodní den dema)
-  // ----------------------------------------------------------
-  1: {
-    id: 1,
-    den: 1,
-    nazev: "První krok",
-    // Den 1 převzat z kolegovy verze (mobil_spark2 · PHONE_DEMO): 7 momentů dne
-    // převedeno do formátu scén. fame/50 → sledující; stopa 0–20 → 0–2.
-    sceny: [
+// ---------- DEN 1: katalog voleb z telefonu ----------
+/* Volby dne 1 se dělají v telefonu (demo/telefon). Telefon vrací dvojice
+   {moment, volba}; hra z nich spočítá dopady podle tohoto katalogu.
+   Struktura odpovídá voleb ve scénách (sledujici, stopa, footprint, post…). */
+window.DEN1_SCENY = [
       {
         id: "d1-prvni-post",
         cas: "7:05",
@@ -540,6 +532,60 @@ window.DNY = {
             footprint: { typ: "kamarád", popis: "Přeposlal jsi podezřelý odkaz kamarádovi." },
             vysledek: "Kamarád na to kliknul. Jsi v tom aspoň napůl.",
             komentar: [], post: null
+          }
+        ]
+      }
+];
+window.DEN1_KATALOG = (function () {
+  // id volby v telefonu → id volby v datech
+  const mapa = [
+    { rutina: "d1-rutina", micka: "d1-micka", koupelna: "d1-koupelna", text: "d1-text" },
+    { zrcadlo: "d1-zrcadlo", mzlizek: "d1-mazlicek", oblicej: "d1-oblicej", ekran: "d1-ekran" },
+    { vtipna: "d1-vtipna", lajk: "d1-lajk", otazka: "d1-otazka", ignor: "d1-ignor" },
+    { tag: "d1-tag", beztagu: "d1-beztagu", blazeni: "d1-blazeni", smazat: "d1-smazat" },
+    { tagrovnou: "d1-tagrovnou", zeptat: "d1-zeptat", oriznout: "d1-oriznout", beznic: "d1-beznic" },
+    { hromadne: "d1-hromadne", realni: "d1-realni", nepostovat: "d1-nepostovat", koupit: "d1-koupit" },
+    { klik: "d1-klik", ignor: "d1-ignor-dm", varovat: "d1-varovat", poslat: "d1-poslat" }
+  ];
+  const kat = {};
+  window.DEN1_SCENY.forEach((scena, i) => {
+    const m = "m" + (i + 1);
+    kat[m] = {};
+    for (const [telId, volbaId] of Object.entries(mapa[i])) {
+      const v = scena.volby.find((x) => x.id === volbaId);
+      if (v) kat[m][telId] = Object.assign({ _scenaId: scena.id }, v);
+    }
+  });
+  return kat;
+})();
+
+// ============================================================
+window.DNY = {
+
+  // ----------------------------------------------------------
+  // DEN 1 — „První krok" (společný úvodní den dema)
+  // ----------------------------------------------------------
+  1: {
+    id: 1,
+    den: 1,
+    nazev: "První krok",
+    // Den 1 se hraje v kolegově telefonu (demo/telefon, převzato z mobil_spark2
+    // PHONE_DEMO). Hra jen otevře telefon a po jeho dohrání spočítá dopady
+    // voleb z DEN1_KATALOG; potom následuje večerní zpráva.
+    sceny: [
+      {
+        id: "d1-uvod",
+        cas: "7:05",
+        nazev: "Nový účet",
+        ukol: "Vezmi telefon",
+        text: "Ráno. Profil na Sparkgramu je prázdný a telefon svítí na nočním stolku. Dnes se to rozjede.",
+        volby: [
+          {
+            id: "d1-telefon",
+            text: "Vzít telefon",
+            telefon: true,
+            sledujici: 0, laiky: 0, stopa: 0, footprint: null,
+            vysledek: "", komentar: [], post: null
           }
         ]
       },
@@ -2379,6 +2425,9 @@ window.POMOCNA = {
   // index se staví při každém použití — dny 4–7 se načítají v dalších souborech
   get stopaIndex() {
     const idx = {};
+    for (const m of Object.values(window.DEN1_KATALOG || {})) {
+      for (const v of Object.values(m)) idx[v.id] = { den: 1, stopa: v.stopa || 0 };
+    }
     for (const denId of Object.keys(window.DNY)) {
       for (const scena of window.DNY[denId].sceny) {
         for (const v of scena.volby) {
