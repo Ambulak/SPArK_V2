@@ -2049,7 +2049,7 @@ window.DNY = {
             laiky: 75,
             stopa: 0,
             footprint: null,
-            vysledek: "Upřímnost vyhrála víc než meme. „Jdu dál“ — celá třída to dala heart.",
+            vysledek: "Upřímnost vyhrála víc než meme. „Jdu dál“ — celá třída to dala lajk.",
             komentar: [
               { uzivatel: "nina_k", text: "Jít dál. 💪" }
             ],
