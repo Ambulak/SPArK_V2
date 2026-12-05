@@ -797,3 +797,204 @@ html, body {
   #telefon-mrezka { gap: 18px 6px; padding: 10px 14px 26px; }
   .ap-btn svg { width: 56px; height: 56px; padding: 12px; }
 }
+
+/* ============================================================
+   MINI-APLIKACE: Zprávy · Hudba · Hry · Nastavení
+   (přídavné styly — původní kód výše zůstal nedotčený)
+   ============================================================ */
+
+/* ---------- Zprávy: chat ---------- */
+.msg-seznam {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 4px 2px 16px;
+}
+.msg-radek {
+  display: flex; gap: 10px; align-items: flex-start;
+  animation: koment-vjezd .3s ease backwards;
+}
+.msg-radek:nth-child(2) { animation-delay: .08s; }
+.msg-radek:nth-child(3) { animation-delay: .16s; }
+.msg-radek:nth-child(4) { animation-delay: .24s; }
+.msg-radek:nth-child(5) { animation-delay: .32s; }
+.msg-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 14px; font-weight: 800;
+}
+.msg-bubble {
+  background: #fff;
+  border-radius: 4px 16px 16px 16px;
+  padding: 8px 13px;
+  box-shadow: 0 2px 8px rgba(20, 22, 43, .07);
+  max-width: 80%;
+}
+.msg-od { font-size: 11.5px; font-weight: 800; color: #5a63c7; margin-bottom: 2px; }
+.msg-text { font-size: 13.5px; line-height: 1.4; color: var(--ui-text); }
+
+/* ---------- Hudba: playlist ---------- */
+.hud-hlava {
+  display: flex; align-items: center; gap: 14px;
+  background: linear-gradient(135deg, #a18cd1, #7357d6);
+  color: #fff;
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 6px 18px rgba(115, 87, 214, .35);
+}
+.hud-cover-velike { font-size: 40px; }
+.hud-hlava b { display: block; font-size: 15px; letter-spacing: .06em; }
+.hud-hlava div span { font-size: 12.5px; opacity: .85; }
+.hud-seznam {
+  background: #fff; border-radius: 14px;
+  padding: 4px 0;
+  box-shadow: 0 2px 10px rgba(20, 22, 43, .06);
+}
+.hud-skladba {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px;
+  cursor: pointer;
+  border-bottom: 1px solid #f0f1fa;
+  transition: background .15s;
+}
+.hud-skladba:last-child { border-bottom: none; }
+.hud-skladba:hover { background: #f7f8ff; }
+.hud-skladba.hraje { background: #f3efff; }
+.hud-cover {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: #f4f6ff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.hud-info { flex: 1; min-width: 0; }
+.hud-info b { display: block; font-size: 13.5px; color: var(--ui-text); }
+.hud-info span { font-size: 12px; color: #8a8eb5; }
+.hud-pravo {
+  display: flex; align-items: center; gap: 8px;
+  color: #8a8eb5; font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.hud-play { color: #7357d6; font-size: 11px; }
+.hud-ekv { display: inline-flex; gap: 2.5px; align-items: flex-end; height: 15px; }
+.hud-ekv i {
+  width: 3px; border-radius: 2px;
+  background: #7357d6;
+  transform-origin: bottom;
+  animation: hud-tancit .7s ease-in-out infinite alternate;
+}
+.hud-ekv i:nth-child(1) { height: 60%; animation-delay: 0s; }
+.hud-ekv i:nth-child(2) { height: 100%; animation-delay: .22s; }
+.hud-ekv i:nth-child(3) { height: 45%; animation-delay: .11s; }
+@keyframes hud-tancit { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
+.hud-paticka {
+  text-align: center; font-size: 12.5px; color: #8a8eb5;
+  padding: 14px 6px 6px;
+}
+
+/* ---------- Hry: mini-hra „Lajky déšť" ---------- */
+.hry-uvod, .hry-konec {
+  text-align: center;
+  padding: 40px 22px;
+  color: #6a6e96;
+}
+.hry-uvod .velike, .hry-konec .velike {
+  font-size: 60px; display: block; margin-bottom: 12px;
+  animation: hry-tetel 1.6s ease-in-out infinite alternate;
+}
+@keyframes hry-tetel { from { transform: scale(1); } to { transform: scale(1.12); } }
+.hry-uvod h3, .hry-konec h3 { color: var(--ui-text); font-size: 20px; margin-bottom: 6px; }
+.hry-uvod p, .hry-konec p { font-size: 13.5px; line-height: 1.5; margin-bottom: 10px; }
+.hry-best { font-size: 12.5px; color: #8a8eb5; margin-bottom: 18px; }
+.hry-odmena {
+  font-size: 14px; font-weight: 800; color: var(--srdce);
+  background: #fdeaea;
+  border-radius: 12px;
+  padding: 9px 14px;
+  margin: 0 auto 18px;
+  max-width: 300px;
+}
+.hry-start { width: 100%; max-width: 300px; }
+.hry-platno {
+  position: relative;
+  height: 420px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #2b2d55, #14162b);
+  box-shadow: inset 0 2px 14px rgba(0, 0, 0, .4);
+  touch-action: manipulation;
+  user-select: none;
+}
+.hry-hud {
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; justify-content: space-between;
+  padding: 10px 14px;
+  color: #fff; font-size: 15px; font-weight: 800;
+  z-index: 2;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.hry-srdcko {
+  position: absolute;
+  bottom: -44px;
+  font-size: 30px;
+  cursor: pointer;
+  animation: hry-stoupat linear forwards;
+  filter: drop-shadow(0 2px 6px rgba(255, 77, 109, .5));
+  will-change: transform;
+}
+@keyframes hry-stoupat {
+  from { transform: translateY(0) rotate(-8deg); }
+  to { transform: translateY(-480px) rotate(8deg); }
+}
+.hry-srdcko.pryc { animation: hry-pryc .18s ease forwards; }
+@keyframes hry-pryc {
+  40% { transform: scale(1.5); opacity: 1; }
+  100% { transform: scale(.2); opacity: 0; }
+}
+
+/* ---------- Nastavení: přepínače ---------- */
+.nst-karta {
+  background: #fff; border-radius: 14px;
+  padding: 6px 14px;
+  box-shadow: 0 2px 10px rgba(20, 22, 43, .06);
+  margin-bottom: 14px;
+}
+.nst-radek {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f1fa;
+}
+.nst-radek:last-child { border-bottom: none; }
+.nst-popis { font-size: 14px; font-weight: 700; color: var(--ui-text); }
+.nst-vpopis { font-size: 12px; color: #8a8eb5; margin-top: 2px; line-height: 1.35; }
+.prepinac {
+  width: 48px; height: 27px;
+  border-radius: 14px;
+  background: #d4d7e8;
+  border: none;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background .2s;
+}
+.prepinac::after {
+  content: "";
+  position: absolute;
+  width: 21px; height: 21px;
+  border-radius: 50%;
+  background: #fff;
+  top: 3px; left: 3px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .25);
+  transition: left .2s;
+}
+.prepinac.zap { background: var(--zelena); }
+.prepinac.zap::after { left: 24px; }
+.nst-sekce {
+  background: #fff; border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 10px rgba(20, 22, 43, .06);
+  font-size: 12.5px; color: #6a6e96; line-height: 1.55;
+}
+.nst-sekce h3 { font-size: 13px; color: #5a63c7; margin-bottom: 6px; }
+.nst-sekce p { margin-bottom: 6px; }
+.nst-sekce p:last-child { margin-bottom: 0; }
