@@ -49,7 +49,9 @@
 
   function vypratPlatno(h) {
     // platno je vlastní — odstraním jen prvky, které hra vytvořila
-    const sve = h.platno.querySelectorAll(".troll-lovec-*");
+    // (atributový selektor: ".troll-lovec-*" by nebyl wildcard, ale
+    //  doslovná třída, takže by se nic nenašlo a HUD by se duplikoval)
+    const sve = h.platno.querySelectorAll('[class*="troll-lovec-"]');
     for (const el of sve) el.remove();
   }
 
