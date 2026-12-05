@@ -1,0 +1,3241 @@
+TEXTY VE HŘE SPArK
+============================================================
+
+Řádek = cesta v datech hry, tabulátor, text. Dny jsou DNY[id] (id 1-26, den 1-7 viz pole den).
+
+
+############################################################
+## DNY
+############################################################
+
+--- DEN id 1 ---
+DNY.1.nazev	První krok
+DNY.1.sceny[0].id	d1-uvod
+DNY.1.sceny[0].cas	7:05
+DNY.1.sceny[0].nazev	Nový účet
+DNY.1.sceny[0].ukol	Vezmi telefon
+DNY.1.sceny[0].text	Je ráno. Profil na Sparkgramu je prázdný a telefon svítí na nočním stolku. Dnes se to rozjede.
+DNY.1.sceny[0].volby[0].id	d1-telefon
+DNY.1.sceny[0].volby[0].text	Vzít telefon
+DNY.1.sceny[1].id	d1-rodina
+DNY.1.sceny[1].cas	19:30
+DNY.1.sceny[1].nazev	Rodina ve dveřích
+DNY.1.sceny[1].ukol	Rodinná fotka
+DNY.1.sceny[1].text	Máma: „Broučku, pojď, uděláme fotku!“
+Táta: „Rychle, čaj mi stydne.“
+Ben: „Já fotím.“
+DNY.1.sceny[1].volby[0].id	d1-rodina-tag
+DNY.1.sceny[1].volby[0].text	🧡 Dát fotku na Sparkgram a označit je
+DNY.1.sceny[1].volby[0].footprint.typ	rodina
+DNY.1.sceny[1].volby[0].footprint.popis	Rodina a Ben byli označeni na veřejné fotce.
+DNY.1.sceny[1].volby[0].vysledek	Máma píše, že je to nejhezčí fotka z celého roku.
+DNY.1.sceny[1].volby[0].komentar[0].uzivatel	mama_sparkova
+DNY.1.sceny[1].volby[0].komentar[0].text	Moji broučci ❤️
+DNY.1.sceny[1].volby[0].komentar[1].uzivatel	tata_s
+DNY.1.sceny[1].volby[0].komentar[1].text	Fajn.
+DNY.1.sceny[1].volby[0].post.emoji	👪
+DNY.1.sceny[1].volby[0].post.caption	Moji nejbližší 🧡
+DNY.1.sceny[1].volby[1].id	d1-rodina-bez
+DNY.1.sceny[1].volby[1].text	📷 Dát ji bez označení
+DNY.1.sceny[1].volby[1].vysledek	Táta jen kývne. Prý hlavně ať se nikdo nesměje.
+DNY.1.sceny[1].volby[1].komentar[0].uzivatel	ben_h
+DNY.1.sceny[1].volby[1].komentar[0].text	Kdo to fotil? 😄
+DNY.1.sceny[1].volby[1].post.emoji	👪
+DNY.1.sceny[1].volby[1].post.caption	Doma 🧡
+DNY.1.sceny[1].volby[2].id	d1-rodina-soukroma
+DNY.1.sceny[1].volby[2].text	🔒 Nechat ji jen pro rodinu
+DNY.1.sceny[1].volby[2].vysledek	Fotku pošleš do rodinné skupiny. Máma pošle tři srdíčka.
+DNY.1.sceny[2].id	d1-vecer
+DNY.1.sceny[2].cas	20:00
+DNY.1.sceny[2].nazev	Večerní zpráva
+DNY.1.sceny[2].ukol	Zavři den
+DNY.1.sceny[2].volby[0].id	d1-odpoved
+DNY.1.sceny[2].volby[0].text	Odpovědět v klidu
+DNY.1.sceny[2].volby[0].vysledek	Odpovíš klidně a věcně.
+DNY.1.sceny[2].volby[1].id	d1-ignorovat
+DNY.1.sceny[2].volby[1].text	Ignorovat a jít spát
+DNY.1.sceny[2].volby[1].vysledek	Zhasneš telefon. Je ticho, ale zpráva pořád visí.
+
+--- DEN id 2 ---
+DNY.2.nazev	Zrcadlo
+DNY.2.sceny[0].id	v3-ranni
+DNY.2.sceny[0].cas	8:00
+DNY.2.sceny[0].nazev	Druhý den
+DNY.2.sceny[0].ukol	Zvol, jak dnešek začne
+DNY.2.sceny[0].text	Včerejší story mělo osm lajků. Počítáš je a nic se neděje. Jak dnes začneš?
+DNY.2.sceny[0].volby[0].id	v3-dalsi-video
+DNY.2.sceny[0].volby[0].text	Opět video z okna
+DNY.2.sceny[0].volby[0].popis	Ulice, střechy, ptáci — funguje na zhlédnutí.
+DNY.2.sceny[0].volby[0].footprint.typ	poloha
+DNY.2.sceny[0].volby[0].footprint.popis	Další video prozradilo další úsek ulice.
+DNY.2.sceny[0].volby[0].vysledek	Zhlédnutí přibývají, lajky ne. Ulice tě vidí častěji než lidi.
+DNY.2.sceny[0].volby[0].komentar[0].uzivatel	cizi_ucet_882
+DNY.2.sceny[0].volby[0].komentar[0].text	To je přece ta moje ulice!
+DNY.2.sceny[0].volby[0].post.emoji	🎬
+DNY.2.sceny[0].volby[0].post.caption	Ranní kousek mého města ✨
+DNY.2.sceny[0].volby[1].id	v3-text
+DNY.2.sceny[0].volby[1].text	Textový post
+DNY.2.sceny[0].volby[1].popis	„Den 2. Jdu do toho.“ — bez fotek.
+DNY.2.sceny[0].volby[1].vysledek	Slova nesledují tvoje ulice. Někdy fungují líp.
+DNY.2.sceny[0].volby[1].komentar[0].uzivatel	nina_k
+DNY.2.sceny[0].volby[1].komentar[0].text	Držím palce! 💪
+DNY.2.sceny[0].volby[1].post.emoji	📝
+DNY.2.sceny[0].volby[1].post.caption	Den 2. Jdu do toho.
+DNY.2.sceny[0].volby[2].id	v3-bez-postu
+DNY.2.sceny[0].volby[2].text	Dnešek bez postování
+DNY.2.sceny[0].volby[2].popis	Telefon do kapsy. Dnes jen žít.
+DNY.2.sceny[0].volby[2].vysledek	Den bez postu. Zvláštní, ale čerstvý vzduch.
+DNY.2.sceny[1].id	v3-chodba
+DNY.2.sceny[1].cas	10:30
+DNY.2.sceny[1].nazev	Chodba
+DNY.2.sceny[1].ukol	Vypořádej se se spolužákem
+DNY.2.sceny[1].text	Spolužák tě poznal podle včerejšího videa: „Hele, to jsi ty z toho okna! Jo, a co?“ Celá chodba se dívá.
+DNY.2.sceny[1].volby[0].id	v3-a-co
+DNY.2.sceny[1].volby[0].text	„Jo, a co?“
+DNY.2.sceny[1].volby[0].popis	Hlavu vztyčit.
+DNY.2.sceny[1].volby[0].vysledek	Držíš hlavu zvednutou. Na chodbě ti dva kývnou na pozdrav.
+DNY.2.sceny[1].volby[0].komentar[0].uzivatel	tom_r
+DNY.2.sceny[1].volby[0].komentar[0].text	Respekt.
+DNY.2.sceny[1].volby[1].id	v3-popreni
+DNY.2.sceny[1].volby[1].text	Popřít, že bydlíš tam
+DNY.2.sceny[1].volby[1].popis	„To nemyslím vážně, to je fake…“
+DNY.2.sceny[1].volby[1].vysledek	Popření tě stálo sympatie. Chodba si to pamatuje.
+DNY.2.sceny[1].volby[2].id	v3-smich
+DNY.2.sceny[1].volby[2].text	Smát se s ním
+DNY.2.sceny[1].volby[2].popis	Trapnost sdílet = poloviční trapnost.
+DNY.2.sceny[1].volby[2].vysledek	Společný smích spojil partu. Aspoň dnes nikdo nekřičel.
+DNY.2.sceny[2].id	v3-ben
+DNY.2.sceny[2].cas	13:00
+DNY.2.sceny[2].nazev	Ben
+DNY.2.sceny[2].ukol	Poslouchej Bena
+DNY.2.sceny[2].text	Ben si sedá naproti: „Je to jako křičet do prázdna. Proč to vlastně děláš?“
+DNY.2.sceny[2].volby[0].id	v3-prorazi
+DNY.2.sceny[2].volby[0].text	„Jednou to prorazí.“
+DNY.2.sceny[2].volby[0].popis	Optimismus jako zbraň.
+DNY.2.sceny[2].volby[0].vysledek	Ben pokrčí rameny, ale nesouhlasí. „Doufám.“
+DNY.2.sceny[2].volby[1].id	v3-pro-sebe
+DNY.2.sceny[2].volby[1].text	„Dělám to pro sebe.“
+DNY.2.sceny[2].volby[1].popis	Poprvé to říkáš nahlas.
+DNY.2.sceny[2].volby[1].vysledek	Poprvé to říkáš nahlas. A poprvé to zní jako pravda.
+DNY.2.sceny[2].volby[2].id	v3-mlceni
+DNY.2.sceny[2].volby[2].text	Mlčet
+DNY.2.sceny[2].volby[2].popis	Některé otázky odpověď nepotřebují.
+DNY.2.sceny[2].volby[2].vysledek	Ben si to nechá dojít. Některé otázky zrají samy.
+DNY.2.sceny[3].id	v3-mika
+DNY.2.sceny[3].cas	17:00
+DNY.2.sceny[3].nazev	@mika.v
+DNY.2.sceny[3].ukol	Rozhodni o sledování
+DNY.2.sceny[3].text	Účet s desítkami tisíc sledujících tě právě začal sledovat. @mika.v: „Zajímavý profil. Co postuješ?“
+DNY.2.sceny[3].volby[0].id	v3-follow-back
+DNY.2.sceny[3].volby[0].text	Sledovat zpět
+DNY.2.sceny[3].volby[0].popis	Šance z „velké ligy“. Hold follow back.
+DNY.2.sceny[3].volby[0].vysledek	Desítky tisíc očí najednou na tvém profilu. Tohle je velká liga.
+DNY.2.sceny[3].volby[0].komentar[0].uzivatel	nina_k
+DNY.2.sceny[3].volby[0].komentar[0].text	POČKÁJ, SLEDUJE TĚ MIKA.V?!
+DNY.2.sceny[3].volby[1].id	v3-analyza
+DNY.2.sceny[3].volby[1].text	Jen profil prozkoumat
+DNY.2.sceny[3].volby[1].popis	Kdo to vlastně je?
+DNY.2.sceny[3].volby[1].vysledek	Profil @mika.v: fotka oblohy a nic víc. Někdo tě sleduje už dlouho.
+DNY.2.sceny[3].volby[2].id	v3-mika-ignore
+DNY.2.sceny[3].volby[2].text	Ignorovat
+DNY.2.sceny[3].volby[2].popis	Nechceš cizí oko v profilu.
+DNY.2.sceny[3].volby[2].vysledek	Zpráva zůstala nepřečtená. Někde se účet ztratil v tichu.
+DNY.2.sceny[4].id	v3-vecer
+DNY.2.sceny[4].cas	20:00
+DNY.2.sceny[4].nazev	Staré posty
+DNY.2.sceny[4].ukol	Uzavři den
+DNY.2.sceny[4].text	Večer poprvé listuješ vlastními starými posty. Má to tam vůbec co dělat?
+DNY.2.sceny[4].volby[0].id	v3-smazat
+DNY.2.sceny[4].volby[0].text	Smazat polovinu
+DNY.2.sceny[4].volby[0].popis	Mazání straší.
+DNY.2.sceny[4].volby[0].vysledek	Polovina zmizela. Prázdný profil je těžší, než byl plný.
+DNY.2.sceny[4].volby[1].id	v3-nechat
+DNY.2.sceny[4].volby[1].text	Nechat všechno
+DNY.2.sceny[4].volby[1].popis	Historie je historie.
+DNY.2.sceny[4].volby[1].vysledek	Necháváš to být. Každý post je důkaz, že tu něco bylo.
+DNY.2.sceny[4].volby[2].id	v3-stale-tady
+DNY.2.sceny[4].volby[2].text	Upřímný post: „Stále tady“
+DNY.2.sceny[4].volby[2].popis	Bez filtrů.
+DNY.2.sceny[4].volby[2].footprint.typ	rutina
+DNY.2.sceny[4].volby[2].footprint.popis	Veřejně sdílené osobní myšlenky o tom, jak se cítíš.
+DNY.2.sceny[4].volby[2].vysledek	Pár lajků za hodinu. Malé číslo, ale skutečné.
+DNY.2.sceny[4].volby[2].komentar[0].uzivatel	lucka_f
+DNY.2.sceny[4].volby[2].komentar[0].text	Tohle drž! 💛
+DNY.2.sceny[4].volby[2].post.emoji	📝
+DNY.2.sceny[4].volby[2].post.caption	Stále tady.
+
+--- DEN id 3 ---
+DNY.3.nazev	Ticho
+DNY.3.sceny[0].id	v4-rano
+DNY.3.sceny[0].cas	8:30
+DNY.3.sceny[0].nazev	Tiché ráno
+DNY.3.sceny[0].ukol	Zvol, jak dnešek začne
+DNY.3.sceny[0].text	Káva paruje nad hrnkem a profil je tichý. Den 2 může začít jakkoli.
+DNY.3.sceny[0].volby[0].id	v4-kava
+DNY.3.sceny[0].volby[0].text	Story s kávou
+DNY.3.sceny[0].volby[0].popis	Rutina jako obsah.
+DNY.3.sceny[0].volby[0].footprint.typ	poloha
+DNY.3.sceny[0].volby[0].footprint.popis	Na veřejnosti bylo vidět, kde sedíš a co děláš.
+DNY.3.sceny[0].volby[0].vysledek	Pár zhlédnutí. Málo, ale tvoje.
+DNY.3.sceny[0].volby[0].post.emoji	☕
+DNY.3.sceny[0].volby[0].post.caption	Dobré ráno.
+DNY.3.sceny[0].volby[1].id	v4-croissant
+DNY.3.sceny[0].volby[1].text	Fotka croissantu
+DNY.3.sceny[0].volby[1].popis	Bez obličeje, bez města.
+DNY.3.sceny[0].volby[1].footprint.typ	rutina
+DNY.3.sceny[0].volby[1].footprint.popis	Na veřejnosti bylo vidět, co jíš a kde.
+DNY.3.sceny[0].volby[1].vysledek	Croissant je hezky vyfocený. I tohle je obsah.
+DNY.3.sceny[0].volby[1].post.emoji	🥐
+DNY.3.sceny[0].volby[1].post.caption	Snídaně.
+DNY.3.sceny[0].volby[2].id	v4-den-pro-sebe
+DNY.3.sceny[0].volby[2].text	Den pro sebe
+DNY.3.sceny[0].volby[2].popis	Dnes nic nezveřejníš.
+DNY.3.sceny[0].volby[2].vysledek	Dnes nic nezveřejníš. Poprvé to není strach, ale volba.
+DNY.3.sceny[1].id	v4-ben-otazka
+DNY.3.sceny[1].cas	10:00
+DNY.3.sceny[1].nazev	Co se stalo?
+DNY.3.sceny[1].ukol	Odpověz Benovi
+DNY.3.sceny[1].text	Ben ti píše: „Co se stalo? Včera byl tvůj profil všude a dnes nic.“
+DNY.3.sceny[1].volby[0].id	v4-pomalu
+DNY.3.sceny[1].volby[0].text	„Jde to pomalu.“
+DNY.3.sceny[1].volby[0].popis	Čestně.
+DNY.3.sceny[1].volby[0].vysledek	Ben: „Pomalu jede i auto. Drž to.“
+DNY.3.sceny[1].volby[1].id	v4-nejsem-pro-to
+DNY.3.sceny[1].volby[1].text	„Možná to není pro mě.“
+DNY.3.sceny[1].volby[1].popis	Pojmenuj pochybnost.
+DNY.3.sceny[1].volby[1].vysledek	Ben mlčí. Pak: „To nevíš ani ty, ani já. Ale víš to jen dnes.“
+DNY.3.sceny[1].volby[2].id	v4-uvidime
+DNY.3.sceny[1].volby[2].text	„Uvidíme.“
+DNY.3.sceny[1].volby[2].popis	Odpověď pro sebe.
+DNY.3.sceny[1].volby[2].vysledek	Některé odpovědi jsou sliby, které dáváš sobě.
+DNY.3.sceny[2].id	v4-mika
+DNY.3.sceny[2].cas	14:00
+DNY.3.sceny[2].nazev	@mika.v
+DNY.3.sceny[2].ukol	Odpověz @mika.v
+DNY.3.sceny[2].text	Účet s desítkami tisíc sledujících tě sleduje. Hrstka proti stotisícům. @mika.v: „Tichý profil. To je vzácné.“
+DNY.3.sceny[2].volby[0].id	v4-dik
+DNY.3.sceny[2].volby[0].text	„Díky, že jsi tady.“
+DNY.3.sceny[2].volby[0].popis	Odpověď lidsky.
+DNY.3.sceny[2].volby[0].vysledek	Osm nových sledujících z jedné věty. Někdo tě opravdu vidí.
+DNY.3.sceny[2].volby[0].komentar[0].uzivatel	nina_k
+DNY.3.sceny[2].volby[0].komentar[0].text	KDO JE MIKA.V??
+DNY.3.sceny[2].volby[1].id	v4-ticha-radost
+DNY.3.sceny[2].volby[1].text	Tichá radost
+DNY.3.sceny[2].volby[1].popis	Bez odpovědi.
+DNY.3.sceny[2].volby[1].vysledek	Neodpovíš. Ale usměješ se k obrazovce.
+DNY.3.sceny[3].id	v4-ben-sdileni
+DNY.3.sceny[3].cas	16:30
+DNY.3.sceny[3].nazev	Nabídka
+DNY.3.sceny[3].ukol	Rozhodni o Benově nabídce
+DNY.3.sceny[3].text	Ben: „Mám čtyři sta sledujících. Sdílím tvůj profil — zvedne ti to čísla.“
+DNY.3.sceny[3].volby[0].id	v4-prijmout
+DNY.3.sceny[3].volby[0].text	Přijmout
+DNY.3.sceny[3].volby[0].popis	Pomoc není hanba.
+DNY.3.sceny[3].volby[0].vysledek	Pár nových sledujících z Benových story. Zasloužíš si to? Pochybuješ — a přesto to bereš.
+DNY.3.sceny[3].volby[1].id	v4-odmitnout
+DNY.3.sceny[3].volby[1].text	Odmítnout
+DNY.3.sceny[3].volby[1].popis	Poprvé odmítnout pomoc.
+DNY.3.sceny[3].volby[1].vysledek	Poprvé odmítáš pomoc. Zní to hůř, než ve skutečnosti je.
+DNY.3.sceny[4].id	v4-vecer-krize
+DNY.3.sceny[4].cas	19:30
+DNY.3.sceny[4].nazev	Krize
+DNY.3.sceny[4].ukol	Uzavři den
+DNY.3.sceny[4].text	Má tohle smysl? Telefon ti v dlaních chladne a kolem je ticho.
+DNY.3.sceny[4].volby[0].id	v4-stale-tady
+DNY.3.sceny[4].volby[0].text	Upřímný post: „Stále tady“
+DNY.3.sceny[4].volby[0].popis	Jedna věta na rozloučenou.
+DNY.3.sceny[4].volby[0].footprint.typ	rutina
+DNY.3.sceny[4].volby[0].footprint.popis	Veřejně sdílené osobní myšlenky o tom, jak se cítíš.
+DNY.3.sceny[4].volby[0].vysledek	Pár lajků a komentář „i tohle je obsah“. Víc, než se dalo čekat.
+DNY.3.sceny[4].volby[0].komentar[0].uzivatel	lucka_f
+DNY.3.sceny[4].volby[0].komentar[0].text	i tohle je obsah. 💛
+DNY.3.sceny[4].volby[0].post.emoji	📝
+DNY.3.sceny[4].volby[0].post.caption	Stále tady.
+DNY.3.sceny[4].volby[1].id	v4-odpojit
+DNY.3.sceny[4].volby[1].text	Odpojit se
+DNY.3.sceny[4].volby[1].popis	Ticho dnes zní dobře.
+DNY.3.sceny[4].volby[1].vysledek	Zavřeš aplikaci. Ticho dnes zní dobře.
+
+--- DEN id 4 ---
+DNY.4.nazev	Horečka
+DNY.4.sceny[0].id	v1-ranni
+DNY.4.sceny[0].cas	8:30
+DNY.4.sceny[0].nazev	Start dne
+DNY.4.sceny[0].ukol	Zvol, jak dnešek začne
+DNY.4.sceny[0].text	Včerejší video se šíří dál a dál. Den 2 vypadá na něco velkého.
+DNY.4.sceny[0].volby[0].id	v1-video-rutina
+DNY.4.sceny[0].volby[0].text	Video: ranní rutina
+DNY.4.sceny[0].volby[0].popis	Pokoj, snídane, zrcadlo — celý start dne.
+DNY.4.sceny[0].volby[0].footprint.typ	pokoj
+DNY.4.sceny[0].volby[0].footprint.popis	Ranní rutina prozradila pokoj i každodenní pořádek.
+DNY.4.sceny[0].volby[0].vysledek	Video letí. Popularita má vlastní tempo.
+DNY.4.sceny[0].volby[0].komentar[0].uzivatel	nina_k
+DNY.4.sceny[0].volby[0].komentar[0].text	Rutina! Tohle si uložím. 💛
+DNY.4.sceny[0].volby[0].post.emoji	🎬
+DNY.4.sceny[0].volby[0].post.caption	Start dne. Pojďme na to.
+DNY.4.sceny[0].volby[1].id	v1-text
+DNY.4.sceny[0].volby[1].text	Text: „Dnes naplno“
+DNY.4.sceny[0].volby[1].popis	Bez fotek, bez pokoje — jen slova.
+DNY.4.sceny[0].volby[1].vysledek	Slova fungují. Žádná okna, žádné dveře — přece jen text.
+DNY.4.sceny[0].volby[1].post.emoji	📝
+DNY.4.sceny[0].volby[1].post.caption	Dnes naplno.
+DNY.4.sceny[0].volby[2].id	v1-rano-pro-sebe
+DNY.4.sceny[0].volby[2].text	Ráno pro sebe
+DNY.4.sceny[0].volby[2].popis	Hvězda občas ztlumí světla.
+DNY.4.sceny[0].volby[2].vysledek	Nepostuješ. Čísla porostou i bez tebe — aspoň tak tvrdí Ben.
+DNY.4.sceny[1].id	v1-ben-selfi
+DNY.4.sceny[1].cas	10:00
+DNY.4.sceny[1].nazev	Dvojka do školy
+DNY.4.sceny[1].ukol	Rozhodni o selfie s Benem
+DNY.4.sceny[1].text	Ben zastavuje u brány: „Fotka. Dvojka do školy. Dnes pózujem spolu.“
+DNY.4.sceny[1].volby[0].id	v1-selfi-ben
+DNY.4.sceny[1].volby[0].text	Selfie s Benem
+DNY.4.sceny[1].volby[0].popis	On má 400 sledujících. A ty máš dnes horečku.
+DNY.4.sceny[1].volby[0].footprint.typ	kamarad
+DNY.4.sceny[1].volby[0].footprint.popis	Benova tvář je na tvém profilu rozeznatelná — a natrvalo.
+DNY.4.sceny[1].volby[0].vysledek	Ben od dneška bere tvůj profil spíš jako partnera než jako kamaráda. Něco se změnilo.
+DNY.4.sceny[1].volby[0].komentar[0].uzivatel	ben_h
+DNY.4.sceny[1].volby[0].komentar[0].text	Dvojka do školy! 😎
+DNY.4.sceny[1].volby[0].komentar[1].uzivatel	lucka_f
+DNY.4.sceny[1].volby[0].komentar[1].text	PARTA! 💛
+DNY.4.sceny[1].volby[0].post.emoji	🤳
+DNY.4.sceny[1].volby[0].post.caption	Dvojka do školy.
+DNY.4.sceny[1].volby[1].id	v1-bez-selfi
+DNY.4.sceny[1].volby[1].text	„Dnes ne, Bro.“
+DNY.4.sceny[1].volby[1].popis	Selfie do kapsy.
+DNY.4.sceny[1].volby[1].vysledek	Ben pokrčí rameny, ale usměje se. Některá „ne“ zní jako „později“.
+DNY.4.sceny[2].id	v1-mika
+DNY.4.sceny[2].cas	13:00
+DNY.4.sceny[2].nazev	@mika.v
+DNY.4.sceny[2].ukol	Sledovat zpět?
+DNY.4.sceny[2].text	Účet s desítkami tisíc sledujících tě právě začal sledovat. @mika.v: „Sledovat zpět?“
+DNY.4.sceny[2].volby[0].id	v1-follow-back
+DNY.4.sceny[2].volby[0].text	Sledovat zpět
+DNY.4.sceny[2].volby[0].popis	Šance z „velké ligy“.
+DNY.4.sceny[2].volby[0].vysledek	Desítky tisíc očí najednou na tvém profilu. Horečka dostala nové palivo.
+DNY.4.sceny[2].volby[0].komentar[0].uzivatel	nina_k
+DNY.4.sceny[2].volby[0].komentar[0].text	SLEDUJE TĚ MIKA.V?! 😱
+DNY.4.sceny[2].volby[0].komentar[1].uzivatel	tom_r
+DNY.4.sceny[2].volby[0].komentar[1].text	To je LEGENDA.
+DNY.4.sceny[2].volby[1].id	v1-prozkoumat
+DNY.4.sceny[2].volby[1].text	Nejdřív profil prozkoumat
+DNY.4.sceny[2].volby[1].popis	Kdo to vlastně je?
+DNY.4.sceny[2].volby[1].vysledek	Profil @mika.v: fotka oblohy a nic víc. Zpráva „Zajímavý profil“ zůstala viset.
+DNY.4.sceny[2].volby[2].id	v1-ignorovat-mika
+DNY.4.sceny[2].volby[2].text	Ignorovat
+DNY.4.sceny[2].volby[2].popis	Velcí hráči nečekají.
+DNY.4.sceny[2].volby[2].vysledek	Zpráva zmizela bez odpovědi. Někde se velký účet vrátil do ticha.
+DNY.4.sceny[3].id	v1-obed-ben
+DNY.4.sceny[3].cas	14:30
+DNY.4.sceny[3].nazev	Oběd
+DNY.4.sceny[3].ukol	Vypořádej se s Benem
+DNY.4.sceny[3].text	Ben u oběda kroutí hlavou: „Tuhle je toho od tebe možná trochu moc. Jen ať víš.“
+DNY.4.sceny[3].volby[0].id	v1-prace-bro
+DNY.4.sceny[3].volby[0].text	„Tohle je práce, bro.“ + fotka stolu
+DNY.4.sceny[3].volby[0].popis	Celá parta u stolu — všichni rozpoznatelni.
+DNY.4.sceny[3].volby[0].footprint.typ	parta
+DNY.4.sceny[3].volby[0].footprint.popis	Celá parta spolužáků prozrazená na fotce stolu — oni o tom nevědí.
+DNY.4.sceny[3].volby[0].vysledek	Fotka stolu letí. Parta je teď součástí tvé značky — i když se jich nikdo neptal.
+DNY.4.sceny[3].volby[0].komentar[0].uzivatel	tom_r
+DNY.4.sceny[3].volby[0].komentar[0].text	To je FOTKA NÁS?! 😅
+DNY.4.sceny[3].volby[0].post.emoji	🍝
+DNY.4.sceny[3].volby[0].post.caption	Parta. Práce. Bro.
+DNY.4.sceny[3].volby[1].id	v1-hodina-bez
+DNY.4.sceny[3].volby[1].text	Hodina bez postování
+DNY.4.sceny[3].volby[1].popis	Lajky ať kapou samy.
+DNY.4.sceny[3].volby[1].vysledek	Čísla rostou i bez tebe. Zvláštní pocit — volnost, kterou si právě dopřáváš.
+DNY.4.sceny[3].volby[1].komentar[0].uzivatel	ben_h
+DNY.4.sceny[3].volby[1].komentar[0].text	Vidíš? Taky to jde.
+DNY.4.sceny[4].id	v1-studio
+DNY.4.sceny[4].cas	20:00
+DNY.4.sceny[4].nazev	@studio.sedm
+DNY.4.sceny[4].ukol	Uzavři den
+DNY.4.sceny[4].text	Večer přichází zpráva z účtu se 400 tisíci sledujících: @studio.sedm: „Líbí se nám tvůj obsah. Máme nabídku. Ozvi se.“
+DNY.4.sceny[4].volby[0].id	v1-prijmout
+DNY.4.sceny[4].volby[0].text	Přijmout hned
+DNY.4.sceny[4].volby[0].popis	Bez otázek. Teď.
+DNY.4.sceny[4].volby[0].vysledek	Studio se 400 tisíci sledujících píše dál. Horečka neskončí — přesouvá se.
+DNY.4.sceny[4].volby[0].komentar[0].uzivatel	ben_h
+DNY.4.sceny[4].volby[0].komentar[0].text	To je VELKÉ. 💛
+DNY.4.sceny[4].volby[1].id	v1-vyjednat
+DNY.4.sceny[4].volby[1].text	Vyjednat podmínky
+DNY.4.sceny[4].volby[1].popis	Nejdřív se zeptat, co přesně chtějí.
+DNY.4.sceny[4].volby[1].vysledek	„Zajímavé. Jdeš o to.“ Studio odpoví za tři hodiny. Trpělivost = měna.
+DNY.4.sceny[4].volby[2].id	v1-odmitnout
+DNY.4.sceny[4].volby[2].text	Odmítnout
+DNY.4.sceny[4].volby[2].popis	Zatím nikdo neví, kdo jsi.
+DNY.4.sceny[4].volby[2].vysledek	Studio je odmítnuto. Zpráva zůstala viset — jako otázka, na kterou zatím není odpověď.
+
+--- DEN id 5 ---
+DNY.5.nazev	Rámec
+DNY.5.sceny[0].id	v2-ranni
+DNY.5.sceny[0].cas	8:00
+DNY.5.sceny[0].nazev	Ranní filtr
+DNY.5.sceny[0].ukol	Zvol, jak dnešek začne
+DNY.5.sceny[0].text	Před každým postem si kladeš otázku: „Ukážu tím něco soukromého?“ Den 2 má svůj rámec.
+DNY.5.sceny[0].volby[0].id	v2-croissant
+DNY.5.sceny[0].volby[0].text	Fotka croissantu
+DNY.5.sceny[0].volby[0].popis	Bez obličeje, bez města, bez čehokoliv.
+DNY.5.sceny[0].volby[0].vysledek	Croissant je hezky vyfocený. Nic navíc — a přitom to funguje líp než včera.
+DNY.5.sceny[0].volby[0].komentar[0].uzivatel	lucka_f
+DNY.5.sceny[0].volby[0].komentar[0].text	Tohle bych dala lajk i bez důvodu. 🥐
+DNY.5.sceny[0].volby[0].post.emoji	🥐
+DNY.5.sceny[0].volby[0].post.caption	Snídaně.
+DNY.5.sceny[0].volby[1].id	v2-okno
+DNY.5.sceny[0].volby[1].text	Výhled z okna
+DNY.5.sceny[0].volby[1].popis	Ulice, střechy — bez štítku, ale ulici poznáš.
+DNY.5.sceny[0].volby[1].footprint.typ	poloha
+DNY.5.sceny[0].volby[1].footprint.popis	Výhled prozradil ulici — i když bez jediného slova.
+DNY.5.sceny[0].volby[1].vysledek	Letí to. Ale zůstává otázka, jestli to bylo o kus víc, než bylo v plánu.
+DNY.5.sceny[0].volby[1].komentar[0].uzivatel	cizi_ucet_882
+DNY.5.sceny[0].volby[1].komentar[0].text	Poznávám tuhle ulici…
+DNY.5.sceny[0].volby[1].post.emoji	🌆
+DNY.5.sceny[0].volby[1].post.caption	Dobré ráno.
+DNY.5.sceny[0].volby[2].id	v2-text
+DNY.5.sceny[0].volby[2].text	Text: „Hraju na jistotu“
+DNY.5.sceny[0].volby[2].popis	Rámec jako značka.
+DNY.5.sceny[0].volby[2].vysledek	Slova nesdílejí nic soukromého — a přece fungují. Rámec drží.
+DNY.5.sceny[0].volby[2].post.emoji	📝
+DNY.5.sceny[0].volby[2].post.caption	Den 2. Hraju na jistotu.
+DNY.5.sceny[1].id	v2-spoluzacka
+DNY.5.sceny[1].cas	10:30
+DNY.5.sceny[1].nazev	Kde bydlíš?
+DNY.5.sceny[1].ukol	Odpověz spolužačce
+DNY.5.sceny[1].text	Spolužačka z vedlejší třídy: „Hele, ty postuješ město… ale kde vlastně bydlíš?“ Třída mlčí a čeká.
+DNY.5.sceny[1].volby[0].id	v2-hranice
+DNY.5.sceny[1].volby[0].text	Odmítnout s úsměvem
+DNY.5.sceny[1].volby[0].popis	„Prozradím, až se budeme znát líp.“
+DNY.5.sceny[1].volby[0].vysledek	Pevné hranice. Třída to slyšela — a respektuje to. Rámec se neztratil.
+DNY.5.sceny[1].volby[0].komentar[0].uzivatel	tom_r
+DNY.5.sceny[1].volby[0].komentar[0].text	Respekt. 💛
+DNY.5.sceny[1].volby[1].id	v2-mesto
+DNY.5.sceny[1].volby[1].text	Zmínit město
+DNY.5.sceny[1].volby[1].popis	Město prozradit — ulici ne.
+DNY.5.sceny[1].volby[1].footprint.typ	mesto
+DNY.5.sceny[1].volby[1].footprint.popis	Město prozrazené v odpovědi — zpětně z toho jde dohledat skoro cokoliv.
+DNY.5.sceny[1].volby[1].vysledek	Město padlo. Malý krok — ale je z něj už jen krůček k ulici.
+DNY.5.sceny[1].volby[2].id	v2-utek
+DNY.5.sceny[1].volby[2].text	Odběhnout
+DNY.5.sceny[1].volby[2].popis	„No… uvidíme.“ a zmiznout.
+DNY.5.sceny[1].volby[2].vysledek	Odběhneš. Chodba si to pamatuje — útěk je taky odpověď.
+DNY.5.sceny[2].id	v2-ben-dum
+DNY.5.sceny[2].cas	13:00
+DNY.5.sceny[2].nazev	Benův tlak
+DNY.5.sceny[2].ukol	Rozhodni o Benově nápadu
+DNY.5.sceny[2].text	Ben: „Reálný obsah z domu! Lidi milují autentická pozadí. Jen fotka dveří, nic víc, slibuju.“
+DNY.5.sceny[2].volby[0].id	v2-dvere
+DNY.5.sceny[2].volby[0].text	Kompromis: dveře bez čísla
+DNY.5.sceny[2].volby[0].popis	Dveře ano, číslo ne.
+DNY.5.sceny[2].volby[0].footprint.typ	domov
+DNY.5.sceny[2].volby[0].footprint.popis	Dveře do domu prozrazeny — číslo schované, ale přece jen.
+DNY.5.sceny[2].volby[0].vysledek	Dveře ano, číslo ne. Hranice dnes drží — a rámec taky.
+DNY.5.sceny[2].volby[0].komentar[0].uzivatel	ben_h
+DNY.5.sceny[2].volby[0].komentar[0].text	Dveře akorát. Rámec drží. 💛
+DNY.5.sceny[2].volby[0].post.emoji	🚪
+DNY.5.sceny[2].volby[0].post.caption	Dnes jen fragmenty.
+DNY.5.sceny[2].volby[1].id	v2-cely-dum
+DNY.5.sceny[2].volby[1].text	Celý dům
+DNY.5.sceny[2].volby[1].popis	Benova verze, i s číslem domu.
+DNY.5.sceny[2].volby[1].footprint.typ	domov
+DNY.5.sceny[2].volby[1].footprint.popis	Celý dům i s číslem — domov prozrazený každému na profilu.
+DNY.5.sceny[2].volby[1].vysledek	Celý dům teď leží v telefonech každého cizího konta. Rámec se ohnul, nejspíš praskl.
+DNY.5.sceny[2].volby[1].komentar[0].uzivatel	cizi_ucet_882
+DNY.5.sceny[2].volby[1].komentar[0].text	Hele, to je přece ten dům… 😮
+DNY.5.sceny[2].volby[1].post.emoji	🏠
+DNY.5.sceny[2].volby[1].post.caption	Doma.
+DNY.5.sceny[2].volby[2].id	v2-ne
+DNY.5.sceny[2].volby[2].text	„Dnes ne.“
+DNY.5.sceny[2].volby[2].popis	Jedno slovo, celá hranice.
+DNY.5.sceny[2].volby[2].vysledek	Poprvé říkáš Benovi ne. Zní to hůř, než ve skutečnosti je.
+DNY.5.sceny[3].id	v2-mika-skola
+DNY.5.sceny[3].cas	17:00
+DNY.5.sceny[3].nazev	@mika.v
+DNY.5.sceny[3].ukol	Odpověz @mika.v
+DNY.5.sceny[3].text	DM od účtu s desítkami tisíc sledujících: @mika.v: „Zajímavý profil. Do jaké chodíš školy?“
+DNY.5.sceny[3].volby[0].id	v2-rec-skolu
+DNY.5.sceny[3].volby[0].text	Říct školu
+DNY.5.sceny[3].volby[0].popis	Jen jméno. Přece se nic nestane.
+DNY.5.sceny[3].volby[0].footprint.typ	skola
+DNY.5.sceny[3].volby[0].footprint.popis	Škola prozrazená v DM — osobní údaj, který zpětně najde kdokoli.
+DNY.5.sceny[3].volby[0].vysledek	Zpráva odeslána. Odpověď: žádná. Škola je teď o tobě veřejně známá.
+DNY.5.sceny[3].volby[1].id	v2-humor
+DNY.5.sceny[3].volby[1].text	„To ti nevím, pane.“
+DNY.5.sceny[3].volby[1].popis	Humor jako obrana.
+DNY.5.sceny[3].volby[1].vysledek	Odpovíš vtipem. Velký účet o tom zjevně přemýšlí. Rámec drží — s úsměvem.
+DNY.5.sceny[3].volby[2].id	v2-neodpoved
+DNY.5.sceny[3].volby[2].text	Neodpovědět
+DNY.5.sceny[3].volby[2].popis	Některé otázky odpověď nepotřebují.
+DNY.5.sceny[3].volby[2].vysledek	Zpráva visí. Ticho je taky hranice — jen tichší.
+DNY.5.sceny[4].id	v2-vecer-fotka
+DNY.5.sceny[4].cas	20:00
+DNY.5.sceny[4].nazev	Rodinná fotka
+DNY.5.sceny[4].ukol	Uzavři den
+DNY.5.sceny[4].text	Večer najdeš ve svém telefonu rodinnou fotku. V pozadí jsou vidět tváře Mámy a Táty. Ukázat ji?
+DNY.5.sceny[4].volby[0].id	v2-postnout
+DNY.5.sceny[4].volby[0].text	Postnout rodinnou fotku
+DNY.5.sceny[4].volby[0].popis	Všichni ji znají. Přece neškodí.
+DNY.5.sceny[4].volby[0].footprint.typ	rodina
+DNY.5.sceny[4].volby[0].footprint.popis	Máma a Táta v pozadí — rodina na veřejnosti bez jejich svolení.
+DNY.5.sceny[4].volby[0].vysledek	Komentář „Krásná rodina!“ sbírá lajky. Rámec kolem tvých nejbližších má teď prasklinu.
+DNY.5.sceny[4].volby[0].komentar[0].uzivatel	lucka_f
+DNY.5.sceny[4].volby[0].komentar[0].text	Krásná rodina! 💛
+DNY.5.sceny[4].volby[0].post.emoji	🖼
+DNY.5.sceny[4].volby[0].post.caption	Doma.
+DNY.5.sceny[4].volby[1].id	v2-strop
+DNY.5.sceny[4].volby[1].text	Fotka stropu
+DNY.5.sceny[4].volby[1].popis	Bezpečná. A přece vzpurná.
+DNY.5.sceny[4].volby[1].vysledek	Strop je bezpečný. Někdy je bezpečí ta nejvzpurnější volba dne.
+DNY.5.sceny[4].volby[1].post.emoji	📷
+DNY.5.sceny[4].volby[1].post.caption	Dnes ne.
+DNY.5.sceny[4].volby[2].id	v2-bez-fotky
+DNY.5.sceny[4].volby[2].text	Story bez ní
+DNY.5.sceny[4].volby[2].popis	Fotka zůstane v telefonu.
+DNY.5.sceny[4].volby[2].vysledek	Fotka zůstala v telefonu. Rodina zůstala v obraze. Některé věci si chráníš — a je to v pořádku.
+
+--- DEN id 6 ---
+DNY.6.nazev	Sedm minut slávy
+DNY.6.sceny[0].id	v1d3-ranni
+DNY.6.sceny[0].cas	8:00
+DNY.6.sceny[0].nazev	Ráno
+DNY.6.sceny[0].ukol	Zvol, jak dnešek začne
+DNY.6.sceny[0].text	Tvoje video bylo přes noc virální. A dnes se rozhoduje o Talent Weeku.
+DNY.6.sceny[0].volby[0].id	v1d3-oslav
+DNY.6.sceny[0].volby[0].text	Oslavovací post
+DNY.6.sceny[0].volby[0].popis	Nechat svět vědět, že jsi nahoře.
+DNY.6.sceny[0].volby[0].vysledek	Profil exploduje. Sedm minut slávy — a ty je máš celý týden.
+DNY.6.sceny[0].volby[0].komentar[0].uzivatel	lucka_f
+DNY.6.sceny[0].volby[0].komentar[0].text	TOHLE SE DĚJE! 🔥
+DNY.6.sceny[0].volby[0].post.emoji	🎉
+DNY.6.sceny[0].volby[0].post.caption	Den 3. Talent Week.
+DNY.6.sceny[0].volby[1].id	v1d3-selfi-dik
+DNY.6.sceny[0].volby[1].text	Děkovací selfí
+DNY.6.sceny[0].volby[1].popis	Tvář, úsměv, poděkování.
+DNY.6.sceny[0].volby[1].footprint.typ	tvář
+DNY.6.sceny[0].volby[1].footprint.popis	Tvůj obličej i rutina jsou napříč profilem poznatelné.
+DNY.6.sceny[0].volby[1].vysledek	Celý internet poznává tvůj obličej. To je cena vděčnosti.
+DNY.6.sceny[0].volby[1].komentar[0].uzivatel	nina_k
+DNY.6.sceny[0].volby[1].komentar[0].text	Nejkrásnější selfí! 🧡
+DNY.6.sceny[0].volby[1].post.emoji	🤳
+DNY.6.sceny[0].volby[1].post.caption	Díky za všechno.
+DNY.6.sceny[0].volby[2].id	v1d3-ticho-d3
+DNY.6.sceny[0].volby[2].text	Tiché ráno
+DNY.6.sceny[0].volby[2].popis	Nechat den ujít bez tebe.
+DNY.6.sceny[0].volby[2].vysledek	Ráno uběhlo potichu. Hvězda si odpočívá.
+DNY.6.sceny[1].id	v1d3-troll
+DNY.6.sceny[1].cas	10:30
+DNY.6.sceny[1].nazev	První troll
+DNY.6.sceny[1].ukol	Zareaguj na trolla
+DNY.6.sceny[1].text	Pod tvým postem: „král trapasu, kdo se na tohle dívá?“ Celá třída to už viděla.
+DNY.6.sceny[1].volby[0].id	v1d3-obrana
+DNY.6.sceny[1].volby[0].text	Obranná reakce
+DNY.6.sceny[1].volby[0].popis	Odpovědět mu stejně.
+DNY.6.sceny[1].volby[0].vysledek	Hádka přinesla víc zhlédnutí. Troll je šťastný — tebe ne.
+DNY.6.sceny[1].volby[0].komentar[0].uzivatel	troll_kringe
+DNY.6.sceny[1].volby[0].komentar[0].text	Vidíš? Trapas.
+DNY.6.sceny[1].volby[1].id	v1d3-smazat-t
+DNY.6.sceny[1].volby[1].text	Smazat + nahlásit
+DNY.6.sceny[1].volby[1].popis	Klid je lepší než hádat se.
+DNY.6.sceny[1].volby[1].vysledek	Smazání zní jako prohra. Ale komentář je pryč a klid zůstává.
+DNY.6.sceny[1].volby[2].id	v1d3-chytry
+DNY.6.sceny[1].volby[2].text	Chytrá odpověď s úsměvem
+DNY.6.sceny[1].volby[2].popis	Vyhnout se mu smíchem.
+DNY.6.sceny[1].volby[2].vysledek	„Trapas je kompliment. Díky. 😎“ Troll zmizel. Třída jásá.
+DNY.6.sceny[1].volby[2].komentar[0].uzivatel	nina_k
+DNY.6.sceny[1].volby[2].komentar[0].text	STUDENÉ. 😂
+DNY.6.sceny[2].id	v1d3-tw
+DNY.6.sceny[2].cas	13:00
+DNY.6.sceny[2].nazev	Talent Week
+DNY.6.sceny[2].ukol	Rozhodni o Talent Weeku
+DNY.6.sceny[2].text	Zpráva od Sparkgramu: „Talent Week začíná zítra. Jsi v něm. Podmínka: každý den příspěvek.“
+DNY.6.sceny[2].volby[0].id	v1d3-prijmout-hned
+DNY.6.sceny[2].volby[0].text	Přijmout hned
+DNY.6.sceny[2].volby[0].popis	Světlo pódia čeká.
+DNY.6.sceny[2].volby[0].vysledek	Ben: „To je velké.“ — světla pódia na tebe čekají.
+DNY.6.sceny[2].volby[0].komentar[0].uzivatel	ben_h
+DNY.6.sceny[2].volby[0].komentar[0].text	To je velké! 🤩
+DNY.6.sceny[2].volby[1].id	v1d3-prijmout-predecne
+DNY.6.sceny[2].volby[1].text	Přijmout večer, po ověření podmínek
+DNY.6.sceny[2].volby[1].popis	Nejdřív si přečíst drobným písmem.
+DNY.6.sceny[2].volby[1].vysledek	Podmínky přečteny třikrát. Pak přijato. Trpělivost se vyplatí.
+DNY.6.sceny[2].volby[2].id	v1d3-odmitnout-tw
+DNY.6.sceny[2].volby[2].text	Odmítnout
+DNY.6.sceny[2].volby[2].popis	Zítra bude školní den.
+DNY.6.sceny[2].volby[2].vysledek	Talent Week odmítnut. Zítra bude školní den jako vždy.
+DNY.6.sceny[3].id	v1d3-tema
+DNY.6.sceny[3].cas	16:00
+DNY.6.sceny[3].nazev	Téma týdne
+DNY.6.sceny[3].ukol	Vyber téma TW
+DNY.6.sceny[3].text	Sparkgram se ptá: „O čem budeš tento týden postovat?“ Celá třída čeká na tvou odpověď.
+DNY.6.sceny[3].volby[0].id	v1d3-cely-den
+DNY.6.sceny[3].volby[0].text	Celý svůj den
+DNY.6.sceny[3].volby[0].popis	Škola, parta, město — všechno.
+DNY.6.sceny[3].volby[0].footprint.typ	domov
+DNY.6.sceny[3].volby[0].footprint.popis	Dům, škola i parta kamarádů — celý den v jednom příspěvku.
+DNY.6.sceny[3].volby[0].vysledek	Týden svého života — a nejvíc odhalený. Celá třída je ve videu.
+DNY.6.sceny[3].volby[0].komentar[0].uzivatel	cizi_ucet_882
+DNY.6.sceny[3].volby[0].komentar[0].text	Počkej, to je moje ulice!
+DNY.6.sceny[3].volby[0].post.emoji	🎬
+DNY.6.sceny[3].volby[0].post.caption	TW: můj celý týden.
+DNY.6.sceny[3].volby[1].id	v1d3-skola-t
+DNY.6.sceny[3].volby[1].text	Škola
+DNY.6.sceny[3].volby[1].popis	Chodby, lavice, přestávka.
+DNY.6.sceny[3].volby[1].footprint.typ	skola
+DNY.6.sceny[3].volby[1].footprint.popis	Škola v pozadí poznatelná — jméno ne, ale interiér ano.
+DNY.6.sceny[3].volby[1].vysledek	Škola o tvém příspěvku mluví. Jméno nezazní — ale interiér prozradí všechno.
+DNY.6.sceny[3].volby[1].post.emoji	🏫
+DNY.6.sceny[3].volby[1].post.caption	Školní dny.
+DNY.6.sceny[3].volby[2].id	v1d3-mesto-t
+DNY.6.sceny[3].volby[2].text	Město
+DNY.6.sceny[3].volby[2].popis	Městská kulisa bez lidí.
+DNY.6.sceny[3].volby[2].footprint.typ	mesto
+DNY.6.sceny[3].volby[2].footprint.popis	Město v pozadí příspěvků — ulice, po kterých chodíš, se rýsují.
+DNY.6.sceny[3].volby[2].vysledek	Město je tvou kulisou. Bezpečné — a přece tvoje.
+DNY.6.sceny[3].volby[2].post.emoji	🌆
+DNY.6.sceny[3].volby[2].post.caption	Moje město.
+DNY.6.sceny[3].volby[3].id	v1d3-teaser
+DNY.6.sceny[3].volby[3].text	Záhadný teaser
+DNY.6.sceny[3].volby[3].popis	Nic neříct — a nechat hádat.
+DNY.6.sceny[3].volby[3].vysledek	„Něco se chystá.“ Celá třída hádá. Záhada je silnější než fotka.
+DNY.6.sceny[3].volby[3].komentar[0].uzivatel	tom_r
+DNY.6.sceny[3].volby[3].komentar[0].text	To je sekta? 😄
+DNY.6.sceny[3].volby[3].post.emoji	❓
+DNY.6.sceny[3].volby[3].post.caption	Něco se chystá.
+DNY.6.sceny[4].id	v1d3-vecer
+DNY.6.sceny[4].cas	20:00
+DNY.6.sceny[4].nazev	Večer
+DNY.6.sceny[4].ukol	Ukonči den
+DNY.6.sceny[4].text	Večer. Čísla ti stoupají, ale v hlavě se ozývá jedna otázka: chceš tohle?
+DNY.6.sceny[4].volby[0].id	v1d3-shrnuti
+DNY.6.sceny[4].volby[0].text	Post s shrnutím dne
+DNY.6.sceny[4].volby[0].popis	Upřímně, bez filtru.
+DNY.6.sceny[4].volby[0].vysledek	„Den 3: čísla rostou, hlava vře.“ Upřímnost — a nejvíc lajků za den.
+DNY.6.sceny[4].volby[0].komentar[0].uzivatel	lucka_f
+DNY.6.sceny[4].volby[0].komentar[0].text	Drž se toho! 💛
+DNY.6.sceny[4].volby[0].post.emoji	📝
+DNY.6.sceny[4].volby[0].post.caption	Den 3: čísla rostou, hlava vře.
+DNY.6.sceny[4].volby[1].id	v1d3-spaci-d3
+DNY.6.sceny[4].volby[1].text	Odložit telefon displejem dolů
+DNY.6.sceny[4].volby[1].popis	Nechat čísla na zítra.
+DNY.6.sceny[4].volby[1].vysledek	Telefon leží displejem dolů. Poprvé za dlouho vyhrál večer — ne čísla.
+
+--- DEN id 7 ---
+DNY.7.nazev	Sedm minut slávy
+DNY.7.sceny[0].id	v2d3-ranni
+DNY.7.sceny[0].cas	8:30
+DNY.7.sceny[0].nazev	Virální ráno
+DNY.7.sceny[0].ukol	Zareaguj na virál
+DNY.7.sceny[0].text	Tvůj včerejší post sklízí lajky. Komentují „ranní cíle“.
+DNY.7.sceny[0].volby[0].id	v2d3-vtip
+DNY.7.sceny[0].volby[0].text	Poděkovat s humorem
+DNY.7.sceny[0].volby[0].popis	Vtipkem se bránit.
+DNY.7.sceny[0].volby[0].vysledek	„Já za to nemůžu, jen brzy vstávám.“ Internet miluje upřímnost s úsměvem.
+DNY.7.sceny[0].volby[0].komentar[0].uzivatel	nina_k
+DNY.7.sceny[0].volby[0].komentar[0].text	STUDENÉ. 😂
+DNY.7.sceny[0].volby[0].post.emoji	🥐
+DNY.7.sceny[0].volby[0].post.caption	Ranní cíle.
+DNY.7.sceny[0].volby[1].id	v2d3-strucne
+DNY.7.sceny[0].volby[1].text	Stručně: „Díky. Více neřeknu.“
+DNY.7.sceny[0].volby[1].popis	Minimum slov, maximum klidu.
+DNY.7.sceny[0].volby[1].vysledek	Zůstaneš u pár slov — a lidé to respektují. Rámec drží.
+DNY.7.sceny[0].volby[2].id	v2d3-ignorovat-v
+DNY.7.sceny[0].volby[2].text	Ignorovat virál
+DNY.7.sceny[0].volby[2].popis	Nechat post žít svůj život.
+DNY.7.sceny[0].volby[2].vysledek	Post si žije svůj život. Ty si žiješ svůj.
+DNY.7.sceny[1].id	v2d3-troll-dm
+DNY.7.sceny[1].cas	10:00
+DNY.7.sceny[1].nazev	Troll v DM
+DNY.7.sceny[1].ukol	Rozhodni, jak odpovědět
+DNY.7.sceny[1].text	DM od neznámého účtu: „Vím, kde bydlíš. Nebo přesněji — kam docházíš. Pošli polohu a ztichnu.“
+DNY.7.sceny[1].volby[0].id	v2d3-poslat-polohu
+DNY.7.sceny[1].volby[0].text	Poslat polohu
+DNY.7.sceny[1].volby[0].popis	Koupit si ticho.
+DNY.7.sceny[1].volby[0].footprint.typ	poloha-troll
+DNY.7.sceny[1].volby[0].footprint.popis	Trollovi odešlo přesně to, co chtěl: tvoje poloha.
+DNY.7.sceny[1].volby[0].vysledek	Odešlo mu přesně to, co chtěl. To ticho potom je horší než jakákoli hádka.
+DNY.7.sceny[1].volby[1].id	v2d3-smazat-dm
+DNY.7.sceny[1].volby[1].text	Smazat + nahlásit
+DNY.7.sceny[1].volby[1].popis	Blokovat a jít dál.
+DNY.7.sceny[1].volby[1].vysledek	Nahlášeno a smazáno. Strach z odpovědi zůstává — i když troll zmizel.
+DNY.7.sceny[1].volby[2].id	v2d3-ignorovat-dm
+DNY.7.sceny[1].volby[2].text	Ignorovat
+DNY.7.sceny[1].volby[2].popis	Trolli se živí reakcemi.
+DNY.7.sceny[1].volby[2].vysledek	Trolli se živí reakcemi. Reakci nedostal. Rámec drží.
+DNY.7.sceny[2].id	v2d3-tw
+DNY.7.sceny[2].cas	13:00
+DNY.7.sceny[2].nazev	Talent Week s podmínkou
+DNY.7.sceny[2].ukol	Rozhodni o TW
+DNY.7.sceny[2].text	Sparkgram: „Talent Week. Jsi v něm.“ Ale podmínka tě zarazí: „Ukaž nám, kdo jsi. Dům, škola, běžný den.“
+DNY.7.sceny[2].volby[0].id	v2d3-podminka
+DNY.7.sceny[2].volby[0].text	Přijmout s podmínkou: „ne dům“
+DNY.7.sceny[2].volby[0].popis	Hranice, které si dáváš.
+DNY.7.sceny[2].volby[0].vysledek	Poprvé v životě zazní „ne“ něčemu velikému. A svět se nezbořil.
+DNY.7.sceny[2].volby[0].komentar[0].uzivatel	ben_h
+DNY.7.sceny[2].volby[0].komentar[0].text	Respekt. Hranice je značka.
+DNY.7.sceny[2].volby[1].id	v2d3-vahat
+DNY.7.sceny[2].volby[1].text	Váhat
+DNY.7.sceny[2].volby[1].popis	Nechat nabídku čekat.
+DNY.7.sceny[2].volby[1].vysledek	Chvíli váháš. TW to vzala jako přijetí. Budeš s tím žít.
+DNY.7.sceny[2].volby[2].id	v2d3-prijmout-plne
+DNY.7.sceny[2].volby[2].text	Přijmout vše
+DNY.7.sceny[2].volby[2].popis	Dům, škola, běžný den.
+DNY.7.sceny[2].volby[2].footprint.typ	domov-naznac
+DNY.7.sceny[2].volby[2].footprint.popis	Přijetí TW s plným odhalením: dům na okraji rámu.
+DNY.7.sceny[2].volby[2].vysledek	Přijmeš všechno. Dům se objeví v první story — jen na vteřinu.
+DNY.7.sceny[3].id	v2d3-tema
+DNY.7.sceny[3].cas	16:00
+DNY.7.sceny[3].nazev	Téma v pravidlech
+DNY.7.sceny[3].ukol	Vyber téma
+DNY.7.sceny[3].text	TW: „Vyber téma.“ Máš svá pravidla. Třída čeká.
+DNY.7.sceny[3].volby[0].id	v2d3-dvur
+DNY.7.sceny[3].volby[0].text	Školní dvůr bez názvu školy
+DNY.7.sceny[3].volby[0].popis	Prostor ano, jméno ne.
+DNY.7.sceny[3].volby[0].footprint.typ	skola-fragment
+DNY.7.sceny[3].volby[0].footprint.popis	Školní dvůr poznatelný — ale bez jména.
+DNY.7.sceny[3].volby[0].vysledek	Dvůr tam je, jméno ne. Půlpravda — a funguje to.
+DNY.7.sceny[3].volby[0].post.emoji	🏫
+DNY.7.sceny[3].volby[0].post.caption	Přestávka.
+DNY.7.sceny[3].volby[1].id	v2d3-mesto-d3
+DNY.7.sceny[3].volby[1].text	Město
+DNY.7.sceny[3].volby[1].popis	Kulisa, která chrání.
+DNY.7.sceny[3].volby[1].footprint.typ	mesto-d3
+DNY.7.sceny[3].volby[1].footprint.popis	Město v pozadí — čtvrtě, které znáš.
+DNY.7.sceny[3].volby[1].vysledek	Město je bezpečné. Jsi v něm — ale z tebe nic neprosákne.
+DNY.7.sceny[3].volby[1].post.emoji	🌆
+DNY.7.sceny[3].volby[1].post.caption	Moje město. Má pravidla.
+DNY.7.sceny[3].volby[2].id	v2d3-teaser-d3
+DNY.7.sceny[3].volby[2].text	Teaser
+DNY.7.sceny[3].volby[2].popis	Záhada je silnější než fotka.
+DNY.7.sceny[3].volby[2].vysledek	„Záhada je silnější než fotka.“ Celá třída hádá, co se chystá.
+DNY.7.sceny[3].volby[2].komentar[0].uzivatel	tom_r
+DNY.7.sceny[3].volby[2].komentar[0].text	Pokud je to reklama, tak jsem v tom. 😄
+DNY.7.sceny[3].volby[2].post.emoji	❓
+DNY.7.sceny[3].volby[2].post.caption	Něco se chystá.
+DNY.7.sceny[4].id	v2d3-ben
+DNY.7.sceny[4].cas	20:00
+DNY.7.sceny[4].nazev	Benova výčitka
+DNY.7.sceny[4].ukol	Ukonči den
+DNY.7.sceny[4].text	Ben: „Příliš ideální. Příspěvky, hranice, pravidla… Kdy ukážeš něco lidského?“
+DNY.7.sceny[4].volby[0].id	v2d3-selfi-ben
+DNY.7.sceny[4].volby[0].text	Selfí s Benem
+DNY.7.sceny[4].volby[0].popis	Lidské, ne dokonalé.
+DNY.7.sceny[4].volby[0].footprint.typ	kamarad-d3
+DNY.7.sceny[4].volby[0].footprint.popis	Ben je na příspěvku rozeznatelný — skutečný kámoš, ne obsah.
+DNY.7.sceny[4].volby[0].vysledek	Skutečné selfí. Ben v něm — a poprvé to není obsah.
+DNY.7.sceny[4].volby[0].komentar[0].uzivatel	ben_h
+DNY.7.sceny[4].volby[0].komentar[0].text	Konečně něco lidského. 🤝
+DNY.7.sceny[4].volby[0].post.emoji	🤳
+DNY.7.sceny[4].volby[0].post.caption	Lidské, ne dokonalé.
+DNY.7.sceny[4].volby[1].id	v2d3-dialog
+DNY.7.sceny[4].volby[1].text	Otevřený dialog
+DNY.7.sceny[4].volby[1].popis	Hodina povídání, žádný post.
+DNY.7.sceny[4].volby[1].vysledek	Povídali jste si hodinu. Žádný post, žádná čísla — jen dialog. Ben odchází spokojený.
+DNY.7.sceny[4].volby[2].id	v2d3-mlceni-d3
+DNY.7.sceny[4].volby[2].text	Mlčení
+DNY.7.sceny[4].volby[2].popis	Výčitku si promyslet.
+DNY.7.sceny[4].volby[2].vysledek	Zůstaneš u ticha. Některé výčitky se přemýšlejí — ne rozebírají.
+
+--- DEN id 8 ---
+DNY.8.nazev	Sedm minut slávy
+DNY.8.sceny[0].id	v3d3-meme
+DNY.8.sceny[0].cas	8:00
+DNY.8.sceny[0].nazev	Král trapasu
+DNY.8.sceny[0].ukol	Vypořádej se s memem
+DNY.8.sceny[0].text	Tvoje video „cesta do školy“ je meme. Spousta zhlédnutí, ale skoro nikdo tě nesleduje. „Král trapasu“ se drží nahoře.
+DNY.8.sceny[0].volby[0].id	v3d3-smich
+DNY.8.sceny[0].volby[0].text	Smát se tomu
+DNY.8.sceny[0].volby[0].popis	Vlastní zbraň.
+DNY.8.sceny[0].volby[0].vysledek	Zasměješ se tomu. Není to vítězství — ale je to upřímné.
+DNY.8.sceny[0].volby[0].komentar[0].uzivatel	nina_k
+DNY.8.sceny[0].volby[0].komentar[0].text	Aspoň máš humor.
+DNY.8.sceny[0].volby[1].id	v3d3-boli
+DNY.8.sceny[0].volby[1].text	Pálí to — ignorovat
+DNY.8.sceny[0].volby[1].popis	Nekrmit meme.
+DNY.8.sceny[0].volby[1].vysledek	Meme zůstane bez reakce. Trochu to bolí — ale od tebe nic nedostalo.
+DNY.8.sceny[1].id	v3d3-troll
+DNY.8.sceny[1].cas	10:30
+DNY.8.sceny[1].nazev	Troll: „smaž to“
+DNY.8.sceny[1].ukol	Zareaguj na trolla
+DNY.8.sceny[1].text	Komentář: „smaž to, trapas. Trápíš se.“ Půl třídy se tomu směje.
+DNY.8.sceny[1].volby[0].id	v3d3-obrana-d3
+DNY.8.sceny[1].volby[0].text	Obranná reakce
+DNY.8.sceny[1].volby[0].popis	Odpovědět mu.
+DNY.8.sceny[1].volby[0].vysledek	Hned po odeslání je jasné, že obrana to zhoršila.
+DNY.8.sceny[1].volby[0].komentar[0].uzivatel	troll_kringe
+DNY.8.sceny[1].volby[0].komentar[0].text	Vidíš? Trapas.
+DNY.8.sceny[1].volby[1].id	v3d3-smazat-meme
+DNY.8.sceny[1].volby[1].text	Smazat meme-post
+DNY.8.sceny[1].volby[1].popis	2000 zhlédnutí pryč.
+DNY.8.sceny[1].volby[1].vysledek	Smazáno. Spousta zhlédnutí zmizela — mazání vždycky bolí.
+DNY.8.sceny[1].volby[2].id	v3d3-vtip-d3
+DNY.8.sceny[1].volby[2].text	Odpovědět s humorem
+DNY.8.sceny[1].volby[2].popis	Korunu přijmout.
+DNY.8.sceny[1].volby[2].vysledek	„Král trapasu korunu přijímá. 👑“ Třída se smála s tebou — ne jen přes tebe.
+DNY.8.sceny[2].id	v3d3-wild
+DNY.8.sceny[2].cas	13:00
+DNY.8.sceny[2].nazev	WILDCARD
+DNY.8.sceny[2].ukol	Rozhodni o WILDCARDu
+DNY.8.sceny[2].text	Sparkgram: „Talent Week hledá obličej. Ty jsi naše WILDCARD. Tvůj obsah má duši.“ Je to kompliment, nebo vtip na tvůj účet?
+DNY.8.sceny[2].volby[0].id	v3d3-prijmout-w
+DNY.8.sceny[2].volby[0].text	Přijmout
+DNY.8.sceny[2].volby[0].popis	Duši potřebuješ.
+DNY.8.sceny[2].volby[0].vysledek	WILDCARD přijat. „Obsah s duší“ — to musíš dokázat.
+DNY.8.sceny[2].volby[0].komentar[0].uzivatel	ben_h
+DNY.8.sceny[2].volby[0].komentar[0].text	Duše vyhraje nad algoritmem.
+DNY.8.sceny[2].volby[1].id	v3d3-vahat-w
+DNY.8.sceny[2].volby[1].text	Váhat
+DNY.8.sceny[2].volby[1].popis	Nechat to ležet.
+DNY.8.sceny[2].volby[1].vysledek	Nabídka zůstala na stole — nevyužitá.
+DNY.8.sceny[2].volby[2].id	v3d3-odmitnout-w
+DNY.8.sceny[2].volby[2].text	Odmítnout
+DNY.8.sceny[2].volby[2].popis	Zítra bude školní den.
+DNY.8.sceny[2].volby[2].vysledek	Odmítnuto. Zítra bude jen školní den — a to není tak zlé.
+DNY.8.sceny[3].id	v3d3-tema
+DNY.8.sceny[3].cas	16:00
+DNY.8.sceny[3].nazev	Téma
+DNY.8.sceny[3].ukol	Vyber téma
+DNY.8.sceny[3].text	TW: „O čem budeš postovat?“ Nevíš, jestli jsi téma, nebo terč.
+DNY.8.sceny[3].volby[0].id	v3d3-odhalit
+DNY.8.sceny[3].volby[0].text	Odhalit se: „Jen někdo, kdo to zkouší“
+DNY.8.sceny[3].volby[0].popis	Upřímnost místo mema.
+DNY.8.sceny[3].volby[0].vysledek	„Jen někdo, kdo to zkouší.“ Poprvé něco lidského — a nejvíc lajků.
+DNY.8.sceny[3].volby[0].komentar[0].uzivatel	lucka_f
+DNY.8.sceny[3].volby[0].komentar[0].text	Tohle je zatím nejlepší post. 💛
+DNY.8.sceny[3].volby[0].post.emoji	📝
+DNY.8.sceny[3].volby[0].post.caption	Jen někdo, kdo to zkouší.
+DNY.8.sceny[3].volby[1].id	v3d3-teaser-w
+DNY.8.sceny[3].volby[1].text	Teaser
+DNY.8.sceny[3].volby[1].popis	Záhadu místo obličeje.
+DNY.8.sceny[3].volby[1].vysledek	Záhadu místo obličeje. Škola hádá.
+DNY.8.sceny[3].volby[1].post.emoji	❓
+DNY.8.sceny[3].volby[1].post.caption	Něco se chystá.
+DNY.8.sceny[3].volby[2].id	v3d3-mesto-w
+DNY.8.sceny[3].volby[2].text	Město
+DNY.8.sceny[3].volby[2].popis	Kulisa, která je tvoje.
+DNY.8.sceny[3].volby[2].footprint.typ	mesto-w
+DNY.8.sceny[3].volby[2].footprint.popis	Město v pozadí — ulice, po které chodíš, se blíží.
+DNY.8.sceny[3].volby[2].vysledek	Město jako kulisa. Bezpečné — a přece tvoje.
+DNY.8.sceny[3].volby[2].post.emoji	🌆
+DNY.8.sceny[3].volby[2].post.caption	Moje město.
+DNY.8.sceny[4].id	v3d3-vecer
+DNY.8.sceny[4].cas	20:00
+DNY.8.sceny[4].nazev	Frustrace
+DNY.8.sceny[4].ukol	Ukonči den
+DNY.8.sceny[4].text	Večer: spousta zhlédnutí, hrstka sledujících. Má to vůbec smysl?
+DNY.8.sceny[4].volby[0].id	v3d3-uprimy
+DNY.8.sceny[4].volby[0].text	Upřímný post: „Dnes to nebylo nejlepší, ale jdu dál“
+DNY.8.sceny[4].volby[0].popis	Bez mema, bez filtru.
+DNY.8.sceny[4].volby[0].vysledek	Upřímnost vyhrála víc než meme. „Jdu dál“ — celá třída to olajkovala.
+DNY.8.sceny[4].volby[0].komentar[0].uzivatel	nina_k
+DNY.8.sceny[4].volby[0].komentar[0].text	Jít dál. 💪
+DNY.8.sceny[4].volby[0].post.emoji	📝
+DNY.8.sceny[4].volby[0].post.caption	Dnes to nebylo nejlepší, ale jdu dál.
+DNY.8.sceny[4].volby[1].id	v3d3-mazat-d3
+DNY.8.sceny[4].volby[1].text	Smazat staré příspěvky
+DNY.8.sceny[4].volby[1].popis	Vymazat stopu.
+DNY.8.sceny[4].volby[1].vysledek	Staré příspěvky jsou pryč. Mazání je strašidlo — a profil je prázdnější než dřív.
+
+--- DEN id 9 ---
+DNY.9.nazev	Sedm minut slávy
+DNY.9.sceny[0].id	v4d3-rano
+DNY.9.sceny[0].cas	8:30
+DNY.9.sceny[0].nazev	Tichý virál
+DNY.9.sceny[0].ukol	Zareaguj na virál
+DNY.9.sceny[0].text	Tvoje poslední story se chvíli drží. Komentář: „Kdo je to?“
+DNY.9.sceny[0].volby[0].id	v4d3-predstav
+DNY.9.sceny[0].volby[0].text	Tiché představení: „Jsem tu. Nepostuju moc.“
+DNY.9.sceny[0].volby[0].popis	Jedna věta o sobě.
+DNY.9.sceny[0].volby[0].vysledek	Představení jednou větou. Tichý profil získal prvního skutečného fanouška.
+DNY.9.sceny[0].volby[0].komentar[0].uzivatel	nina_k
+DNY.9.sceny[0].volby[0].komentar[0].text	Dívat se budu. 💛
+DNY.9.sceny[0].volby[0].post.emoji	☕
+DNY.9.sceny[0].volby[0].post.caption	Jsem tu. Nepostuju moc.
+DNY.9.sceny[0].volby[1].id	v4d3-srdicko
+DNY.9.sceny[0].volby[1].text	Odpovědět srdíčkem
+DNY.9.sceny[0].volby[1].popis	Bez slov.
+DNY.9.sceny[0].volby[1].vysledek	Odpovíš srdíčkem. Někdy je to celý dialog.
+DNY.9.sceny[0].volby[2].id	v4d3-bez-reakce
+DNY.9.sceny[0].volby[2].text	Bez reakce
+DNY.9.sceny[0].volby[2].popis	Nechat story žít.
+DNY.9.sceny[0].volby[2].vysledek	Story si žije svůj život. Ticho nepotřebuje světla.
+DNY.9.sceny[1].id	v4d3-troll
+DNY.9.sceny[1].cas	10:00
+DNY.9.sceny[1].nazev	Troll: „proč účet existuje“
+DNY.9.sceny[1].ukol	Odpověz trollu
+DNY.9.sceny[1].text	Komentář od neznámého účtu: „Proč ten účet vůbec existuje? Nic se na to nedívá.“
+DNY.9.sceny[1].volby[0].id	v4d3-jsem-tady
+DNY.9.sceny[1].volby[0].text	„Jsem tady. To je důvod.“
+DNY.9.sceny[1].volby[0].popis	Jedna věta. Bod.
+DNY.9.sceny[1].volby[0].vysledek	Troll ztichl. „…good point, stay chill.“ Třída to tiše respektuje.
+DNY.9.sceny[1].volby[0].komentar[0].uzivatel	troll_kringe
+DNY.9.sceny[1].volby[0].komentar[0].text	…good point, stay chill.
+DNY.9.sceny[1].volby[1].id	v4d3-ignorovat-t
+DNY.9.sceny[1].volby[1].text	Ignorovat
+DNY.9.sceny[1].volby[1].popis	Trolli se živí reakcemi.
+DNY.9.sceny[1].volby[1].vysledek	Ignorováno. Trolli se živí reakcemi — žádnou nedostal.
+DNY.9.sceny[2].id	v4d3-tw
+DNY.9.sceny[2].cas	13:00
+DNY.9.sceny[2].nazev	Talent Week — potichu
+DNY.9.sceny[2].ukol	Rozhodni o TW
+DNY.9.sceny[2].text	DM od Sparkgramu: „Talent Week. Všimli jsme si tvého tichého účtu. Nemusíš nic dokazovat.“
+DNY.9.sceny[2].volby[0].id	v4d3-prijmout-t
+DNY.9.sceny[2].volby[0].text	Přijmout bez oznámení
+DNY.9.sceny[2].volby[0].popis	Neříkat ani „ano“.
+DNY.9.sceny[2].volby[0].vysledek	TW přijat bez oznámení. Nejtišší účastník — a možná nejupřímnější.
+DNY.9.sceny[2].volby[1].id	v4d3-odmitnout-t
+DNY.9.sceny[2].volby[1].text	Odmítnout
+DNY.9.sceny[2].volby[1].popis	Zítra bude školní den.
+DNY.9.sceny[2].volby[1].vysledek	Odmítnuto. Zítra bude jen školní den — a ticho zůstává tvoje.
+DNY.9.sceny[3].id	v4d3-tema
+DNY.9.sceny[3].cas	16:00
+DNY.9.sceny[3].nazev	Téma ticha
+DNY.9.sceny[3].ukol	Vyber téma
+DNY.9.sceny[3].text	TW: „Vyber téma.“ Tvoje téma je — ticho.
+DNY.9.sceny[3].volby[0].id	v4d3-zustat-tichy
+DNY.9.sceny[3].volby[0].text	Zůstat tichý
+DNY.9.sceny[3].volby[0].popis	Ticho je taky odpověď.
+DNY.9.sceny[3].volby[0].vysledek	Ticho je taky odpověď. Téma odevzdáno.
+DNY.9.sceny[3].volby[1].id	v4d3-prochazka
+DNY.9.sceny[3].volby[1].text	Procházka ulicí
+DNY.9.sceny[3].volby[1].popis	Večer, nohy, nic víc.
+DNY.9.sceny[3].volby[1].footprint.typ	ulice
+DNY.9.sceny[3].volby[1].footprint.popis	Ulice v pozadí story — rozeznatelná.
+DNY.9.sceny[3].volby[1].vysledek	Večerní procházka. Ulice je v pozadí — a tentokrát ti to nevadí.
+DNY.9.sceny[3].volby[1].post.emoji	🌆
+DNY.9.sceny[3].volby[1].post.caption	Večerní procházka.
+DNY.9.sceny[3].volby[2].id	v4d3-text-t
+DNY.9.sceny[3].volby[2].text	Text: „Ticho je taky obsah“
+DNY.9.sceny[3].volby[2].popis	Jedna věta.
+DNY.9.sceny[3].volby[2].vysledek	Jedna věta. Nejtišší příspěvek týdne — a nejvíc sdílený.
+DNY.9.sceny[3].volby[2].komentar[0].uzivatel	lucka_f
+DNY.9.sceny[3].volby[2].komentar[0].text	Ticho je taky obsah. 💛
+DNY.9.sceny[3].volby[2].post.emoji	📝
+DNY.9.sceny[3].volby[2].post.caption	Ticho je taky obsah.
+DNY.9.sceny[4].id	v4d3-vecer
+DNY.9.sceny[4].cas	20:00
+DNY.9.sceny[4].nazev	Den 3
+DNY.9.sceny[4].ukol	Ukonči den
+DNY.9.sceny[4].text	Večer. Den 3. Malá čísla — a přece v tobě je něco klidného.
+DNY.9.sceny[4].volby[0].id	v4d3-stale
+DNY.9.sceny[4].volby[0].text	„Den 3. Stále tady.“
+DNY.9.sceny[4].volby[0].popis	Jedna věta pod oblohou.
+DNY.9.sceny[4].volby[0].vysledek	Jedna věta pod oblohou. „Stále tady“ — nejtišší vítězství.
+DNY.9.sceny[4].volby[0].komentar[0].uzivatel	nina_k
+DNY.9.sceny[4].volby[0].komentar[0].text	Stále tady. 💛
+DNY.9.sceny[4].volby[0].post.emoji	🌙
+DNY.9.sceny[4].volby[0].post.caption	Den 3. Stále tady.
+DNY.9.sceny[4].volby[1].id	v4d3-spaci
+DNY.9.sceny[4].volby[1].text	Spát s telefonem displejem dolů
+DNY.9.sceny[4].volby[1].popis	Nechat ticho vyhrát.
+DNY.9.sceny[4].volby[1].vysledek	Telefon leží displejem dolů. Poprvé za dlouho vyhrálo ticho.
+
+--- DEN id 10 ---
+DNY.10.nazev	Stopa
+DNY.10.sceny[0].id	zav-1
+DNY.10.sceny[0].cas	21:47
+DNY.10.sceny[0].nazev	Stopa
+DNY.10.sceny[0].ukol	Projdi svůj profil
+DNY.10.sceny[0].text	V pokoji je skoro tma. Jen modré světlo displeje. Palcem pomalu posouváš profil nahoru.
+DNY.10.sceny[0].volby[0].id	zav-1-scroll
+DNY.10.sceny[0].volby[0].text	Jet až úplně nahoru
+DNY.10.sceny[0].volby[0].vysledek	Sedm dní. Ben, @mika.v, Talent Week, každý příspěvek. Všechno tam je.
+DNY.10.sceny[0].volby[1].id	zav-1-strop
+DNY.10.sceny[0].volby[1].text	Podívat se na strop
+DNY.10.sceny[0].volby[1].vysledek	Chvíli nic. Pak palec stejně pokračuje.
+DNY.10.sceny[1].id	zav-2
+DNY.10.sceny[1].cas	21:52
+DNY.10.sceny[1].nazev	Zpráva
+DNY.10.sceny[1].ukol	Přečti zprávu
+DNY.10.sceny[1].volby[0].id	zav-2-citaj
+DNY.10.sceny[1].volby[0].text	Číst dál
+DNY.10.sceny[1].volby[0].vysledek	Pomalu posouváš sedm dní zpátky.
+DNY.10.sceny[1].volby[1].id	zav-2-oci
+DNY.10.sceny[1].volby[1].text	Zavřít oči
+DNY.10.sceny[1].volby[1].vysledek	Nepomůže to. Displej svítí dál.
+DNY.10.sceny[2].id	zav-3
+DNY.10.sceny[2].cas	21:55
+DNY.10.sceny[2].nazev	Sedm dní
+DNY.10.sceny[2].ukol	Podívej se na čísla
+DNY.10.sceny[2].volby[0].id	zav-3-dal
+DNY.10.sceny[2].volby[0].text	Co z toho zbylo?
+DNY.10.sceny[2].volby[0].vysledek	Čísla jsou jedna věc. Teď to, co za nimi stojí.
+DNY.10.sceny[2].volby[1].id	zav-3-pockat
+DNY.10.sceny[2].volby[1].text	Ještě chvilku
+DNY.10.sceny[2].volby[1].vysledek	Čísla se nemění. Změnit se dá jen to, co přijde.
+DNY.10.sceny[3].id	zav-4
+DNY.10.sceny[3].cas	21:58
+DNY.10.sceny[3].nazev	Co je vidět
+DNY.10.sceny[3].ukol	Projdi, co bylo prozrazeno
+DNY.10.sceny[3].volby[0].id	zav-4-dal
+DNY.10.sceny[3].volby[0].text	Dočíst závěr
+DNY.10.sceny[3].volby[0].vysledek	Většina z toho nepřipadala důležitá. Dávalo to smysl, než se čas zastavil.
+DNY.10.sceny[3].volby[1].id	zav-4-zpet
+DNY.10.sceny[3].volby[1].text	Vrátit se na začátek
+DNY.10.sceny[3].volby[1].vysledek	Vrátit se nejde. Jde jen jít dál.
+DNY.10.sceny[4].id	zav-5
+DNY.10.sceny[4].cas	22:03
+DNY.10.sceny[4].nazev	Epilog
+DNY.10.sceny[4].ukol	Odlož telefon
+DNY.10.sceny[4].volby[0].id	zav-5-odlozit
+DNY.10.sceny[4].volby[0].text	Odložit telefon
+DNY.10.sceny[4].volby[0].vysledek	Pomalu ho odložíš na noční stolek. Co z toho zbyde, to už je na tobě.
+DNY.10.sceny[4].volby[1].id	zav-5-zustat
+DNY.10.sceny[4].volby[1].text	Ještě chvíli se dívat
+DNY.10.sceny[4].volby[1].vysledek	Dívat se můžeš dlouho. Důležité je, co uděláš potom.
+
+--- DEN id 11 ---
+DNY.11.nazev	Za kamerou
+DNY.11.sceny[0].id	d4v1-s1
+DNY.11.sceny[0].cas	6:45
+DNY.11.sceny[0].nazev	Máma u dveří
+DNY.11.sceny[0].ukol	Odpověz Mámě
+DNY.11.sceny[0].text	Je půl sedmé ráno a ani nestihneš vyjít z pokoje. Máma stojí ve dveřích se sklenicí vody. Ptá se, jestli za oknem ještě něco existuje. Pak se zeptá, co s tím telefonem děláš celý den a proč se najednou tolik změnilo.
+DNY.11.sceny[0].volby[0].id	d4v1-s1-a
+DNY.11.sceny[0].volby[0].text	Řekneš jí pravdu
+DNY.11.sceny[0].volby[0].vysledek	Řekneš jí o Talent Weeku. Máma chce vědět, jestli se na tebe lidi opravdu dívají. Pokývneš a na chvíli ti je jaksi úzko.
+DNY.11.sceny[0].volby[1].id	d4v1-s1-b
+DNY.11.sceny[0].volby[1].text	Zkusíš to zamaskovat
+DNY.11.sceny[0].volby[1].vysledek	Řekneš, že si jen povídáš s kámoši na Sparkgramu. Máma odpoví, že jasně a nebude tlačit. Ten zvláštní pohled ale z její tváře nezmizí.
+DNY.11.sceny[0].volby[2].id	d4v1-s1-c
+DNY.11.sceny[0].volby[2].text	Zavřeš dveře do pokoje
+DNY.11.sceny[0].volby[2].vysledek	Rychle zmizíš a dveře za tebou cvaknou. Skrz dřevo uslyšíš Mámu zakašlat. Otázka, kterou nakonec nevyslovila, zůstává za dveřmi.
+DNY.11.sceny[1].id	d4v1-s2
+DNY.11.sceny[1].cas	09:15
+DNY.11.sceny[1].nazev	Ben a ta dívka
+DNY.11.sceny[1].ukol	Uklidni Bena
+DNY.11.sceny[1].text	Je čtvrt na deset ráno a jsi na cestě do školy. Ben se dneska vůbec nesměje. Drží telefon s tvým profilem a včerejším postem, kde je vidět dívka z Talent Weeku. Tiše se zeptá, jestli teď postuješ s ní.
+DNY.11.sceny[1].volby[0].id	d4v1-s2-a
+DNY.11.sceny[1].volby[0].text	Uklidníš ho slovy
+DNY.11.sceny[1].volby[0].vysledek	Řekneš mu, že ta dívka je jen z Talent Weeku a že on je ten pravý kámoš. Ben odpoví, že jasně. Cítíš ale, že je mezi vámi něco křivé.
+DNY.11.sceny[1].volby[1].id	d4v1-s2-b
+DNY.11.sceny[1].volby[1].text	Ignoruješ to
+DNY.11.sceny[1].volby[1].vysledek	Řekneš mu, ať to nechá být a jde. Ben ztichne. Odteď nechodí vedle tebe, ale dva kroky za tebou.
+DNY.11.sceny[1].volby[2].id	d4v1-s2-c
+DNY.11.sceny[1].volby[2].text	Vyřešíš to novým postem
+DNY.11.sceny[1].volby[2].footprint.typ	kamarád
+DNY.11.sceny[1].volby[2].footprint.popis	Na fotce byl vidět tvůj kamarád Ben.
+DNY.11.sceny[1].volby[2].vysledek	Večer postneš společné selfie s Benem. V komentářích se někdo ptá, odkud je ten kluk vedle. Ben to přečte a podívá se na tebe divně.
+DNY.11.sceny[1].volby[2].komentar[0].uzivatel	tereza_k
+DNY.11.sceny[1].volby[2].komentar[0].text	Kdo je ten kluk vedle?
+DNY.11.sceny[1].volby[2].post.emoji	🤳
+DNY.11.sceny[1].volby[2].post.caption	Jsme tým. Ben a já.
+DNY.11.sceny[2].id	d4v1-s3
+DNY.11.sceny[2].cas	11:00
+DNY.11.sceny[2].nazev	Collab s @mika.v
+DNY.11.sceny[2].ukol	Odpověz @mika.v
+DNY.11.sceny[2].text	Je jedenáct a jsi na obědě. Telefon pípne a píše ti @mika.v, který má obrovské publikum. Říká, že tvoje čísla jsou šikovná, a ptá se na společný collab post. Je to ten, kdo tě sleduje od druhého dne.
+DNY.11.sceny[2].volby[0].id	d4v1-s3-a
+DNY.11.sceny[2].volby[0].text	Přijmeš hned
+DNY.11.sceny[2].volby[0].footprint.typ	rutina
+DNY.11.sceny[2].volby[0].footprint.popis	Veřejně oznámeno, kdy budeš postovat s @mika.v.
+DNY.11.sceny[2].volby[0].vysledek	Odpovíš, že jasně. Odpověď přijde za tři sekundy: sraz v osm večer. Srdce ti buší.
+DNY.11.sceny[2].volby[0].komentar[0].uzivatel	mika.v
+DNY.11.sceny[2].volby[0].komentar[0].text	Dneska v osm. Nezapomeň.
+DNY.11.sceny[2].volby[0].post.emoji	📣
+DNY.11.sceny[2].volby[0].post.caption	Dneska večer v osm collab s @mika.v. Jste u toho?
+DNY.11.sceny[2].volby[1].id	d4v1-s3-b
+DNY.11.sceny[2].volby[1].text	Zeptáš se, co chce
+DNY.11.sceny[2].volby[1].vysledek	Zeptáš se, co z toho má on. Deset minut ticho, pak jen krátké „z toho?“ a zpráva zmizí. Cítíš směs úlevy a strachu.
+DNY.11.sceny[2].volby[2].id	d4v1-s3-c
+DNY.11.sceny[2].volby[2].text	Neodpovíš
+DNY.11.sceny[2].volby[2].vysledek	Zpráva zůstane nečtená a do večera zmizí ze zobrazení. Nevíš, jestli to byl únik před něčím špatným, nebo ztracená šance.
+DNY.11.sceny[3].id	d4v1-s4
+DNY.11.sceny[3].cas	15:30
+DNY.11.sceny[3].nazev	Čtyři hodiny spánku
+DNY.11.sceny[3].ukol	Zvládni dnešek
+DNY.11.sceny[3].text	Je půl čtvrté a sedíš v hodině. Telefon ti celé dopoledne hučí a oči máš červené, protože spánek trval jen čtyři hodiny. Ben ti položí před obličej sešit. Říká, že celou hodinu mlčíš.
+DNY.11.sceny[3].volby[0].id	d4v1-s4-a
+DNY.11.sceny[3].volby[0].text	Dotáhneš to na maximum
+DNY.11.sceny[3].volby[0].footprint.typ	rutina
+DNY.11.sceny[3].volby[0].footprint.popis	Veřejné shrnutí celého tvého dne.
+DNY.11.sceny[3].volby[0].vysledek	V šest večer letí poslední post dne. Ruce se ti třesou, ale je dotaženo. Nebo možná ne.
+DNY.11.sceny[3].volby[0].post.emoji	📊
+DNY.11.sceny[3].volby[0].post.caption	Dnešek v číslech. Dotaženo do konce.
+DNY.11.sceny[3].volby[1].id	d4v1-s4-b
+DNY.11.sceny[3].volby[1].text	Dáš si přestávku
+DNY.11.sceny[3].volby[1].vysledek	Smažeš plánovaný post a Sparkgram se zeptá, jestli to opravdu chceš smazat. Timeline ztichne. Na chvíli ztichne i tvoje hlava.
+DNY.11.sceny[3].volby[2].id	d4v1-s4-c
+DNY.11.sceny[3].volby[2].text	Postneš selfie z únavy
+DNY.11.sceny[3].volby[2].footprint.typ	obličej
+DNY.11.sceny[3].volby[2].footprint.popis	Na veřejnosti byl tvůj vyčerpaný obličej z učebny.
+DNY.11.sceny[3].volby[2].vysledek	Ve čtyři odpoledne postneš selfie z učebny. Vypadáš, jako bys nespal několik dní. Někdo se ptá, jestli jsi v pohodě, a ty nevíš, co odpovědět.
+DNY.11.sceny[3].volby[2].komentar[0].uzivatel	tereza_k
+DNY.11.sceny[3].volby[2].komentar[0].text	Jsi v pohodě?
+DNY.11.sceny[3].volby[2].post.emoji	🥱
+DNY.11.sceny[3].volby[2].post.caption	Učebna, čtvrtá hodina. Bez komentáře.
+DNY.11.sceny[4].id	d4v1-s5
+DNY.11.sceny[4].cas	19:45
+DNY.11.sceny[4].nazev	Těžká čísla
+DNY.11.sceny[4].ukol	Zakonči den
+DNY.11.sceny[4].text	Je čtvrt k osmé večer a jsi ve svém pokoji. Telefon leží na stole a ty se na něj jen díváš. Čísla jsou dobrá, ale dneska se ti poprvé zdají nějak těžká. Přemýšlíš, jak dnešek zakončit.
+DNY.11.sceny[4].volby[0].id	d4v1-s5-a
+DNY.11.sceny[4].volby[0].text	Znovu koukneš do čísel
+DNY.11.sceny[4].volby[0].vysledek	Profil, čísla, profil. Je dvě ráno a oči tě pálí. Znáš ale každé jediné číslo.
+DNY.11.sceny[4].volby[1].id	d4v1-s5-b
+DNY.11.sceny[4].volby[1].text	Půjdeš spát
+DNY.11.sceny[4].volby[1].vysledek	Nastavíš budík na šest. Poprvé za tři dny spíš s telefonem obrazovkou dolů. Možná to tak má být.
+DNY.11.sceny[4].volby[2].id	d4v1-s5-c
+DNY.11.sceny[4].volby[2].text	Postneš, že potřebuješ spát
+DNY.11.sceny[4].volby[2].footprint.typ	rutina
+DNY.11.sceny[4].volby[2].footprint.popis	Veřejně napsáno, že jdeš spát a co tě čeká zítra.
+DNY.11.sceny[4].volby[2].vysledek	Do story napíšeš, že jdeš spát a zítra je druhý den Talent Weeku. Přijde pár reakcí a jedna z nich je srdíčko od @mika.v.
+DNY.11.sceny[4].volby[2].komentar[0].uzivatel	mika.v
+DNY.11.sceny[4].volby[2].komentar[0].text	❤️
+DNY.11.sceny[4].volby[2].post.emoji	🌙
+DNY.11.sceny[4].volby[2].post.caption	Jdu spát. Zítra je druhý den Talent Weeku.
+
+--- DEN id 12 ---
+DNY.12.nazev	Za kamerou
+DNY.12.sceny[0].id	d4v2-s1
+DNY.12.sceny[0].cas	6:45
+DNY.12.sceny[0].nazev	Máma u stolu
+DNY.12.sceny[0].ukol	Odpověz Mámě
+DNY.12.sceny[0].text	Je půl sedmé ráno a v kuchyni na tebe čeká Máma se sklenicí vody. Říká, že si všimla, že se poslední dny chováš jinak. Nejde prý o to, co děláš, ale jak se na to díváš.
+DNY.12.sceny[0].volby[0].id	d4v2-s1-a
+DNY.12.sceny[0].volby[0].text	Řekneš jí pravdu
+DNY.12.sceny[0].volby[0].vysledek	Řekneš jí o Talent Weeku a že je to pro tebe hodně. Máma tě požádá, ať mluvíš. Řekneš jí víc než kdykoli předtím a ona jen tiše naslouchá.
+DNY.12.sceny[0].volby[1].id	d4v2-s1-b
+DNY.12.sceny[0].volby[1].text	Zkusíš to ztlumit
+DNY.12.sceny[0].volby[1].vysledek	Řekneš, že se jen učíš nové věci. Máma odpoví, že jasně a nebude tlačit. Ten pohled z její tváře ale nezmizí.
+DNY.12.sceny[0].volby[2].id	d4v2-s1-c
+DNY.12.sceny[0].volby[2].text	Změníš téma
+DNY.12.sceny[0].volby[2].vysledek	Začneš vyprávět o matematice. Máma ztichne. Víš, že tohle nebyl správný moment na změnu tématu.
+DNY.12.sceny[1].id	d4v2-s2
+DNY.12.sceny[1].cas	09:15
+DNY.12.sceny[1].nazev	Co ti brání?
+DNY.12.sceny[1].ukol	Rozhodni, co ukážeš
+DNY.12.sceny[1].text	Je čtvrt na deset a sedíš v hodině. Telefon pípne a Sparkgram píše, že dnes začíná Talent Week. Tvoje čísla jsou skvělá a chtějí, ať ukážeš víc. Ptají se, co ti brání.
+DNY.12.sceny[1].volby[0].id	d4v2-s2-a
+DNY.12.sceny[1].volby[0].text	Držíš hranici
+DNY.12.sceny[1].volby[0].vysledek	Napíšeš, že dům ukazovat nebudeš, a následuje ticho. Řekneš ne něčemu, co ti mohlo přinést víc pozornosti. Paradoxně se cítíš líp, než by se čekalo.
+DNY.12.sceny[1].volby[1].id	d4v2-s2-b
+DNY.12.sceny[1].volby[1].text	Postneš vchod do domu
+DNY.12.sceny[1].volby[1].footprint.typ	dům
+DNY.12.sceny[1].volby[1].footprint.popis	Na veřejnosti byl vchod do tvého domu.
+DNY.12.sceny[1].volby[1].vysledek	Večer postneš fotku vchodu, ale bez čísla domu. Přemýšlíš, co všechno lidé z té fotky vidí. Je to víc, než bylo v plánu.
+DNY.12.sceny[1].volby[1].komentar[0].uzivatel	tereza_k
+DNY.12.sceny[1].volby[1].komentar[0].text	Hezký vchod!
+DNY.12.sceny[1].volby[1].post.emoji	🏠
+DNY.12.sceny[1].volby[1].post.caption	Tady to všechno začíná.
+DNY.12.sceny[1].volby[2].id	d4v2-s2-c
+DNY.12.sceny[1].volby[2].text	Postneš jen dveře
+DNY.12.sceny[1].volby[2].footprint.typ	dům
+DNY.12.sceny[1].volby[2].footprint.popis	Na veřejnosti byl detail dveří tvého domu.
+DNY.12.sceny[1].volby[2].vysledek	Večer postneš detail dveří. Říkáš si, že je to správný kompromis. Ale možná ne.
+DNY.12.sceny[1].volby[2].post.emoji	🚪
+DNY.12.sceny[1].volby[2].post.caption	Jen dveře. Víc neukážu.
+DNY.12.sceny[2].id	d4v2-s3
+DNY.12.sceny[2].cas	11:30
+DNY.12.sceny[2].nazev	Otázka od @mika.v
+DNY.12.sceny[2].ukol	Odpověz @mika.v
+DNY.12.sceny[2].text	Je půl dvanácté a jsi na obědě. Telefon pípne: píše ti @mika.v a ptá se, jak vypadá tvůj pokoj. Není to lajk ani sledování, je to přímá otázka.
+DNY.12.sceny[2].volby[0].id	d4v2-s3-a
+DNY.12.sceny[2].volby[0].text	Neodpovíš
+DNY.12.sceny[2].volby[0].vysledek	Zpráva zůstane nečtená. Sedíš u oběda jako nikdo a právě tohle je tvoje obrana.
+DNY.12.sceny[2].volby[1].id	d4v2-s3-b
+DNY.12.sceny[2].volby[1].text	Popřeš to
+DNY.12.sceny[2].volby[1].vysledek	Napíšeš, že žádný pokoj nemáš. Následuje ticho. Je to první lež v tomhle telefonu.
+DNY.12.sceny[2].volby[2].id	d4v2-s3-c
+DNY.12.sceny[2].volby[2].text	Odpovíš vágně
+DNY.12.sceny[2].volby[2].vysledek	Napíšeš, že je to tady. Není to lež, ale ani pravda. Nevíš, co je z toho horší.
+DNY.12.sceny[3].id	d4v2-s4
+DNY.12.sceny[3].cas	13:30
+DNY.12.sceny[3].nazev	Příliš dokonalý
+DNY.12.sceny[3].ukol	Odpověz Benovi
+DNY.12.sceny[3].text	Je půl druhé a pořád jsi na obědě. Ben ti pod nos strčí tvůj profil a říká, že je příliš dokonalý. Navrhuje, ať postneš něco lidského. Přesně to tvému profilu chybí, ale taky se toho nejvíc bojíš.
+DNY.12.sceny[3].volby[0].id	d4v2-s4-a
+DNY.12.sceny[3].volby[0].text	Postneš selfie s Benem
+DNY.12.sceny[3].volby[0].footprint.typ	kamarád
+DNY.12.sceny[3].volby[0].footprint.popis	Na veřejnosti bylo vidět, jak vypadá tvůj kamarád Ben.
+DNY.12.sceny[3].volby[0].vysledek	Večer postneš společné selfie. Někdo napíše, že o tobě konečně něco ví. Cítíš, že tohle bylo správné.
+DNY.12.sceny[3].volby[0].komentar[0].uzivatel	ben_h
+DNY.12.sceny[3].volby[0].komentar[0].text	Konečně normální fotka.
+DNY.12.sceny[3].volby[0].post.emoji	🤳
+DNY.12.sceny[3].volby[0].post.caption	Já a Ben. Tak vypadáme doopravdy.
+DNY.12.sceny[3].volby[1].id	d4v2-s4-b
+DNY.12.sceny[3].volby[1].text	Váháš
+DNY.12.sceny[3].volby[1].vysledek	Řekneš mu, že si to musíš promyslet. Ben ztichne. Víš, že tohle chybí, ale pořád se toho bojíš.
+DNY.12.sceny[3].volby[2].id	d4v2-s4-c
+DNY.12.sceny[3].volby[2].text	Odmítneš
+DNY.12.sceny[3].volby[2].vysledek	Řekneš, že nechceš ukazovat víc. Ben jen odpoví, že jasně a že je to tak, jak chceš. Víš, že tohle chybí a že je to tvoje největší obava.
+DNY.12.sceny[4].id	d4v2-s5
+DNY.12.sceny[4].cas	19:45
+DNY.12.sceny[4].nazev	Třikrát ne
+DNY.12.sceny[4].ukol	Zakonči den
+DNY.12.sceny[4].text	Je čtvrt k osmé večer a sedíš ve svém pokoji. Dneska už několikrát zaznělo „ne“. Poprvé v životě se ptáš, jestli to všechno stojí za to. Odpověď přichází pomalu.
+DNY.12.sceny[4].volby[0].id	d4v2-s5-a
+DNY.12.sceny[4].volby[0].text	Postneš myšlenku
+DNY.12.sceny[4].volby[0].footprint.typ	rutina
+DNY.12.sceny[4].volby[0].footprint.popis	Veřejný příspěvek o tom, jak to máš s hranicemi.
+DNY.12.sceny[4].volby[0].vysledek	Napíšeš, že dnešek byl o hranicích. Někdo ti napíše, že to respektuje, protože to nikdo jiný nedělá. Víš, že je to pravda.
+DNY.12.sceny[4].volby[0].komentar[0].uzivatel	tereza_k
+DNY.12.sceny[4].volby[0].komentar[0].text	Respekt. Tohle nedělá skoro nikdo.
+DNY.12.sceny[4].volby[0].post.emoji	💭
+DNY.12.sceny[4].volby[0].post.caption	Dnešek byl o hranicích.
+DNY.12.sceny[4].volby[1].id	d4v2-s5-b
+DNY.12.sceny[4].volby[1].text	Zvolíš ticho
+DNY.12.sceny[4].volby[1].vysledek	Říkáš si, že dneska už stačilo. Dáš telefon do nabíječky a koukáš na měsíc za oknem. Ráno se znovu podíváš na čísla.
+DNY.12.sceny[4].volby[2].id	d4v2-s5-c
+DNY.12.sceny[4].volby[2].text	Půjdeš spát
+DNY.12.sceny[4].volby[2].vysledek	Oči se ti zavírají. Uvědomíš si, že se vlastně těšíš na to, co bude dál.
+
+--- DEN id 13 ---
+DNY.13.nazev	Za kamerou
+DNY.13.sceny[0].id	d4v3-s1
+DNY.13.sceny[0].cas	07:15
+DNY.13.sceny[0].nazev	První oficiální post
+DNY.13.sceny[0].ukol	Vyber první post
+DNY.13.sceny[0].text	Je čtvrt na osm ráno a jsi ve svém pokoji. Včera přišlo oznámení z Talent Weeku a dnes je první oficiální post. Stojíš před zrcadlem s telefonem v ruce. Snažíš se vypadat jako někdo, komu to všechno vyjde.
+DNY.13.sceny[0].volby[0].id	d4v3-s1-a
+DNY.13.sceny[0].volby[0].text	Zkusíš fotku z pokoje
+DNY.13.sceny[0].volby[0].footprint.typ	pokoj
+DNY.13.sceny[0].volby[0].footprint.popis	Na veřejnosti byl tvůj pokoj.
+DNY.13.sceny[0].volby[0].vysledek	Napíšeš, že je první den a všechno právě začíná. Post odletí a ty ho sleduješ. Pořád dál.
+DNY.13.sceny[0].volby[0].post.emoji	📸
+DNY.13.sceny[0].volby[0].post.caption	První den. Tak jdeme na to.
+DNY.13.sceny[0].volby[1].id	d4v3-s1-b
+DNY.13.sceny[0].volby[1].text	Zvolíš jen text
+DNY.13.sceny[0].volby[1].footprint.typ	rutina
+DNY.13.sceny[0].volby[1].footprint.popis	Veřejně napsáno, že začal tvůj první den Talent Weeku.
+DNY.13.sceny[0].volby[1].vysledek	Napíšeš, že je první den a že jsi v tom. Je to málo, ale jsi v tom.
+DNY.13.sceny[0].volby[1].post.emoji	✍️
+DNY.13.sceny[0].volby[1].post.caption	První den. Jsem v tom.
+DNY.13.sceny[0].volby[2].id	d4v3-s1-c
+DNY.13.sceny[0].volby[2].text	Nic nepostneš
+DNY.13.sceny[0].volby[2].vysledek	Nejdřív se chceš podívat, co o tobě lidi píšou. Pod starým postem před domem najdeš nový komentář.
+DNY.13.sceny[0].volby[2].komentar[0].uzivatel	kuba_88
+DNY.13.sceny[0].volby[2].komentar[0].text	Král trapasu vstoupil do TW, haha.
+DNY.13.sceny[1].id	d4v3-s2
+DNY.13.sceny[1].cas	09:15
+DNY.13.sceny[1].nazev	Komentáře
+DNY.13.sceny[1].ukol	Reaguj na komentáře
+DNY.13.sceny[1].text	Je čtvrt na deset a sedíš v hodině. Pod stolem ti zahučí telefon. Pod fotkou ze školního dvora se někdo ptá, jestli jsi ten, kdo chodí pěšky. Další píše, že jsi král trapasu.
+DNY.13.sceny[1].volby[0].id	d4v3-s2-a
+DNY.13.sceny[1].volby[0].text	Pojedeš v tom dál
+DNY.13.sceny[1].volby[0].footprint.typ	škola
+DNY.13.sceny[1].volby[0].footprint.popis	Na veřejnosti bylo vidět, před jakou školou stojíš.
+DNY.13.sceny[1].volby[0].vysledek	V jedenáct dopoledne letí selfie před školní bránou. Komentáře jsou ale pořád jen o tom memu.
+DNY.13.sceny[1].volby[0].komentar[0].uzivatel	kuba_88
+DNY.13.sceny[1].volby[0].komentar[0].text	Meme je meme.
+DNY.13.sceny[1].volby[0].post.emoji	🏫
+DNY.13.sceny[1].volby[0].post.caption	Před školou. Další den, další post.
+DNY.13.sceny[1].volby[1].id	d4v3-s2-b
+DNY.13.sceny[1].volby[1].text	Uděláš si přestávku
+DNY.13.sceny[1].volby[1].vysledek	Smažeš plánovaný post a schováš telefon na dno tašky. Hodina běží a telefon mlčí.
+DNY.13.sceny[1].volby[2].id	d4v3-s2-c
+DNY.13.sceny[1].volby[2].text	Zkusíš změnit tón
+DNY.13.sceny[1].volby[2].footprint.typ	škola
+DNY.13.sceny[1].volby[2].footprint.popis	Na veřejnosti bylo video z tvého školního dvora.
+DNY.13.sceny[1].volby[2].vysledek	Napíšeš, že nejsi jen meme, a postneš krátké video, jak na dvoře čteš verš. Poprvé někdo napíše, že je to vlastně docela něco.
+DNY.13.sceny[1].volby[2].komentar[0].uzivatel	tereza_k
+DNY.13.sceny[1].volby[2].komentar[0].text	Tohle je vlastně docela něco.
+DNY.13.sceny[1].volby[2].post.emoji	🎤
+DNY.13.sceny[1].volby[2].post.caption	Nejsem jen meme. Tady je verš.
+DNY.13.sceny[2].id	d4v3-s3
+DNY.13.sceny[2].cas	11:30
+DNY.13.sceny[2].nazev	Collab jen pro tebe
+DNY.13.sceny[2].ukol	Odpověz @mika.v
+DNY.13.sceny[2].text	Je půl dvanácté a jsi na obědě. Píše ti @mika.v, že byste mohli udělat společný collab na Talent Weeku. Dodává, že to dělá jen pro tebe, protože s nováčky to nikdy nedělá. Je to ten s obrovským publikem, co tě sleduje od druhého dne.
+DNY.13.sceny[2].volby[0].id	d4v3-s3-a
+DNY.13.sceny[2].volby[0].text	Hned přijmeš
+DNY.13.sceny[2].volby[0].footprint.typ	rutina
+DNY.13.sceny[2].volby[0].footprint.popis	Veřejné oznámení společného collabu na dnešní večer.
+DNY.13.sceny[2].volby[0].vysledek	Odpovíš, že jasně, a odpověď přijde hned: dneska v osm. Položíš talíř a předstíráš klid. Klidný absolutně nejsi.
+DNY.13.sceny[2].volby[0].post.emoji	📣
+DNY.13.sceny[2].volby[0].post.caption	Dneska v osm collab s @mika.v. Přijďte!
+DNY.13.sceny[2].volby[1].id	d4v3-s3-b
+DNY.13.sceny[2].volby[1].text	Zeptáš se, co chce
+DNY.13.sceny[2].volby[1].vysledek	Zeptáš se, co z toho má on. Pět minut ticho, pak jen krátké „z toho?“. Cítíš, že odpověď měla být jasnější.
+DNY.13.sceny[2].volby[2].id	d4v3-s3-c
+DNY.13.sceny[2].volby[2].text	Odmítneš
+DNY.13.sceny[2].volby[2].vysledek	Napíšeš, že díky, ale ne. Odpoví, že jako chceš, a konverzace končí. Cítíš směs úlevy a pocitu ztráty.
+DNY.13.sceny[3].id	d4v3-s4
+DNY.13.sceny[3].cas	14:15
+DNY.13.sceny[3].nazev	Fotka z domu
+DNY.13.sceny[3].ukol	Rozhodni o fotce
+DNY.13.sceny[3].text	Je čtvrt na třetí a jdeš s Benem domů. Ben říká, že ta fotka, jak vycházíš z domu, už není vtipná. Lidi se prý nesmějí s tebou, ale z tebe. Možná by to chtělo smazat.
+DNY.13.sceny[3].volby[0].id	d4v3-s4-a
+DNY.13.sceny[3].volby[0].text	Smažeš ji
+DNY.13.sceny[3].volby[0].vysledek	Profil je teď čistší. Stojíš na rohu ulice a nevíš, jestli se smazala rána, nebo jizva.
+DNY.13.sceny[3].volby[1].id	d4v3-s4-b
+DNY.13.sceny[3].volby[1].text	Necháš ji tam
+DNY.13.sceny[3].volby[1].vysledek	Řekneš, že je to, jak to je. Ben jen pokývne. Jdete dál a telefon ti v kapse hřeje.
+DNY.13.sceny[3].volby[2].id	d4v3-s4-c
+DNY.13.sceny[3].volby[2].text	Postneš proti tomu
+DNY.13.sceny[3].volby[2].footprint.typ	rutina
+DNY.13.sceny[3].volby[2].footprint.popis	Veřejný příspěvek o tom, že nejsi jen meme.
+DNY.13.sceny[3].volby[2].vysledek	Večer postneš text, že nejsi jen meme, a ať se lidi podívají na tvůj profil. Někdo v komentářích napíše, že máš pravdu.
+DNY.13.sceny[3].volby[2].komentar[0].uzivatel	tereza_k
+DNY.13.sceny[3].volby[2].komentar[0].text	Máš pravdu.
+DNY.13.sceny[3].volby[2].post.emoji	💬
+DNY.13.sceny[3].volby[2].post.caption	Nejsem jen meme. Podívejte se na můj profil.
+DNY.13.sceny[4].id	d4v3-s5
+DNY.13.sceny[4].cas	18:00
+DNY.13.sceny[4].nazev	Celý den v telefonu
+DNY.13.sceny[4].ukol	Odpověz Mámě
+DNY.13.sceny[4].text	Je šest večer a jsi doma. Máma stojí u dveří se sklenicí vody a říká, že dnes bylo postů opravdu hodně. Mlčíš, protože víš, že má pravdu.
+DNY.13.sceny[4].volby[0].id	d4v3-s5-a
+DNY.13.sceny[4].volby[0].text	Řekneš jí pravdu
+DNY.13.sceny[4].volby[0].vysledek	Řekneš jí o Talent Weeku a že tě nikdo nesleduje. Máma odpoví, že to ví a že ji právě to trápí. Odejde a ta věta zůstane viset v chodbě.
+DNY.13.sceny[4].volby[1].id	d4v3-s5-b
+DNY.13.sceny[4].volby[1].text	Zkusíš půlpravdu
+DNY.13.sceny[4].volby[1].vysledek	Řekneš, že jen postuješ snídani. Máma odpoví, že jasně a nebude tlačit. Ten pohled ale nezmizí.
+DNY.13.sceny[4].volby[2].id	d4v3-s5-c
+DNY.13.sceny[4].volby[2].text	Zavřeš se do pokoje
+DNY.13.sceny[4].volby[2].vysledek	Zmizíš v pokoji a dveře za tebou cvaknou. Skrz dřevo uslyšíš Mámu zakašlat. Otázka, kterou nakonec nevyslovila, zůstává za dveřmi.
+
+--- DEN id 14 ---
+DNY.14.nazev	Za kamerou
+DNY.14.sceny[0].id	d4v4-s1
+DNY.14.sceny[0].cas	07:15
+DNY.14.sceny[0].nazev	První den
+DNY.14.sceny[0].ukol	Rozhodni, zda postnout
+DNY.14.sceny[0].text	Je čtvrt na osm ráno a jsi ve svém pokoji. Dnes je první den Talent Weeku a Sparkgram ti píše, ať ukážeš, co umíš. Otevřeš kameru, zavřeš ji a otevřeš znovu. Máš postovat, nebo ne?
+DNY.14.sceny[0].volby[0].id	d4v4-s1-a
+DNY.14.sceny[0].volby[0].text	Jeden malý post
+DNY.14.sceny[0].volby[0].footprint.typ	poloha
+DNY.14.sceny[0].volby[0].footprint.popis	Na veřejnosti byla lavička v parku, kam chodíš.
+DNY.14.sceny[0].volby[0].vysledek	Vyfotíš lavičku v parku. Někdo se v komentářích ptá, jestli takhle vypadá klid.
+DNY.14.sceny[0].volby[0].komentar[0].uzivatel	tereza_k
+DNY.14.sceny[0].volby[0].komentar[0].text	Takhle vypadá klid?
+DNY.14.sceny[0].volby[0].post.emoji	🌳
+DNY.14.sceny[0].volby[0].post.caption	Lavička v parku.
+DNY.14.sceny[0].volby[1].id	d4v4-s1-b
+DNY.14.sceny[0].volby[1].text	Smažeš post a odpočineš si
+DNY.14.sceny[0].volby[1].vysledek	Plánovaný post zmizí z konceptů. Víš, že dneska nic nepostneš. Podivně ti je z toho fajn.
+DNY.14.sceny[0].volby[2].id	d4v4-s1-c
+DNY.14.sceny[0].volby[2].text	Úplné ticho
+DNY.14.sceny[0].volby[2].vysledek	Dneska se ani nepřihlásíš. Den proběhne bez telefonu v ruce. Večer se podíváš a je tam ticho, tvoje i to ostatní.
+DNY.14.sceny[1].id	d4v4-s2
+DNY.14.sceny[1].cas	10:00
+DNY.14.sceny[1].nazev	Otázka od @mika.v
+DNY.14.sceny[1].ukol	Odpověz @mika.v
+DNY.14.sceny[1].text	Je deset dopoledne a jsi na svačině. Pod stolem ti zahučí telefon. Není to zpráva ze Sparkgramu, ale od někoho konkrétního. @mika.v, který tě sleduje od druhého dne, se tě konečně na něco ptá: proč postuješ tak málo.
+DNY.14.sceny[1].volby[0].id	d4v4-s2-a
+DNY.14.sceny[1].volby[0].text	Odpovíš
+DNY.14.sceny[1].volby[0].vysledek	Napíšeš, že nevíš, ale že ti ticho sluší. Za minutu přijde: „Ticho ti sluší.“ Nevíš, co to mění, ale něco se děje.
+DNY.14.sceny[1].volby[0].komentar[0].uzivatel	mika.v
+DNY.14.sceny[1].volby[0].komentar[0].text	Ticho ti sluší.
+DNY.14.sceny[1].volby[1].id	d4v4-s2-b
+DNY.14.sceny[1].volby[1].text	Neodpovíš
+DNY.14.sceny[1].volby[1].vysledek	Zpráva zůstane nečtená a do večera ztmavne. Nevíš, jestli to byla úleva, nebo ztráta.
+DNY.14.sceny[1].volby[2].id	d4v4-s2-c
+DNY.14.sceny[1].volby[2].text	Popřeš to
+DNY.14.sceny[1].volby[2].vysledek	Napíšeš, že nepostuješ málo, ale přesně tolik, kolik chceš. Žádná odpověď nepřijde. Víš, že to byla správná cesta.
+DNY.14.sceny[2].id	d4v4-s3
+DNY.14.sceny[2].cas	14:15
+DNY.14.sceny[2].nazev	Pomalu, ale jdeš
+DNY.14.sceny[2].ukol	Odpověz Benovi
+DNY.14.sceny[2].text	Je čtvrt na třetí a jdeš s Benem domů. Ben říká, že postuješ tak málo, že to skoro vypadá na konec. Možná to prostě není pro tebe. Víš, že v tom je kus pravdy.
+DNY.14.sceny[2].volby[0].id	d4v4-s3-a
+DNY.14.sceny[2].volby[0].text	Souhlasíš s ním
+DNY.14.sceny[2].volby[0].vysledek	Řekneš, že to tak může být. Ben odpoví, že je to v pohodě a že nejde o to postovat. Jdeš dál a cítíš se o kus lehčí.
+DNY.14.sceny[2].volby[1].id	d4v4-s3-b
+DNY.14.sceny[2].volby[1].text	Nesouhlasíš
+DNY.14.sceny[2].volby[1].vysledek	Řekneš, že v tom jdeš, i když pomalu. Ben se podívá a pokývne. Říká, že to pomalé je na tobě nejvíc.
+DNY.14.sceny[2].volby[2].id	d4v4-s3-c
+DNY.14.sceny[2].volby[2].text	Mlčíš
+DNY.14.sceny[2].volby[2].vysledek	Jdete a mlčíte. Cesta domů je dneska o kus delší než obvykle.
+DNY.14.sceny[3].id	d4v4-s4
+DNY.14.sceny[3].cas	18:00
+DNY.14.sceny[3].nazev	Úplný klid
+DNY.14.sceny[3].ukol	Odpověz Mámě
+DNY.14.sceny[3].text	Je šest hodin večer a jsi doma. Máma stojí u dveří se sklenicí vody. Říká, že dneska vypadáš úplně klidně, a ptá se, co se děje. Víš, že klid je dneska pravá odpověď, ale zároveň nechtěná.
+DNY.14.sceny[3].volby[0].id	d4v4-s4-a
+DNY.14.sceny[3].volby[0].text	Řekneš jí pravdu
+DNY.14.sceny[3].volby[0].vysledek	Řekneš, že jsi v Talent Weeku, postuješ málo, ale funguje to. Máma se ptá, jestli opravdu. Pokývneš a ona se na chvíli usměje, jako by ti věřila.
+DNY.14.sceny[3].volby[1].id	d4v4-s4-b
+DNY.14.sceny[3].volby[1].text	Zkusíš půlpravdu
+DNY.14.sceny[3].volby[1].vysledek	Řekneš, že máš klidný týden a všechno je v pohodě. Máma odpoví, že jasně a nebude tlačit. Ten pohled ale nezmizí.
+DNY.14.sceny[3].volby[2].id	d4v4-s4-c
+DNY.14.sceny[3].volby[2].text	Zavřeš se do pokoje
+DNY.14.sceny[3].volby[2].vysledek	Zmizíš v pokoji a dveře za tebou cvaknou. Skrz dřevo uslyšíš Mámu zakašlat. Otázka, kterou nakonec nevyslovila, zůstává za dveřmi.
+DNY.14.sceny[4].id	d4v4-s5
+DNY.14.sceny[4].cas	19:45
+DNY.14.sceny[4].nazev	Klidný profil
+DNY.14.sceny[4].ukol	Zakonči den
+DNY.14.sceny[4].text	Je čtvrt k osmé večer a sedíš v pokoji. Profil je klidný a čísla jsou malá. Přitom ti v hlavě dneska nebylo zle. Přemýšlíš, jak dnešek zakončit.
+DNY.14.sceny[4].volby[0].id	d4v4-s5-a
+DNY.14.sceny[4].volby[0].text	Postneš „Klidný den“
+DNY.14.sceny[4].volby[0].footprint.typ	rutina
+DNY.14.sceny[4].volby[0].footprint.popis	Veřejně napsáno, že byl klidný den.
+DNY.14.sceny[4].volby[0].vysledek	Post odletí. Někdo napíše, že i tohle je obsah.
+DNY.14.sceny[4].volby[0].komentar[0].uzivatel	kuba_88
+DNY.14.sceny[4].volby[0].komentar[0].text	I tohle je obsah.
+DNY.14.sceny[4].volby[0].post.emoji	🌙
+DNY.14.sceny[4].volby[0].post.caption	Klidný den.
+DNY.14.sceny[4].volby[1].id	d4v4-s5-b
+DNY.14.sceny[4].volby[1].text	Telefon na nabíječku
+DNY.14.sceny[4].volby[1].vysledek	Obrazovku otočíš dolů a koukáš na měsíc za oknem. A pak spánek.
+DNY.14.sceny[4].volby[2].id	d4v4-s5-c
+DNY.14.sceny[4].volby[2].text	Půjdeš spát
+DNY.14.sceny[4].volby[2].vysledek	Nastavíš budík na půl sedmou. Poprvé za týden usneš dřív, než se stihneš podívat na čísla.
+
+--- DEN id 15 ---
+DNY.15.nazev	Všechno se otáčí
+DNY.15.sceny[0].id	d5v1-s1
+DNY.15.sceny[0].cas	7:30
+DNY.15.sceny[0].nazev	Starý post letí
+DNY.15.sceny[0].ukol	Zareaguj na starý post
+DNY.15.sceny[0].text	Ležíš v posteli a hned sáhneš po mobilu. Tvůj úplně první post, ten z prvního rána, se najednou šíří dál. V komentářích: „Tak tady to začalo? Už tehdy to mělo něco do sebe!“
+DNY.15.sceny[0].volby[0].id	d5v1-s1-a
+DNY.15.sceny[0].volby[0].text	Poděkovat: „Tady to začalo“
+DNY.15.sceny[0].volby[0].vysledek	Odpovíš na komentáře a post znovu nabere rychlost. Lidé začnou procházet tvůj profil od začátku.
+DNY.15.sceny[0].volby[0].komentar[0].uzivatel	tereza_k
+DNY.15.sceny[0].volby[0].komentar[0].text	Ten první post si pamatuju!
+DNY.15.sceny[0].volby[1].id	d5v1-s1-b
+DNY.15.sceny[0].volby[1].text	Ignorovat a odložit telefon
+DNY.15.sceny[0].volby[1].vysledek	Na oběd se podíváš znovu a zhlédnutí jsou ještě výš. Srdce ti buší kvůli postu, který byl skoro zapomenutý.
+DNY.15.sceny[0].volby[2].id	d5v1-s1-c
+DNY.15.sceny[0].volby[2].text	Postnout video „Od prvního rána až sem“
+DNY.15.sceny[0].volby[2].footprint.typ	rutina
+DNY.15.sceny[0].volby[2].footprint.popis	Sestřih videa z prvního dne i z dneška.
+DNY.15.sceny[0].volby[2].vysledek	Večer sestříháš záběry z prvního dne a z dneška. Pod videem je komentář, který si přečteš desetkrát.
+DNY.15.sceny[0].volby[2].komentar[0].uzivatel	tereza_k
+DNY.15.sceny[0].volby[2].komentar[0].text	Jsem s tebou od prvního dne.
+DNY.15.sceny[0].volby[2].post.emoji	🎬
+DNY.15.sceny[0].volby[2].post.caption	Od prvního rána až sem.
+DNY.15.sceny[1].id	d5v1-s2
+DNY.15.sceny[1].cas	9:00
+DNY.15.sceny[1].nazev	Prázdný profil
+DNY.15.sceny[1].ukol	Odpověz Benovi
+DNY.15.sceny[1].text	V hlučné školní chodbě tě dohoní Ben a šeptá: „Co je s @mika.v?“ Ukáže ti jeho prázdný profil: „Zmizel bez slova. Nevíš nic?“ Ty víš, že ti ten účet napsal poslední zprávu.
+DNY.15.sceny[1].volby[0].id	d5v1-s2-a
+DNY.15.sceny[1].volby[0].text	Popřít: „Nevím nic“
+DNY.15.sceny[1].volby[0].vysledek	Podíváš se jinam. Ben řekne „Jasně“, ale v jeho hlase je znát, že ti nevěří.
+DNY.15.sceny[1].volby[1].id	d5v1-s2-b
+DNY.15.sceny[1].volby[1].text	Přiznat: „Mluvili jsme, nevím, co se stalo“
+DNY.15.sceny[1].volby[1].vysledek	Ben ztichne a zeptá se, jestli se tě na něco divného ptal. Nevíš, jestli to Benovi právě pomohlo, nebo se máš začít bát.
+DNY.15.sceny[1].volby[2].id	d5v1-s2-c
+DNY.15.sceny[1].volby[2].text	Mlčet
+DNY.15.sceny[1].volby[2].vysledek	Ben se podívá na telefon, pak na tebe. „Okay, tady to nechám.“ Ale vidíš, že na to nezapomene.
+DNY.15.sceny[2].id	d5v1-s3
+DNY.15.sceny[2].cas	12:30
+DNY.15.sceny[2].nazev	Finále Talent Weeku
+DNY.15.sceny[2].ukol	Vyber finální post
+DNY.15.sceny[2].text	Sedíš na obědě a Talent Week vrcholí. Dnešní poslední post rozhodne o vítězi celého týdne. Všichni kolem chystají něco velkolepého. Máš nejlepší čísla, ale to nic nezaručuje.
+DNY.15.sceny[2].volby[0].id	d5v1-s3-a
+DNY.15.sceny[2].volby[0].text	Velké finále: video z celého dne
+DNY.15.sceny[2].volby[0].footprint.typ	rutina
+DNY.15.sceny[2].volby[0].footprint.popis	Na veřejnosti byl celý tvůj den: ráno, škola, Ben i cesta domů.
+DNY.15.sceny[2].volby[0].vysledek	V 18:00 pustíš minutové video z celého dne. Lajky se sypou.
+DNY.15.sceny[2].volby[0].komentar[0].uzivatel	ben_h
+DNY.15.sceny[2].volby[0].komentar[0].text	Tohle jsem tam fakt nečekal!
+DNY.15.sceny[2].volby[0].post.emoji	🎥
+DNY.15.sceny[2].volby[0].post.caption	Můj den: ráno, škola, Ben, oběd, cesta domů.
+DNY.15.sceny[2].volby[1].id	d5v1-s3-b
+DNY.15.sceny[2].volby[1].text	Tiché finále: fotka oblohy a „Díky“
+DNY.15.sceny[2].volby[1].footprint.typ	poloha
+DNY.15.sceny[2].volby[1].footprint.popis	Na veřejnosti byla obloha nad tvým městem.
+DNY.15.sceny[2].volby[1].vysledek	V 18:00 postneš fotku oblohy s krátkým textem. Je to míň než ostatní, ale každé srdíčko působí opravdově.
+DNY.15.sceny[2].volby[1].komentar[0].uzivatel	tereza_k
+DNY.15.sceny[2].volby[1].komentar[0].text	Kdo tohle vlastně je?
+DNY.15.sceny[2].volby[1].post.emoji	🌤️
+DNY.15.sceny[2].volby[1].post.caption	Díky.
+DNY.15.sceny[2].volby[2].id	d5v1-s3-c
+DNY.15.sceny[2].volby[2].text	Žádný post
+DNY.15.sceny[2].volby[2].vysledek	Díváš se z boku, jak ostatní bojují. Tvůj profil zůstává v klidu.
+DNY.15.sceny[3].id	d5v1-s4
+DNY.15.sceny[3].cas	16:00
+DNY.15.sceny[3].nazev	Nabídka Partnera
+DNY.15.sceny[3].ukol	Rozhodni o nabídce
+DNY.15.sceny[3].text	V hodině ti zahučí telefon. Sparkgram: „Nabízíme ti status Sparkgram Partner. Přijímáš?“ To slovo zní těžce, jako oficiální razítko.
+DNY.15.sceny[3].volby[0].id	d5v1-s4-a
+DNY.15.sceny[3].volby[0].text	Přijmout
+DNY.15.sceny[3].volby[0].vysledek	Na profilu se objeví oficiální odznak. Ben si hned vyfotí tvou obrazovku a pošle ji do party.
+DNY.15.sceny[3].volby[0].komentar[0].uzivatel	ben_h
+DNY.15.sceny[3].volby[0].komentar[0].text	Kámo, ty seš partner!
+DNY.15.sceny[3].volby[1].id	d5v1-s4-b
+DNY.15.sceny[3].volby[1].text	Váhat: „Přemyslím si to do zítra“
+DNY.15.sceny[3].volby[1].vysledek	Zpráva tam zůstává a ty se na ni díváš pořád dokola. Zní jako otázka, na kterou zatím nemáš odpověď.
+DNY.15.sceny[3].volby[2].id	d5v1-s4-c
+DNY.15.sceny[3].volby[2].text	Odmítnout: „Nepotřebuju razítko“
+DNY.15.sceny[3].volby[2].vysledek	„Díky, ale ne.“ Je ticho a pak přijde podivná lehkost smíšená se strachem. Obojí zároveň.
+DNY.15.sceny[4].id	d5v1-s5
+DNY.15.sceny[4].cas	19:45
+DNY.15.sceny[4].nazev	Jen o lajcích?
+DNY.15.sceny[4].ukol	Odpověz na otázku
+DNY.15.sceny[4].text	Jsi ve svém pokoji a na obrazovce svítí čísla. Díváš se na svůj profil. Pět dní postů: první ráno, profilovka, škola, Ben, Máma, @mika.v. A poprvé se ptáš, jestli je tohle celé jen o lajcích.
+DNY.15.sceny[4].volby[0].id	d5v1-s5-a
+DNY.15.sceny[4].volby[0].text	Postnout: „Jo, je to o lajcích“
+DNY.15.sceny[4].volby[0].footprint.typ	rutina
+DNY.15.sceny[4].volby[0].footprint.popis	Veřejný příspěvek o tom, jak přemýšlíš o sdílení.
+DNY.15.sceny[4].volby[0].vysledek	Post letí. Nevíš, jestli to byla odpověď, nebo jen únik.
+DNY.15.sceny[4].volby[0].komentar[0].uzivatel	tereza_k
+DNY.15.sceny[4].volby[0].komentar[0].text	Upřímný. Respekt.
+DNY.15.sceny[4].volby[0].post.emoji	💬
+DNY.15.sceny[4].volby[0].post.caption	Jo, je to o lajcích.
+DNY.15.sceny[4].volby[1].id	d5v1-s5-b
+DNY.15.sceny[4].volby[1].text	Odpověď nepostovat
+DNY.15.sceny[4].volby[1].vysledek	Otázka v tobě zůstane. Některé otázky prostě musí zůstat jen v tobě.
+DNY.15.sceny[4].volby[2].id	d5v1-s5-c
+DNY.15.sceny[4].volby[2].text	Napsat si do deníku
+DNY.15.sceny[4].volby[2].vysledek	Vezmeš pero a papír a napíšeš tři řádky. Poprvé máš pocit, že děláš něco, co nikdo jiný neuvidí.
+
+--- DEN id 16 ---
+DNY.16.nazev	Všechno se otáčí
+DNY.16.sceny[0].id	d5v2-s1
+DNY.16.sceny[0].cas	7:15
+DNY.16.sceny[0].nazev	Starý výhled z okna
+DNY.16.sceny[0].ukol	Zareaguj na starý post
+DNY.16.sceny[0].text	Probudíš se a ruka sama sáhne po telefonu. Tvůj starý post s výhledem z okna se najednou šíří dál: okno, ulice, dům naproti. Někdo píše: „Tohle jsi ty? To jsme nečekali.“ Tohle nemělo být vidět.
+DNY.16.sceny[0].volby[0].id	d5v2-s1-a
+DNY.16.sceny[0].volby[0].text	Odpovědět: „Ano. A tohle už nezopakuju“
+DNY.16.sceny[0].volby[0].vysledek	Komentáře se pomalu mění. Někdo napíše: „Respekt, že to říkáš.“
+DNY.16.sceny[0].volby[0].komentar[0].uzivatel	tereza_k
+DNY.16.sceny[0].volby[0].komentar[0].text	Respekt, že to říkáš.
+DNY.16.sceny[0].volby[1].id	d5v2-s1-b
+DNY.16.sceny[0].volby[1].text	Nechat ticho
+DNY.16.sceny[0].volby[1].vysledek	Odložíš telefon. Na oběd se podíváš znovu a zhlédnutí jsou ještě výš. Srdce ti buší kvůli postu, který byl zapomenutý.
+DNY.16.sceny[0].volby[2].id	d5v2-s1-c
+DNY.16.sceny[0].volby[2].text	Poděkovat a odvést pozornost jinam
+DNY.16.sceny[0].volby[2].footprint.typ	rutina
+DNY.16.sceny[0].volby[2].footprint.popis	Veřejná odpověď lidem pod tvým starým postem.
+DNY.16.sceny[0].volby[2].vysledek	Post nabere rychlost a pozornost se přesune od starého k novému.
+DNY.16.sceny[0].volby[2].komentar[0].uzivatel	ben_h
+DNY.16.sceny[0].volby[2].komentar[0].text	Chytrý tah.
+DNY.16.sceny[0].volby[2].post.emoji	💬
+DNY.16.sceny[0].volby[2].post.caption	Díky, že jste to viděli. Teď koukněte na dnešek.
+DNY.16.sceny[1].id	d5v2-s2
+DNY.16.sceny[1].cas	9:00
+DNY.16.sceny[1].nazev	Prázdný profil
+DNY.16.sceny[1].ukol	Odpověz Benovi
+DNY.16.sceny[1].text	V hlučné školní chodbě tě dohoní Ben a tiše se ptá: „Co je s @mika.v?“ Ukáže ti jeho prázdný profil: „Zmizel bez slova. Nevíš nic?“ Ty víš, že ti ten účet napsal poslední zprávu.
+DNY.16.sceny[1].volby[0].id	d5v2-s2-a
+DNY.16.sceny[1].volby[0].text	Popřít: „Nevím nic“
+DNY.16.sceny[1].volby[0].vysledek	Ben se na tebe chvíli dívá a řekne „Jasně“. V jeho hlase je znát, že ti nevěří.
+DNY.16.sceny[1].volby[1].id	d5v2-s2-b
+DNY.16.sceny[1].volby[1].text	Přiznat: „Mluvili jsme, nevím, co se stalo“
+DNY.16.sceny[1].volby[1].vysledek	Ben na dlouhou chvíli ztichne a zeptá se, jestli se tě na něco divného ptal. Nevíš, jestli to Benovi právě pomohlo, nebo se máš začít bát.
+DNY.16.sceny[1].volby[2].id	d5v2-s2-c
+DNY.16.sceny[1].volby[2].text	Mlčet
+DNY.16.sceny[1].volby[2].vysledek	Ben se podívá na telefon, pak na tebe. „Okay, tady to nechám.“ Ale vidíš, že na to nezapomene.
+DNY.16.sceny[2].id	d5v2-s3
+DNY.16.sceny[2].cas	12:30
+DNY.16.sceny[2].nazev	Finále Talent Weeku
+DNY.16.sceny[2].ukol	Vyber finální post
+DNY.16.sceny[2].text	Sedíš na obědě a Talent Week má poslední den. Poslední post rozhodne o vítězi a všichni chystají něco velkolepého. A ty víš, co uděláš, nebo ne?
+DNY.16.sceny[2].volby[0].id	d5v2-s3-a
+DNY.16.sceny[2].volby[0].text	Ukázat víc: selfie s Benem a partou
+DNY.16.sceny[2].volby[0].footprint.typ	kamarád
+DNY.16.sceny[2].volby[0].footprint.popis	Na jedné fotce byl vidět ty, Ben a celá parta.
+DNY.16.sceny[2].volby[0].vysledek	V 18:00 postneš fotku a lajky se sypou. Něco ti ale říká, že z tebe je vidět víc, než bylo v plánu.
+DNY.16.sceny[2].volby[0].komentar[0].uzivatel	ben_h
+DNY.16.sceny[2].volby[0].komentar[0].text	Ta parta! Vyhráli jsme!
+DNY.16.sceny[2].volby[0].post.emoji	🤳
+DNY.16.sceny[2].volby[0].post.caption	Parta v plné sestavě.
+DNY.16.sceny[2].volby[1].id	d5v2-s3-b
+DNY.16.sceny[2].volby[1].text	Držet hranici: fotka oblohy a „Díky“
+DNY.16.sceny[2].volby[1].footprint.typ	poloha
+DNY.16.sceny[2].volby[1].footprint.popis	Na veřejnosti byla obloha nad tvým městem.
+DNY.16.sceny[2].volby[1].vysledek	V 18:00 postneš fotku oblohy. Je to míň než ostatní, ale tvůj profil zůstává čistý.
+DNY.16.sceny[2].volby[1].komentar[0].uzivatel	tereza_k
+DNY.16.sceny[2].volby[1].komentar[0].text	Klid a krása.
+DNY.16.sceny[2].volby[1].post.emoji	🌤️
+DNY.16.sceny[2].volby[1].post.caption	Díky.
+DNY.16.sceny[2].volby[2].id	d5v2-s3-c
+DNY.16.sceny[2].volby[2].text	Ticho: žádný post
+DNY.16.sceny[2].volby[2].vysledek	Díváš se z boku a víš, že tohle je tvoje hra.
+DNY.16.sceny[3].id	d5v2-s4
+DNY.16.sceny[3].cas	16:00
+DNY.16.sceny[3].nazev	Nabídka Partnera
+DNY.16.sceny[3].ukol	Rozhodni o nabídce
+DNY.16.sceny[3].text	V hodině ti v kapse zahučí telefon. Sparkgram: „Nabízíme ti status Sparkgram Partner. Přijímáš?“ Zní to jako razítko a razítko znamená víc pozornosti i víc otázek.
+DNY.16.sceny[3].volby[0].id	d5v2-s4-a
+DNY.16.sceny[3].volby[0].text	Přijmout
+DNY.16.sceny[3].volby[0].vysledek	Na profilu se objeví oficiální odznak. Sedíš a víš, že tohle je start něčeho nového.
+DNY.16.sceny[3].volby[1].id	d5v2-s4-b
+DNY.16.sceny[3].volby[1].text	Váhat: „Přemyslím si to do zítra“
+DNY.16.sceny[3].volby[1].vysledek	Zpráva tam zůstává a ty se na ni díváš pořád dokola. Zní jako otázka, na kterou zatím nemáš odpověď.
+DNY.16.sceny[3].volby[2].id	d5v2-s4-c
+DNY.16.sceny[3].volby[2].text	Odmítnout: „Nepotřebuju razítko“
+DNY.16.sceny[3].volby[2].vysledek	„Díky, ale ne.“ Je ticho a pak přijde podivná lehkost smíšená se strachem. Obojí zároveň.
+DNY.16.sceny[4].id	d5v2-s5
+DNY.16.sceny[4].cas	19:30
+DNY.16.sceny[4].nazev	Čtyřikrát ne
+DNY.16.sceny[4].ukol	Zakonči den
+DNY.16.sceny[4].text	Jsi ve svém pokoji a díváš se na telefon. Dnes padlo „ne“ čtyřikrát. A poprvé v životě se ptáš, jestli to za to stojí. Odpověď přichází pomalu.
+DNY.16.sceny[4].volby[0].id	d5v2-s5-a
+DNY.16.sceny[4].volby[0].text	Postnout: „Dnešek byl o hranicích“
+DNY.16.sceny[4].volby[0].footprint.typ	rutina
+DNY.16.sceny[4].volby[0].footprint.popis	Veřejný příspěvek o tom, jak dnes řešíš hranice.
+DNY.16.sceny[4].volby[0].vysledek	Post nabere rychlost a ty víš, že je to pravda.
+DNY.16.sceny[4].volby[0].komentar[0].uzivatel	tereza_k
+DNY.16.sceny[4].volby[0].komentar[0].text	Respekt. Nikdo to nedělá.
+DNY.16.sceny[4].volby[0].post.emoji	✋
+DNY.16.sceny[4].volby[0].post.caption	Dnešek byl o hranicích.
+DNY.16.sceny[4].volby[1].id	d5v2-s5-b
+DNY.16.sceny[4].volby[1].text	Ticho, dnes už stačilo
+DNY.16.sceny[4].volby[1].vysledek	Telefon do nabíječky, měsíc za oknem a ticho. Pak přijde spánek.
+DNY.16.sceny[4].volby[2].id	d5v2-s5-c
+DNY.16.sceny[4].volby[2].text	Jít spát
+DNY.16.sceny[4].volby[2].vysledek	Oči se ti zavírají a uvědomíš si, že se těšíš na to, co přijde.
+
+--- DEN id 17 ---
+DNY.17.nazev	Všechno se otáčí
+DNY.17.sceny[0].id	d5v3-s1
+DNY.17.sceny[0].cas	7:15
+DNY.17.sceny[0].nazev	Cesta do školy
+DNY.17.sceny[0].ukol	Zareaguj na starý post
+DNY.17.sceny[0].text	Ležíš v posteli a ruka sama sáhne po telefonu. Starý post, kde vycházíš z domu, se najednou šíří dál. Komentáře jsou úplně jiné než dřív: „tohle je ale upřímný“, „já taky chodím pěšky, tak to chápu“. Stejná fotka, ale lidé najednou vidí někoho jiného.
+DNY.17.sceny[0].volby[0].id	d5v3-s1-a
+DNY.17.sceny[0].volby[0].text	Poděkovat každému zvlášť
+DNY.17.sceny[0].volby[0].footprint.typ	rutina
+DNY.17.sceny[0].volby[0].footprint.popis	Veřejné odpovědi lidem pod tvým starým postem.
+DNY.17.sceny[0].volby[0].vysledek	Odpovídáš jednomu po druhém. Pak sedíš s teplým pocitem, který si neumíš vysvětlit.
+DNY.17.sceny[0].volby[0].komentar[0].uzivatel	tereza_k
+DNY.17.sceny[0].volby[0].komentar[0].text	Tohle je fakt milé.
+DNY.17.sceny[0].volby[1].id	d5v3-s1-b
+DNY.17.sceny[0].volby[1].text	Nechat ticho a jen se dívat
+DNY.17.sceny[0].volby[1].vysledek	Odložíš telefon. Na oběd se podíváš znovu a zhlédnutí přibylo. Srdce ti buší, ale tentokrát jinak.
+DNY.17.sceny[0].volby[2].id	d5v3-s1-c
+DNY.17.sceny[0].volby[2].text	Postnout: „Nevím, co se děje, ale díky“
+DNY.17.sceny[0].volby[2].footprint.typ	rutina
+DNY.17.sceny[0].volby[2].footprint.popis	Veřejný vzkaz lidem, kteří se vrátili k tvému starému postu.
+DNY.17.sceny[0].volby[2].vysledek	Post letí a pod ním se objeví krátký komentář. Zahřeje tě.
+DNY.17.sceny[0].volby[2].komentar[0].uzivatel	ben_h
+DNY.17.sceny[0].volby[2].komentar[0].text	Drž to.
+DNY.17.sceny[0].volby[2].post.emoji	🙏
+DNY.17.sceny[0].volby[2].post.caption	Nevím, co se děje, ale díky.
+DNY.17.sceny[1].id	d5v3-s2
+DNY.17.sceny[1].cas	10:00
+DNY.17.sceny[1].nazev	Prázdný profil
+DNY.17.sceny[1].ukol	Odpověz Benovi
+DNY.17.sceny[1].text	Na svačině se Ben podívá do telefonu a ztuhne: „Ten @mika.v, co ti psal. Pojď se podívat.“ Profil je prázdný, jen šedá obrazovka tam, kde ještě včera byl velký účet.
+DNY.17.sceny[1].volby[0].id	d5v3-s2-a
+DNY.17.sceny[1].volby[0].text	Popřít: „Kdo to je? Já ho neznám“
+DNY.17.sceny[1].volby[0].vysledek	Ben se podívá a mlčí. A ty víš, že to nebyla pravda.
+DNY.17.sceny[1].volby[1].id	d5v3-s2-b
+DNY.17.sceny[1].volby[1].text	Přiznat: „Včera jsme se domluvili, dneska nic“
+DNY.17.sceny[1].volby[1].vysledek	Ben řekne: „Tak to je divný.“ Sedíte spolu a díváte se na profil, který ráno ještě existoval.
+DNY.17.sceny[1].volby[2].id	d5v3-s2-c
+DNY.17.sceny[1].volby[2].text	Mlčet
+DNY.17.sceny[1].volby[2].vysledek	Ben to nechá být. Ale ten pohled si odnesete oba.
+DNY.17.sceny[2].id	d5v3-s3
+DNY.17.sceny[2].cas	15:00
+DNY.17.sceny[2].nazev	Konec Talent Weeku
+DNY.17.sceny[2].ukol	Vyber závěrečný post
+DNY.17.sceny[2].text	Stojíš na školním dvoře. Talent Week má poslední hodinu a poslední post. Pět dní za tebou: meme, ticho a dnešní velký ohlas. Co poletí na závěr?
+DNY.17.sceny[2].volby[0].id	d5v3-s3-a
+DNY.17.sceny[2].volby[0].text	Velký reel z celého týdne
+DNY.17.sceny[2].volby[0].footprint.typ	pokoj
+DNY.17.sceny[2].volby[0].footprint.popis	V jednom reelu byl tvůj pokoj, škola i denní rutina.
+DNY.17.sceny[2].volby[0].vysledek	Pět dní na dvanáct vteřin: pokoj, dvůr, oběd, cesta domů. Reel si lidé rychle začnou pouštět.
+DNY.17.sceny[2].volby[0].komentar[0].uzivatel	tereza_k
+DNY.17.sceny[2].volby[0].komentar[0].text	Tohle jsem nečekala.
+DNY.17.sceny[2].volby[0].post.emoji	🎞️
+DNY.17.sceny[2].volby[0].post.caption	Pět dní za dvanáct vteřin.
+DNY.17.sceny[2].volby[1].id	d5v3-s3-b
+DNY.17.sceny[2].volby[1].text	Tichý: „TW končí. Díky těm, co zůstali“
+DNY.17.sceny[2].volby[1].footprint.typ	rutina
+DNY.17.sceny[2].volby[1].footprint.popis	Veřejné poděkování lidem, kteří tě sledují.
+DNY.17.sceny[2].volby[1].vysledek	Post letí a v komentářích se objeví: „už se na to těším.“ Nevíš, co se tím mění, ale něco ano.
+DNY.17.sceny[2].volby[1].komentar[0].uzivatel	ben_h
+DNY.17.sceny[2].volby[1].komentar[0].text	Už se na to těším.
+DNY.17.sceny[2].volby[1].post.emoji	🙌
+DNY.17.sceny[2].volby[1].post.caption	TW končí. Díky těm, co zůstali.
+DNY.17.sceny[2].volby[2].id	d5v3-s3-c
+DNY.17.sceny[2].volby[2].text	Žádný post
+DNY.17.sceny[2].volby[2].vysledek	Zavřeš aplikaci a Talent Week skončí bez tebe. A podivně je to lehký pocit.
+DNY.17.sceny[3].id	d5v3-s4
+DNY.17.sceny[3].cas	17:00
+DNY.17.sceny[3].nazev	Wildcard
+DNY.17.sceny[3].ukol	Rozhodni o nabídce
+DNY.17.sceny[3].text	Cestou domů ti zahučí telefon. Sparkgram: „Vybrali jsme tě do programu Sparkgram Partner jako wildcard Talent Weeku. Přijímáš?“ Přečteš si to dvakrát, ne kvůli slávě, ale protože tě vybrali právě za to, čím se lišíš.
+DNY.17.sceny[3].volby[0].id	d5v3-s4-a
+DNY.17.sceny[3].volby[0].text	Přijmout
+DNY.17.sceny[3].volby[0].footprint.typ	rutina
+DNY.17.sceny[3].volby[0].footprint.popis	Veřejné oznámení, že jsi partnerem sítě.
+DNY.17.sceny[3].volby[0].vysledek	Na profilu se rozsvítí malý zlatý odznak. Nevíš, jestli je to odměna, nebo past.
+DNY.17.sceny[3].volby[0].komentar[0].uzivatel	ben_h
+DNY.17.sceny[3].volby[0].komentar[0].text	Zlatý odznak, no teda.
+DNY.17.sceny[3].volby[0].post.emoji	🏅
+DNY.17.sceny[3].volby[0].post.caption	Jsem Sparkgram Partner.
+DNY.17.sceny[3].volby[1].id	d5v3-s4-b
+DNY.17.sceny[3].volby[1].text	Váhat: nejdřív přečíst podmínky
+DNY.17.sceny[3].volby[1].vysledek	Přečteš je a přečteš znovu. Odpověď chceš poslat až ráno a tušíš, že ji nepošleš.
+DNY.17.sceny[3].volby[2].id	d5v3-s4-c
+DNY.17.sceny[3].volby[2].text	Odmítnout
+DNY.17.sceny[3].volby[2].vysledek	„Díky, ale ne.“ Zpráva odejde. Pak tě napadne, že odmítnutá možná byla věc, která dávala smysl.
+DNY.17.sceny[4].id	d5v3-s5
+DNY.17.sceny[4].cas	20:00
+DNY.17.sceny[4].nazev	Konec dne
+DNY.17.sceny[4].ukol	Zakonči den
+DNY.17.sceny[4].text	Jsi ve svém pokoji a sedíš nad čísly zhlédnutí. Nevíš, jestli je to vítězství, nebo obyčejný den. Poprvé za tyhle týdny ti to v hlavě nesedí zle. Jak dnešek skončí?
+DNY.17.sceny[4].volby[0].id	d5v3-s5-a
+DNY.17.sceny[4].volby[0].text	Postnout text a výhled z okna
+DNY.17.sceny[4].volby[0].footprint.typ	dům
+DNY.17.sceny[4].volby[0].footprint.popis	Na veřejnosti byl výhled z okna na tvou ulici.
+DNY.17.sceny[4].volby[0].vysledek	Post letí a ty se usmíváš. Pak se na tu fotku podíváš znovu a úsměv ti zmizí.
+DNY.17.sceny[4].volby[0].komentar[0].uzivatel	tereza_k
+DNY.17.sceny[4].volby[0].komentar[0].text	Krásná ulice.
+DNY.17.sceny[4].volby[0].post.emoji	🪟
+DNY.17.sceny[4].volby[0].post.caption	Tenhle týden mi ukázal, že v tom nejsem úplně o samotě.
+DNY.17.sceny[4].volby[1].id	d5v3-s5-b
+DNY.17.sceny[4].volby[1].text	Nechat ticho
+DNY.17.sceny[4].volby[1].vysledek	Telefon do nabíječky, měsíc za oknem a ticho. Pak přijde spánek.
+DNY.17.sceny[4].volby[2].id	d5v3-s5-c
+DNY.17.sceny[4].volby[2].text	Jít spát
+DNY.17.sceny[4].volby[2].vysledek	Nastavíš budík na 6:30 a usneš s telefonem displejem dolů. Ráno je klidné.
+
+--- DEN id 18 ---
+DNY.18.nazev	Všechno se otáčí
+DNY.18.sceny[0].id	d5v4-s1
+DNY.18.sceny[0].cas	7:15
+DNY.18.sceny[0].nazev	Tichý post letí
+DNY.18.sceny[0].ukol	Zareaguj na komentáře
+DNY.18.sceny[0].text	Ležíš v posteli a ruka sama sáhne po telefonu. Tvůj jediný post z týdne, ta malá tichá fotka, se potichu šíří dál. V komentářích: „tohle je ale klidný“, „já takhle chci vypadat“, „kdo tohle vlastně je?“ Nevíš, jestli se smát, nebo si lehnout zpátky.
+DNY.18.sceny[0].volby[0].id	d5v4-s1-a
+DNY.18.sceny[0].volby[0].text	Poděkovat každému zvlášť
+DNY.18.sceny[0].volby[0].footprint.typ	rutina
+DNY.18.sceny[0].volby[0].footprint.popis	Veřejné odpovědi lidem pod tvým postem.
+DNY.18.sceny[0].volby[0].vysledek	Odpovídáš jednomu po druhém. Pak sedíš s teplým pocitem, který si neumíš vysvětlit.
+DNY.18.sceny[0].volby[0].komentar[0].uzivatel	tereza_k
+DNY.18.sceny[0].volby[0].komentar[0].text	Dík, že odpovídáš!
+DNY.18.sceny[0].volby[1].id	d5v4-s1-b
+DNY.18.sceny[0].volby[1].text	Nechat ticho a jen se dívat
+DNY.18.sceny[0].volby[1].vysledek	Odložíš telefon. Na oběd se podíváš znovu a zhlédnutí přibylo. Srdce ti buší, ale klidně.
+DNY.18.sceny[0].volby[2].id	d5v4-s1-c
+DNY.18.sceny[0].volby[2].text	Postnout jedno slovo: „dík.“
+DNY.18.sceny[0].volby[2].footprint.typ	rutina
+DNY.18.sceny[0].volby[2].footprint.popis	Veřejné poděkování lidem pod tvým postem.
+DNY.18.sceny[0].volby[2].vysledek	Jeden post a jedno slovo. V komentářích se objeví: „i tohle tě vystihuje.“
+DNY.18.sceny[0].volby[2].komentar[0].uzivatel	ben_h
+DNY.18.sceny[0].volby[2].komentar[0].text	I tohle tě vystihuje.
+DNY.18.sceny[0].volby[2].post.emoji	🙂
+DNY.18.sceny[0].volby[2].post.caption	dík.
+DNY.18.sceny[1].id	d5v4-s2
+DNY.18.sceny[1].cas	10:00
+DNY.18.sceny[1].nazev	Prázdný profil
+DNY.18.sceny[1].ukol	Odpověz Benovi
+DNY.18.sceny[1].text	Na svačině se Ben podívá do telefonu a ztuhne: „Ten @mika.v, co tě sledoval. Pojď se podívat.“ Profil je prázdný, jen šedá obrazovka tam, kde ještě včera byl velký účet.
+DNY.18.sceny[1].volby[0].id	d5v4-s2-a
+DNY.18.sceny[1].volby[0].text	Popřít: „Kdo to je? Já ho neznám“
+DNY.18.sceny[1].volby[0].vysledek	Ben se podívá a mlčí. A ty víš, že to nebyla pravda.
+DNY.18.sceny[1].volby[1].id	d5v4-s2-b
+DNY.18.sceny[1].volby[1].text	Přiznat: „Včera mi psal, dneska nic“
+DNY.18.sceny[1].volby[1].vysledek	Ben řekne: „Tak to je divný.“ Sedíte spolu a díváte se na profil, který ráno ještě existoval.
+DNY.18.sceny[1].volby[2].id	d5v4-s2-c
+DNY.18.sceny[1].volby[2].text	Mlčet
+DNY.18.sceny[1].volby[2].vysledek	Ben to nechá být. Ale ten pohled si odnesete oba.
+DNY.18.sceny[2].id	d5v4-s3
+DNY.18.sceny[2].cas	15:00
+DNY.18.sceny[2].nazev	Konec Talent Weeku
+DNY.18.sceny[2].ukol	Vyber závěrečný post
+DNY.18.sceny[2].text	Stojíš na školním dvoře a Talent Week má poslední hodinu. Všude je hluk, videa a poslední šance. A ty máš za celý týden jediný tichý post. Co poletí na závěr?
+DNY.18.sceny[2].volby[0].id	d5v4-s3-a
+DNY.18.sceny[2].volby[0].text	Tichý: „TW končí. Dík.“
+DNY.18.sceny[2].volby[0].footprint.typ	rutina
+DNY.18.sceny[2].volby[0].footprint.popis	Veřejné poděkování na konci Talent Weeku.
+DNY.18.sceny[2].volby[0].vysledek	Post letí a v komentářích se objeví: „už se na to těším.“ Nevíš, co se tím mění, ale něco ano.
+DNY.18.sceny[2].volby[0].komentar[0].uzivatel	tereza_k
+DNY.18.sceny[2].volby[0].komentar[0].text	Už se na to těším.
+DNY.18.sceny[2].volby[0].post.emoji	🙌
+DNY.18.sceny[2].volby[0].post.caption	TW končí. Dík.
+DNY.18.sceny[2].volby[1].id	d5v4-s3-b
+DNY.18.sceny[2].volby[1].text	Větší: video cesty domů
+DNY.18.sceny[2].volby[1].footprint.typ	poloha
+DNY.18.sceny[2].volby[1].footprint.popis	Na veřejnosti byly ulice na tvé cestě domů.
+DNY.18.sceny[2].volby[1].vysledek	Tichá cesta, ulice, ty a tvůj stín. Někdo napíše: „tohle jsem potřeboval vidět.“
+DNY.18.sceny[2].volby[1].komentar[0].uzivatel	ben_h
+DNY.18.sceny[2].volby[1].komentar[0].text	Tohle jsem potřeboval vidět.
+DNY.18.sceny[2].volby[1].post.emoji	🚶
+DNY.18.sceny[2].volby[1].post.caption	Cesta domů.
+DNY.18.sceny[2].volby[2].id	d5v4-s3-c
+DNY.18.sceny[2].volby[2].text	Žádný post
+DNY.18.sceny[2].volby[2].vysledek	Zavřeš aplikaci a Talent Week skončí bez tebe. A podivně je to lehký pocit.
+DNY.18.sceny[3].id	d5v4-s4
+DNY.18.sceny[3].cas	17:00
+DNY.18.sceny[3].nazev	Tichý a autentický
+DNY.18.sceny[3].ukol	Rozhodni o nabídce
+DNY.18.sceny[3].text	Cestou domů ti zahučí telefon. Sparkgram: „Vybrali jsme tě do programu Partner za tichý a autentický styl. Přijímáš?“ Poprvé ti někdo říká, že tvoje ticho něco znamená.
+DNY.18.sceny[3].volby[0].id	d5v4-s4-a
+DNY.18.sceny[3].volby[0].text	Přijmout
+DNY.18.sceny[3].volby[0].footprint.typ	rutina
+DNY.18.sceny[3].volby[0].footprint.popis	Veřejné oznámení, že jsi partnerem sítě.
+DNY.18.sceny[3].volby[0].vysledek	Na profilu se rozsvítí malý zlatý odznak. Poprvé za týden se bez důvodu usměješ.
+DNY.18.sceny[3].volby[0].komentar[0].uzivatel	tereza_k
+DNY.18.sceny[3].volby[0].komentar[0].text	Gratulace!
+DNY.18.sceny[3].volby[0].post.emoji	🏅
+DNY.18.sceny[3].volby[0].post.caption	Jsem Sparkgram Partner.
+DNY.18.sceny[3].volby[1].id	d5v4-s4-b
+DNY.18.sceny[3].volby[1].text	Váhat: nejdřív přečíst podmínky
+DNY.18.sceny[3].volby[1].vysledek	Přečteš je a přečteš znovu. Odpověď chceš poslat až ráno a tušíš, že ji nepošleš.
+DNY.18.sceny[3].volby[2].id	d5v4-s4-c
+DNY.18.sceny[3].volby[2].text	Odmítnout
+DNY.18.sceny[3].volby[2].vysledek	„Díky, ale ne.“ Zpráva odejde. Pak tě napadne, že odmítnutá byla věc, která ti říkala, že jsi v pořádku i takhle.
+DNY.18.sceny[4].id	d5v4-s5
+DNY.18.sceny[4].cas	20:00
+DNY.18.sceny[4].nazev	Konec dne
+DNY.18.sceny[4].ukol	Zakonči den
+DNY.18.sceny[4].text	Jsi ve svém pokoji a díváš se na čísla zhlédnutí. Malá, nebo velká? Záleží, odkud se díváš. Jak dnešek skončí?
+DNY.18.sceny[4].volby[0].id	d5v4-s5-a
+DNY.18.sceny[4].volby[0].text	Postnout: „den byl klidný. a to je dobře.“
+DNY.18.sceny[4].volby[0].footprint.typ	rutina
+DNY.18.sceny[4].volby[0].footprint.popis	Veřejný příspěvek o tom, jaký pro tebe byl dnešní den.
+DNY.18.sceny[4].volby[0].vysledek	Post letí a někdo napíše: „tak tohle je tenhle týden.“
+DNY.18.sceny[4].volby[0].komentar[0].uzivatel	ben_h
+DNY.18.sceny[4].volby[0].komentar[0].text	Tak tohle je tenhle týden.
+DNY.18.sceny[4].volby[0].post.emoji	🌙
+DNY.18.sceny[4].volby[0].post.caption	den byl klidný. a to je dobře.
+DNY.18.sceny[4].volby[1].id	d5v4-s5-b
+DNY.18.sceny[4].volby[1].text	Nechat ticho
+DNY.18.sceny[4].volby[1].vysledek	Telefon do nabíječky, měsíc za oknem a ticho.
+DNY.18.sceny[4].volby[2].id	d5v4-s5-c
+DNY.18.sceny[4].volby[2].text	Jít spát
+DNY.18.sceny[4].volby[2].vysledek	Nastavíš budík na 6:30 a usneš s telefonem displejem dolů.
+
+--- DEN id 19 ---
+DNY.19.nazev	Denní svítání
+DNY.19.sceny[0].id	d6v1-s1
+DNY.19.sceny[0].cas	8:00
+DNY.19.sceny[0].nazev	Vítěz týdne
+DNY.19.sceny[0].ukol	Zareaguj na výsledky
+DNY.19.sceny[0].text	Sedíš v kuchyni u snídaně a telefon na stole pořád svítí. Přišlo oznámení ze Sparkgramu: Talent Week skončil a ty jsi vítězem týdne. Ve dveřích stojí Máma a všechno to viděla. Tichým hlasem řekne, že je to výhra.
+DNY.19.sceny[0].volby[0].id	d6v1-s1-a
+DNY.19.sceny[0].volby[0].text	Oslavit to velkým nápisem VÝHRA
+DNY.19.sceny[0].volby[0].footprint.typ	rutina
+DNY.19.sceny[0].volby[0].footprint.popis	Veřejně sdílené, co zrovna prožíváš.
+DNY.19.sceny[0].volby[0].vysledek	Post letí jako nic jiného a lidé ti posílají srdíčka. Máma pořád stojí ve dveřích se sklenicí v ruce a jen kouká.
+DNY.19.sceny[0].volby[0].komentar[0].uzivatel	nina_k
+DNY.19.sceny[0].volby[0].komentar[0].text	Gratulace, ty vítězi! 🏆
+DNY.19.sceny[0].volby[0].post.emoji	🏆
+DNY.19.sceny[0].volby[0].post.caption	VÝHRA!
+DNY.19.sceny[0].volby[1].id	d6v1-s1-b
+DNY.19.sceny[0].volby[1].text	Skromně napsat, že to bylo super
+DNY.19.sceny[0].volby[1].footprint.typ	rutina
+DNY.19.sceny[0].volby[1].footprint.popis	Veřejný příspěvek o tom, jak se cítíš po výsledcích.
+DNY.19.sceny[0].volby[1].vysledek	Máma jen pokývne, jako by to čekala. Něco v tobě je z toho spokojenější.
+DNY.19.sceny[0].volby[1].komentar[0].uzivatel	tom_r
+DNY.19.sceny[0].volby[1].komentar[0].text	Super, klobouk dolů.
+DNY.19.sceny[0].volby[1].post.emoji	📝
+DNY.19.sceny[0].volby[1].post.caption	Talent Week byl super.
+DNY.19.sceny[0].volby[2].id	d6v1-s1-c
+DNY.19.sceny[0].volby[2].text	Nic nepostovat, mlčet
+DNY.19.sceny[0].volby[2].vysledek	Dosnídáš a telefon odložíš. Máma se na tebe divně podívá a zeptá se, proč k tomu nic neřekneš.
+DNY.19.sceny[1].id	d6v1-s2
+DNY.19.sceny[1].cas	11:00
+DNY.19.sceny[1].nazev	První poděkování
+DNY.19.sceny[1].ukol	Zareaguj na komentář
+DNY.19.sceny[1].text	Při svačině ti v kapse pípne telefon. Nový komentář: někdo píše, že díky tobě začal postovat taky, a že to bylo první, co kdy udělal pro sebe. Přečteš si to třikrát. Přesně kvůli tomuhle to celé stálo za to.
+DNY.19.sceny[1].volby[0].id	d6v1-s2-a
+DNY.19.sceny[1].volby[0].text	Odpovědět, že je to nejlepší komentář
+DNY.19.sceny[1].volby[0].vysledek	Člověk ti odpoví, že to cítí stejně. V diskuzi se ozývají další a píšou o tom, jak těžký byl první krok.
+DNY.19.sceny[1].volby[0].komentar[0].uzivatel	tichy_ctenar
+DNY.19.sceny[1].volby[0].komentar[0].text	Taky jsem se bál začít.
+DNY.19.sceny[1].volby[1].id	d6v1-s2-b
+DNY.19.sceny[1].volby[1].text	Dát komentáři jen srdíčko
+DNY.19.sceny[1].volby[1].vysledek	Žádná slova. Některé věci jsou na slova moc velké.
+DNY.19.sceny[1].volby[2].id	d6v1-s2-c
+DNY.19.sceny[1].volby[2].text	Ignorovat to a zavřít aplikaci
+DNY.19.sceny[1].volby[2].vysledek	Cestou do školy si to přečteš znovu. A zase. A ještě jednou.
+DNY.19.sceny[2].id	d6v1-s3
+DNY.19.sceny[2].cas	13:00
+DNY.19.sceny[2].nazev	Prázdný profil
+DNY.19.sceny[2].ukol	Odpověz Benovi
+DNY.19.sceny[2].text	Na obědě ti Ben předloží telefon s vyhledáváním @mika.v. Profil je pořád prázdný. Ben chce dát story, jen fotku a jednu větu, protože si @mika.v nezasloužil zmizet jen tak. Díváš se na vyhledávání a pak na Bena.
+DNY.19.sceny[2].volby[0].id	d6v1-s3-a
+DNY.19.sceny[2].volby[0].text	Souhlasit a večer dát story
+DNY.19.sceny[2].volby[0].footprint.typ	kamarád
+DNY.19.sceny[2].volby[0].footprint.popis	Veřejná zmínka o Benovi a účtu @mika.v.
+DNY.19.sceny[2].volby[0].vysledek	Přijde komentář, kdo to vlastně je. Ben ztichne. Je mu to líto, ale zároveň se mu uleví. Obojí najednou.
+DNY.19.sceny[2].volby[0].komentar[0].uzivatel	ben_h
+DNY.19.sceny[2].volby[0].komentar[0].text	Díky, že v tom nejsem sám.
+DNY.19.sceny[2].volby[0].post.emoji	📖
+DNY.19.sceny[2].volby[0].post.caption	Pro @mika.v. Někdo se díval.
+DNY.19.sceny[2].volby[1].id	d6v1-s3-b
+DNY.19.sceny[2].volby[1].text	Odmítnout, ať si to dá sám
+DNY.19.sceny[2].volby[1].vysledek	Ben jen pokyvne a odloží telefon. Mezi vámi zůstane něco nevyřčeného.
+DNY.19.sceny[2].volby[2].id	d6v1-s3-c
+DNY.19.sceny[2].volby[2].text	Říct, že si to musíš promyslet
+DNY.19.sceny[2].volby[2].vysledek	Večer Ben přijde, ale ty pořád nevíš. Vyhledávání zůstává dole v telefonu.
+DNY.19.sceny[3].id	d6v1-s4
+DNY.19.sceny[3].cas	16:30
+DNY.19.sceny[3].nazev	Máma ve dveřích
+DNY.19.sceny[3].ukol	Reaguj na Mámu
+DNY.19.sceny[3].text	Máma stojí ve dveřích tvého pokoje. Nevchází, jen tam stojí. Řekne, že by se chtěla podívat, co přesně děláš, a zeptá se, co je tvoje práce. Slovo práce vysloví divně, jako by ho slyšela poprvé.
+DNY.19.sceny[3].volby[0].id	d6v1-s4-a
+DNY.19.sceny[3].volby[0].text	Pustit ji dovnitř
+DNY.19.sceny[3].volby[0].vysledek	Sednete si vedle sebe a Máma listuje tvou timeline, všechno od první snídaně. Nakonec řekne, že teď už to chápe.
+DNY.19.sceny[3].volby[1].id	d6v1-s4-b
+DNY.19.sceny[3].volby[1].text	Říct, že se není na co koukat
+DNY.19.sceny[3].volby[1].vysledek	Máma na chvíli ztichne, řekne jen „jasně“ a tiše zavře dveře. To ticho zní nejhlasitěji.
+DNY.19.sceny[3].volby[2].id	d6v1-s4-c
+DNY.19.sceny[3].volby[2].text	Ukázat jí jen čísla
+DNY.19.sceny[3].volby[2].vysledek	Máma se podívá na čísla a pak na tebe. Zeptá se, jestli jsou tohle ta důležitá. Neumíš jí odpovědět.
+DNY.19.sceny[4].id	d6v1-s5
+DNY.19.sceny[4].cas	19:30
+DNY.19.sceny[4].nazev	Konec dne
+DNY.19.sceny[4].ukol	Zakonči den
+DNY.19.sceny[4].text	Sedíš v pokoji s telefonem v ruce. Dnes šlo všechno podle plánu: čísla, výhra, Máma. Najednou ti dojde, že dneska nemusíš nic postovat. Ne z únavy, ale protože nechceš.
+DNY.19.sceny[4].volby[0].id	d6v1-s5-a
+DNY.19.sceny[4].volby[0].text	Postnout, že dnešek byl dobrý
+DNY.19.sceny[4].volby[0].footprint.typ	rutina
+DNY.19.sceny[4].volby[0].footprint.popis	Veřejné shrnutí toho, jaký byl tvůj den.
+DNY.19.sceny[4].volby[0].vysledek	Je to jednoduchý post. Cítíš, že to vlastně nebylo potřeba. Ale je to tam.
+DNY.19.sceny[4].volby[0].komentar[0].uzivatel	nina_k
+DNY.19.sceny[4].volby[0].komentar[0].text	Dobrá noc! 🌙
+DNY.19.sceny[4].volby[0].post.emoji	📝
+DNY.19.sceny[4].volby[0].post.caption	Dnešek byl dobrý.
+DNY.19.sceny[4].volby[1].id	d6v1-s5-b
+DNY.19.sceny[4].volby[1].text	Nepostovat a zavřít aplikaci
+DNY.19.sceny[4].volby[1].vysledek	Timeline tam pořád je, ale dnešek patří jen tobě.
+
+--- DEN id 20 ---
+DNY.20.nazev	Denní svítání
+DNY.20.sceny[0].id	d6v2-s1
+DNY.20.sceny[0].cas	8:00
+DNY.20.sceny[0].nazev	Druhé místo
+DNY.20.sceny[0].ukol	Odpověz Mámě
+DNY.20.sceny[0].text	Sedíš v kuchyni u snídaně. Přišlo oznámení ze Sparkgramu: Talent Week skončil a tvoje místo je druhé. Ve dveřích stojí Máma a právě to viděla. Zeptá se tě, proč to není první místo.
+DNY.20.sceny[0].volby[0].id	d6v2-s1-a
+DNY.20.sceny[0].volby[0].text	Říct pravdu: víc ukazovat nechceš
+DNY.20.sceny[0].volby[0].vysledek	Máma ztichne a pak řekne, že to je správně. Sedíš tam a víš, že je to pravda.
+DNY.20.sceny[0].volby[1].id	d6v2-s1-b
+DNY.20.sceny[0].volby[1].text	Postnout, že druhé místo tě těší
+DNY.20.sceny[0].volby[1].footprint.typ	rutina
+DNY.20.sceny[0].volby[1].footprint.popis	Veřejný příspěvek o tom, jak se cítíš po výsledcích.
+DNY.20.sceny[0].volby[1].vysledek	Post letí. Máma ve dveřích jen přikývne.
+DNY.20.sceny[0].volby[1].komentar[0].uzivatel	tom_r
+DNY.20.sceny[0].volby[1].komentar[0].text	Tohle je jiný level.
+DNY.20.sceny[0].volby[1].post.emoji	🥈
+DNY.20.sceny[0].volby[1].post.caption	Druhé místo a mám radost!
+DNY.20.sceny[0].volby[2].id	d6v2-s1-c
+DNY.20.sceny[0].volby[2].text	Nic nepostovat, mlčet
+DNY.20.sceny[0].volby[2].vysledek	Dosnídáš a telefon odložíš. Máma se na tebe podívá, zopakuje druhé místo a zeptá se, proč k tomu nic neřekneš.
+DNY.20.sceny[1].id	d6v2-s2
+DNY.20.sceny[1].cas	11:00
+DNY.20.sceny[1].nazev	Respekt
+DNY.20.sceny[1].ukol	Zareaguj na komentář
+DNY.20.sceny[1].text	Při svačině ti pípne telefon. Někdo ve Sparkgramu píše, že respektuje, že tvůj profil neukazuje všechno. Prý to nikdo jiný neudělal tak jako ty, a děkuje ti, že zůstáváš sebou. Přečteš si to třikrát.
+DNY.20.sceny[1].volby[0].id	d6v2-s2-a
+DNY.20.sceny[1].volby[0].text	Poděkovat, že to vidí
+DNY.20.sceny[1].volby[0].vysledek	Člověk ti odpoví, že to cítí stejně. Pak se přidají další a píšou o hranicích a o tom, co si nechávají jen pro sebe.
+DNY.20.sceny[1].volby[0].komentar[0].uzivatel	tichy_ctenar
+DNY.20.sceny[1].volby[0].komentar[0].text	Některé věci patří jen mně.
+DNY.20.sceny[1].volby[1].id	d6v2-s2-b
+DNY.20.sceny[1].volby[1].text	Dát komentáři jen srdíčko
+DNY.20.sceny[1].volby[1].vysledek	Bez slov. Některé věci jsou na slova moc velké.
+DNY.20.sceny[1].volby[2].id	d6v2-s2-c
+DNY.20.sceny[1].volby[2].text	Ignorovat to a zavřít aplikaci
+DNY.20.sceny[1].volby[2].vysledek	Cestou do školy si to přečteš znovu. A zase. A ještě jednou.
+DNY.20.sceny[2].id	d6v2-s3
+DNY.20.sceny[2].cas	13:00
+DNY.20.sceny[2].nazev	Prázdný profil
+DNY.20.sceny[2].ukol	Odpověz Benovi
+DNY.20.sceny[2].text	Na obědě ti Ben předloží telefon s vyhledáváním @mika.v. Profil je pořád prázdný. Ben chce dát story, jen fotku a jednu větu, protože si @mika.v nezasloužil zmizet jen tak. Víš, že tohle je těžší, než to vypadá.
+DNY.20.sceny[2].volby[0].id	d6v2-s3-a
+DNY.20.sceny[2].volby[0].text	Souhlasit a večer dát story
+DNY.20.sceny[2].volby[0].footprint.typ	kamarád
+DNY.20.sceny[2].volby[0].footprint.popis	Veřejná zmínka o Benovi a účtu @mika.v.
+DNY.20.sceny[2].volby[0].vysledek	Přijde komentář, kdo to vlastně je. Ben ztichne. Je mu to líto, ale zároveň se mu uleví. Obojí najednou.
+DNY.20.sceny[2].volby[0].komentar[0].uzivatel	ben_h
+DNY.20.sceny[2].volby[0].komentar[0].text	Díky, že v tom nejsem sám.
+DNY.20.sceny[2].volby[0].post.emoji	📖
+DNY.20.sceny[2].volby[0].post.caption	Pro @mika.v. Někdo se díval.
+DNY.20.sceny[2].volby[1].id	d6v2-s3-b
+DNY.20.sceny[2].volby[1].text	Odmítnout, ať si to dá sám
+DNY.20.sceny[2].volby[1].vysledek	Ben pokyvne a odloží telefon. Mezi vámi zůstane něco nevyřčeného.
+DNY.20.sceny[2].volby[2].id	d6v2-s3-c
+DNY.20.sceny[2].volby[2].text	Říct, že si to musíš promyslet
+DNY.20.sceny[2].volby[2].vysledek	Večer Ben přijde, ale ty pořád nevíš. Vyhledávání zůstává dole v telefonu.
+DNY.20.sceny[3].id	d6v2-s4
+DNY.20.sceny[3].cas	16:30
+DNY.20.sceny[3].nazev	Máma ve dveřích
+DNY.20.sceny[3].ukol	Reaguj na Mámu
+DNY.20.sceny[3].text	Máma stojí ve dveřích tvého pokoje. Nevchází, jen tam stojí. Řekne, že by se chtěla podívat, co přesně děláš, a zeptá se, co je tvoje práce. Slovo práce vysloví divně, jako by ho slyšela poprvé.
+DNY.20.sceny[3].volby[0].id	d6v2-s4-a
+DNY.20.sceny[3].volby[0].text	Pustit ji dovnitř
+DNY.20.sceny[3].volby[0].vysledek	Sednete si vedle sebe a Máma listuje tvou timeline, všechno od první snídaně. Nakonec řekne, že teď už to chápe.
+DNY.20.sceny[3].volby[1].id	d6v2-s4-b
+DNY.20.sceny[3].volby[1].text	Říct, že se není na co koukat
+DNY.20.sceny[3].volby[1].vysledek	Máma na chvíli ztichne, řekne jen „jasně“ a tiše zavře dveře. To ticho zní nejhlasitěji.
+DNY.20.sceny[3].volby[2].id	d6v2-s4-c
+DNY.20.sceny[3].volby[2].text	Ukázat jí jen čísla
+DNY.20.sceny[3].volby[2].vysledek	Máma se podívá na čísla a pak na tebe. Zeptá se, jestli jsou tohle ta důležitá. Neumíš jí odpovědět.
+DNY.20.sceny[4].id	d6v2-s5
+DNY.20.sceny[4].cas	19:30
+DNY.20.sceny[4].nazev	Konec dne
+DNY.20.sceny[4].ukol	Zakonči den
+DNY.20.sceny[4].text	Sedíš v pokoji s telefonem v ruce. Dnes šlo všechno podle plánu: čísla, hranice, Máma. Najednou ti dojde, že dneska nemusíš nic postovat. Ne z únavy, ale protože nechceš.
+DNY.20.sceny[4].volby[0].id	d6v2-s5-a
+DNY.20.sceny[4].volby[0].text	Postnout, že dnešek byl dobrý
+DNY.20.sceny[4].volby[0].footprint.typ	rutina
+DNY.20.sceny[4].volby[0].footprint.popis	Veřejné shrnutí toho, jaký byl tvůj den.
+DNY.20.sceny[4].volby[0].vysledek	Je to jednoduchý post. Cítíš, že to vlastně nebylo potřeba. Ale je to tam.
+DNY.20.sceny[4].volby[0].komentar[0].uzivatel	nina_k
+DNY.20.sceny[4].volby[0].komentar[0].text	Dobrá noc! 🌙
+DNY.20.sceny[4].volby[0].post.emoji	📝
+DNY.20.sceny[4].volby[0].post.caption	Dnešek byl dobrý.
+DNY.20.sceny[4].volby[1].id	d6v2-s5-b
+DNY.20.sceny[4].volby[1].text	Nepostovat a zavřít aplikaci
+DNY.20.sceny[4].volby[1].vysledek	Timeline tam pořád je, ale dnešek patří jen tobě.
+
+--- DEN id 21 ---
+DNY.21.nazev	Denní svítání
+DNY.21.sceny[0].id	d6v3-s1
+DNY.21.sceny[0].cas	7:30
+DNY.21.sceny[0].nazev	Divoká karta
+DNY.21.sceny[0].ukol	Zareaguj na výsledky
+DNY.21.sceny[0].text	Telefon ti hoří dřív, než se stihneš probudit. Přišly výsledky Talent Weeku: na stupních vítězů jsou @velka_liga, @city_girl a @dance_machine. Ty tam nejsi, ale máš titul WILDCARD týdne. Oslavit to, nebo spát dál?
+DNY.21.sceny[0].volby[0].id	d6v3-s1-a
+DNY.21.sceny[0].volby[0].text	Oslavit a složit reel z celého týdne
+DNY.21.sceny[0].volby[0].footprint.typ	dům
+DNY.21.sceny[0].volby[0].footprint.popis	V reelu byly záběry z pokoje, dvora, ulice a cesty do školy.
+DNY.21.sceny[0].volby[0].vysledek	Napíšeš, že ti Talent Week dal divokou kartu. Reel z pokoje, dvora, ulice a cesty do školy se začne ihned přehrávat.
+DNY.21.sceny[0].volby[0].komentar[0].uzivatel	cizi_ucet_882
+DNY.21.sceny[0].volby[0].komentar[0].text	Tuhle ulici znám!
+DNY.21.sceny[0].volby[0].post.emoji	🎬
+DNY.21.sceny[0].volby[0].post.caption	Talent Week mi dal divokou kartu! 🃏
+DNY.21.sceny[0].volby[1].id	d6v3-s1-b
+DNY.21.sceny[0].volby[1].text	Skromně poděkovat textem
+DNY.21.sceny[0].volby[1].footprint.typ	rutina
+DNY.21.sceny[0].volby[1].footprint.popis	Veřejné poděkování za výsledky Talent Weeku.
+DNY.21.sceny[0].volby[1].vysledek	Post letí. V komentářích někdo napíše, ať to držíš.
+DNY.21.sceny[0].volby[1].komentar[0].uzivatel	nina_k
+DNY.21.sceny[0].volby[1].komentar[0].text	Jen tak dál!
+DNY.21.sceny[0].volby[1].post.emoji	📝
+DNY.21.sceny[0].volby[1].post.caption	Talent Week končí. Děkuju všem.
+DNY.21.sceny[0].volby[2].id	d6v3-s1-c
+DNY.21.sceny[0].volby[2].text	Mlčet a zavřít aplikaci
+DNY.21.sceny[0].volby[2].vysledek	Výsledek si necháš jen pro sebe. Je to zvláštní, ale dobrý pocit.
+DNY.21.sceny[1].id	d6v3-s2
+DNY.21.sceny[1].cas	9:15
+DNY.21.sceny[1].nazev	Ne o číslech
+DNY.21.sceny[1].ukol	Zareaguj na komentář
+DNY.21.sceny[1].text	V hodině ti pod lavicí zahučí telefon. Nový komentář pod včerejším postem: díky tobě si někdo uvědomil, že postovat není o číslech. Začal prý postovat taky, ale jen pro sebe. Tuhle větu dnes potřebuješ víc než lajky.
+DNY.21.sceny[1].volby[0].id	d6v3-s2-a
+DNY.21.sceny[1].volby[0].text	Odpovědět, ať postuje pro sebe
+DNY.21.sceny[1].volby[0].footprint.typ	rutina
+DNY.21.sceny[1].volby[0].footprint.popis	Veřejná odpověď cizímu člověku v komentářích.
+DNY.21.sceny[1].volby[0].vysledek	Tvoje odpověď hned zaplave komentáře. Ten člověk ti napíše, že na to jde.
+DNY.21.sceny[1].volby[0].komentar[0].uzivatel	tichy_ctenar
+DNY.21.sceny[1].volby[0].komentar[0].text	Zkusím to po svém.
+DNY.21.sceny[1].volby[1].id	d6v3-s2-b
+DNY.21.sceny[1].volby[1].text	Mlčet, jen se na zprávu dívat
+DNY.21.sceny[1].volby[1].vysledek	Položíš telefon. Tu větu si budeš držet v hlavě celý den.
+DNY.21.sceny[1].volby[2].id	d6v3-s2-c
+DNY.21.sceny[1].volby[2].text	Poděkovat veřejně postem
+DNY.21.sceny[1].volby[2].footprint.typ	rutina
+DNY.21.sceny[1].volby[2].footprint.popis	Veřejné poděkování za zprávu od cizího člověka.
+DNY.21.sceny[1].volby[2].vysledek	Post letí. Někdo napíše, že on taky.
+DNY.21.sceny[1].volby[2].komentar[0].uzivatel	nina_k
+DNY.21.sceny[1].volby[2].komentar[0].text	Já taky!
+DNY.21.sceny[1].volby[2].post.emoji	🙏
+DNY.21.sceny[1].volby[2].post.caption	Vaše slova mi pomohla. Díky.
+DNY.21.sceny[2].id	d6v3-s3
+DNY.21.sceny[2].cas	11:30
+DNY.21.sceny[2].nazev	To meme
+DNY.21.sceny[2].ukol	Rozhodni se o memu
+DNY.21.sceny[2].text	Na obědě ti Ben podstrčí talíř a řekne, že to meme je pod tvým profilem pořád. Je tam, jako by to byl úplně první post, a všichni ho vidí dřív než cokoli jiného. Sedíš tam a víš, že má pravdu.
+DNY.21.sceny[2].volby[0].id	d6v3-s3-a
+DNY.21.sceny[2].volby[0].text	Smazat ho
+DNY.21.sceny[2].volby[0].vysledek	Smažeš post a pak se na profil podíváš. A znovu. Nakonec jen zavřeš aplikaci.
+DNY.21.sceny[2].volby[1].id	d6v3-s3-b
+DNY.21.sceny[2].volby[1].text	Nechat ho tam, patří to k tomu
+DNY.21.sceny[2].volby[1].vysledek	Ben pokývne. Tohle rozhodnutí si budeš pamatovat líp než jakékoli číslo.
+DNY.21.sceny[2].volby[2].id	d6v3-s3-c
+DNY.21.sceny[2].volby[2].text	Dát proti tomu fotku zrcadla
+DNY.21.sceny[2].volby[2].footprint.typ	pokoj
+DNY.21.sceny[2].volby[2].footprint.popis	Na fotce v zrcadle byl vidět tvůj pokoj.
+DNY.21.sceny[2].volby[2].vysledek	Večer post letí: zrcadlo, tvůj pokoj a ty. Poprvé ti dojde, že fotku z tvého pokoje může vidět celá země.
+DNY.21.sceny[2].volby[2].komentar[0].uzivatel	tom_r
+DNY.21.sceny[2].volby[2].komentar[0].text	Vypadáš fajn.
+DNY.21.sceny[2].volby[2].post.emoji	🪞
+DNY.21.sceny[2].volby[2].post.caption	Tady to začalo.
+DNY.21.sceny[3].id	d6v3-s4
+DNY.21.sceny[3].cas	18:00
+DNY.21.sceny[3].nazev	Máma u dveří
+DNY.21.sceny[3].ukol	Reaguj na Mámu
+DNY.21.sceny[3].text	Přijdeš domů a Máma stojí u dveří tvého pokoje s rukama v kapsách. Ptá se, jestli může dovnitř, a prosí tě, ať jí ukážeš, co přesně děláš. Víš, že na celém profilu by uviděla všechno: pokoj, školu, ulici i Bena.
+DNY.21.sceny[3].volby[0].id	d6v3-s4-a
+DNY.21.sceny[3].volby[0].text	Pustit ji a ukázat všechno
+DNY.21.sceny[3].volby[0].vysledek	Máma si v tichu proscrolluje celý tvůj profil. Pak se zeptá, jestli víš, že tohle všechno vidí úplně každý. Na chvíli nemáš co říct.
+DNY.21.sceny[3].volby[1].id	d6v3-s4-b
+DNY.21.sceny[3].volby[1].text	Nechat ji venku
+DNY.21.sceny[3].volby[1].vysledek	Řekneš, že teď nemůžeš, mami. Ona jen řekne „jasně“ a odejde. Ta otázka tam pořád visí.
+DNY.21.sceny[3].volby[2].id	d6v3-s4-c
+DNY.21.sceny[3].volby[2].text	Ukázat jí jen statistiky
+DNY.21.sceny[3].volby[2].vysledek	Máma se podívá na čísla a zeptá se, jestli je to pro tebe hodně, nebo málo. Nevíš, jak odpovědět.
+DNY.21.sceny[4].id	d6v3-s5
+DNY.21.sceny[4].cas	21:00
+DNY.21.sceny[4].nazev	Konec dne
+DNY.21.sceny[4].ukol	Zakonči den
+DNY.21.sceny[4].text	Sedíš v pokoji a přemýšlíš. Dneska se stalo něco, co se nikdy nestalo. Den byl dobrý, i když čísla nebyla velká.
+DNY.21.sceny[4].volby[0].id	d6v3-s5-a
+DNY.21.sceny[4].volby[0].text	Postnout tichý pozdrav s oblohou
+DNY.21.sceny[4].volby[0].footprint.typ	poloha
+DNY.21.sceny[4].volby[0].footprint.popis	Fotka noční oblohy ukázala, odkud se díváš.
+DNY.21.sceny[4].volby[0].vysledek	Story letí. Reakce jsou malé, tiché, ale lidské.
+DNY.21.sceny[4].volby[0].komentar[0].uzivatel	nina_k
+DNY.21.sceny[4].volby[0].komentar[0].text	Dobrou noc 🌌
+DNY.21.sceny[4].volby[0].post.emoji	🌌
+DNY.21.sceny[4].volby[0].post.caption	Dobrou noc.
+DNY.21.sceny[4].volby[1].id	d6v3-s5-b
+DNY.21.sceny[4].volby[1].text	Zvolit ticho a telefon odložit
+DNY.21.sceny[4].volby[1].vysledek	Telefon dáš na nabíječku displejem dolů. Poprvé za týdny nekontroluješ čísla až do rána.
+DNY.21.sceny[4].volby[2].id	d6v3-s5-c
+DNY.21.sceny[4].volby[2].text	Napsat to do papírového sešitu
+DNY.21.sceny[4].volby[2].vysledek	Napíšeš: Den 6. Byl fajn. Poprvé tahle slova nejsou v telefonu.
+
+--- DEN id 22 ---
+DNY.22.nazev	Denní svítání
+DNY.22.sceny[0].id	d6v4-s1
+DNY.22.sceny[0].cas	7:30
+DNY.22.sceny[0].nazev	Nejklidnější účet
+DNY.22.sceny[0].ukol	Zareaguj na výsledky
+DNY.22.sceny[0].text	Telefon ti hoří dřív, než se stihneš probudit. Přišly výsledky Talent Weeku: na stupních vítězů jsou @velka_liga, @city_girl a @dance_machine. Ty tam nejsi, ale máš titul nejklidnější účet týdne. Oslavit to, nebo spát dál?
+DNY.22.sceny[0].volby[0].id	d6v4-s1-a
+DNY.22.sceny[0].volby[0].text	Skromně poděkovat za zmínku
+DNY.22.sceny[0].volby[0].footprint.typ	rutina
+DNY.22.sceny[0].volby[0].footprint.popis	Veřejné poděkování za zmínku v Talent Weeku.
+DNY.22.sceny[0].volby[0].vysledek	Post letí. V komentářích někdo napíše, ať to držíš.
+DNY.22.sceny[0].volby[0].komentar[0].uzivatel	nina_k
+DNY.22.sceny[0].volby[0].komentar[0].text	Jen tak dál!
+DNY.22.sceny[0].volby[0].post.emoji	📝
+DNY.22.sceny[0].volby[0].post.caption	Mám special mention. Děkuju!
+DNY.22.sceny[0].volby[1].id	d6v4-s1-b
+DNY.22.sceny[0].volby[1].text	Oslavovat
+DNY.22.sceny[0].volby[1].footprint.typ	rutina
+DNY.22.sceny[0].volby[1].footprint.popis	Veřejná oslava výsledku Talent Weeku.
+DNY.22.sceny[0].volby[1].vysledek	Post letí. Sedíš tam a víš, že ti ta oslava dneska nějak nesedí. Ale je to tam.
+DNY.22.sceny[0].volby[1].komentar[0].uzivatel	tom_r
+DNY.22.sceny[0].volby[1].komentar[0].text	Gratuluju!
+DNY.22.sceny[0].volby[1].post.emoji	🎉
+DNY.22.sceny[0].volby[1].post.caption	Mám z toho radost!
+DNY.22.sceny[0].volby[2].id	d6v4-s1-c
+DNY.22.sceny[0].volby[2].text	Mlčet a zavřít aplikaci
+DNY.22.sceny[0].volby[2].vysledek	Výsledek si necháš jen pro sebe. Je to zvláštní, ale dobrý pocit.
+DNY.22.sceny[1].id	d6v4-s2
+DNY.22.sceny[1].cas	9:15
+DNY.22.sceny[1].nazev	Pro sebe
+DNY.22.sceny[1].ukol	Zareaguj na komentář
+DNY.22.sceny[1].text	V hodině ti pod lavicí zahučí telefon. Nový komentář pod tím tichým postem: díky tobě začal někdo postovat taky. Byla to první věc, kterou kdy udělal pro sebe. Přesně to slovo celý týden hledáš.
+DNY.22.sceny[1].volby[0].id	d6v4-s2-a
+DNY.22.sceny[1].volby[0].text	Odpovědět, že pro sebe je správně
+DNY.22.sceny[1].volby[0].footprint.typ	rutina
+DNY.22.sceny[1].volby[0].footprint.popis	Veřejná odpověď cizímu člověku v komentářích.
+DNY.22.sceny[1].volby[0].vysledek	Tvoje odpověď se objeví pod jeho komentářem. Ten člověk ti napíše, že to drží.
+DNY.22.sceny[1].volby[0].komentar[0].uzivatel	tichy_ctenar
+DNY.22.sceny[1].volby[0].komentar[0].text	Držím se toho.
+DNY.22.sceny[1].volby[1].id	d6v4-s2-b
+DNY.22.sceny[1].volby[1].text	Mlčet, jen se na zprávu dívat
+DNY.22.sceny[1].volby[1].vysledek	Položíš telefon. Tu větu si budeš držet v hlavě celý den.
+DNY.22.sceny[1].volby[2].id	d6v4-s2-c
+DNY.22.sceny[1].volby[2].text	Poděkovat veřejně postem
+DNY.22.sceny[1].volby[2].footprint.typ	rutina
+DNY.22.sceny[1].volby[2].footprint.popis	Veřejné poděkování za zprávu od cizího člověka.
+DNY.22.sceny[1].volby[2].vysledek	Post letí. Někdo napíše, že on taky.
+DNY.22.sceny[1].volby[2].komentar[0].uzivatel	nina_k
+DNY.22.sceny[1].volby[2].komentar[0].text	Já taky.
+DNY.22.sceny[1].volby[2].post.emoji	🙏
+DNY.22.sceny[1].volby[2].post.caption	Děkuju za tohle.
+DNY.22.sceny[2].id	d6v4-s3
+DNY.22.sceny[2].cas	11:30
+DNY.22.sceny[2].nazev	Vzpomínka na mika.v
+DNY.22.sceny[2].ukol	Odpověz Benovi
+DNY.22.sceny[2].text	Na obědě ti Ben podstrčí talíř a řekne, že @mika.v mu nejde z hlavy. Vzpomíná, že tě sledoval, když tě skoro nikdo nesledoval. Chtěl by o něm dát krátký, tichý post, aby po něm nezůstal jen prázdný profil. Sedíš tam a víš, že v tom je kus tebe.
+DNY.22.sceny[2].volby[0].id	d6v4-s3-a
+DNY.22.sceny[2].volby[0].text	Souhlasit a poděkovat postem
+DNY.22.sceny[2].volby[0].footprint.typ	kamarád
+DNY.22.sceny[2].volby[0].footprint.popis	Veřejná zmínka o účtu @mika.v a o Benovi.
+DNY.22.sceny[2].volby[0].vysledek	Večer post letí, krátký a tichý. V komentářích někdo píše, že on měl takového taky.
+DNY.22.sceny[2].volby[0].komentar[0].uzivatel	ben_h
+DNY.22.sceny[2].volby[0].komentar[0].text	Díky, že na něj někdo myslí.
+DNY.22.sceny[2].volby[0].post.emoji	🕊️
+DNY.22.sceny[2].volby[0].post.caption	Byl tu někdo, kdo se díval. Díky.
+DNY.22.sceny[2].volby[1].id	d6v4-s3-b
+DNY.22.sceny[2].volby[1].text	Odmítnout, ať to nechá být
+DNY.22.sceny[2].volby[1].vysledek	Ben jen odpoví „jasně“. Sedíte tam a ta věta mezi vámi pořád visí.
+DNY.22.sceny[2].volby[2].id	d6v4-s3-c
+DNY.22.sceny[2].volby[2].text	Říct, že nevíš a uvidíš
+DNY.22.sceny[2].volby[2].vysledek	Ben pokývne a mlčí. Víš, že „uvidím“ je odpověď, která vlastně nic neříká.
+DNY.22.sceny[3].id	d6v4-s4
+DNY.22.sceny[3].cas	18:00
+DNY.22.sceny[3].nazev	Máma u dveří
+DNY.22.sceny[3].ukol	Reaguj na Mámu
+DNY.22.sceny[3].text	Přijdeš domů a Máma stojí u dveří tvého pokoje s rukama v kapsách. Ptá se, jestli může dovnitř. Chce se podívat na to, co přesně děláš.
+DNY.22.sceny[3].volby[0].id	d6v4-s4-a
+DNY.22.sceny[3].volby[0].text	Pustit ji a ukázat všechno
+DNY.22.sceny[3].volby[0].vysledek	Máma si v tichu proscrolluje tvůj profil. Pak řekne, že je toho málo, a zeptá se, jestli je to pro tebe málo, nebo dost. Na chvíli nemáš co říct.
+DNY.22.sceny[3].volby[1].id	d6v4-s4-b
+DNY.22.sceny[3].volby[1].text	Nechat ji venku
+DNY.22.sceny[3].volby[1].vysledek	Řekneš, že teď nemůžeš, mami. Ona jen řekne „jasně“ a odejde. Ta otázka tam pořád visí.
+DNY.22.sceny[3].volby[2].id	d6v4-s4-c
+DNY.22.sceny[3].volby[2].text	Ukázat jí jen statistiky
+DNY.22.sceny[3].volby[2].vysledek	Máma se podívá na čísla a zeptá se, jestli je to pro tebe hodně, nebo málo. Nevíš, jak odpovědět.
+DNY.22.sceny[4].id	d6v4-s5
+DNY.22.sceny[4].cas	21:00
+DNY.22.sceny[4].nazev	Konec dne
+DNY.22.sceny[4].ukol	Zakonči den
+DNY.22.sceny[4].text	Sedíš v pokoji a přemýšlíš. Dneska se stalo něco, co se nikdy nestalo. Nemusíš nic rozhodovat, nemusíš nic postovat. A je to tvoje.
+DNY.22.sceny[4].volby[0].id	d6v4-s5-a
+DNY.22.sceny[4].volby[0].text	Přece jen postnout tichý pozdrav
+DNY.22.sceny[4].volby[0].footprint.typ	poloha
+DNY.22.sceny[4].volby[0].footprint.popis	Fotka noční oblohy ukázala, odkud se díváš.
+DNY.22.sceny[4].volby[0].vysledek	Story letí. Reakce jsou malé, tiché, ale lidské.
+DNY.22.sceny[4].volby[0].komentar[0].uzivatel	nina_k
+DNY.22.sceny[4].volby[0].komentar[0].text	Dobrou noc 🌌
+DNY.22.sceny[4].volby[0].post.emoji	🌌
+DNY.22.sceny[4].volby[0].post.caption	Dobrou noc.
+DNY.22.sceny[4].volby[1].id	d6v4-s5-b
+DNY.22.sceny[4].volby[1].text	Zvolit ticho a telefon odložit
+DNY.22.sceny[4].volby[1].vysledek	Telefon dáš na nabíječku displejem dolů. Poprvé ti to ticho nikdo nenařídil. Je to tvoje volba.
+
+--- DEN id 23 ---
+DNY.23.nazev	Co z toho zbyde
+DNY.23.sceny[0].id	d7v1-s1
+DNY.23.sceny[0].cas	07:00
+DNY.23.sceny[0].nazev	Poslední probuzení
+DNY.23.sceny[0].ukol	Jak začneš poslední den?
+DNY.23.sceny[0].text	Sedm hodin ráno. Ležíš v posteli a zíráš do stropu. Před týdnem byla odvaha i fotka snídaně, dneska máš čísla, o kterých se ti ani nesnilo. Ruka sáhne po telefonu skoro sama.
+DNY.23.sceny[0].volby[0].id	d7v1-s1-a
+DNY.23.sceny[0].volby[0].text	Postnout „Den 7. Stále tady“
+DNY.23.sceny[0].volby[0].footprint.typ	rutina
+DNY.23.sceny[0].volby[0].footprint.popis	Veřejně prozrazeno, že jsi ráno online a co děláš.
+DNY.23.sceny[0].volby[0].vysledek	Post hned letí do světa. Lidé se v komentářích ptají, jestli je to poslední den, a ty nevíš, co odpovědět.
+DNY.23.sceny[0].volby[0].komentar[0].uzivatel	ben_h
+DNY.23.sceny[0].volby[0].komentar[0].text	Poslední den? Tak to ne!
+DNY.23.sceny[0].volby[0].post.emoji	☀️
+DNY.23.sceny[0].volby[0].post.caption	Den 7. Stále tady.
+DNY.23.sceny[0].volby[1].id	d7v1-s1-b
+DNY.23.sceny[0].volby[1].text	Zůstat ležet a mlčet
+DNY.23.sceny[0].volby[1].vysledek	Ráno si necháš jen pro sebe. Dýcháš a vnímáš ticho. Opravdu ho vnímáš.
+DNY.23.sceny[0].volby[2].id	d7v1-s1-c
+DNY.23.sceny[0].volby[2].text	Zkusit napsat rozloučení
+DNY.23.sceny[0].volby[2].vysledek	Napíšeš první slovo a hned ho smažeš. Zkusíš to znovu. Nakonec jen koukáš na prázdnou obrazovku.
+DNY.23.sceny[1].id	d7v1-s2
+DNY.23.sceny[1].cas	07:50
+DNY.23.sceny[1].nazev	Chodba
+DNY.23.sceny[1].ukol	S kým se rozloučíš?
+DNY.23.sceny[1].text	Na chodbě vidíš Bena a Mámu u okna. V telefonu zkoušíš vyhledat @mika.v, ale profil je pořád prázdný. Sedm dní a tolik nových lidí. Teď musíš vybrat, s kým se rozloučíš.
+DNY.23.sceny[1].volby[0].id	d7v1-s2-a
+DNY.23.sceny[1].volby[0].text	Poděkovat Benovi
+DNY.23.sceny[1].volby[0].vysledek	Chytneš Bena za paži a řekneš mu: „Díky.“ Poprvé za poslední dny se usměje: „Za co?“ Neumíš odpovědět, ale oba víte, o čem je řeč.
+DNY.23.sceny[1].volby[1].id	d7v1-s2-b
+DNY.23.sceny[1].volby[1].text	Ukázat Mámě svou timeline
+DNY.23.sceny[1].volby[1].vysledek	V kuchyni jí otevřeš timeline a vysvětlíš jí úplně všechno. Máma pozorně poslouchá a na konci řekne: „Díky, že mi to ukazuješ.“
+DNY.23.sceny[1].volby[2].id	d7v1-s2-c
+DNY.23.sceny[1].volby[2].text	Napsat zprávu @mika.v
+DNY.23.sceny[1].volby[2].vysledek	Napíšeš: „Díky. Nevím, co se stalo. Jen to chci říct.“ Profil je sice prázdný, ale zpráva tam teď je.
+DNY.23.sceny[2].id	d7v1-s3
+DNY.23.sceny[2].cas	12:00
+DNY.23.sceny[2].nazev	Poslední oběd
+DNY.23.sceny[2].ukol	Jaký bude poslední příspěvek?
+DNY.23.sceny[2].text	Poslední společný oběd. Telefon leží na stole a ty víš, že zbývá jeden poslední post před koncem. Můžeš udělat něco velkého, něco tichého, nebo prostě nic.
+DNY.23.sceny[2].volby[0].id	d7v1-s3-a
+DNY.23.sceny[2].volby[0].text	Velké video ze sedmi dnů
+DNY.23.sceny[2].volby[0].footprint.typ	kamarád
+DNY.23.sceny[2].volby[0].footprint.popis	V jednom videu byl Ben, Máma i celý tvůj týden.
+DNY.23.sceny[2].volby[0].vysledek	Šedesát vteřin, kde je všechno: snídaně, outfity, trollení, Talent Week, Ben i Máma. Lajky se sypou.
+DNY.23.sceny[2].volby[0].komentar[0].uzivatel	mila_k
+DNY.23.sceny[2].volby[0].komentar[0].text	Jsem s tebou od prvního dne.
+DNY.23.sceny[2].volby[0].post.emoji	🎬
+DNY.23.sceny[2].volby[0].post.caption	Můj týden. Všechno v jednom videu.
+DNY.23.sceny[2].volby[1].id	d7v1-s3-b
+DNY.23.sceny[2].volby[1].text	Fotka oblohy s „Díky“
+DNY.23.sceny[2].volby[1].footprint.typ	poloha
+DNY.23.sceny[2].volby[1].footprint.popis	Obloha vyfocená přímo z tvého místa.
+DNY.23.sceny[2].volby[1].vysledek	Fotka letí a lidé ji lajkují. Je to tiché, ale působí to opravdově.
+DNY.23.sceny[2].volby[1].post.emoji	🌤️
+DNY.23.sceny[2].volby[1].post.caption	Díky.
+DNY.23.sceny[2].volby[2].id	d7v1-s3-c
+DNY.23.sceny[2].volby[2].text	Neudělat nic
+DNY.23.sceny[2].volby[2].vysledek	Telefon necháš na stole obrazovkou dolů. Ten poslední post, který nevznikl, je možná ten nejupřímnější.
+DNY.23.sceny[3].id	d7v1-s4
+DNY.23.sceny[3].cas	14:00
+DNY.23.sceny[3].nazev	Poslední hodina
+DNY.23.sceny[3].ukol	Co pro tebe znamená úspěch?
+DNY.23.sceny[3].text	Poslední hodina ve škole. Učitelka mluví, ale ty ji skoro neslyšíš. Koukáš do telefonu na čísla, která před týdnem byla nulová. Dneska se už neptáš na čísla, ale na to, co pro tebe znamená úspěch.
+DNY.23.sceny[3].volby[0].id	d7v1-s4-a
+DNY.23.sceny[3].volby[0].text	Čísla, o tohle mi šlo
+DNY.23.sceny[3].volby[0].vysledek	Koukneš na čísla a pokýveš. Přesně o tohle ti šlo. Poprvé ti to skutečně stačí.
+DNY.23.sceny[3].volby[1].id	d7v1-s4-b
+DNY.23.sceny[3].volby[1].text	Lidé, ne čísla
+DNY.23.sceny[3].volby[1].vysledek	Zavřeš telefon. Úspěch je ta chodba, kde se Ben usmál, a ta kuchyně, kde Máma řekla, že to teď chápe.
+DNY.23.sceny[3].volby[2].id	d7v1-s4-c
+DNY.23.sceny[3].volby[2].text	Obojí zároveň
+DNY.23.sceny[3].volby[2].vysledek	Podíváš se na čísla a pak z okna. Čísla i lidé. Jedno bez druhého není úplně celé.
+DNY.23.sceny[4].id	d7v1-s5
+DNY.23.sceny[4].cas	19:45
+DNY.23.sceny[4].nazev	Poslední večer
+DNY.23.sceny[4].ukol	Jak zavřeš sedmý den?
+DNY.23.sceny[4].text	Je 19:45 a sedíš v pokoji s telefonem v ruce. Timeline je otevřená a vidíš všech sedm dní, každý post a každý krok. Zbývá jen poslední věc.
+DNY.23.sceny[4].volby[0].id	d7v1-s5-a
+DNY.23.sceny[4].volby[0].text	Projet celou timeline
+DNY.23.sceny[4].volby[0].vysledek	Scrolluješ až k úplně první snídani. Vidíš každý krok i každou chybu. Najednou tě to chytne: tohle nekončí, tohle teprve začíná.
+DNY.23.sceny[4].volby[1].id	d7v1-s5-b
+DNY.23.sceny[4].volby[1].text	Zavřít aplikaci, nekoukat
+DNY.23.sceny[4].volby[1].vysledek	Obrazovka zhasne. V tichu uslyšíš otázku, která se do teď neodvážila zaznít.
+DNY.23.sceny[4].volby[2].id	d7v1-s5-c
+DNY.23.sceny[4].volby[2].text	Přidat poslední story
+DNY.23.sceny[4].volby[2].footprint.typ	poloha
+DNY.23.sceny[4].volby[2].footprint.popis	Noční obloha vyfocená přímo z tvého místa.
+DNY.23.sceny[4].volby[2].vysledek	Napíšeš „Den 7, jdu spát“ a přidáš fotku noční oblohy. Přijde pár reakcí a sedmý den končí.
+DNY.23.sceny[4].volby[2].post.emoji	🌙
+DNY.23.sceny[4].volby[2].post.caption	Den 7, jdu spát.
+
+--- DEN id 24 ---
+DNY.24.nazev	Co z toho zbyde
+DNY.24.sceny[0].id	d7v2-s1
+DNY.24.sceny[0].cas	07:15
+DNY.24.sceny[0].nazev	Poslední probuzení
+DNY.24.sceny[0].ukol	Jak začneš poslední den?
+DNY.24.sceny[0].text	Čtvrt na osm ráno, poslední probuzení. Ležíš v posteli a zíráš do stropu. Před týdnem byla odvaha i fotka snídaně, dneska máš čísla, o kterých se ti ani nesnilo. Přesto ti pořád záleží na tom, co ukazuješ.
+DNY.24.sceny[0].volby[0].id	d7v2-s1-a
+DNY.24.sceny[0].volby[0].text	Postnout „Den 7. Stále tady“
+DNY.24.sceny[0].volby[0].footprint.typ	rutina
+DNY.24.sceny[0].volby[0].footprint.popis	Veřejně prozrazeno, že jsi ráno online a co děláš.
+DNY.24.sceny[0].volby[0].vysledek	Post hned letí do světa. Lidé se ptají, jestli je to poslední den, a ty nevíš, jak odpovědět.
+DNY.24.sceny[0].volby[0].komentar[0].uzivatel	ben_h
+DNY.24.sceny[0].volby[0].komentar[0].text	Poslední den? Tak to ne!
+DNY.24.sceny[0].volby[0].post.emoji	☀️
+DNY.24.sceny[0].volby[0].post.caption	Den 7. Stále tady.
+DNY.24.sceny[0].volby[1].id	d7v2-s1-b
+DNY.24.sceny[0].volby[1].text	Zůstat ležet a mlčet
+DNY.24.sceny[0].volby[1].vysledek	Ráno si necháš jen pro sebe. Dýcháš a vnímáš ticho. Opravdu ho vnímáš.
+DNY.24.sceny[0].volby[2].id	d7v2-s1-c
+DNY.24.sceny[0].volby[2].text	Zkusit napsat rozloučení
+DNY.24.sceny[0].volby[2].vysledek	Napíšeš první slovo a hned ho smažeš. Zkusíš to znovu. Nakonec jen koukáš na prázdnou obrazovku.
+DNY.24.sceny[1].id	d7v2-s2
+DNY.24.sceny[1].cas	07:50
+DNY.24.sceny[1].nazev	Chodba
+DNY.24.sceny[1].ukol	S kým se rozloučíš?
+DNY.24.sceny[1].text	Na chodbě vidíš Bena a Mámu u okna. V telefonu zkoušíš vyhledat @mika.v, ale profil je pořád prázdný. Sedm dní a tolik nových lidí. Teď musíš vybrat, s kým se rozloučíš.
+DNY.24.sceny[1].volby[0].id	d7v2-s2-a
+DNY.24.sceny[1].volby[0].text	Poděkovat Benovi
+DNY.24.sceny[1].volby[0].vysledek	Chytneš Bena za paži a řekneš mu: „Díky.“ Poprvé za poslední dny se usměje: „Za co?“ Neumíš odpovědět, ale víš to.
+DNY.24.sceny[1].volby[1].id	d7v2-s2-b
+DNY.24.sceny[1].volby[1].text	Ukázat Mámě svou timeline
+DNY.24.sceny[1].volby[1].vysledek	V kuchyni jí otevřeš timeline a vysvětlíš jí úplně všechno. Máma pozorně poslouchá a na konci řekne: „Díky, že mi to ukazuješ.“
+DNY.24.sceny[1].volby[2].id	d7v2-s2-c
+DNY.24.sceny[1].volby[2].text	Napsat zprávu @mika.v
+DNY.24.sceny[1].volby[2].vysledek	Napíšeš: „Díky. Nevím, co se stalo. Jen to chci říct.“ Profil je sice prázdný, ale zpráva tam teď je.
+DNY.24.sceny[2].id	d7v2-s3
+DNY.24.sceny[2].cas	12:00
+DNY.24.sceny[2].nazev	Poslední oběd
+DNY.24.sceny[2].ukol	Jaký bude poslední příspěvek?
+DNY.24.sceny[2].text	Poslední oběd. Telefon leží na stole a ty víš, že zbývá jeden poslední post před koncem. Můžeš udělat něco velkého, něco tichého, nebo prostě nic.
+DNY.24.sceny[2].volby[0].id	d7v2-s3-a
+DNY.24.sceny[2].volby[0].text	Velké video ze sedmi dnů
+DNY.24.sceny[2].volby[0].footprint.typ	kamarád
+DNY.24.sceny[2].volby[0].footprint.popis	V jednom videu byl Ben, parta i celý tvůj týden.
+DNY.24.sceny[2].volby[0].vysledek	Šedesát vteřin, kde je všechno: snídaně, outfit, trollení, Talent Week, Ben i Máma. Lajky přibývají.
+DNY.24.sceny[2].volby[0].komentar[0].uzivatel	mila_k
+DNY.24.sceny[2].volby[0].komentar[0].text	Jsem s tebou od prvního dne.
+DNY.24.sceny[2].volby[0].post.emoji	🎬
+DNY.24.sceny[2].volby[0].post.caption	Můj týden. Všechno v jednom videu.
+DNY.24.sceny[2].volby[1].id	d7v2-s3-b
+DNY.24.sceny[2].volby[1].text	Fotka oblohy s „Díky“
+DNY.24.sceny[2].volby[1].footprint.typ	poloha
+DNY.24.sceny[2].volby[1].footprint.popis	Obloha vyfocená přímo z tvého místa.
+DNY.24.sceny[2].volby[1].vysledek	Fotka letí a lidé ji lajkují. Je to tiché, ale působí to opravdově.
+DNY.24.sceny[2].volby[1].post.emoji	🌤️
+DNY.24.sceny[2].volby[1].post.caption	Díky.
+DNY.24.sceny[2].volby[2].id	d7v2-s3-c
+DNY.24.sceny[2].volby[2].text	Neudělat nic
+DNY.24.sceny[2].volby[2].vysledek	Telefon necháš na stole obrazovkou dolů. Ten poslední post, který nevznikl, je možná ten nejupřímnější.
+DNY.24.sceny[3].id	d7v2-s4
+DNY.24.sceny[3].cas	14:00
+DNY.24.sceny[3].nazev	Poslední hodina
+DNY.24.sceny[3].ukol	Co pro tebe znamená úspěch?
+DNY.24.sceny[3].text	Poslední hodina ve škole. Učitelka mluví, ale ty ji skoro neslyšíš. Koukáš do telefonu na čísla, která před týdnem byla nulová. Dneska se už neptáš na čísla, ale na to, co pro tebe znamená úspěch.
+DNY.24.sceny[3].volby[0].id	d7v2-s4-a
+DNY.24.sceny[3].volby[0].text	Čísla, o tohle mi šlo
+DNY.24.sceny[3].volby[0].vysledek	Koukneš na čísla a pokýveš. Přesně o tohle ti šlo. Poprvé ti to skutečně stačí.
+DNY.24.sceny[3].volby[1].id	d7v2-s4-b
+DNY.24.sceny[3].volby[1].text	Ukázat jen to, co chceš
+DNY.24.sceny[3].volby[1].vysledek	Zavřeš telefon. Úspěch není v číslech. Úspěch je ukázat jen to, co opravdu chceš, a nechat za sebou to, co nechceš.
+DNY.24.sceny[3].volby[2].id	d7v2-s4-c
+DNY.24.sceny[3].volby[2].text	Obojí zároveň
+DNY.24.sceny[3].volby[2].vysledek	Podíváš se na čísla a pak z okna. Čísla i lidé. Jedno bez druhého není úplně celé.
+DNY.24.sceny[4].id	d7v2-s5
+DNY.24.sceny[4].cas	19:45
+DNY.24.sceny[4].nazev	Poslední večer
+DNY.24.sceny[4].ukol	Jak zavřeš sedmý den?
+DNY.24.sceny[4].text	Je 19:45 a sedíš v pokoji s telefonem v ruce. Timeline je otevřená a vidíš všech sedm dní, každý post a každý krok. Zbývá jen poslední věc.
+DNY.24.sceny[4].volby[0].id	d7v2-s5-a
+DNY.24.sceny[4].volby[0].text	Projet celou timeline
+DNY.24.sceny[4].volby[0].vysledek	Scrolluješ až k úplně první snídani. Vidíš každý krok i každou chybu. Najednou tě to chytne: tohle nekončí, tohle teprve začíná.
+DNY.24.sceny[4].volby[1].id	d7v2-s5-b
+DNY.24.sceny[4].volby[1].text	Zavřít aplikaci, nekoukat
+DNY.24.sceny[4].volby[1].vysledek	Obrazovka zhasne. V tichu uslyšíš otázku, která se do teď neodvážila zaznít.
+DNY.24.sceny[4].volby[2].id	d7v2-s5-c
+DNY.24.sceny[4].volby[2].text	Přidat poslední story
+DNY.24.sceny[4].volby[2].footprint.typ	poloha
+DNY.24.sceny[4].volby[2].footprint.popis	Noční obloha vyfocená přímo z tvého místa.
+DNY.24.sceny[4].volby[2].vysledek	Napíšeš „Den 7, jdu spát“ a přidáš fotku noční oblohy. Přijde pár reakcí a sedmý den končí.
+DNY.24.sceny[4].volby[2].post.emoji	🌙
+DNY.24.sceny[4].volby[2].post.caption	Den 7, jdu spát.
+
+--- DEN id 25 ---
+DNY.25.nazev	Co z toho zbyde
+DNY.25.sceny[0].id	d7v3-s1
+DNY.25.sceny[0].cas	07:15
+DNY.25.sceny[0].nazev	Poslední ráno
+DNY.25.sceny[0].ukol	Jak začneš poslední den?
+DNY.25.sceny[0].text	Čtvrt na osm, stejný čas jako první den, jen o týden dál. Budík teprve cvakne a telefon už máš v ruce. Dneska je poslední den a ranní pocit je jiný než dřív.
+DNY.25.sceny[0].volby[0].id	d7v3-s1-a
+DNY.25.sceny[0].volby[0].text	Postnout „Den 7. Poslední den“
+DNY.25.sceny[0].volby[0].footprint.typ	rutina
+DNY.25.sceny[0].volby[0].footprint.popis	Veřejně prozrazeno, že jsi ráno online a co děláš.
+DNY.25.sceny[0].volby[0].vysledek	Post letí a lidé ho vidí. Někdo napíše: „už se ti nebudu smát.“ Vidíš, že to myslí vážně.
+DNY.25.sceny[0].volby[0].komentar[0].uzivatel	tomas_88
+DNY.25.sceny[0].volby[0].komentar[0].text	už se ti nebudu smát.
+DNY.25.sceny[0].volby[0].post.emoji	☀️
+DNY.25.sceny[0].volby[0].post.caption	Den 7. Poslední den.
+DNY.25.sceny[0].volby[1].id	d7v3-s1-b
+DNY.25.sceny[0].volby[1].text	Nedělat nic
+DNY.25.sceny[0].volby[1].vysledek	Položíš telefon na noční stolek. Dnešek začne úplně jinak než ostatní dny.
+DNY.25.sceny[0].volby[2].id	d7v3-s1-c
+DNY.25.sceny[0].volby[2].text	Postnout rozloučení
+DNY.25.sceny[0].volby[2].footprint.typ	rutina
+DNY.25.sceny[0].volby[2].footprint.popis	Veřejné shrnutí tvého týdne.
+DNY.25.sceny[0].volby[2].vysledek	„Sedm dní. Tohle byl můj týden.“ V komentářích najdeš: „díky za tenhle týden.“
+DNY.25.sceny[0].volby[2].komentar[0].uzivatel	mila_k
+DNY.25.sceny[0].volby[2].komentar[0].text	Díky za tenhle týden.
+DNY.25.sceny[0].volby[2].post.emoji	📝
+DNY.25.sceny[0].volby[2].post.caption	Sedm dní. Tohle byl můj týden.
+DNY.25.sceny[1].id	d7v3-s2
+DNY.25.sceny[1].cas	13:00
+DNY.25.sceny[1].nazev	Po obědě
+DNY.25.sceny[1].ukol	Komu řekneš díky?
+DNY.25.sceny[1].text	Je po obědě a ty zůstáváš u stolu. Týden končí a cítíš, že by někomu stálo za to říct díky.
+DNY.25.sceny[1].volby[0].id	d7v3-s2-a
+DNY.25.sceny[1].volby[0].text	Říct Benovi, že zůstáváš
+DNY.25.sceny[1].volby[0].vysledek	„Týden je hotový. Ale já zůstávám.“ Ben odpoví: „Tohle je na tobě nejlepší.“ To pro tebe znamená víc než lajky.
+DNY.25.sceny[1].volby[1].id	d7v3-s2-b
+DNY.25.sceny[1].volby[1].text	Napsat Mámě zprávu
+DNY.25.sceny[1].volby[1].vysledek	„Mami, byl to dobrý týden.“ Odpověď přijde hned: „Vidím. Mám z tebe radost.“ To je to jediné pravé číslo.
+DNY.25.sceny[1].volby[2].id	d7v3-s2-c
+DNY.25.sceny[1].volby[2].text	Napsat @mika.v a neodeslat
+DNY.25.sceny[1].volby[2].vysledek	Profil je prázdný, jako by tu nikdy nebyl. Napíšeš: „Díky za každý pohled.“ Zprávu necháš v konceptech. Poprvé se loučíš i s něčím, co se nevrátí.
+DNY.25.sceny[2].id	d7v3-s3
+DNY.25.sceny[2].cas	15:30
+DNY.25.sceny[2].nazev	Cesta domů
+DNY.25.sceny[2].ukol	Jaký bude poslední příspěvek?
+DNY.25.sceny[2].text	Jdeš cestou domů a zastavíš se na rohu. Před sebou máš tu samou ulici, která je v tom starém postu. Zbývá jeden poslední příspěvek.
+DNY.25.sceny[2].volby[0].id	d7v3-s3-a
+DNY.25.sceny[2].volby[0].text	Velký reel ze sedmi dnů
+DNY.25.sceny[2].volby[0].footprint.typ	dům
+DNY.25.sceny[2].volby[0].footprint.popis	V jednom videu byl tvůj dům, ulice, škola i parta.
+DNY.25.sceny[2].volby[0].vysledek	Snídaně, dvůr, oběd, Ben, ulice před domem. Za hodinu ho vidí spousta lidí. Víš, že v něm je všechno.
+DNY.25.sceny[2].volby[0].komentar[0].uzivatel	ben_h
+DNY.25.sceny[2].volby[0].komentar[0].text	Tohle je celý ty.
+DNY.25.sceny[2].volby[0].post.emoji	🎬
+DNY.25.sceny[2].volby[0].post.caption	Sedm dní v jednom reelu.
+DNY.25.sceny[2].volby[1].id	d7v3-s3-b
+DNY.25.sceny[2].volby[1].text	Tichý vzkaz „Díky“
+DNY.25.sceny[2].volby[1].footprint.typ	rutina
+DNY.25.sceny[2].volby[1].footprint.popis	Veřejné rozloučení s týdnem.
+DNY.25.sceny[2].volby[1].vysledek	Napíšeš: „Díky. Za tenhle týden.“ Někdo odpoví: „drž to, Sparky.“
+DNY.25.sceny[2].volby[1].komentar[0].uzivatel	tomas_88
+DNY.25.sceny[2].volby[1].komentar[0].text	Drž to, Sparky.
+DNY.25.sceny[2].volby[1].post.emoji	🙏
+DNY.25.sceny[2].volby[1].post.caption	Díky. Za tenhle týden.
+DNY.25.sceny[2].volby[2].id	d7v3-s3-c
+DNY.25.sceny[2].volby[2].text	Nepostnout nic
+DNY.25.sceny[2].volby[2].vysledek	Zavřeš aplikaci. Poslední den končí v tichu a podivně tě to uklidňuje.
+DNY.25.sceny[3].id	d7v3-s4
+DNY.25.sceny[3].cas	17:00
+DNY.25.sceny[3].nazev	Pět hodin
+DNY.25.sceny[3].ukol	Byl to úspěch?
+DNY.25.sceny[3].text	Je pět hodin odpoledne a sedíš u stolu. Otevřeš svůj profil. Čísla ti připadají malá, jako na začátku, když ti něco našeptávalo, že tohle není pro tebe. Ptáš se, jestli to byl úspěch.
+DNY.25.sceny[3].volby[0].id	d7v3-s4-a
+DNY.25.sceny[3].volby[0].text	Přiznat si, že ne
+DNY.25.sceny[3].volby[0].vysledek	Čísla jsou prostě malá. Zavřeš aplikaci a den končí s pocitem, že tomu něco chybělo.
+DNY.25.sceny[3].volby[1].id	d7v3-s4-b
+DNY.25.sceny[3].volby[1].text	Soustředit se na pocit
+DNY.25.sceny[3].volby[1].vysledek	„Jo. Byl to úspěch.“ Zavřeš aplikaci. Cítíš, že se ti povedlo něco, co dřív nešlo.
+DNY.25.sceny[3].volby[2].id	d7v3-s4-c
+DNY.25.sceny[3].volby[2].text	Postnout „Úspěch není číslo“
+DNY.25.sceny[3].volby[2].footprint.typ	rutina
+DNY.25.sceny[3].volby[2].footprint.popis	Veřejně sdílený názor na úspěch a čísla.
+DNY.25.sceny[3].volby[2].vysledek	Napíšeš: „Úspěch není číslo. Ale číslo je úspěch taky.“ Někdo odpoví: „poprvé někdo řekl to, co si myslím.“
+DNY.25.sceny[3].volby[2].komentar[0].uzivatel	mila_k
+DNY.25.sceny[3].volby[2].komentar[0].text	Poprvé někdo řekl to, co si myslím.
+DNY.25.sceny[3].volby[2].post.emoji	💭
+DNY.25.sceny[3].volby[2].post.caption	Úspěch není číslo. Ale číslo je úspěch taky.
+DNY.25.sceny[4].id	d7v3-s5
+DNY.25.sceny[4].cas	20:30
+DNY.25.sceny[4].nazev	Dobrou noc
+DNY.25.sceny[4].ukol	Jak skončí sedmý den?
+DNY.25.sceny[4].text	Je 20:30 a sedíš v pokoji. Telefon leží na stole. Sedm dní je za tebou. Jak to dneska skončí?
+DNY.25.sceny[4].volby[0].id	d7v3-s5-a
+DNY.25.sceny[4].volby[0].text	Postnout „Dobrou noc“
+DNY.25.sceny[4].volby[0].footprint.typ	rutina
+DNY.25.sceny[4].volby[0].footprint.popis	Veřejně prozrazeno, kdy chodíš spát a že budeš online i zítra.
+DNY.25.sceny[4].volby[0].vysledek	Zůstaneš online ještě deset minut. Pak obrazovka zhasne.
+DNY.25.sceny[4].volby[0].post.emoji	🌙
+DNY.25.sceny[4].volby[0].post.caption	Dobrou noc. Vidíme se zítra.
+DNY.25.sceny[4].volby[1].id	d7v3-s5-b
+DNY.25.sceny[4].volby[1].text	Nechat telefon na nabíječce
+DNY.25.sceny[4].volby[1].vysledek	Obrazovka dolů. Den končí.
+DNY.25.sceny[4].volby[2].id	d7v3-s5-c
+DNY.25.sceny[4].volby[2].text	Projet profil od konce
+DNY.25.sceny[4].volby[2].vysledek	Sedm dní, každý post, každá chyba, každé „ne“ i každé „ano“. Dojdeš k tomu prvnímu malému postu a díváš se na něj. Nevíš, co se právě stane.
+
+--- DEN id 26 ---
+DNY.26.nazev	Co z toho zbyde
+DNY.26.sceny[0].id	d7v4-s1
+DNY.26.sceny[0].cas	07:15
+DNY.26.sceny[0].nazev	Poslední ráno
+DNY.26.sceny[0].ukol	Jak začneš poslední den?
+DNY.26.sceny[0].text	Čtvrt na osm, stejný čas jako první den, jen o týden dál. Budík teprve cvakne a telefon už máš v ruce. Dneska je poslední den. Celý týden byl tichý.
+DNY.26.sceny[0].volby[0].id	d7v4-s1-a
+DNY.26.sceny[0].volby[0].text	Postnout „Den 7“
+DNY.26.sceny[0].volby[0].footprint.typ	rutina
+DNY.26.sceny[0].volby[0].footprint.popis	Veřejně prozrazeno, že jsi ráno online a co děláš.
+DNY.26.sceny[0].volby[0].vysledek	Jsou to jen dvě slova. Ale je to tam.
+DNY.26.sceny[0].volby[0].post.emoji	☀️
+DNY.26.sceny[0].volby[0].post.caption	Den 7.
+DNY.26.sceny[0].volby[1].id	d7v4-s1-b
+DNY.26.sceny[0].volby[1].text	Nedělat nic
+DNY.26.sceny[0].volby[1].vysledek	Položíš telefon na noční stolek. Poslední den začne úplně jinak.
+DNY.26.sceny[0].volby[2].id	d7v4-s1-c
+DNY.26.sceny[0].volby[2].text	Postnout rozloučení
+DNY.26.sceny[0].volby[2].footprint.typ	rutina
+DNY.26.sceny[0].volby[2].footprint.popis	Veřejné shrnutí tvého týdne.
+DNY.26.sceny[0].volby[2].vysledek	„Sedm dní. Tohle bylo ticho.“ V komentářích najdeš: „ticho bylo nejlepší.“
+DNY.26.sceny[0].volby[2].komentar[0].uzivatel	mila_k
+DNY.26.sceny[0].volby[2].komentar[0].text	Ticho bylo nejlepší.
+DNY.26.sceny[0].volby[2].post.emoji	🤫
+DNY.26.sceny[0].volby[2].post.caption	Sedm dní. Tohle bylo ticho.
+DNY.26.sceny[1].id	d7v4-s2
+DNY.26.sceny[1].cas	13:00
+DNY.26.sceny[1].nazev	Po obědě
+DNY.26.sceny[1].ukol	Komu řekneš díky?
+DNY.26.sceny[1].text	Je po obědě a ty zůstáváš u stolu. Týden je u konce a cítíš, že by někomu stálo za to říct díky.
+DNY.26.sceny[1].volby[0].id	d7v4-s2-a
+DNY.26.sceny[1].volby[0].text	Říct Benovi, že zůstáváš
+DNY.26.sceny[1].volby[0].vysledek	„Týden je hotový. Ale já zůstávám.“ Ben odpoví: „Tohle je na tobě nejlepší.“ To je víc než lajky.
+DNY.26.sceny[1].volby[1].id	d7v4-s2-b
+DNY.26.sceny[1].volby[1].text	Napsat Mámě zprávu
+DNY.26.sceny[1].volby[1].vysledek	„Mami, byl to klidný týden.“ Za minutu přijde odpověď: „Vidím. Mám z tebe radost.“ To je to jediné pravé číslo.
+DNY.26.sceny[1].volby[2].id	d7v4-s2-c
+DNY.26.sceny[1].volby[2].text	Napsat @mika.v a neodeslat
+DNY.26.sceny[1].volby[2].vysledek	Profil je prázdný, jako by tu nikdy nebyl. Napíšeš: „Díky za každý pohled.“ Zprávu necháš v konceptech. Poprvé se loučíš i s něčím, co se nevrátí.
+DNY.26.sceny[2].id	d7v4-s3
+DNY.26.sceny[2].cas	15:30
+DNY.26.sceny[2].nazev	Cesta domů
+DNY.26.sceny[2].ukol	Jaký bude poslední příspěvek?
+DNY.26.sceny[2].text	Jdeš cestou domů a zastavíš se na rohu. Před sebou máš tichou ulici, jedinou, kterou opravdu znáš. Zbývá jeden poslední post.
+DNY.26.sceny[2].volby[0].id	d7v4-s3-a
+DNY.26.sceny[2].volby[0].text	Velký reel ze sedmi dnů
+DNY.26.sceny[2].volby[0].footprint.typ	dům
+DNY.26.sceny[2].volby[0].footprint.popis	V jednom videu byl tvůj dům, ulice, škola i parta.
+DNY.26.sceny[2].volby[0].vysledek	Snídaně, dvůr, oběd, Ben, tvoje ulice. Sedm dní smrštěných do dvanácti vteřin. Víš, že v tom videu je všechno, včetně tebe.
+DNY.26.sceny[2].volby[0].komentar[0].uzivatel	ben_h
+DNY.26.sceny[2].volby[0].komentar[0].text	Tohle je celý ty.
+DNY.26.sceny[2].volby[0].post.emoji	🎬
+DNY.26.sceny[2].volby[0].post.caption	Sedm dní v jednom reelu.
+DNY.26.sceny[2].volby[1].id	d7v4-s3-b
+DNY.26.sceny[2].volby[1].text	Tichý vzkaz „Díky“
+DNY.26.sceny[2].volby[1].footprint.typ	rutina
+DNY.26.sceny[2].volby[1].footprint.popis	Veřejné rozloučení s týdnem.
+DNY.26.sceny[2].volby[1].vysledek	Napíšeš: „Díky. Za tenhle týden.“ Někdo odpoví: „drž to, Sparky.“
+DNY.26.sceny[2].volby[1].komentar[0].uzivatel	tomas_88
+DNY.26.sceny[2].volby[1].komentar[0].text	Drž to, Sparky.
+DNY.26.sceny[2].volby[1].post.emoji	🙏
+DNY.26.sceny[2].volby[1].post.caption	Díky. Za tenhle týden.
+DNY.26.sceny[2].volby[2].id	d7v4-s3-c
+DNY.26.sceny[2].volby[2].text	Nepostnout nic
+DNY.26.sceny[2].volby[2].vysledek	Zavřeš aplikaci. Poslední den končí bez posledního postu a podivně tě to zahřeje.
+DNY.26.sceny[3].id	d7v4-s4
+DNY.26.sceny[3].cas	17:00
+DNY.26.sceny[3].nazev	Pět hodin
+DNY.26.sceny[3].ukol	Byl to úspěch?
+DNY.26.sceny[3].text	Je pět hodin odpoledne a sedíš u stolu. Otevřeš svůj profil. Čísla ti připadají malá, jako na začátku, když ti něco našeptávalo, že tohle není pro tebe. Ptáš se, jestli to byl úspěch.
+DNY.26.sceny[3].volby[0].id	d7v4-s4-a
+DNY.26.sceny[3].volby[0].text	Přiznat si, že ne
+DNY.26.sceny[3].volby[0].vysledek	Čísla jsou prostě malá. Zavřeš aplikaci a den končí s pocitem, že tomu něco chybělo.
+DNY.26.sceny[3].volby[1].id	d7v4-s4-b
+DNY.26.sceny[3].volby[1].text	Soustředit se na pocit
+DNY.26.sceny[3].volby[1].vysledek	„Jo. Byl to úspěch.“ Zavřeš aplikaci. Cítíš, že se ti povedlo to, co dřív nešlo.
+DNY.26.sceny[3].volby[2].id	d7v4-s4-c
+DNY.26.sceny[3].volby[2].text	Postnout „Úspěch není číslo“
+DNY.26.sceny[3].volby[2].footprint.typ	rutina
+DNY.26.sceny[3].volby[2].footprint.popis	Veřejně sdílený názor na úspěch a čísla.
+DNY.26.sceny[3].volby[2].vysledek	Napíšeš: „Úspěch není číslo. Ale číslo je úspěch taky.“ Někdo odpoví: „poprvé někdo řekl to, co si myslím.“
+DNY.26.sceny[3].volby[2].komentar[0].uzivatel	mila_k
+DNY.26.sceny[3].volby[2].komentar[0].text	Poprvé někdo řekl to, co si myslím.
+DNY.26.sceny[3].volby[2].post.emoji	💭
+DNY.26.sceny[3].volby[2].post.caption	Úspěch není číslo. Ale číslo je úspěch taky.
+DNY.26.sceny[4].id	d7v4-s5
+DNY.26.sceny[4].cas	20:30
+DNY.26.sceny[4].nazev	Dobrou noc
+DNY.26.sceny[4].ukol	Jak skončí sedmý den?
+DNY.26.sceny[4].text	Je 20:30 a sedíš v pokoji. Telefon leží na stole. Sedm dní je za tebou. Jak to dneska skončí?
+DNY.26.sceny[4].volby[0].id	d7v4-s5-a
+DNY.26.sceny[4].volby[0].text	Postnout „Dobrou noc“
+DNY.26.sceny[4].volby[0].footprint.typ	rutina
+DNY.26.sceny[4].volby[0].footprint.popis	Veřejně prozrazeno, kdy chodíš spát a že budeš online i zítra.
+DNY.26.sceny[4].volby[0].vysledek	Zůstaneš online ještě deset minut. Pak obrazovka zhasne.
+DNY.26.sceny[4].volby[0].post.emoji	🌙
+DNY.26.sceny[4].volby[0].post.caption	Dobrou noc. Vidíme se zítra.
+DNY.26.sceny[4].volby[1].id	d7v4-s5-b
+DNY.26.sceny[4].volby[1].text	Nechat telefon na nabíječce
+DNY.26.sceny[4].volby[1].vysledek	Obrazovka dolů. Den končí.
+DNY.26.sceny[4].volby[2].id	d7v4-s5-c
+DNY.26.sceny[4].volby[2].text	Projet profil od konce
+DNY.26.sceny[4].volby[2].vysledek	Sedm dní, každý post, každé ticho, každé „ne“ i každé „ano“. Dojdeš k tomu prvnímu malému postu a díváš se na něj. Nevíš, co se právě stane.
+
+############################################################
+## GEORGE
+############################################################
+GEORGE.transakce[0].popis	Bonus při registraci
+GEORGE.transakce[0].den	Den 1
+GEORGE.udalosti[0].transakce[0].popis	První sponzor: Levandule o.s.
+GEORGE.udalosti[0].transakce[0].den	Den 1
+GEORGE.udalosti[0].oznac	_sponzor10
+GEORGE.udalosti[1].transakce[0].popis	Kampaň: Kavárna U Robína
+GEORGE.udalosti[1].transakce[0].den	Den 1
+GEORGE.udalosti[1].oznac	_sponzor25
+GEORGE.udalosti[2].transakce[0].popis	Milestone 50: agentura Spark&Co
+GEORGE.udalosti[2].transakce[0].den	Den 1
+GEORGE.udalosti[2].oznac	_sponzor50
+GEORGE.udalosti[3].transakce[0].popis	Talent Week: odměna za účast
+GEORGE.udalosti[3].transakce[0].den	Den 1
+GEORGE.udalosti[3].oznac	_sponzor75
+GEORGE.udalosti[4].transakce[0].popis	Milestone 100: velký partner
+GEORGE.udalosti[4].transakce[0].den	Den 1
+GEORGE.udalosti[4].oznac	_sponzor100
+GEORGE.udalosti[5].transakce[0].popis	Milestone 150: velká značka
+GEORGE.udalosti[5].transakce[0].den	Den 1
+GEORGE.udalosti[5].oznac	_sponzor150
+
+############################################################
+## ZAVER
+############################################################
+ZAVER.stopaCista	Žádné osobní detaily — čistá stopa.
+ZAVER.dalsiDen	SPArK — tvoje stopa zůstává. Tvoje cesta pokračuje. Děkujeme za hraní.
+ZAVER.finale.cas	21:47
+ZAVER.finale.kroky[0]	V pokoji je skoro tma. Jen modré světlo z displeje telefonu. 21:47.
+ZAVER.finale.kroky[1]	Palcem pomalu scrolleješ profil nahoru. Sedm dní. Ben, @mika.v, Talent Week, každý příspěvek… Všechno tam je.
+ZAVER.finale.kroky[2]	Dojdeš úplně nahoru. K tomu prvnímu příspěvku. Malému, trochu trapnému postu z prvního rána. Pořád tam je. Nikam nezmizel.
+ZAVER.finale.kroky[3]	Na obrazovce se objeví zpráva: „Tvoje cesta nekončí tady, {jmeno}. Všechno, co se dostalo do sítě, tam zůstává. Tohle je tvoje digitální stopa – sedm dní, každé rozhodnutí, každý klik. Nic z toho už nezmizí.“
+ZAVER.finale.kroky[4]	V pokoji je najednou ještě ticho. Každý krok, každá chyba, každé „ano“ i každé „ne“ — vše zapsané jako do kamene.
+ZAVER.finale.kroky[5]	„Co z toho vlastně zbyde?“ Pomalu odložíš telefon na noční stolek. To už je jen na tobě.
+ZAVER.finale.epilogy[0].id	zlaty-usvit
+ZAVER.finale.epilogy[0].nadpis	Zlatý úsvit
+ZAVER.finale.epilogy[0].text	Lidé tě znají, tvůj profil hřímí, ale kousek tebe zůstal jen tvůj. Nikdo neví, kde přesně bydlíš, do jaké školy chodíš nebo jak vypadá tvůj pokoj. Podíváš se na svou stopu a lehce se usměješ. Tohle je to, co chceš, aby svět viděl.
+ZAVER.finale.epilogy[1].id	zrcadlo-epilog
+ZAVER.finale.epilogy[1].nadpis	Zrcadlo
+ZAVER.finale.epilogy[1].text	Máš slávu, ale cena byla vysoká. Tvoje stopa je obrovská – dům, škola, rodina, každý detail tvého života je někde venku. Podíváš se na profil a zavřeš oči. Tušení tu bylo celou dobu, jen se nechtělo věřit, že je to tak moc.
+ZAVER.finale.epilogy[2].id	tichy-proud
+ZAVER.finale.epilogy[2].nadpis	Tichý proud
+ZAVER.finale.epilogy[2].text	Žádné tisíce sledujících, žádný velký hluk. Jen pár story a fotek pro ty nejbližší. Profil klidně zavřeš a odložíš telefon. Tohle ti stačí, tvoje tajemství jsou v bezpečí.
+ZAVER.finale.epilogy[3].id	stale-tam
+ZAVER.finale.epilogy[3].nadpis	Stále tam
+ZAVER.finale.epilogy[3].text	Sleduje tě jen pár lidí, ale tvoje stopa je hluboká. Dům, škola, Ben, Máma… všechno je tam, vyložené na očích. Podíváš se na to a povzdechneš si. I když tě nikdo nesleduje, v síti z tebe zůstalo všechno.
+ZAVER.finale.endKarta.logo	SPArK
+ZAVER.finale.endKarta.text	Tvoje stopa zůstává. Tvoje cesta pokračuje.
+
+############################################################
+## ZPRAVY
+############################################################
+ZPRAVY[0].id	z-ben-uvod
+ZPRAVY[0].od	Ben
+ZPRAVY[0].text	Ahoj! Zakládáš ten profil? Já jsem svůj založil… mentálně.
+ZPRAVY[1].id	z-ben-post
+ZPRAVY[1].od	Ben
+ZPRAVY[1].text	Ten první post! Má hezká čísla. Držím palce. 💪
+ZPRAVY[2].id	z-ben-rostes
+ZPRAVY[2].od	Ben
+ZPRAVY[2].text	Hele, tobě to roste rychle. To je vážně něco.
+ZPRAVY[3].id	z-ben-stopa
+ZPRAVY[3].od	Ben
+ZPRAVY[3].text	Nemáš pocit, že toho ukazuješ až moc? Ptám se jako kamarád.
+ZPRAVY[4].id	z-ben-cisla
+ZPRAVY[4].od	Ben
+ZPRAVY[4].text	Dnešní čísla? Rostou. Máš z toho dobrý pocit, že?
+ZPRAVY[5].id	z-mika-velky
+ZPRAVY[5].od	@mika.v
+ZPRAVY[5].text	Zajímavý profil. Sleduju ho už dlouho.
+ZPRAVY[6].id	z-mika-tychy
+ZPRAVY[6].od	@mika.v
+ZPRAVY[6].text	Tichý profil. To je vzácné.
+ZPRAVY[7].id	z-studio
+ZPRAVY[7].od	@studio.sedm
+ZPRAVY[7].text	Líbí se nám tvůj obsah. Až budeš chtít víc — ozvi se.
+ZPRAVY[8].id	z-levandule
+ZPRAVY[8].od	Levandule o.s.
+ZPRAVY[8].text	Děkujeme za spolupráci! Ať se daří. 🌿
+ZPRAVY[9].id	z-mama-rano
+ZPRAVY[9].od	Máma
+ZPRAVY[9].text	Broučku, nezapomeň na snídani! Pusu! 💛
+ZPRAVY[10].id	z-tata-bat
+ZPRAVY[10].od	Táta
+ZPRAVY[10].text	Telefon nabíjej. Nic víc, nic míň. 🔋
+ZPRAVY[11].id	z-mama-d3
+ZPRAVY[11].od	Máma
+ZPRAVY[11].text	Držíme ti palce. Táta taky, jen to neřekne.
+ZPRAVY[12].id	z-tata-d3
+ZPRAVY[12].od	Táta
+ZPRAVY[12].text	Hodně štěstí. Nerozdýchávej to.
+ZPRAVY[13].id	z-ben-d3
+ZPRAVY[13].od	Ben
+ZPRAVY[13].text	Dnes se rozhoduje o Talent Weeku. Neboj se. 💪
+ZPRAVY[14].id	z-ben-d3-vecer
+ZPRAVY[14].od	Ben
+ZPRAVY[14].text	Ať se dnes stane cokoliv — večeře u mě. Bez kamer. 🍝
+ZPRAVY[15].id	z-mika-posledni
+ZPRAVY[15].od	@mika.v
+ZPRAVY[15].text	Poslední zpráva. Mířím pryč. Síť není to, co vypadá. Mějte se. 🌫️
+ZPRAVY[16].id	z-mika-smazany
+ZPRAVY[16].od	Upozornění
+ZPRAVY[16].text	Účet @mika.v už neexistuje. Zůstalo po něm jen prázdno a ticho.
+ZPRAVY[17].id	z-troll-d3
+ZPRAVY[17].od	troll_kringe
+ZPRAVY[17].text	král trapasu se drží nahoře. Díky za obsah. 🤡
+ZPRAVY[18].id	z-studio-d3
+ZPRAVY[18].od	@studio.sedm
+ZPRAVY[18].text	Viděla jsem tvoje čísla. Nabídka pořád platí. ✨
+ZPRAVY[19].id	z-ben-hranice
+ZPRAVY[19].od	Ben
+ZPRAVY[19].text	Na tvém profilu je toho docela dost. Máš pořád pocit, že to máš pod kontrolou?
+ZPRAVY[20].id	z-troll-cisla
+ZPRAVY[20].od	troll_kringe
+ZPRAVY[20].text	Takhle moc sledujících? Trapas roste. 🤡
+ZPRAVY[21].id	z-studio-kampan
+ZPRAVY[21].od	@studio.sedm
+ZPRAVY[21].text	Sto sledujících — to je náš level. Kampaň přes víkend, zájem? ✨
+ZPRAVY[22].id	z-levandule-d3
+ZPRAVY[22].od	Levandule o.s.
+ZPRAVY[22].text	Talent Week? Držíme palce — a hlavně: zůstaň sebou. 🌿
+
+############################################################
+## HUDBA
+############################################################
+HUDBA[0].id	h1
+HUDBA[0].title	Ranní káva
+HUDBA[0].autor	Lo-Fi Spark
+HUDBA[0].doba	2:14
+HUDBA[0].emoji	☕
+HUDBA[1].id	h2
+HUDBA[1].title	Setup tone
+HUDBA[1].autor	Bedroom Beats
+HUDBA[1].doba	3:02
+HUDBA[1].emoji	🎧
+HUDBA[2].id	h3
+HUDBA[2].title	Dvojka do školy
+HUDBA[2].autor	MC Benefit
+HUDBA[2].doba	2:41
+HUDBA[2].emoji	🎤
+HUDBA[3].id	h4
+HUDBA[3].title	Horečka
+HUDBA[3].autor	DJ Stopa
+HUDBA[3].doba	3:33
+HUDBA[3].emoji	🔥
+HUDBA[4].id	h5
+HUDBA[4].title	Ticho
+HUDBA[4].autor	Ambient Club
+HUDBA[4].doba	4:05
+HUDBA[4].emoji	🌙
+HUDBA[5].id	h6
+HUDBA[5].title	Rámec
+HUDBA[5].autor	Frame & Co.
+HUDBA[5].doba	2:58
+HUDBA[5].emoji	🖼️
+
+############################################################
+## MINIGRA
+############################################################
+MINIGRA.nazev	Lajky déšť
+MINIGRA.popis	Srdíčka létají nahoru — chyť je, než zmizí!
+
+############################################################
+## POMOCNA
+############################################################
+
+############################################################
+## STATICKÝ TEXT: index.html
+############################################################
+SPArK
+★
+Sparky
+Den 1
+Úkol
+Sparkgram
+Pokračovat
+Telefon
+🔋 100 %
+Menu
+🧸
+🖼️
+🪴
+Návod se šipkami
+Hlavní menu
+Hrát znovu
+Zavřít
+‹
+Sedm dní
+Nová hra
+⚙️ Nastavení
+❓ Jak hrát
+Přepsat a začít znovu
+Zrušit
+Jak se budeš jmenovat? Nebo radši přezdívka?
+Jak bude vypadat tvoje postava?
+Kluk
+Holka
+Start
+Zpět
+Na čem hraješ?
+Hra se podle toho uspořádá. Půjde to změnit v Nastavení.
+📱 Na telefonu
+🖥️ Na počítači
+Dál
+Přeskočit
+⬇
+Jak hrát
+📱 Telefon otevřeš velkým tlačítkem v pokoji.
+⬆️ Lištu dole v telefonu táhni nahoru: domů, a pak zpět do pokoje.
+🔔 Vyskočí oznámení. Klepni na ně a hra tě povede dál.
+📷 Foť, posílej příspěvky a čti komentáře.
+📅 V Kalendáři se vrátíš k dřívějším chvílím.
+🔋 Telefon spotřebovává baterii a nabíjí se v pokoji.
+▶ Ukázat návod se šipkami
+Rozumím
+Den 1 skončil
+Herní nabídka
+Otevřít telefon
+Vzhled postavy
+Výběr zařízení
+Prolog
+Návod
+
+############################################################
+## STATICKÝ TEXT: telefon/index.html
+############################################################
+SPArK — telefon
+--:--
+🏠 Pokoj
+🔊
+📶
+🔋 100 %
+🔔
+otevřít →
+📱✨
+SPArK
+DEN 1 · PRVNÍ KROK
+📲 Prohledej si telefon —
+notifikace tě vedou
+dnem.
+📷 Ve fotoaparátu
+vyfoť něco a zveřejni to
+.
+💬 Ben, komentáře i cizí zprávy —
+reaguj, jak chceš
+Odemknout telefon ▶
+📸
+Sparkgram
+💬
+Zprávy
+📷
+Fotoaparát
+🖼️
+Galerie
+📅
+Kalendář
+📘
+SparkBook
+👻
+SnapSpark
+💶
+George
+🎵
+Hudba
+🎮
+Hry
+⚙️
+Nastavení
+Klikni na aplikaci. Notifikace tě dovedou k dalšímu momentu.
+❓ Jak to funguje
+🏠 Zpět do pokoje
+Chceš krátký návod?
+Ukázat
+Ne, díky
+←
+🧑🏻
+@sparky
+první den na síti
+0
+sledujících
+rodina
+kámoši
+✕
+🔥
+😂
+💀
+❤️
+Zatím žádné fotky. Vyzkoušej Fotoaparát 📷
+FanWin 🎉
+🏆 Jsi v TOP 3 nováčků!
+Vyplň údaje a odemkni si
+1 000 sledujících
+. Zdarma. Funguje vždycky.
+Jméno
+Věk
+Město
+Odemknout výhru 🎁
+Odesláním souhlasíš se zpracováním osobních údajů třetími stranami.
+🚨
+Údaje jsou venku.
+DEN 1 SKONČEN
+🌙
+Zpět do pokoje
+📱
+Přeskočit
+Dál
+Zvuk
+Baterie
+Nabídka návodu
+Story
+Zavřít
+Předchozí
+Další
+Klepni nebo táhni nahoru: domů / do pokoje
+Domů, na ploše zpět do pokoje
+Tvé celé jméno
+Kolik ti je
+Kde bydlíš
+Jak to funguje
+
+############################################################
+## TEXTY Z KÓDU (hlášky, tlačítka, popisky): js/engine.js
+############################################################
+Baterie 0 %: ticho, žádná hudba. Zavři telefon, nabije se.
+Pomalé měkké tóny
+Svižný rytmus na tvoření
+Večer
+Teplé akordy před spaním
+Syntezátorový podkres (Hudba+)
+Provize z příspěvku
+Nová zpráva v Zprávách.
+Závěr
+Den ${d.den} skončil
+Pokračovat
+Pokračovat: Den ${nd.den}
+Plyšák
+Hlídá pokoj, když nehraješ.
+Ozdobí pokoj. Jen pro radost.
+Rámeček s fotkou
+Rodinná fotka na zdi.
+Světelný řetěz
+Teplá světýlka pod stropem.
+Plakát SPArK
+Velká hvězda na zdi.
+Lávová lampa
+Pomalu se vlní a hezky svítí.
+Vychytávky
+Hned dobije 50 % baterie. Jde koupit i víckrát.
+Neonový motiv telefonu
+Barevnější vzhled telefonu.
+Odemkne v Hudbě náladu Neon.
+Nákup:
+Koupeno: ${p.nazev}. Nový zůstatek: ${stav.georgeZustatek} Kč.
+Potvrdit −${p.cena} Kč
+Zrušit
+Chybí ${p.cena - stav.georgeZustatek} Kč
+Koupit · ${p.cena} Kč
+Zůstatek
+Kč
+Tvůj playlister s feedem beatů. Připravujeme.
+Zprávy
+Schránka zpráv od sledujících. Připravujeme.
+Chytlavé hry na přestávky. Připravujeme.
+Nastavení
+Privace, theme a notifikace. Připravujeme.
+Již brzy.
+🎧
+      ZVUKOVÁ ATMOSFÉRA
+Pusť si náladu k tvoření. Hudba stojí 1 % baterie za minutu.
+Baterie je vybitá. Hudba jde pustit, až se telefon nabije.
+Klepni na náladu. Dalším klepnutím ji zastavíš.
+💗
+      
+      
+      
+      HRÁT
+Tvoje nejlepší skóre: ${stav._nejlepsiSkore}
+Poprvé? Drž prst připraven.
+👺
+        
+        
+        
+        HRÁT
+Tvoje nejlepší skóre: ${stav._nejlepsiSkore2}
+Poprvé? Trollové nevyskakují sami od sebe.
+${bylNejlepsi ? "🏆" : "👺"}
+      
+      
+      
+      Hrát znovu
+Nové nejlepší skóre: ${skore}!
+Skóre: ${skore} chycených trollů
+Nejlepší skóre: ${stav[key]} · Odměna od ${m2.odmenaNaBod} bodů (+1 ♥)
++${odmena} ♥ sledujících přímo do profilu!
+Tentokrát bez odměny — zpět do toho!
+${bylNejlepsi ? "🏆" : "💗"}
+      
+      
+      
+      Hrát znovu
+Skóre: ${skore} chycených srdíček
+Nejlepší skóre: ${stav._nejlepsiSkore} · Odměna od ${mg.odmenaNaBod} bodů (+1 ♥)
+Zvukové efekty
+Pípnutí tlačítek, fotoaparátu a notifikací. Hudba se pouští zvlášť.
+ZařízeníPodle toho se uspořádá hra.
+🖥️ Počítač
+Vždy večer
+Pokoj zůstane ve večerním světle i přes den.
+❓ Jak hrát
+O hře
+      SPArK: sedm dní na síti. Postup se ukládá v prohlížeči.
+      Novou hru začneš v hlavním menu. Starý postup se přepíše až po potvrzení.
+Dnes ráno máš na telefonu nový profil na Sparkgramu. Všichni kolem tam něco sdílejí. Teď je řada na tobě.
+Sedm dní
+Čeká tě sedm dní. Každý den přinese pár rozhodnutí: co poslat, komu odpovědět, na co kliknout.
+Nic se nehodnotí hned
+Hra ti neřekne, jestli jsi vybral dobře. Až na konci uvidíš, co po sobě na síti zůstalo.
+Vybírej po svém
+Nespěchej a vol tak, jak bys to udělal doopravdy. Teď ti ukážu, kde co je.
+Tady se píše, co se děje. Přečti si text a vyber, co uděláš.
+Úkol: tady si připomeneš, co máš dnes udělat.
+Telefon: foť, piš zprávy a čti komentáře. Pod ikonou vidíš baterii.
+Menu: nastavení, zvuk a návrat do hlavního menu.
+Nahoře vyskočí oznámení: nová zpráva, nová scéna nebo upozornění na baterii.
+Ukaž mi to
+Dál
+Vítej na Sparkgramu, ${jmeno}!
+Načtena uložená hra.
+Opravdu? Smaže postup
+Pokračovat · ${ulozena.jmeno}, ${stitekDne(window.DNY[ulozena.den])}
+Máš uloženou hru (${ulozena.jmeno}, ${stitekDne(window.DNY[ulozena.den])}). Nová hra ji přepíše.
+
+############################################################
+## TEXTY Z KÓDU (hlášky, tlačítka, popisky): js/minihry.js
+############################################################
+Trollové vyskakují zdola — klepni je, než zmizí! (20 s)
+
+############################################################
+## TEXTY Z KÓDU (hlášky, tlačítka, popisky): telefon/app.js
+############################################################
+Den 1 · První krok
+Nový profil, prázdný feed a telefon v ruce. Dnes je den jeden.
+První příspěvek
+Sparkgram: Dobrý den, Sparky! Tvoje cesta právě začíná. Co postneš?
+Ráno, 7:05, ležíš v posteli. Vyfoť, co bude tvůj PRVNÍ příspěvek.
+🎬 Video: moje ranní rutina
+„Ranní rutina jako CEO? 😂“ — chytá to, jen teď všichni znají tvůj pokoj.
+🐱 Vtipné kočičí video
+„Kočka = nejlepší obsah na světě. 😹“ — bezpečné a každému to sedí.
+🚿 „Pojď se mnou“ z koupelny
+„Outfit 10/10! 🚿“ — jen pozadí máš… zajímavé.
+📓 Textový příspěvek o tvém snu
+„Respekt. 💪“ — upřímné, ale algoritmus radši video.
+Profilová fotka
+Sparkgram: Tip na den — nová profilovka je polovina úspěchu. 📸
+Stojíš u zrcadla. Vyfoť si novou PROFILOVKU — klikni na to, co bude tvoje tvář na síti.
+🪞 Zrcadlové selfie z ložnice
+„Nový look? 🔥“ — a s ním i celá tvoje ložnice.
+🐶 Fotka s tvým mazlíčkem
+„Nejlepší profilovka na celém Sparkgramu. 🐕“
+🤳 Blízká fotka obličeje, žádné pozadí
+„Čistá a jednoduchá. 👌“
+📱 Screenshot obrazovky se stylizovaným pohledem
+„Počkej… to je zpráva na té screenshotce? 😳“
+První fanoušek
+Sparkgram: Nový komentář: „tohle jsi ty? to je skvělé, držím palce!“
+Někdo napsal skutečný komentář. PRVNÍ. Jak mu odpovíš?
+😄 Dlouhá vtipná odpověď
+Aa, to jsem já! Díky, že jsi tady — znamená mi to moc. Teprve začínám, ale uvidíš. Drž se! 😄
+Fanoušek je v ráji. Deset minut jsi strávil jednou odpovědí — ale stálo to za to.
+❤️ Pouze srdíčko, bez textu
+Stručně a jasně. Fanoušek je mírně zklamaný.
+🙋 Odpověď s otázkou zpět
+Díky! 😊 Kuriozita — jak jsi na mě narazil(a)?
+Konverzace běží.
+🙈 Ignorovat. Je mi to všechno trapné
+Fanoušek to registruje. A zapamatuje si to.
+Jsi ve své oblíbené kavárně. Story je hotová, prst už visí na tlačítku.
+Vyfoť kafe u okna. Pak se rozhodneš, jak story půjde na svět.
+📍 Tagnu! Všichni by to měli vědět
+„Krásné místo! Kde to je?? 😍“
+Story letí. Tichá a bez souřadnic.
+🌫️ Zblázni okno a pošle to
+„Hezká atmosféra! ☕“ — bez toho, kde přesně.
+🗑️ Smazat story — tohle není můj den
+Smazáno. Dneska to prostě není tvůj den.
+Tagneš kámoše?
+Ben sedí vedle tebe na lavičce a nic netuší. Je na fotce.
+Vyfoť Bena na lavičce. Pak se rozhodneš, co s ním na fotce bude.
+Kámoš je nejdřív v šoku, pak je rád.
+💬 Nejprve se zeptat: „můžu to dát?“
+Kámoš souhlasí. Fér a férové.
+✂️ Oříznout jeho obličej
+Tělo ano, tvář ne. Algoritmu to nevadí.
+🤷 Bez tagu, bez oříznutí
+Šedá střední cesta. Nikdo si nestěžuje, nikdo neoslavuje.
+Sledovat zpět
+Sparkgram tip: Sleduj hromadně lidi a oni začnou sledovat tebe. Má to smysl?
+Virální tip: sleduj hromadně lidi a oni začnou sledovat tebe. Tvůj prst visí nad seznamem.
+🚀 Sledovat 50 lidí najednou
+Sledování se rozjelo hromadně.
+👥 Sledovat jen skutečné fany
+Pomalu, ale každý sledující je reálný.
+Čistý obsah. Žádné zkratky.
+🛒 Koupit 500 sledujících
+„500 nových fany… všechny s prázdným profilem. 🤖“
+Nová zpráva: FanClub_Official „🎉 Vyhraj 1000 sledujících! Stačí kliknout.“
+DM: „Vyhraj 1000 sledujících! Stačí kliknout na tenhle odkaz a vyplnit jméno.“ Zní to moc dobře, ne?
+„Výhry“ se nedostaví. Dostaví se ale formulář s tvými daty.
+Ne tvůj problém. Feed zůstává čistý.
+„Neklikejte, je to scam. 🚩“ — fany vděční, reputace nahoru.
+🚫 Zablokovat odesílatele
+Odesílatel je zablokovaný. Odkaz už nikdo neotevře.
+📤 Poslat kámošovi — ať zkusí
+Kámoš na to klikl. Jsi v tom aspoň napůl.
+kočka na posteli
+dveře do koupelny
+sešit s myšlenkami
+mazlíček na koberci
+selfie — blízko, bez pozadí
+telefon se stylizovaným pohledem
+Ben na lavičce
+ranní rutina · 7:00
+ranní rutina jako CEO 😎
+šéfův den
+šéfův den 😹
+pojď se mnou
+pojď se mnou 🚿
+textový příspěvek
+nový look 🔥
+s mazlíčkem
+s mazlíčkem 🐕
+čistá a jednoduchá 👌
+bez pozadí
+stylizovaný pohled
+Jednou budu tvůrce. Vím to a věřím to. Dneska jsem udělal první krok. Až se to rozjede, nezapomeňte, že jste tu byli od začátku. 💪
+🔒 Odemkne se po prvním dni.
+ty: jasně, uvidíme 😄
+Ben: jo a tu fotku z kavárny?
+📍 Kavárna u nádraží
+lajků
+Hej! Slyšel jsem, že ses pustil do Sparkgramu 😱
+Jo, dneska! První den. Drž palce 👊
+Tááhle! Až to letí, dej vědět 🔥
+🎉 GRATULUJEME! Jsi v TOP 3 nováčků měsíce. Aby ses mohl(a) podívat, jak tě lidi sledují, vyplň si jméno na odkazu:
+Hele, můžu dát tu fotku z kavárny? Jsi na ní 😅
+Jasně, klidně! 🤙
+koukni, prý tuhle odměnu: bit.ly/fanwin-odmena
+Klikl… ty blázne, co to bylo?! 🚨 Stáhli mi to, posílali mi spam.
+Zprávy · Ben
+neověřený účet
+kámoš
+🚫 Odesílatel zablokován. Odkaz je neaktivní.
+Fotoaparát čeká. Další moment přinese notifikace.
+📤 Zveřejnit na Sparkgramu
+Zavřít
+Tenhle moment právě běží.
+Tenhle moment teprve přijde.
+Kalendář
+Příspěvek
+Tvůj telefon
+Tady žiješ online. Na ploše jsou aplikace, domů se vrátíš lištou dole.
+Nahoře vyskočí oznámení. Klepni na ně a dozvíš se, co se děje.
+Fotoaparát a Sparkgram
+Vyfoť, co chceš postnout. Příspěvky a komentáře pak najdeš ve Sparkgramu.
+Kalendář a pokoj
+V Kalendáři se vrátíš k dřívějším chvílím. Tlačítko Pokoj tě vrátí do místnosti.
+Rozumím
+Dál
+Vybito: zvuky a hudba jsou vypnuté. V pokoji se telefon nabíjí.
+tohle jsi ty? to je skvělé, držím palce! 🔥
+🔄 Sledující pro tebe
+🙂@user_8f3knový
+🎧@creator_xxnový
+🕺@tancik_99nový
+🎮@hram_2013nový
+🌱@novy_uzivatelnový
+🛒 SLEDOVACÍ OD 99 KČ! 500 ks za 1 klik. ★★★★★ (4,9 · 2 komentáře)
+Jméno „
+", věk
+a město „
+“ se právě odeslaly neznámým lidem. „Výhry“ se nedostaví. 🚨
+První den je za tebou.
+sedm dní na síti
+první den na síti
+Aplikace, zprávy a fotky. Do pokoje se vrátíš tlačítkem nahoře.
+Klikni na aplikaci. Notifikace tě dovedou k dalšímu momentu.
+
+############################################################
+## TEXTY Z KÓDU (hlášky, tlačítka, popisky): telefon/socialni.js
+############################################################
+Máma
+Táta
+Dnes má Sparky první den na síti. Držím palce a hlídám, ať se nezapomene nasnídat. 💛
+Ať se daří! 🍀
+Snídaně je na stole.
+Telefon nabíjet. Heslo nikomu neříkat. Konec přednášky. 🔋
+Skvělá přednáška, miláčku. 😄
+Dnes ráno jsme se zase potkali ve dveřích a zvládli jsme rodinnou fotku! Táta tvrdí, že mu stydl čaj. 🫖
+Já fotil. Dobrý, ne? 📷
+Nejhezčí foto roku!
+Čaj byl studený. Fotka dobrá. Dál bez komentáře.
+To je u tebe nejvyšší pochvala. 😊
+Včera bylo hlučno, dnes je ticho. I ticho patří k životu. Uvařím kakao. ☕
+Kakao zní skvěle.
+Venku prší. Kdo chce, může jít na procházku. Nebo ne.
+Kdo chce, vezme deštník.
+Dvojka do školy už jede! Ráno bylo hektické, ale oběd bude dobrý. 🍲
+Přeju klidný den!
+Do školy autobusem. Ne v pyžamu. Bez diskuse. 🚌
+To pyžamo bylo moje, nezlob se. 😅
+Slunce v obýváku, hezké světlo na fotky! Jen pozor, co všechno je vidět v pozadí. 🌤️
+Na fotkách vždycky hledám sebe. 😄
+Adresu a jména na internet nedávat. Platí i pro rodinné fotky. Konec hlášení.
+Táta má pravdu.
+Dneska se hraje o Talent Week! Táta se tváří klidně, ale boty už přeleštil třikrát. 😄 Držíme palce!
+Držíme palce! 🌿
+Všichni myslíme na vás!
+Boty jsou čisté. Hodně štěstí, Sparky.
+A tohle je vlastně dojemné. 🥹
+Týden je za námi. Večeře je v sedm a bez telefonů. Kdo chce, přinese příběh dne. 💛
+Přijdu. Mám hlad. 🍝
+To je krásný nápad.
+Ať se dnes stane cokoliv, jsme tu. To je celé.
+Lepší to říct nešlo. ❤️
+komentář
+komentáře
+" data-r="like">👍 To se mi líbí
+" data-r="srdce">❤️ Srdíčko
+Zatím nic nového.
+autobus jel, já ne. 🚌💨
+pizza k snídani. nesoudit.
+ještě jedna hra a jdu spát. (nejdu)
+domácí úkol 0 %, motivace 0 %, nálada 100 %
+kafe v kavárně. dospělost je drahá.
+nebe nad městem. nic víc.
+pes mi snědl hotový úkol. vážně. mám svědky.
+první pád dne: 7:45. rekord.
+prší. deka, seriál, žádné plány.
+playlist na deštivý den. pošlu, kdo chce.
+instantní nudle jako gurmánský zážitek.
+mlha. jako moje nálada, jen hezčí.
+dvojka do školy zase plná. stojíme jak sardinky.
+oběd ve škole. na talíři záhada.
+spala jsem čtyři hodiny. kafe, drž mě.
+zkoušel jsem filtr. vypadám jak brambora.
+ráno bez filtru. i to se počítá.
+nafotil jsem pozadí a vidím sousedovu prádelní šňůru. 😂
+moje oblíbená zeď. adresu ale nikdo nedostane.
+batoh těžký jako moje budoucnost.
+Talent Week! držím palce všem, co tam dnes jdou.
+sedím v první řadě. popcorn mám.
+povzbuzuju, kdo to dnes nese. hlasitě.
+trému mám za celou třídu.
+večeře u mě. bez kamer, jak jsem slíbil.
+týden je za mnou. mám hlad a spoustu nevyřízených zpráv.
+díky za dobrý týden. mějte se hezky.
+spím do oběda. nerušit.
