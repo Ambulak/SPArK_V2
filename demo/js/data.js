@@ -1,7 +1,9 @@
 /* ============================================================
    Vlogger Go Life — demo
    Obsah: GEORGE, ZAVER, ROUTING a DNY (scény, volby, komentáře).
-   Vlastní člen 1 (viz UKOLY-TYM.md).
+   Původní autor: člen 1. Aktuální péče dle TEAM_TASKS.md: člen 3 —
+   „Herní logika a krátký příběh“. Kontrakty měnit jen po domluvě
+   s členem 4 (integrátorem).
 
    STRUKTURA:
    - window.DNY = { <internalID>: denObjekt }
@@ -15,19 +17,47 @@
      2–5   = Den 2:  2=Zrcadlo(v3) · 3=Ticho(v4) · 4=Horečka(v1) · 5=Rámec(v2)
      6–9   = Den 3 „Sedm minut slávy": 6=hvězda(v1) · 7=Rámec(v2) ·
              8=Zrcadlo(v3) · 9=Ticho(v4)
-     10    = FINÁLE „Stopa" — fallback den, který funguje s aktuálním
+     10    = FINÁLE „Stopa“ — fallback den, který funguje s aktuálním
              enginem (scény čtou stav: timeline, footprint, epilog).
-             KONTRAKT PRO OSOBU 2 (engine): po dni 3 může místo DNY[10]
-             zobrazit overlay z window.ZAVER.finale (kroky + epilogy
-             podle podminka(stav)); pak stačí v ROUTING.poDni[6..9]
-             vrátit řetězec "zaver" místo 10 a DNY[10] už se nepoužije.
+   POZOR: stav.den drží INTERNÍ ID dne, ne zobrazené číslo! Engine volá
+   zacitDen(denId) → stav.den = denId, dataDne() = DNY[stav.den] a routing
+   jako ROUTING.poDni[stav.den]. Zobrazené číslo dne je denObjekt.den;
+   POMOCNA.stopaIndex je též klíčovaný interním ID — vědomě konzistentní.
 
-   ROUTING (demo):
-   - po dni 1: fanoušci ≥ 15 × přírůstek stopy ≥ 2 → verze dne 2 (2–5)
-   - po dni 2: fanoušci ≥ 35 × přírůstek stopy BĚHEM DNE ≥ 2 → verze
-     dne 3 (6–9); přírůstek se počítá z window.POMOCNA.denniStopa
-     (součet stop vybraných voleb daného dne — ne maximum jako u dne 1)
-   - po dni 3: routing vrací 10 (finále) — viz kontrakt výše
+   KONTRAKT PRO ČLENA 4 (integrátor) — finální overlay „Stopa“:
+     Teď: po dni 3 vrací ROUTING 10 → engine dohraje DNY[10] (fallback).
+     Člen 4 může po dni 3 místo toho zobrazit overlay z
+     window.ZAVER.finale — { cas, kroky[6] ({jmeno} nahradit za stav.jmeno),
+     epilogy[4] (první s platným podminka(stav); prahy číst z
+     finale.prahStopa / finale.prahFanousci — jeden zdroj pravdy),
+     endKarta { logo, text } }.
+     Pak stačí v ROUTING.poDni[6..9] vrátit "zaver" místo 10 — ale jen
+     spolu s enginem, který "zaver" umí: DNY["zaver"] neexistuje a bez
+     úpravy enginu zmizí tlačítko dalšího dne. Změna kontraktu = domluva
+     před merge.
+
+   ROUTING (demo) — matice 2×2 (fanoušci × stopa); ověřeno vyčerpávající
+   simulací všech 136 359 her (člen 3):
+   - po dni 1 (přírůstek stopy = stav.stopa, stopaZacatekDne = 0):
+       stopa ≥ 2 × fanoušci ≥ 15 → 4 „Horečka“  (video po pokoji)
+       stopa ≥ 2 × fanoušci < 15 → 2 „Zrcadlo“  (story s geolokací)
+       stopa < 2 × fanoušci ≥ 15 → 5 „Rámec“    (selfí + odpověď)
+       stopa < 2 × fanoušci < 15 → 3 „Ticho“    (setup · selfí + ignorovat)
+   - po dni 2 (denní stopa = POMOCNA.denniStopa — součet stop vybraných
+     voleb DNE, ne maximum jako u dne 1):
+       denní stopa ≥ 2 × fanoušci ≥ 35 → 6 „hvězda“
+       denní stopa ≥ 2 × fanoušci < 35 → 8 „Zrcadlo“
+       denní stopa < 2 × fanoušci ≥ 35 → 7 „Rámec“
+       denní stopa < 2 × fanoušci < 35 → 9 „Ticho“
+     Z větví dne 2: Horečka→{6,7,9} · Zrcadlo→{8,9} · Rámec→{6,8,9} ·
+     Ticho→{6,7,8,9} → všech 4 verzí dne 3 dosažitelných.
+   - po dni 3: 6–9 → 10 (finále); po dni 10 undefined → obrazovka restartu.
+   - epilogy (na konci dne 3; kumulativní stopa × sledující):
+       < 5 × ≥ 40 → „Zlatý úsvit“ · ≥ 5 × ≥ 40 → „Zrcadlo“
+       < 5 × < 40 → „Tichý proud“ · ≥ 5 × < 40 → „Stále tam“
+     — všech 4 dosažitelných. Max 165 sledujících; všech 6 milníků
+     George (10–150) dosažitelných — dny transakcí v GEORGE.udalosti
+     odpovídají simulaci.
 
    FORMÁT SCÉNNY (čte js/engine.js):
    {
@@ -45,6 +75,11 @@
      }]
    }
    Texty drž krátké: max 1–2 věty na repliku.
+   POZOR: engine vkládá vysledek / popis / text volby / komentar / post
+   přes textContent — tohle jsou PLAIN STRINGY, bez šablon. Jména
+   hráče proto do nich nepatří (používej „ty/tvůj“); šablony (stav) =>
+   umí jen scena.text. Čísla ve scénách ber ze stavu
+   (${stav.sledujici}), nehardcoduj — větve mění počet sledujících.
    ============================================================ */
 
 // ---------- GEORGE: peníze se zobrazují jen v aplikaci George ----------
@@ -107,10 +142,11 @@ window.ZAVER = {
   stopaCista: "Žádné osobní detaily — čistá stopa.",
   georgeRadek: (stav) => `V George: ${stav.georgeZustatek} Kč`,
   dalsiDen: "SPArK — tvoje stopa zůstává. Tvoje cesta pokračuje. Děkujeme, že sis zahrál demo!",
-  // KONTRAKT PRO OSOBU 2 (engine): finální overlay „Stopa" po dni 3.
+  // KONTRAKT PRO ČLENA 4 (integrátor): finální overlay „Stopa“ po dni 3.
   // Fallback (DNY[10]) už funguje s dnešním enginem; tento config je
   // pro verzi s vlastním overlay (scroll timeline → odhalení stopy →
-  // epilog → end karta). {jmeno} v krocích nechá engine nahradit.
+  // epilog → end karta). {jmeno} v krocích nechá engine nahradit;
+  // prahy epilogů se čtou odsud (prahStopa / prahFanousci).
   finale: {
     cas: "21:47",
     prahFanousci: 40,
@@ -237,7 +273,10 @@ window.HUDBA = [
 /* Srdíčka létají zdola nahoru — hráč je klepe/unere, než zmizí.
    15 sekund, skóre = chytená srdíčka.
    Odměna: +1 sledující za MINIGRA.odmenaNaBod bodů, max MINIGRA.maxOdmena
-   (cap je kvůli routingu dema — mini-hra nesmí přehodit hráče do jiné větve). */
+   (cap drží odměnu malou, ať mini-hra hráče nepřehazuje přes prahy
+   routingu; den 1 je ošetřený — selfí + ignorovat = 11, +3 = 14 < 15.
+   U krajních hran dne 2→3 může max odměna přehodit verzi dne — vždy
+   ale jde o jinou platnou verzi, hra se nerozbití.) */
 window.MINIGRA = {
   nazev: "Lajky déšť",
   popis: "Srdíčka létají nahoru — chyť je, než zmizí!",
@@ -294,8 +333,8 @@ window.ROUTING = {
     3: (stav) => window.ROUTING.verzeDne3(stav),
     4: (stav) => window.ROUTING.verzeDne3(stav),
     5: (stav) => window.ROUTING.verzeDne3(stav),
-    // po dni 3 → finále „Stopa" (DNY[10]; viz kontrakt v hlavičce —
-    // osoba 2 může vrátit "zaver" a zobrazit ZAVER.finale overlay)
+    // po dni 3 → finále „Stopa“ (DNY[10]; viz kontrakt v hlavičce —
+    // člen 4 po napojení overlay může vrátit "zaver")
     6: () => 10,
     7: () => 10,
     8: () => 10,
@@ -2227,7 +2266,7 @@ window.DNY = {
   // ----------------------------------------------------------
   // DEN 10 — FINÁLE „Stopa" (fallback den pro aktuální engine;
   // scény čtou stav: timeline → zpráva → odhalení stopy + epilog.
-  // Po napojení overlay z ZAVER.finale (osoba 2) už se nepoužije.)
+  // Po napojení overlay z ZAVER.finale (člen 4) už se nepoužije.)
   // ----------------------------------------------------------
   10: {
     id: 10, den: 3, nazev: "Stopa — finále",
