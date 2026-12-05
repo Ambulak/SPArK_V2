@@ -1,0 +1,161 @@
+# SPArK – Den 7 – „Co z toho zbyde" – Verze 4
+
+Podmínka: FANOUŠCI < 40 a malá stopa (den 6 narostl o méně než 10).
+Tón: Poslední den. Sparky je tichý Partner.
+
+Sparky sedí ve svém pokoji.
+Dívá se na svou timeline.
+Sedm dní je za ním.
+Ptá se sám sebe.
+Bylo to o tom, co jsem ukázal?
+Nebo o tom, kdo jsem byl?
+
+================================================================
+
+Je sedm hodin a čtvrt ráno.
+Je to stejné číslo jako první den.
+Jen o týden dál.
+Budík teprve cvakne.
+Ruka už má telefon v ruce.
+Dneska je poslední den.
+Tenhle týden zůstal tichý.
+
+Může postnout: „Den 7."
+Post letí a má třicet zhlédnutí.
+Jsou to jen dvě slova.
+Ale je to tam.
+→ +3 fanoušci, +1 stopa (text, žádné osobní info)
+
+Může prostě nic nedělat.
+Položí telefon na noční stolek.
+Poslední den začne úplně jinak.
+→ stopa +0
+
+Může postnout rozloučení.
+„Sedm dní. Tohle bylo ticho."
+Post nasbírá šedesát zhlédnutí.
+V komentářích najde: „ticho bylo nejlepší."
+→ +5 fanoušci, +1 stopa (text, žádné osobní info)
+
+----------------------------------------------------------------
+
+Je po obědě.
+Sparky zůstává u stolu.
+Týden je u konce.
+Cítí, že něčemu by se měl říct díky.
+
+Zastaví Bena.
+Řekne mu: „Týden je hotový. Ale já zůstávám."
+Ben odpoví: „Tohle je na tobě nejlepší. Že zůstáváš."
+Sparky ví, že tohle je víc než jakékoli lajky.
+→ stopa +0
+
+Pošle mamince krátkou zprávu.
+„Mami, měl jsem klidný týden."
+Odpověď přijde za minutu.
+„Vidím. Mám z tebe radost."
+Sparky cítí, že tohle je to jediné pravé číslo.
+→ stopa +0
+
+Otevře DM @mika.v.
+Profil je prázdný.
+Působí to, jako by tu nikdy nebyl.
+Napiše: „Díky, že ses díval."
+Zprávu v úložné neodešle.
+Poprvé se rozloučil i s něčím, co se už nevrátí.
+→ stopa +0
+
+----------------------------------------------------------------
+
+Sparky jde cestou domů.
+Zastaví se na rohu.
+Před sebou má tichou ulici.
+Jedinou, kterou opravdu zná.
+Zbývá jeden poslední post.
+
+Vytvoří velký reel ze sedmi dnů.
+Snídaně, dvůr, obědačka, Ben, ta jeho ulice.
+Sedm dní smrštěných do dvanácti vteřin.
+Devadesát zhlédnutí za hodinu.
+Ví, že v tomhle videu je všechno.
+Včetně něj samotného.
+→ +8 fanoušci, +8 stopa (reel: dům, škola, parta, ulice)
+
+Postne tichý vzkaz.
+„Díky. Za tyhle týdny."
+Post nasbírá třicet pět zhlédnutí.
+Někdo napíše: „drž to, Sparky."
+→ +4 fanoušci, +1 stopa (text, žádné osobní info)
+
+Zavře aplikaci.
+Poslední den končí bez posledního postu.
+Podivně ho to vnitřně zahřeje.
+→ stopa +0
+
+----------------------------------------------------------------
+
+Je pět hodin odpoledne.
+Sparky sedí u stolu.
+Otevře svůj profil.
+Fanoušci: [součet].
+Je to malé číslo.
+Stejné, jako když si myslel, že tohle není pro něj.
+Ptá se, jestli to byl úspěch.
+
+Přizná si, že ne.
+Čísla jsou prostě malá.
+Zavře aplikaci.
+Den končí s pocitem, že si něco nedodal.
+→ stopa +0
+
+Soustředí se na pocit.
+„Jo. Byl jsem."
+Zavře aplikaci.
+Cítí, že udělal to, co se nikdy předtím nedokázal.
+→ stopa +0
+
+Zkusí obojí a postne.
+„Úspěch není číslo. Ale číslo je úspěch taky."
+Post nasbírá dvacet pět zhlédnutí.
+Někdo napíše: „poprvé někdo řekl to, co si myslím."
+→ +3 fanoušci, +1 stopa (text, žádné osobní info)
+
+----------------------------------------------------------------
+
+Je 20:30.
+Sparky sedí v pokoji.
+Telefon leží na stole.
+Sedm dní je za ním.
+Jak to dneska skončí?
+
+Postne: „Dobrou noc. Vidíme se zítra."
+Post nasbírá patnáct zhlédnutí.
+Zůstane online ještě deset minut.
+Pak zhasne obrazovka.
+→ +2 fanoušci, +1 stopa (text, žádné osobní info)
+
+Nechá telefon v tichu na nabíječce.
+Obrazovka dolů.
+Den končí.
+→ stopa +0
+
+Otevře profil.
+Scrollová od konce ke začátku.
+Sedm dní.
+Každý post, každé ticho.
+Každé „ne" i každé „ano".
+Dojde nahoru k tomu prvnímu malému postu.
+Dívá se na něj.
+Neví, co se právě stane.
+→ stopa +0
+Pokračování: → zaver.txt
+
+================================================================
+ZÁVĚR DNE 7 – Verze 4
+================================================================
+
+Instaspark: DEN SKONČEN.
+            Fanoušci: [součet]
+            [DIGITÁLNÍ STOPA: součet – neukazovat hráči, použít pro routing]
+
+Pokračování: → zaver.txt
