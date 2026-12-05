@@ -1,0 +1,168 @@
+"# SPArK – Den 6 – „Denní svítání" – Verze 1 (nejpopulárnější)"
+
+"Podmínka: FANOUŠCI ≥ 40 a velká stopa (den 5 narostl o 10 nebo více)."
+"Tón: Sparky je Partner. Má vlastní stránku. A teď i odpovědnost."
+"Přicházejí výsledky Talent Weeku a první poděkování od fanouška."
+
+"================================================================"
+
+"Je osm hodin ráno a ty sedíš v kuchyni u snídaně."
+"Telefon leží na stole a jeho obrazovka neustále svítí."
+"Přišlo oznámení z Instasparku."
+"Talent Week skončil a ty jsi vítězem týdne."
+"Právě v tu chvíli maminka stojí ve dveřích a viděla to."
+"Tichým hlasem řekne, že viděla, že jsi vyhrál."
+
+"Co s tím uděláš?"
+
+"Rozhodneš se to pořádně oslavit a postneš velký nápis VÝHRA."
+"Tenhle post letí jako nic jiného."
+"Máš 150 lajků a lidé ti posílají srdíčka."
+"Maminka pořád stojí ve dveřích se sklenicí v ruce a jen tak kouká."
+"→ +30 fanoušci, +1 stopa (text, žádné osobní info)"
+
+"Zůstaneš raději skromný a napíšeš jen, že to bylo super."
+"Získáš 40 lajků."
+"Maminka jen pokývne hlavou, jako by to taky čekala."
+"Něco v tobě je z toho víc spokojený."
+"→ +8 fanoušci, +1 stopa (text)"
+
+"Rozhodneš se prostě mlčet."
+"Nepostneš vůbec nic."
+"Sníš si snídani a telefon odložíš bokem."
+"Maminka se na tebe podívá trochu divně."
+"Opakuje, že jsi vyhrál, a zeptá se, proč k tomu nic neřekneš."
+"→ stopa +0"
+
+"----------------------------------------------------------------"
+
+"Je jedenáct hodin dopoledne a ty si dáváš svačinu."
+"Telefon ti v kapse pípne."
+"Přišel ti nový komentář."
+"Někdo píše, že díky tobě začal postovat taky."
+"Píše, že to bylo první, co kdy udělal pro sebe."
+"Přečteš si to třikrát."
+"Tohle je přesně ten důvod, proč sis to vůbec začal."
+"Dneska to fakt funguje."
+
+"Jak na to zareaguješ?"
+
+"Odpovíš, že je to nejlepší komentář, který jsi kdy dostal."
+"Člověk ti odpoví, že on to cítí stejně."
+"A najednou jich je v diskuzi víc."
+"Lidé začínají psát o sobě a o tom, jak těžký byl ten první krok."
+"→ +12 fanoušci, stopa +0"
+
+"Dáš komentáři jen srdíčko."
+"Žádná slova."
+"Některé věci jsou prostě na slova moc velký."
+"→ stopa +0"
+
+"Rozhodneš se to ignorovat."
+"Zavřeš aplikaci."
+"Ale cestou do školy si to přečteš znovu."
+"A zase."
+"A ještě jednou."
+"→ stopa +0"
+
+"----------------------------------------------------------------"
+
+"Je jedna hodina odpoledne a ty jsi na obědačce."
+"Ben ti předloží svůj telefon."
+"Na obrazovce je vyhledávání uživatele @mika.v."
+"Je to prázdný profil."
+"Ben se na tebe podívá a navrhne, abyste na něj nezapomněli."
+"Chce dát story, jen fotku a jednu větu."
+"Říká, že si mika nezasloužil zmizet jen tak."
+"Díváš se na to vyhledávání a pak na Bena."
+
+"Co mu odpovíš?"
+
+"Souhlasíš a napíšeš, že to byl první den s mikou."
+"Večer postneš story."
+"Přijde komentář, který se ptá, kdo to vlastně je."
+"Ben ztichne."
+"Je mu to líto, ale zároveň je mu to dobře."
+"Obojí najednou."
+"→ +6 fanoušci, +1 stopa (story, žádné osobní info)"
+
+"Odmítneš to a řekneš mu, ať si to dá sám."
+"Ben jen pokyvne a odloží telefon."
+"Mezi vámi zůstane něco neřeknutý."
+"→ stopa +0"
+
+"Začneš váhat a řekneš, že si to musíš přemyslet."
+"Večer Ben přijde, ale ty pořád nevíš."
+"Vyhledávání zůstává dole v telefonu."
+"→ stopa +0"
+
+"----------------------------------------------------------------"
+
+"Je půl piąteho odpoledne a ty jsi ve svém pokoji."
+"Maminka stojí ve dveřích."
+"Nevchází, jen tam tak stojí."
+"Řekne, že by se chtěla podívat, co přesně děláš."
+"Ptá se, co je tvoje práce."
+"Slovo práce řekne divně."
+"Jako bys to slyšel poprvé."
+
+"Co uděláš?"
+
+"Pustíš ji dovnitř."
+"Posadíte se vedle sebe u stolu."
+"Maminka listuje tvou timeline."
+"Prohlíží si všechny posty, až od té první snídaně."
+"Nakonec řekne, že teď už to chápe."
+"→ stopa +0"
+
+"Odmítneš to a řekneš, že se není co koukat."
+"Maminka na chvíli ztichne."
+"Jen řekne jasně."
+"Zavře dveře tiše."
+"Tohle ticho zní zrovna teď nejhlasitěji."
+"→ stopa +0"
+
+"Ukážeš jí jen čísla."
+"Ukážeš jí statistiky, fanoušky a lajky."
+"Maminka se podívá na čísla a pak na tebe."
+"Zeptá se, jestli jsou tohle ta důležitá."
+"Neumíš jí odpovědět."
+"→ stopa +0"
+
+"----------------------------------------------------------------"
+
+"Je půl osm večera a ty jsi ve svém pokoji."
+"Držíš v ruce telefon."
+"Dnes jsi udělal všechno správně."
+"Čísla, partner, výhra a maminka."
+"Najednou ti to dojde."
+"Dneska nemusíš nic postovat."
+"Ne proto, že bys byl unavený, ale protože to prostě chceš."
+
+"Jak zakončíš den?"
+
+"Postneš, že dnešek byl dobrý."
+"Je to jednoduchý post."
+"Získáš 35 lajků."
+"Najednou cítíš, že to vlastně nebyl potřeba."
+"Ale je to tam."
+"→ +5 fanoušci, +1 stopa (text)"
+
+"Rozhodneš se prostě nepostovat."
+"Zavřeš aplikaci."
+"Timeline tam pořád je, ale dnešek patří jen tobě."
+"→ stopa +0"
+
+"================================================================"
+"ZÁVĚR DNE 6 – Verze 1"
+"================================================================"
+
+"Instaspark: DEN SKONČEN."
+"            Fanoušci: [součet]"
+"            [DIGITÁLNÍ STOPA: součet – neukazovat hráči, použít pro routing]"
+
+"Pokračování (zítra je den 7, podle statistik):"
+"  FANOUŠCI ≥ 40 a stopa dne ≥ 10  → den7_v1.txt  (nejpopulárnější, stopu neřeší)"
+"  FANOUŠCI ≥ 40 a stopa dne < 10  → den7_v2.txt  (populární, stopu řeší)"
+"  FANOUŠCI < 40 a stopa dne ≥ 10  → den7_v3.txt  (velká stopa, žádná popularita)"
+"  FANOUŠCI < 40 a stopa dne < 10  → den7_v4.txt  (malá popularita i malá stopa)"

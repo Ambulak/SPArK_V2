@@ -1,0 +1,133 @@
+# SPArK – Den 2 – „Ticho" – Verze 4 (tichý a malý)
+
+Podmínka: FANOUŠCI < 40 a malá stopa (den 1 narostl o méně než 10).
+Tón: Sparky ukazuje minimum a sleduje ho minimum. Dneska je den, kdy se ptá, jestli tohle vůbec má smysl.
+
+================================================================
+
+Je 7:15 ráno a jsi v posteli.
+Probudíš se a hned saháš po telefonu.
+Máš pět fanoušků.
+Celkem jsi dal jen dva posty.
+Sedíš v posteli, díváš se na to číslo a ptáš se sám sebe, jestli to vůbec má smysl.
+
+  A) Nahraj jednu malou story s kávou.
+     Story letí, ale přijďou jen tři reakce.
+     Je to malé a tiché, ale aspoň je to tam.
+     → +2 fanoušci, +1 stopa (story: káva)
+
+  B) Dneska nic nepostuj.
+     Necháš si den jen pro sebe.
+     Telefon zmizí v kapse.
+     Kuchyň, snídaně a ticho.
+     Možná je tohle o něčem jiném.
+     → stopa +0
+
+  C) Postni fotku snídaně, ale bez textu.
+     Fotka croissantu získá šest lajků.
+     Je to malé, ale aspoň jsi něco dal.
+     → +3 fanoušci, +1 stopa (snídaně, žádný kontext)
+
+----------------------------------------------------------------
+
+Je 8:30 a jsi ve školní chodbě.
+Ben tě chytne za paži.
+Ptá se tě, co se stalo.
+Včera jsi byl v tom úplně, a dneska po tobě nic není.
+Chce vědět, co je to za problém.
+
+  A) Řekni mu, že to jde pomalu.
+     Řekneš to.
+     Ben se na tebe podívá a přikývne.
+     A pak už jen ticho.
+     → stopa +0
+
+  B) Vypusť to z sebe a řekni, že to možná není pro tebe.
+     Ben mlčí.
+     Sedíš tam a přemýšlíš, jestli to nebyla ta největší pravda.
+     → stopa +0
+
+  C) Jen řekni „uvidíme".
+     Ben se podívá a odejde.
+     Ty tam sedíš a přemýšlíš, jestli „uvidíme" byla vůbec odpověď.
+     → stopa +0
+
+----------------------------------------------------------------
+
+Je 10:00 a jsi právě v hodině.
+Instaspark ti hlásí, že tě začal sledovat @mika.v.
+Podíváš se na profil a vidíš desítky tisíc sledujících.
+On sleduje tebe s tvými pěti fanoušky.
+Sedíš tam a nemůžeš tomu uvěřit.
+
+  A) Odpověz mu: „Díky, že jsi tady."
+     Zpráva je odeslaná.
+     A pak následuje ticho.
+     Jen sedíš a přemýšlíš, jestli to bylo správně.
+     → +8 fanoušci, stopa +0
+
+  B) Jen se z toho potěš.
+     Nemůžeš si pomoct a usměješ se.
+     Pak se podíváš na jeho profil.
+     A zase.
+     → stopa +0
+
+----------------------------------------------------------------
+
+Je 11:30 a jsi na obědačce.
+Ben ti položí telefon na stůl.
+Nabídne ti, že tvůj profil sdílí ve svém story.
+Říká, že má čtyři sta lidi a jedno sdílení ti přinese třicet nových fanoušků.
+
+  A) Souhlas a popros ho o to.
+     Ben to sdílel.
+     Za deset minut přibylo osmnáct fanoušků.
+     Sedíš tam a přemýšlíš, jestli sis to vůbec zasloužil.
+     → +9 fanoušci, stopa +0
+
+  B) Řekni mu, ať to nechá běžet.
+     Ben přikývne.
+     Následuje ticho.
+     Ale ten pocit, kdy jsi něčemu řekl „ne", je pro tebe úplně nová věc.
+     → stopa +0
+
+----------------------------------------------------------------
+
+Je 19:30 a jsi ve svém pokoji.
+Otevřeš profil a vidíš osm fanoušků.
+Znovu se ptáš, jestli to vůbec má smysl.
+Možná je to o něčem jiném, možná ne.
+
+  A) Dej jeden velký post před spaním: „Den 2. Stále tady."
+     Post získá třiadvacet lajků.
+     Je to malé, ale upřímné.
+     Sedíš a přemýšlíš, jestli to bylo dost.
+     → +7 fanoušci, +1 stopa (textový post)
+
+  B) Odpoj se a přemýšlej o tom zítra.
+     Telefon dáš do nabíječky.
+     Ticho.
+     Za oknem je měsíc a pak spánek.
+     → stopa +0
+
+  C) Rozhodni, že to zkusíš zítra.
+     Nebo ne.
+     Uvidíš.
+     Telefon dáš do kapsy.
+     Ležíš a díváš se na strop.
+     A pak už jen ticho.
+     → stopa +0
+
+================================================================
+ZÁVĚR DNE 2 – Verze 4
+================================================================
+
+Instaspark: DEN SKONČEN.
+            Fanoušci: [součet]
+            [DIGITÁLNÍ STOPA: součet – neukazovat hráči, použít pro routing]
+
+Pokračování (dnes v den3, podle statistik):
+  FANOUŠCI ≥ 40 a stopa dne ≥ 10  → den3_v1.txt  (nejpopulárnější, stopu neřeší)
+  FANOUŠCI ≥ 40 a stopa dne < 10  → den3_v2.txt  (populární, stopu řeší)
+  FANOUŠCI < 40 a stopa dne ≥ 10  → den3_v3.txt  (velká stopa, žádná popularita)
+  FANOUŠCI < 40 a stopa dne < 10  → den3_v4.txt  (malá popularita i malá stopa)
