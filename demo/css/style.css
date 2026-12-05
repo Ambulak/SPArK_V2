@@ -1426,3 +1426,110 @@ html, body {
   }
 }
 @keyframes hint-vjezd { from { opacity: 0; transform: translateX(-50%) translateY(-8px); } }
+
+/* ============================================================
+   ČLEN 1 — FÁZE 2 (větev grafika-mistnost): nové výrazy postavy
+   (.unaveny / .decidovany / .smutny), ranní podnebí (.rano) a
+   juice (REC světélko, jiskra hvězdičky, prach ve světle, noc +
+   monitor). Přídavná sekce — existující kód zůstal nedotčený.
+
+   KONTRAKT PRO ENGINE (osoba 2):
+   1) Podnebí — v nastavPodne() vedle .vecer/.noc:
+        const rano = h < 9;                       // scény od 8:00
+        $("mistnost").classList.toggle("rano", rano);
+      (.rano se kombinuje s .vecer/.noc — jsou to přírůstkové vrstvy.)
+   2) Výrazy — engine je přidává na #mistnost podle typu volby
+      (stejně jako .react / .sad):
+        .unaveny    — unavená postava (přivřené oči, vřečka, rovná pusa,
+                      sklopená hlava)
+        .decidovany — rozhodná postava (shrnutá obočí, sebavedomá pusa)
+        .smutny     — alias pro .sad (naprosto stejný výraz)
+      Nové SVG prvky vkládá room.js: .oci-unaveny, .vrecka-unaveny,
+      .oboci-rozhodne, .pusa-rovna, .pusa-sirdko (výchozí skryté).
+   ============================================================ */
+
+/* --- výchozí skrytí nových částí obličeje --- */
+.oci-unaveny, .vrecka-unaveny, .oboci-rozhodne,
+.pusa-rovna, .pusa-sirdko { display: none; }
+
+/* --- .unaveny --- */
+#mistnost.unaveny #postava-oci { animation: none; }
+#mistnost.unaveny .oci-tecka { display: none; }
+#mistnost.unaveny .oci-unaveny { display: block; }
+#mistnost.unaveny .vrecka-unaveny { display: block; }
+#mistnost.unaveny #postava-usmev { display: none; }
+#mistnost.unaveny .pusa-rovna { display: block; }
+#mistnost.unaveny #postava-hlava {
+  transform: rotate(4deg) translateY(3px);
+  transition: transform .4s;
+}
+
+/* --- .decidovany --- */
+#mistnost.decidovany .oboci-vychodni { display: none; }
+#mistnost.decidovany .oboci-rozhodne { display: block; }
+#mistnost.decidovany #postava-usmev { display: none; }
+#mistnost.decidovany .pusa-sirdko { display: block; }
+
+/* --- .smutny = alias pro .sad (stejný výraz) --- */
+#mistnost.smutny #postava-hlava { transform: rotate(8deg) translateY(4px); transition: transform .4s; }
+#mistnost.smutny #postava-oci { animation: none; }
+#mistnost.smutny .oci-tecka { display: none; }
+#mistnost.smutny .oci-pulmesic { display: block; }
+#mistnost.smutny #postava-usmev { display: none; }
+#mistnost.smutny #postava-chmouc { display: block; }
+
+/* --- RANNÍ PODNEBÍ (.rano): okno + paprsek + teplý tint + prach --- */
+#okno-nebe-rano, #rano-paprspek, #rano-tint {
+  opacity: 0;
+  transition: opacity 1.6s ease;
+  pointer-events: none;
+}
+#mistnost.rano #okno-nebe-rano { opacity: 1; }
+#mistnost.rano #rano-paprspek { opacity: 0.55; }
+#mistnost.rano #rano-tint { opacity: 0.5; }
+
+#prach { opacity: 0; transition: opacity 1.6s ease; pointer-events: none; }
+#mistnost.rano #prach { opacity: 1; }
+#prach circle { animation: prach-plave 7s ease-in-out infinite alternate; }
+#prach circle:nth-of-type(2n) { animation-duration: 9s; animation-delay: 1.2s; }
+#prach circle:nth-of-type(3n) { animation-duration: 11s; animation-delay: .6s; }
+@keyframes prach-plave {
+  from { transform: translate(0, 0); opacity: .25; }
+  50%  { opacity: .6; }
+  to   { transform: translate(6px, -14px); opacity: .25; }
+}
+
+/* --- REC světélko kamery trvale bliká (vlogger natáčí) --- */
+#kamera-rec { animation: rec-blik 1.6s ease-in-out infinite; }
+@keyframes rec-blik {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .25; }
+}
+
+/* --- hvězdička ve vlasech občas blysne --- */
+#postava-hvezdicka {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hvezdicka-blys 5s ease-in-out infinite;
+}
+@keyframes hvezdicka-blys {
+  0%, 88%, 100% { opacity: 1;   transform: scale(1); }
+  92%           { opacity: .55; transform: scale(.82); }
+  96%           { opacity: 1;   transform: scale(1.08); }
+}
+
+/* --- v noci (.noc) výrazněji svítí monitor --- */
+#mistnost.noc #monitor-displej {
+  filter: drop-shadow(0 0 16px rgba(126, 232, 250, .5));
+  transition: filter 1.4s ease;
+}
+
+/* --- responzivita: finální obrazovka na velmi nízkých oknech --- */
+@media (max-height: 600px) {
+  .zaver-final { padding: 16px 14px calc(12px + env(safe-area-inset-bottom)); }
+  .zaver-final-nadpis { font-size: 20px; margin-bottom: 2px; }
+  .zaver-final-popis { font-size: 12px; margin-bottom: 8px; }
+  .zaver-timeline-vnitri { gap: 10px; }
+  .zaver-epilog { padding: 14px 16px; margin-top: 8px; }
+  .zaver-shrnuti { margin: 8px 0 2px; }
+}
