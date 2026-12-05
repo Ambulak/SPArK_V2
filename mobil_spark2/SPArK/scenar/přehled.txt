@@ -1,0 +1,63 @@
+# SPArK – přehled scénáře
+
+## Parametry hry
+- Délka jednoho prožití: cca 20 minut
+- 7 dní (každý den: 5 rozhodnutí, každé s 3–4 možnostmi)
+
+## Staty (pouze tyto dvě)
+  1. FANOUŠCI (start: 0) – viditelná hráči, ukazuje se na konci každého dne
+  2. DIGITÁLNÍ STOPA (start: 0) – SKRYTÁ před hráčem. Hráč ji nikdy nevidí,
+     hra ji pouze sleduje v pozadí. Odhalí se poprvé až v zaver.txt.
+
+## Digitální stopa – škála 0–10 (přírůstek za každý post)
+Každý post zvýší stopu podle toho, jak osobní je:
+  10 – osobní údaje: adresa, celé jméno, název školy, přesná poloha
+   8 – dům: fotka domu, vchodu, výhled z okna na svou ulici
+   6 – rodina, rozeznatelní kamarádi (Ben, parta na fotce)
+   5 – zájmy, denní rutina, pokoj
+   3 – obecný kontext: školní dvůr, město, škola obecně
+   1 – příroda, jídlo, obchodní centrum, text – nic, co odhaluje, kdo jsi
+   0 – žádný post
+
+## Struktura souborů
+- den1.txt – společný den pro všechny hráče (úvod + den 1)
+- den2_v1.txt … den7_v4.txt – každý den má 4 verze podle předchozího dne
+- zaver.txt – finální scéna + epilogy
+
+## Výběr verze každého dne (routing)
+Po konci každého dne se podle statistik vybírá verze dalšího dne.
+Práh fanoušků: 40. Stopa se posuzuje jako PŘÍRŮSTEK BĚHEM DNE
+(práh 10), protože kumulativní součet by za 7 dní přestal
+rozlišovat:
+
+  „velká stopa" = stopa během dne narostla o 10 nebo více
+  „malá stopa"  = stopa během dne narostla o méně než 10
+
+  V1 – nejpopulárnější, stopu neřeší:   FANOUŠCI ≥ 40 a velká stopa (den)
+  V2 – populární, stopu řeší:            FANOUŠCI ≥ 40 a malá stopa (den)
+  V3 – velká stopa, žádná popularita:    FANOUŠCI < 40 a velká stopa (den)
+  V4 – malá popularita i malá stopa:     FANOUŠCI < 40 a malá stopa (den)
+
+Pro epilogy v zaver.txt se používá KUMULATIVNÍ stopa za celou hru
+(práh 50).
+
+Charakteristiky verzí:
+  V1: Sparky je hvězda a vůbec neřeší, co o sobě ukazuje světu.
+  V2: Sparky je oblíbený, ale přemýšlí, co ukázat a co ne (např.
+      nepostuje fotky svého domu, ptá se na soukromí).
+  V3: Sparky ukazuje spoustu věcí ze svého života, ale nikdo ho
+      prakticky nesleduje.
+  V4: Sparky ukazuje minimum a sleduje ho minimum.
+
+## Důležité pravidlo scénáře
+Nikde v dnech 1–7 se nezmíněte o digitální stopě, permanentnosti
+postů nebo o tom, že „to tam zůstane navždy". V textu koncových
+statistik se hráči ukazuje POUZE počet fanoušků. Stopu pište do
+poznámky pro hru (v hranatých závorkách), nikoli do textu pro hráče.
+Tohle je hlavní překvapení hry a odhalí se až v zaver.txt.
+
+## Průběžné linie
+  Ben – kamarád, od den 1, vztah se vyvíjí dle verzí
+  @mika.v – neznámý účet, objevuje se v den 2, zmizí v den 5
+  Maminka – objevuje se v den 4, vrací se v den 6
+  Instaspark Talent Week – nabídka v den 3, vrcholí v den 5–6

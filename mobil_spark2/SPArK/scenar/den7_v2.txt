@@ -1,0 +1,170 @@
+# SPArK – Den 7 – „Co z toho zbyde" – Verze 2
+
+Podmínka: FANOUŠCI ≥ 40 a malá stopa (den 6 narostl o méně než 10).
+Tón: Poslední den. Sparky je respektovaný.
+
+Sparky sedí ve svém pokoji.
+Dívá se na svou timeline.
+Sedm dní je za ním.
+Ptá se sám sebe.
+Co jsem světu ukázal?
+A co jsem si nechal jen pro sebe?
+
+================================================================
+
+Je sedm hodin a čtvrt ráno.
+Poslední probuzení.
+Sparky leží v posteli a zírá do stropu.
+Před sedmi dny se bál zveřejnit i první snídaně.
+Dneska má čísla, o kterých ani nesnil.
+Jeho stopa je ale záměrně malá.
+
+Může postnout: „Den 7. Stále tady".
+Post hned letí do světa.
+Za deset minut má padesát lajků.
+Lidé se ptají, jestli je to poslední den.
+Sparky neví, jak na to odpovědět.
+→ +10 fanoušci, +1 stopa (text, žádné osobní info)
+
+Může v klidu zůstat ležet.
+Ráno si nechá jen pro sebe.
+Dívá se do stropu a vnímá ticho.
+Opravdu ho vnímá.
+→ stopa +0
+
+Může zkusit napsat rozloučení.
+Napiše první slovo a hned ho smaže.
+Zkusí to znovu.
+Nakonec jen tak kouká na prázdnou obrazovku.
+→ stopa +0
+
+----------------------------------------------------------------
+
+Sparky je na chodbě.
+Vidí Bena a maminku u okna.
+V telefonu zkouší vyhledat @mika.v.
+Profil je stále prázdný.
+Sedm dní a tolik nových lidí.
+Teď je ta chvíle, kdy musí vybrat, s kým se rozloučí.
+
+Zastaví Bena na chodbě a chytne ho za paži.
+„Ben. Díky."
+Ben se na něj podívá.
+Poprvé za poslední dny se usměje.
+„Za co?"
+Sparky neumí odpovědět, ale ví to.
+→ stopa +0
+
+Jde do kuchyně za maminkou.
+„Mamine, chci ti něco ukázat."
+Otevře jí svou timeline.
+Vysvětlí jí úplně všechno.
+Maminka mu pozorně naslouchá.
+Na konci jen řekne: „Díky, že jsi mi to ukázal."
+→ stopa +0
+
+Otevře soukromou zprávu @mika.v.
+Napíše jeden krátký řádek.
+„Díky. Nevím, co se stalo. Jen jsem to chtěl říct."
+Zprávu odešle.
+Profil je sice prázdný, ale zpráva tam teď je.
+→ stopa +0
+
+----------------------------------------------------------------
+
+Je čas obědačky.
+Poslední oběd.
+Telefon leží na stole.
+Sparky ví, že zbývá jeden poslední post před koncem.
+Může udělat něco velkého, něco tichého, nebo prostě nic.
+
+Vytvoří velké video ze sedmi dnů.
+Šedesát vteřin, kde je všechno.
+Snídaně, outfit, trolli, Talent Week, Ben a maminka.
+Video nasbírá osmdesát lajků.
+Přijde komentář: „Jsem s tebou od prvního dne."
+→ +15 fanoušci, +6 stopa (celý týden: parta v tom)
+
+Vyfotí oblohu.
+Napiše k tomu jen „Díky".
+Fotka letí a nasbírá padesát lajků.
+Je to tiché, ale působí to reálně.
+→ +8 fanoušci, +1 stopa (fotka oblohy, příroda)
+
+Neudělá nic.
+Telefon nechá na stole obrazovkou dolů.
+Ten poslední post, který neudělal, je možná ten nejupřímnější.
+→ stopa +0
+
+----------------------------------------------------------------
+
+Poslední hodina ve škole.
+Učitelka mluví, ale Sparky ji skoro neslyší.
+Kouká do telefonu na ta čísla.
+Před sedmi dny nula.
+Teď číslo, o kterém ani nesnil.
+Dneska už se ale neptá na čísla.
+Ptá se sám sebe, co pro něj znamená úspěch.
+
+Koukne na čísla a pokývne.
+Tohle je to.
+Tohle přesně chtěl.
+Poprvé mu to skutečně stačí.
+→ stopa +0
+
+Zavře telefon.
+Úspěch není v číslech.
+Úspěchem je to, že ukázal jen to, co opravdu chtěl.
+Nechal za sebou to, co nechtěl.
+→ stopa +0
+
+Podívá se na čísla a pak z okna.
+Čísla a lidé.
+Obojí zároveň.
+Rozumí tomu, že jedno bez druhého není úplně celé.
+→ stopa +0
+
+----------------------------------------------------------------
+
+Je 19:45.
+Poslední večer.
+Sparky sedí v pokoji s telefonem v ruce.
+Timeline je otevřená.
+Vidí všech sedm dní.
+Každý post a každý krok.
+Zbývá jen poslední věc.
+
+Otevře svůj profil.
+Projede si celou timeline.
+Scrolluje až k té úplně první snídaně.
+Vidí každý krok i každou chybu.
+Najednou ho to chytne.
+Tohle nekončí.
+Tohle teprve začíná.
+→ stopa +0
+Pokračování: → zaver.txt
+
+Zavře aplikaci.
+Aniž by koukal na profil.
+Obrazovka zhasne.
+V tichu uslyší otázku, kterou se doposud nikdy neptal.
+→ stopa +0
+Pokračování: → zaver.txt
+
+Vsadí poslední story.
+„Den 7, jdu spát."
+Přidá fotku noční oblohy.
+Přijedou tři reakce.
+Tím končí sedmý den.
+→ +1 stopa (story: obloha, příroda)
+Pokračování: → zaver.txt
+
+================================================================
+ZÁVĚR DNE 7 – Verze 2
+================================================================
+
+Instaspark: DEN SKONČEN.
+            Fanoušci: [součet]
+            [DIGITÁLNÍ STOPA: součet – neukazovat hráči, použít pro epilog]
+
+Pokračování: → zaver.txt (finální scéna a epilog)

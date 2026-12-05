@@ -1,0 +1,1130 @@
+/* ============================================================
+   SPArK · Go Viral — den 1 (pohyb v telefonu)
+   Hráč prohledává telefon; notifikace ho vedou momenty dne.
+   Každý moment = rozhodnutí ze scenare/pribeh.json (den 1).
+   Offline, žádné CDN, běží na file://.
+   ============================================================ */
+"use strict";
+
+/* ================= DATY DNE 1 ================= */
+
+const DAY1 = {
+  den: 1,
+  nazev: "Den 1 · První krok",
+  uvod:
+    "Počet tvých sledujících: 100 — ty, máma, táta a 97 cizích lidí. Dnes je den jeden a první příspěvek rozhoduje nejvíc.",
+  cil: 100,
+  startFame: 100,
+  startHype: 25,
+  casStart: "7:00",
+  casZaver: "21:00",
+
+  momenty: [
+    {
+      id: "m1",
+      cas: "7:05",
+      emoji: "📸",
+      title: "První příspěvek",
+      typ: "kamera",
+      scene: "loznice1",
+      banner: { icon: "📸", text: "Instaspark: Dobrý den, Sparky! Tvoje cesta právě začíná. Co postneš?" },
+      hint: "Ráno, 7:05, ležíš v posteli. Vyfoť, co bude tvůj PRVNÍ příspěvek.",
+      volby: [
+        { id: "rutina", text: "🎬 Video: moje ranní rutina", post: "rutina", fame: 400, hype: 20, stopa: 15,
+          feedback: "„Ranní rutina jako CEO? 😂“ — chytá to, jen teď všichni znají tvůj pokoj." },
+        { id: "micka", text: "🐱 Vtipné kočičí video", post: "micka", fame: 300, hype: 15, stopa: 0,
+          feedback: "„Kočka = nejlepší obsah na světě. 😹“ — bezpečné a každému to sedí." },
+        { id: "koupelna", text: "🚿 „Pojď se mnou“ z koupelny", post: "koupelna", fame: 350, hype: 15, stopa: 10,
+          feedback: "„Outfit 10/10! 🚿“ — jen pozadí máš… zajímavé." },
+        { id: "text", text: "📓 Textový příspěvek o tvém snu", post: "text", fame: 150, hype: 5, stopa: 0,
+          feedback: "„Respekt. 💪“ — upřímné, ale algoritmus radši video." },
+      ],
+    },
+    {
+      id: "m2",
+      cas: "7:30",
+      emoji: "🪞",
+      title: "Profilová fotka",
+      typ: "kamera",
+      scene: "loznice2",
+      banner: { icon: "📸", text: "Instaspark: Tip na den — nová profilovka je polovina bitev. 📸" },
+      hint: "Stojíš u zrcadla. Vyfoť si novou PROFILOVKU — klikni na to, co bude tvoje tvář na síti.",
+      volby: [
+        { id: "zrcadlo", text: "🪞 Zrcadlové selfie z ložnice", post: "zrcadlo", avatar: "🧑🏻‍🎤", fame: 300, hype: 15, stopa: 20,
+          feedback: "„Nový look? 🔥“ — a s ním i celá tvoje ložnice." },
+        { id: "mzlizek", text: "🐶 Fotka s tvým mazlíčkem", post: "mzlizek", avatar: "🐶", fame: 350, hype: 10, stopa: 0,
+          feedback: "„Nejlepší profilovka na celém Instasparku. 🐕“" },
+        { id: "oblicej", text: "🤳 Blízká fotka obličeje, žádné pozadí", post: "oblicej", avatar: "🧑🏻", fame: 250, hype: 10, stopa: 0,
+          feedback: "„Čistá a jednoduchá. 👌“" },
+        { id: "ekran", text: "📱 Screenshot obrazovky se stylizovaným pohledem", post: "ekran", avatar: "😎", fame: 450, hype: 20, stopa: 15,
+          feedback: "„Počkej… to je zpráva na té screenshotce? 😳“" },
+      ],
+    },
+    {
+      id: "m3",
+      cas: "12:30",
+      emoji: "💬",
+      title: "První fanoušek",
+      typ: "komentar",
+      app: "instaspark",
+      banner: { icon: "💬", text: "Instaspark: Nový komentář: „tohle jsi ty? to je skvělý, držím palce!“" },
+      uvod: "Někdo napsal skutečný komentář. PRVNÍ. Jak mu odpovíš?",
+      volby: [
+        { id: "vtipna", text: "😄 Dlouhá vtipná odpověď", reply: "Aa, to jsem já! Díky, že jsi tady — znamená mi to moc. Teprve začínám, ale uvidíš. Drž se! 😄",
+          fame: 100, hype: 10, stopa: 0,
+          feedback: "Fanoušek je v ráji. Deset minut jsi strávil jednou odpovědí — ale stálo to za to." },
+        { id: "lajk", text: "❤️ Pouze srdíčko, bez textu", reply: "❤️",
+          fame: 50, hype: 2, stopa: 0,
+          feedback: "Stručně a jasně. Fanoušek je mírně zklamaný." },
+        { id: "otazka", text: "🙋 Odpověď s otázkou zpět", reply: "Díky! 😊 Kuriozita — jak jsi na mě narazil(a)?",
+          fame: 200, hype: 15, stopa: 0,
+          feedback: "Konverzace běží. Algoritmus lásku v komentářích miluje." },
+        { id: "ignor", text: "🙈 Ignorovat. Je mi to všechno trapné", reply: null,
+          fame: -50, hype: -5, stopa: 0,
+          feedback: "Fanoušek to registruje. A zapamatuje si to." },
+      ],
+    },
+    {
+      id: "m4",
+      cas: "14:00",
+      emoji: "☕",
+      title: "Story: kde jsi?",
+      typ: "kamera",
+      scene: "kavana",
+      banner: { icon: "☕", text: "Jsi ve své oblíbené kavárně. Story je hotová, prst už visí na tlačítku." },
+      hint: "Vyfoť kafe u okna. Pak se rozhodneš, jak story půjde na svět.",
+      foto: "kava",
+      volbyPoFotce: [
+        { id: "tag", text: "📍 Tagnu! Všichni by to měli vědět", fame: 350, hype: 15, stopa: 10,
+          feedback: "„Krásný místo! Kde to je?? 😍“ — a teď to ví celá síť.", story: { loc: true } },
+        { id: "beztagu", text: "☕ Bez tagu, jen kafe v ruce", fame: 200, hype: 8, stopa: 0,
+          feedback: "Story letí. Tichá a bez souřadnic.", story: {} },
+        { id: "blazeni", text: "🌫️ Zblázni okno a pošle to", fame: 250, hype: 8, stopa: 0,
+          feedback: "„Hezká atmosféra! ☕“ — bez toho, kde přesně.", story: { blurred: true } },
+        { id: "smazat", text: "🗑️ Smazat story — tohle není můj den", fame: -30, hype: -8, stopa: 0,
+          feedback: "Bezpečně. Ale hype tím mírně ochladne.", story: null },
+      ],
+    },
+    {
+      id: "m5",
+      cas: "14:05",
+      emoji: "👯",
+      title: "Tagneš kámoše?",
+      typ: "kamera",
+      scene: "kavana2",
+      banner: { icon: "👯", text: "Ben sedí vedle tebe na lavičce a nic netuší. Je na fotce." },
+      hint: "Vyfoť Bena na lavičce. Pak se rozhodneš, co s ním na fotce bude.",
+      foto: "kamos",
+      volbyPoFotce: [
+        { id: "tagrovnou", text: "🏷️ Tagnu ho rovnou", fame: 300, hype: 15, stopa: 10,
+          feedback: "Kámoš je šokovaný, pak hrdý. Dosah letí nahoru.", foto: { tag: true } },
+        { id: "zeptat", text: "💬 Nejprve se zeptat: „můžu to dát?“", fame: 200, hype: 8, stopa: 0,
+          feedback: "Kámoš souhlasí. Fér a férové.", foto: { tag: true }, chat: "zeptat" },
+        { id: "oreznout", text: "✂️ Oříznout jeho obličej", fame: 250, hype: 10, stopa: 0,
+          feedback: "Tělo ano, tvář ne. Algoritmu to nevadí.", foto: { blurred: true } },
+        { id: "beznic", text: "🤷 Bez tagu, bez oříznutí", fame: 150, hype: 5, stopa: 0,
+          feedback: "Šedá střední cesta. Nikdo si nestěžuje, nikdo neoslavuje.", foto: {} },
+      ],
+    },
+    {
+      id: "m6",
+      cas: "16:00",
+      emoji: "🔄",
+      title: "Vyzyvali: follow-back",
+      typ: "followback",
+      app: "instaspark",
+      banner: { icon: "🔄", text: "Instaspark tip: Sleduj hromadně lidí a oni ti začnou sledovat zpět. Má to smysl?" },
+      uvod: "Virální tip: sleduj hromadně lidí a oni ti začnou sledovat zpět. Tvůj prst visí nad seznamem.",
+      volby: [
+        { id: "hromadne", text: "🚀 Sledovat 50 lidí najednou", fame: 500, hype: 10, stopa: 10,
+          feedback: "Čísla skočí — pak ale spousta lidí od-followuje. Algoritmus je chytrý." },
+        { id: "realni", text: "👥 Sledovat jen skutečné fany", fame: 200, hype: 8, stopa: 0,
+          feedback: "Pomalu, ale každý sledující je reálný." },
+        { id: "nepostovat", text: "✋ Nesledovat, jen postovat", fame: 150, hype: 5, stopa: 0,
+          feedback: "Čistý obsah. Žádné zkratky." },
+        { id: "koupit", text: "🛒 Koupit 500 sledujících", danger: true, fame: -300, hype: -10, stopa: 15,
+          feedback: "„500 nových fany… všechny s prázdným profilem. 🤖“" },
+      ],
+    },
+    {
+      id: "m7",
+      cas: "18:00",
+      emoji: "🔗",
+      title: "Odkaz v DM",
+      typ: "dm",
+      app: "zpravy",
+      banner: { icon: "💬", text: "Nová zpráva: FanClub_Official „🎉 Vyhraj 1000 sledujících! Stačí kliknout.“" },
+      uvod: "DM: „Vyhraj 1000 sledujících! Stačí kliknout na tenhle odkaz a vyplnit jméno.“ Zní to moc dobře, ne?",
+      volby: [
+        { id: "klik", text: "🔗 Kliknu — zdarma je zdarma", danger: true, form: true, fame: -150, hype: -5, stopa: 20,
+          feedback: "„Výhry“ se nedostaví. Dostaví se ale formulář s tvými daty." },
+        { id: "ignor", text: "🙄 Ignorovat", fame: 50, hype: 5, stopa: 0,
+          feedback: "Ne tvůj problém. Feed zůstává čistý." },
+        { id: "varovat", text: "🚩 Varovat fany ve story", fame: 300, hype: 15, stopa: 0,
+          feedback: "„Neklikejte, je to scam. 🚩“ — fany vděční, reputace nahoru.", story: { varovani: true } },
+        { id: "poslat", text: "📤 Poslat kámošovi — ať zkusí", fame: 100, hype: 5, stopa: 5,
+          feedback: "Kámoš na to klikl. Jsi v tom aspoň napůl.", chat: "forward" },
+      ],
+    },
+  ],
+};
+
+/* Scény fotoaparátu: dekorace (neinteraktivní) + objekty (vyfotitelné) */
+const SCENY = {
+  loznice1: {
+    mist: "bedroom",
+    decor: [
+      { emoji: "🛏️", x: "30%", y: "78%", size: 62 },
+      { emoji: "🪟", x: "72%", y: "26%", size: 46 },
+      { emoji: "🎸", x: "12%", y: "40%", size: 34 },
+    ],
+    objekty: [
+      { id: "rutina", emoji: "📹", label: "stativ s kamerou", x: "24%", y: "58%" },
+      { id: "micka", emoji: "🐱", label: "kočka na posteli", x: "52%", y: "80%" },
+      { id: "koupelna", emoji: "🚪", label: "dveře do koupelny", x: "86%", y: "40%" },
+      { emoji: "📓", id: "text", label: "sešit s myšlenkami", x: "45%", y: "48%" },
+    ],
+  },
+  loznice2: {
+    mist: "bedroom",
+    decor: [
+      { emoji: "🛏️", x: "78%", y: "80%", size: 58 },
+      { emoji: "🪟", x: "18%", y: "26%", size: 46 },
+      { emoji: "🎸", x: "88%", y: "36%", size: 32 },
+    ],
+    objekty: [
+      { id: "zrcadlo", emoji: "🪞", label: "zrcadlo", x: "22%", y: "42%" },
+      { id: "mzlizek", emoji: "🐶", label: "mašlík na koberci", x: "60%", y: "78%" },
+      { id: "oblicej", emoji: "🤳", label: "selfie — blízko, bez pozadí", x: "45%", y: "48%" },
+      { id: "ekran", emoji: "📱", label: "telefon se stylizovaným pohledem", x: "80%", y: "64%" },
+    ],
+  },
+  kavana: {
+    mist: "kavana",
+    decor: [
+      { emoji: "🥐", x: "20%", y: "64%", size: 34 },
+      { emoji: "🧢", x: "80%", y: "52%", size: 40 },
+    ],
+    objekty: [
+      { id: "kava", emoji: "☕", label: "kafe u okna", x: "45%", y: "70%" },
+    ],
+  },
+  kavana2: {
+    mist: "kavana",
+    decor: [
+      { emoji: "☕", x: "28%", y: "72%", size: 40 },
+      { emoji: "🥐", x: "16%", y: "62%", size: 30 },
+    ],
+    objekty: [
+      { id: "kamos", emoji: "🧢", label: "Ben na lavičce", x: "68%", y: "56%" },
+    ],
+  },
+};
+
+/* Vzhled „vyfocených“ fotek (prohlížeč, feed, galerie) */
+const FOTKY = {
+  rutina: { bg: "foto-bg-rutina", emoji: "📹", badge: "🎬 VIDEO", line: "ranní rutina · 7:00", caption: "ranní rutina jako CEO 😎" },
+  micka: { bg: "foto-bg-micka", emoji: "🐱", badge: "🎬 VIDEO", line: "boss den", caption: "bos, šéfova den 😹" },
+  koupelna: { bg: "foto-bg-koupelna", emoji: "🚿", badge: "🎬 VIDEO", line: "pojď se mnou", caption: "pojď se mnou 🚿" },
+  text: { bg: "", special: "text", caption: "textový příspěvek" },
+  zrcadlo: { bg: "foto-bg-zrcadlo", emoji: "🧑🏻", line: "nový look 🔥", caption: "nový look 🔥" },
+  mzlizek: { bg: "foto-bg-mzlizek", emoji: "🐶", line: "s mašlíčkem", caption: "s mašlíčkem 🐕" },
+  oblicej: { bg: "foto-bg-oblicej", emoji: "🧑🏻", line: "čistá a jednoduchá 👌", caption: "bez pozadí" },
+  ekran: { bg: "foto-bg-ekran", special: "ekran", caption: "stylizovaný pohled" },
+  kava: { bg: "foto-bg-kava", special: "kava", caption: "kafe u okna" },
+  kamos: { bg: "foto-bg-kamos", special: "kamos", caption: "Ben na lavičce" },
+};
+
+const TEXTOVY_POST =
+  "Jednou budu tvůrce. Vím to a věřím to. Dneska jsem udělal první krok. Až se to rozjede, nezapomeňte, že jste tu byli od začátku. 💪";
+
+/* ================= STAV ================= */
+
+const state = {
+  fame: 0,
+  hype: 0,
+  stopy: [],          // nalezené úniky (jen počet se ukáže na konci)
+  momentIdx: 0,       // další čekající moment
+  current: null,      // právě probíhající moment
+  avatar: "🧑🏻",
+  posty: [],          // { foto, caption, cas, lajky, komentare: [], reply }
+  story: null,        // { blurred, loc, varovani }
+  kamosFoto: null,    // { tag, blurred }
+  galerie: [],        // { foto, title }
+  benChatExtra: [],   // bubliny přidané během dne
+  fanClubAktivni: false,
+  ended: false,
+  muted: false,
+};
+
+/* ================= ZVUK (Web Audio API) ================= */
+
+let audioCtx = null;
+function ensureAudio() {
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) audioCtx = new AC();
+  }
+  if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+  return audioCtx;
+}
+
+function beep(freq, dur, type = "sine", gain = 0.15, when = 0) {
+  const ctx = ensureAudio();
+  if (!ctx || state.muted) return;
+  const t0 = ctx.currentTime + when;
+  const osc = ctx.createOscillator();
+  const g = ctx.createGain();
+  osc.type = type;
+  osc.frequency.value = freq;
+  g.gain.setValueAtTime(gain, t0);
+  g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+  osc.connect(g).connect(ctx.destination);
+  osc.start(t0);
+  osc.stop(t0 + dur + 0.02);
+}
+
+function soundShutter() {
+  const ctx = ensureAudio();
+  if (!ctx || state.muted) return;
+  const len = 0.06;
+  const buf = ctx.createBuffer(1, ctx.sampleRate * len, ctx.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+  const src = ctx.createBufferSource();
+  src.buffer = buf;
+  const f = ctx.createBiquadFilter();
+  f.type = "bandpass";
+  f.frequency.value = 2400;
+  const g = ctx.createGain();
+  g.gain.value = 0.5;
+  src.connect(f).connect(g).connect(ctx.destination);
+  src.start();
+  beep(180, 0.05, "square", 0.12, 0.05);
+}
+
+function soundDing() {
+  beep(880, 0.1, "sine", 0.12);
+  beep(1175, 0.16, "sine", 0.1, 0.09);
+}
+
+function soundGood() {
+  beep(660, 0.12, "sine", 0.16);
+  beep(990, 0.2, "sine", 0.14, 0.1);
+}
+
+function soundBad() {
+  beep(220, 0.25, "sawtooth", 0.12);
+  beep(160, 0.3, "sawtooth", 0.1, 0.12);
+}
+
+function soundOpen() {
+  beep(520, 0.06, "triangle", 0.08);
+}
+
+/* ================= POMOCNÉ ================= */
+
+const $ = (sel) => document.querySelector(sel);
+const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+function setClock(cas) {
+  $("#clock").textContent = cas;
+}
+
+let toastTimer = null;
+function toast(html, ms = 2600, tone = "") {
+  const el = $("#toast");
+  el.className = "toast" + (tone ? " " + tone : "");
+  el.innerHTML = html;
+  el.classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add("hidden"), ms);
+}
+
+function showScreen(id) {
+  $$(".screen").forEach((s) => s.classList.add("hidden"));
+  $("#screen-" + id).classList.remove("hidden");
+}
+
+function goHome() {
+  if (state.ended) {
+    showScreen("zaver");
+    return;
+  }
+  soundOpen();
+  showScreen("home");
+}
+
+function openApp(app) {
+  soundOpen();
+  if (app === "kamera") renderCameraIdle();
+  if (app === "instaspark") renderFeed();
+  if (app === "zpravy") renderChat();
+  if (app === "den") renderDay();
+  if (app === "galerie") renderGallery();
+  showScreen(app);
+}
+
+function deltaFame() {
+  return state.fame - DAY1.startFame;
+}
+
+function updateStatsUI() {
+  const d = deltaFame();
+  $("#widget-fame").textContent = "👥 " + state.fame;
+  $("#widget-hype").textContent = "🔥 " + Math.max(0, state.hype);
+  const pct = Math.max(0, Math.min(100, (d / DAY1.cil) * 100));
+  $("#widget-fill").style.width = pct + "%";
+  $("#widget-count").textContent = (d >= 0 ? "+" : "") + d + " / +" + DAY1.cil;
+  $("#ig-followers").textContent = state.fame;
+  $("#day-fame").textContent = state.fame;
+  $("#day-delta").textContent = (d >= 0 ? "+" : "") + d;
+  $("#day-hype").textContent = Math.max(0, state.hype);
+  $("#day-goal-fill").style.width = pct + "%";
+}
+
+/* ================= INSTASPARK — FEED ================= */
+
+/* vnitřek fotky (bez rámečku) — pro prohlížeč */
+function fotoInner(fotoKey) {
+  const f = FOTKY[fotoKey];
+  if (!f) return "";
+  if (f.special === "text") {
+    return '<div class="foto-text-card">' + TEXTOVY_POST + "</div>";
+  }
+  if (f.special === "ekran") {
+    return (
+      '<div class="foto-ekran-phone">' +
+      '<div class="ekr-line">Ben: hej, kafe ve 14?</div>' +
+      '<div class="ekr-line hl">ty: jasně, uvidíme 😄</div>' +
+      '<div class="ekr-line">Ben: jo a tu fotku z kavárny?</div>' +
+      '<div class="ekr-line">ty: ta jde na instu 👀</div>' +
+      "</div>"
+    );
+  }
+  if (f.special === "kava") {
+    const city = 'class="foto-kava-city' + (state.story && state.story.blurred ? " blurred" : "") + '"';
+    return (
+      "<div " + city + ">🏢 🏬 🏦</div>" +
+      '<span class="foto-kava-cup">☕</span>' +
+      (state.story && state.story.loc
+        ? '<div class="foto-badge-top" style="top:10px;right:12px;left:auto">📍 Kavárna u nádraží</div>'
+        : "")
+    );
+  }
+  if (f.special === "kamos") {
+    const k = state.kamosFoto || {};
+    return (
+      '<div class="foto-kava-city">🏢 🏬 🏦</div>' +
+      '<span class="foto-kava-cup" style="left:16%">☕</span>' +
+      '<span class="foto-kamos-friend' + (k.blurred ? " blurred" : "") + '">🧢</span>' +
+      (k.tag ? '<span class="foto-kamos-tag">@ben</span>' : "")
+    );
+  }
+  return (
+    (f.badge ? '<div class="foto-badge-top">' + f.badge + "</div>" : "") +
+    '<span class="photo-big-emoji">' + f.emoji + "</span>" +
+    (f.line ? '<div class="photo-caption-line">' + f.line + "</div>" : "")
+  );
+}
+
+function renderFeed() {
+  const feed = $("#ig-posts");
+  feed.innerHTML = "";
+
+  // řádek story
+  const row = $("#ig-story-row");
+  if (state.story) {
+    row.classList.remove("hidden");
+    row.innerHTML =
+      '<div class="story-ring you"><div class="ring">' +
+      (state.story.varovani ? "⚠️" : "☕") +
+      '</div>Tvoje story</div>';
+  } else {
+    row.classList.add("hidden");
+    row.innerHTML = "";
+  }
+
+  $("#ig-avatar").textContent = state.avatar;
+
+  for (const p of state.posty) {
+    const art = document.createElement("article");
+    art.className = "ig-post";
+    const comments = (p.komentare || [])
+      .map(
+        (c) =>
+          '<div class="ig-comment' + (c.newy ? " new" : "") + '"><b>' + c.user + "</b>" + c.text + "</div>"
+      )
+      .join("");
+    const reply = p.reply
+      ? '<div class="ig-comment mine"><b>@sparky</b>' + p.reply + "</div>"
+      : "";
+    art.innerHTML =
+      '<div class="ig-post-head">' +
+      '<span class="ig-post-avatar">' + state.avatar + "</span>" +
+      '<span class="ig-post-nick">@sparky<small>ty · dnes, ' + p.cas + "</small></span>" +
+      "</div>" +
+      '<div class="ig-post-img ' + (FOTKY[p.foto] ? FOTKY[p.foto].bg : "") + '">' +
+      (FOTKY[p.foto] && FOTKY[p.foto].special === "text"
+        ? '<div class="foto-text-card" style="width:92%;font-size:12px;padding:12px">' + TEXTOVY_POST + "</div>"
+        : '<span style="font-size:64px">' + (FOTKY[p.foto] ? FOTKY[p.foto].emoji : "📷") + "</span>") +
+      '<span class="ig-time-badge">' + p.cas + "</span>" +
+      "</div>" +
+      '<div class="ig-post-body">' +
+      '<div class="ig-post-likes"><span class="likes-num">' + p.lajky + "</span> lajků</div>" +
+      '<div class="ig-post-caption"><b>@sparky</b>' + p.caption + "</div>" +
+      '<div class="ig-comments">' + comments + reply + "</div>" +
+      "</div>";
+    feed.appendChild(art);
+  }
+}
+
+/* ================= ZPRÁVY ================= */
+
+const CHAT_BEN_BASE = [
+  { sep: "dnes" },
+  { who: "theirs", text: "Hej! Slyšel jsem, že ses pustil do Instasparku 😱", time: "7:50" },
+  { who: "mine", text: "Jo, dneska! První den. Drž palce 👊", time: "7:52" },
+  { who: "theirs", text: "Tááhle! Až to letí, dej vědět 🔥", time: "7:52" },
+];
+
+const CHAT_FANCLUB = [
+  { sep: "dnes" },
+  {
+    who: "theirs",
+    scam: true,
+    text: "🎉 GRATULUJEME! Jsi v TOP 3 nováčků měsíce. Aby ses mohl(a) podívat, jak tě lidi sledují, vyplň si jméno na odkazu: ",
+    link: "bit.ly/fanwin-odmena",
+    time: "17:58",
+  },
+];
+
+const CHAT_EXTRA = {
+  zeptat: [
+    { who: "mine", text: "Hele, můžu dát tu fotku z kavárny? Jsi na ní 😅", time: "14:05" },
+    { who: "theirs", text: "Jasně, klidně! 🤙", time: "14:05" },
+  ],
+  forward: [
+    { who: "mine", text: "koukni, prý tuhle odměnu: bit.ly/fanwin-odmena", time: "18:01" },
+    { who: "theirs", text: "Klikl… ty blázne, co to bylo?! 🚨 Stáhli mi to, posílali mi spam.", time: "18:02" },
+  ],
+};
+
+function renderChat(activeChat) {
+  // pokud právě řešíme DM, výchozí konverzace je ta s podvodníkem
+  if (!activeChat && state.current && state.current.typ === "dm") activeChat = "fanclub";
+  const tabs = $("#chat-tabs");
+  tabs.innerHTML = "";
+  const chats = [
+    { id: "ben", label: "Ben" },
+  ];
+  if (state.fanClubAktivni) chats.push({ id: "fanclub", label: "FanClub_Official ⚠️", newy: true });
+  for (const c of chats) {
+    const b = document.createElement("button");
+    b.className = "chat-tab" + (c.id === (activeChat || "ben") ? " active" : "");
+    b.innerHTML = c.label + (c.newy ? ' <span class="dot">●</span>' : "");
+    b.addEventListener("click", () => renderChat(c.id));
+    tabs.appendChild(b);
+  }
+
+  const log = $("#chat-log");
+  log.innerHTML = "";
+  const isFan = activeChat === "fanclub";
+  $("#chat-title").textContent = isFan ? "FanClub_Official" : "Zprávy · Ben";
+
+  const msgs = isFan
+    ? CHAT_FANCLUB
+    : CHAT_BEN_BASE.concat(state.benChatExtra);
+  for (const m of msgs) {
+    if (m.sep) {
+      const d = document.createElement("div");
+      d.className = "day-sep";
+      d.textContent = m.sep;
+      log.appendChild(d);
+      continue;
+    }
+    const b = document.createElement("div");
+    b.className = "bubble " + m.who + (m.scam ? " scam" : "");
+    b.innerHTML =
+      m.text +
+      (m.link ? ' <span class="link">' + m.link + "</span>" : "") +
+      '<span class="bubble-meta">' + (isFan ? "neověřený účet" : m.time) + "</span>";
+    log.appendChild(b);
+  }
+  log.scrollTop = log.scrollHeight;
+}
+
+function appendChatBubbles(kind) {
+  state.benChatExtra = state.benChatExtra.concat(CHAT_EXTRA[kind] || []);
+}
+
+/* ================= FOTOAPARÁT ================= */
+
+let currentScene = null;
+
+function renderCameraIdle() {
+  // kamera mimo moment: dekorace poslední scény bez objektů
+  const scene = $("#scene");
+  scene.querySelectorAll(".scene-obj, .scene-decor").forEach((n) => n.remove());
+  setSceneMist(currentScene || "loznice1");
+  const s = SCENY[currentScene || "loznice1"];
+  addDecor(s);
+  $("#cam-mode").textContent = "";
+  $("#scene-hint").textContent = "Fotoaparát čeká. Další moment přinese notifikace.";
+  $("#scene-choices").classList.add("hidden");
+}
+
+function setSceneMist(key) {
+  const wall = $(".scene-wall");
+  const desk = $(".scene-desk");
+  wall.classList.toggle("kavana", SCENY[key] && SCENY[key].mist === "kavana");
+  desk.classList.toggle("kavana", SCENY[key] && SCENY[key].mist === "kavana");
+}
+
+function addDecor(s) {
+  const scene = $("#scene");
+  for (const d of s.decor) {
+    const el = document.createElement("div");
+    el.className = "scene-decor";
+    el.style.left = d.x;
+    el.style.top = d.y;
+    if (d.size) el.style.fontSize = d.size + "px";
+    el.textContent = d.emoji;
+    scene.appendChild(el);
+  }
+}
+
+function loadScene(key, hint) {
+  const scene = $("#scene");
+  scene.querySelectorAll(".scene-obj, .scene-decor").forEach((n) => n.remove());
+  currentScene = key;
+  setSceneMist(key);
+  const s = SCENY[key];
+  addDecor(s);
+  for (const o of s.objekty) {
+    const el = document.createElement("div");
+    el.className = "scene-obj";
+    el.style.left = o.x;
+    el.style.top = o.y;
+    el.dataset.obj = o.id;
+    el.innerHTML =
+      '<span class="scene-obj-emoji">' + o.emoji + "</span>" +
+      '<span class="scene-obj-label">' + o.label + "</span>";
+    el.addEventListener("click", () => onSceneObject(o.id));
+    scene.appendChild(el);
+  }
+  $("#scene-hint").textContent = hint || "";
+  $("#scene-choices").classList.add("hidden");
+}
+
+function sceneChoiceFor(id) {
+  const m = state.current;
+  if (!m) return null;
+  if (m.volby) return m.volby.find((v) => v.id === id) || null;
+  return null;
+}
+
+function onSceneObject(id) {
+  const m = state.current;
+  if (!m || m.typ !== "kamera") return;
+  // scény s volbami PO fotce (m4, m5): fotí se co koliv, fotka je stejná
+  // scény, kde objekt = volba (m1, m2): fotí se jen objekty z volby
+  const volba = m.volby ? m.volby.find((v) => v.id === id) || null : null;
+  if (m.volby && !volba) return;
+  const objEl = $('#scene .scene-obj[data-obj="' + id + '"]');
+  if (objEl) {
+    objEl.classList.remove("shot");
+    void objEl.offsetWidth;
+    objEl.classList.add("shot");
+  }
+  soundShutter();
+  const flash = $("#flash");
+  flash.classList.remove("go");
+  void flash.offsetWidth;
+  flash.classList.add("go");
+
+  const foto = m.foto || (volba && volba.post);
+  const obj = (SCENY[m.scene].objekty.find((o) => o.id === id)) || null;
+  // ulož do galerie
+  const title = obj ? obj.label : (volba ? volba.text.replace(/^[^\s]+\s/, "") : "");
+  if (!state.galerie.some((g) => g.foto === foto)) {
+    state.galerie.push({ foto: foto, title: title || FOTKY[foto].caption });
+  }
+  $("#cam-mode").textContent = "fotka ✦";
+
+  setTimeout(() => {
+    openPhotoViewer(foto, m, volba);
+  }, 240);
+}
+
+/* ================= PROHLÍŽEČ FOTKY ================= */
+
+function viewerCaption(foto) {
+  const f = FOTKY[foto];
+  if (!f) return "";
+  if (f.special === "text") return "„" + TEXTOVY_POST.slice(0, 60) + "…“";
+  return f.caption;
+}
+
+function openPhotoViewer(foto, moment, volba) {
+  const frameWrap = $("#photo-frame");
+  frameWrap.className = "photo-frame " + (FOTKY[foto] ? FOTKY[foto].bg : "");
+  frameWrap.innerHTML = fotoInner(foto);
+  $("#photo-caption").textContent = viewerCaption(foto);
+
+  const actions = $("#photo-actions");
+  actions.innerHTML = "";
+  if (moment.typ === "kamera" && moment.volbyPoFotce) {
+    // volby přímo nad fotkou (m4, m5)
+    for (const v of moment.volbyPoFotce) {
+      const b = document.createElement("button");
+      b.className = "btn-primary btn-wide" + (v.danger ? " choice-btn danger" : "");
+      b.style.fontSize = "13px";
+      b.style.padding = "10px 12px";
+      b.textContent = v.text;
+      b.addEventListener("click", () => {
+        closePhotoViewer();
+        resolveMoment(moment, v);
+      });
+      actions.appendChild(b);
+    }
+    actions.style.flexDirection = "column";
+    actions.style.alignItems = "stretch";
+  } else if (volba && volba.post) {
+    const b = document.createElement("button");
+    b.className = "btn-primary";
+    b.textContent = moment.id === "m2" ? "✔️ Uplatnit jako profilovku" : "📤 Postnout na Instaspark";
+    b.addEventListener("click", () => {
+      closePhotoViewer();
+      resolveMoment(moment, volba);
+    });
+    actions.appendChild(b);
+  }
+  const close = document.createElement("button");
+  close.className = "btn-primary";
+  close.style.background = "var(--card-2)";
+  close.style.boxShadow = "none";
+  close.textContent = "Zavřít";
+  close.addEventListener("click", closePhotoViewer);
+  actions.appendChild(close);
+
+  $("#photo-viewer").classList.remove("hidden");
+}
+
+function closePhotoViewer() {
+  $("#photo-viewer").classList.add("hidden");
+}
+
+/* ================= GALERIE ================= */
+
+function renderGallery() {
+  const grid = $("#gallery-grid");
+  grid.innerHTML = "";
+  for (const ph of state.galerie) {
+    const f = FOTKY[ph.foto];
+    const d = document.createElement("div");
+    d.className = "gal-photo";
+    d.innerHTML =
+      '<span class="gal-emoji">' + (f && f.emoji ? f.emoji : "📷") + "</span>" +
+      '<span class="gal-title">' + ph.title + "</span>";
+    d.addEventListener("click", () => openPhotoViewer(ph.foto, null, null));
+    grid.appendChild(d);
+  }
+  $("#gallery-empty").classList.toggle("hidden", state.galerie.length > 0);
+  $("#gal-count").textContent = state.galerie.length ? state.galerie.length + " fotek" : "";
+}
+
+/* ================= DEN (timeline) ================= */
+
+function renderDay() {
+  const list = $("#moment-list");
+  list.innerHTML = "";
+  DAY1.momenty.forEach((m, i) => {
+    const li = document.createElement("li");
+    const done = i < state.momentIdx || state.ended;
+    const active = state.current && state.current.id === m.id;
+    li.className = "moment" + (done ? " done" : "") + (active ? " active" : "");
+    li.innerHTML =
+      '<span class="m-time">' + m.cas + "</span>" +
+      '<span class="m-emoji">' + m.emoji + "</span>" +
+      '<span class="m-title">' + m.title + "</span>" +
+      '<span class="m-state">' + (done ? "✓" : active ? "●" : "⏳") + "</span>";
+    list.appendChild(li);
+  });
+  $("#den-title").textContent = "Den 1";
+}
+
+/* ================= ENGINE DNE ================= */
+
+function startDay() {
+  state.fame = DAY1.startFame;
+  state.hype = DAY1.startHype;
+  state.stopy = [];
+  state.momentIdx = 0;
+  state.current = null;
+  state.avatar = "🧑🏻";
+  state.posty = [];
+  state.story = null;
+  state.kamosFoto = null;
+  state.galerie = [];
+  state.benChatExtra = [];
+  state.fanClubAktivni = false;
+  state.ended = false;
+  currentScene = null;
+  updateStatsUI();
+  renderDay();
+  renderFeed();
+  renderGallery();
+}
+
+function beginDay() {
+  ensureAudio();
+  soundOpen();
+  showScreen("home");
+  setClock(DAY1.casStart);
+  setTimeout(() => showBanner(0), 900);
+}
+
+function showBanner(i) {
+  if (i >= DAY1.momenty.length || state.ended) return;
+  const m = DAY1.momenty[i];
+  setClock(m.cas);
+  $("#notif-icon").textContent = m.banner.icon;
+  $("#notif-text").textContent = m.banner.text;
+  const banner = $("#notif-banner");
+  banner.classList.remove("hidden");
+  soundDing();
+  banner.onclick = () => {
+    banner.classList.add("hidden");
+    banner.onclick = null;
+    activateMoment(i);
+  };
+  banner.onkeydown = (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      banner.onclick();
+    }
+  };
+}
+
+function activateMoment(i) {
+  const m = DAY1.momenty[i];
+  state.current = m;
+  renderDay();
+
+  if (m.typ === "kamera") {
+    $("#cam-mode").textContent = m.cas;
+    loadScene(m.scene, m.hint);
+    showScreen("kamera");
+  } else if (m.typ === "komentar") {
+    // fanouškov komentář se objeví v momentě, kdy se moment aktivuje
+    const post = state.posty[0];
+    if (post) post.komentare.push({ user: "@fanda_fan", text: "tohle jsi ty? to je skvělý, držím palce! 🔥", newy: true });
+    renderFeed();
+    showCtxPanel(m);
+    showScreen("instaspark");
+  } else if (m.typ === "followback") {
+    renderFeed();
+    showFollowPanel(m);
+    showScreen("instaspark");
+  } else if (m.typ === "dm") {
+    state.fanClubAktivni = true;
+    renderChat("fanclub");
+    showChatChoices(m);
+    showScreen("zpravy");
+  }
+}
+
+function showCtxPanel(m) {
+  const panels = $("#ig-panels");
+  panels.innerHTML = "";
+  const p = document.createElement("div");
+  p.className = "ctx-panel";
+  p.innerHTML = "<h4>" + m.emoji + " " + m.title + "</h4><p>" + m.uvod + "</p>";
+  const list = document.createElement("div");
+  list.className = "choice-list";
+  for (const v of m.volby) {
+    const b = document.createElement("button");
+    b.className = "choice-btn" + (v.danger ? " danger" : "");
+    b.textContent = v.text;
+    b.addEventListener("click", () => resolveMoment(m, v));
+    list.appendChild(b);
+  }
+  p.appendChild(list);
+  panels.appendChild(p);
+}
+
+function showFollowPanel(m) {
+  const panels = $("#ig-panels");
+  panels.innerHTML = "";
+  const p = document.createElement("div");
+  p.className = "ctx-panel";
+  p.innerHTML =
+    "<h4>🔄 Sledující pro tebe</h4>" +
+    "<p>" + m.uvod + "</p>" +
+    '<div class="sugg-list">' +
+    '<div class="sugg-row"><span class="sugg-av">🙂</span>@user_8f3k<span class="sugg-more">nový</span></div>' +
+    '<div class="sugg-row"><span class="sugg-av">🎧</span>@creator_xx<span class="sugg-more">nový</span></div>' +
+    '<div class="sugg-row"><span class="sugg-av">🕺</span>@tancik_99<span class="sugg-more">nový</span></div>' +
+    '<div class="sugg-row"><span class="sugg-av">🎮</span>@hram_2013<span class="sugg-more">nový</span></div>' +
+    '<div class="sugg-row"><span class="sugg-av">🌱</span>@novy_uzivatel<span class="sugg-more">nový</span></div>' +
+    '</div>' +
+    '<div class="ad-box">🛒 <b>SLEDOVACÍ OD 99 KČ!</b> 500 ks za 1 klik. ★★★★★ (4,9 · 2 komentáře)</div>';
+  const list = document.createElement("div");
+  list.className = "choice-list";
+  for (const v of m.volby) {
+    const b = document.createElement("button");
+    b.className = "choice-btn" + (v.danger ? " danger" : "");
+    b.textContent = v.text;
+    b.addEventListener("click", () => resolveMoment(m, v));
+    list.appendChild(b);
+  }
+  p.appendChild(list);
+  panels.appendChild(p);
+}
+
+function showChatChoices(m) {
+  const act = $("#chat-actions");
+  act.classList.remove("hidden");
+  act.innerHTML = "";
+  const p = document.createElement("div");
+  p.className = "ctx-panel";
+  p.innerHTML = "<p>" + m.uvod + "</p>";
+  const list = document.createElement("div");
+  list.className = "choice-list";
+  for (const v of m.volby) {
+    const b = document.createElement("button");
+    b.className = "choice-btn" + (v.danger ? " danger" : "");
+    b.textContent = v.text;
+    b.addEventListener("click", () => resolveMoment(m, v));
+    list.appendChild(b);
+  }
+  p.appendChild(list);
+  act.appendChild(p);
+}
+
+/* vstupní bod rozhodnutí; scam-formulář vyřeší až po odeslání */
+function resolveMoment(m, v) {
+  if (state.ended) return;
+  if (v.form) {
+    state.current = null;
+    openForm(m, v);
+    return;
+  }
+  finishMoment(m, v);
+}
+
+/* vyřešení momentu: statistiky + vizuál + toast + další moment */
+function finishMoment(m, v) {
+  if (state.ended) return;
+
+  // statistiky
+  state.fame = Math.max(0, state.fame + v.fame);
+  state.hype = Math.max(0, state.hype + v.hype);
+  if (v.stopa > 0) state.stopy.push(m.title);
+
+  // vizuální dopady
+  applyVisuals(m, v);
+
+  // volby s krátkou domluvou v chatu (m5 „zeptat“, m7 „poslat kámošovi“)
+  if (v.chat) {
+    appendChatBubbles(v.chat);
+    renderChat("ben");
+  }
+
+  updateStatsUI();
+  renderDay();
+
+  // zvuk + feedback
+  if (v.fame >= 0) soundGood();
+  else soundBad();
+  const d = v.fame >= 0 ? "+" + v.fame : String(v.fame);
+  toast(
+    '<span class="toast-title">' + m.emoji + " " + m.title + "</span>" +
+      v.feedback +
+      '<span class="toast-stats">👥 ' + d + " sledujících · 🔥 " + (v.hype >= 0 ? "+" : "") + v.hype + " hype</span>",
+    3400,
+    v.fame >= 0 ? "good" : "bad"
+  );
+
+  state.current = null;
+  state.momentIdx++;
+
+  if (state.momentIdx >= DAY1.momenty.length) {
+    setTimeout(endDay, 2600);
+  } else {
+    setTimeout(() => showBanner(state.momentIdx), 1900);
+  }
+}
+
+function applyVisuals(m, v) {
+  if (m.id === "m1") {
+    state.posty.push({
+      foto: v.post,
+      caption: FOTKY[v.post].caption,
+      cas: m.cas,
+      lajky: 0,
+      komentare: [],
+      reply: null,
+    });
+    renderFeed();
+    animateLikes(state.posty[0]);
+  } else if (m.id === "m2") {
+    state.avatar = v.avatar;
+    renderFeed();
+    const av = $("#ig-avatar");
+    av.classList.remove("changed");
+    void av.offsetWidth;
+    av.classList.add("changed");
+  } else if (m.id === "m3") {
+    const post = state.posty[0];
+    if (post) {
+      post.komentare.forEach((c) => (c.newy = false));
+      post.reply = v.reply;
+    }
+    $("#ig-panels").innerHTML = "";
+    renderFeed();
+  } else if (m.id === "m4") {
+    state.story = v.story || null;
+    if (v.story) {
+      // story "projede" feedem — vizuálně se ukáže v renderFeed
+      renderFeed();
+    }
+  } else if (m.id === "m5") {
+    state.kamosFoto = v.foto || {};
+    renderGallery();
+  } else if (m.id === "m6") {
+    $("#ig-panels").innerHTML = "";
+  } else if (m.id === "m7") {
+    $("#chat-actions").classList.add("hidden");
+    if (v.story) {
+      state.story = v.story; // varování nahradí kávu
+      renderFeed();
+    }
+  }
+}
+
+function animateLikes(post) {
+  const target = 20 + Math.floor(Math.random() * 15);
+  post.lajky = target;
+  const el = document.querySelector("#ig-posts .likes-num");
+  if (!el) return;
+  let cur = 0;
+  const iv = setInterval(() => {
+    cur += Math.max(1, Math.ceil((target - cur) / 5));
+    if (cur >= target) {
+      cur = target;
+      clearInterval(iv);
+    }
+    el.textContent = cur;
+  }, 90);
+}
+
+/* ================= FALŠEŠNÝ FORMULÁŘ (scam) ================= */
+
+let formPending = null; // { m, v } — moment se vyřeší až po odeslání formuláře
+
+function openForm(m, v) {
+  formPending = { m: m, v: v };
+  showScreen("form");
+  $("#form-box").classList.remove("hidden");
+  $("#form-result").classList.add("hidden");
+}
+
+function submitForm() {
+  if (!formPending) return;
+  const jmeno = $("#form-jmeno").value || "…";
+  const vek = $("#form-vek").value || "…";
+  const mesto = $("#form-mesto").value || "…";
+  $("#form-box").classList.add("hidden");
+  $("#form-result").classList.remove("hidden");
+  $("#form-result-text").textContent =
+    "Jméno „" + jmeno + "\", věk " + vek + " a město „" + mesto +
+    "“ se právě odeslaly neznámým lidem. „Výhry“ se nedostaví. 🚨";
+  soundBad();
+  const p = formPending;
+  formPending = null;
+  setTimeout(() => finishMoment(p.m, p.v), 600);
+}
+
+function closeFormToChat() {
+  // zpět bez odeslání: vrátil jsi se, ale volby v DM pořád čekají
+  showScreen("zpravy");
+}
+
+/* ================= KONEC DNE ================= */
+
+function endDay() {
+  if (state.ended) return;
+  state.ended = true;
+  setClock(DAY1.casZaver);
+  const d = deltaFame();
+  const hit = d >= DAY1.cil;
+
+  $("#zaver-icon").textContent = hit ? "🚀" : "🌙";
+  $("#zaver-title").textContent = hit ? "Jsi na vlně, Sparky!" : "První den. Byl to jen začátek.";
+  $("#zaver-fame").textContent = state.fame;
+  $("#zaver-delta").textContent = (d >= 0 ? "+" : "") + d;
+  $("#zaver-hype").textContent = Math.max(0, state.hype);
+
+  const goal = $("#zaver-goal");
+  goal.className = "zaver-goal " + (hit ? "hit" : "miss");
+  goal.textContent = hit
+    ? "🎯 Cíl splněn: +" + d + " z +" + DAY1.cil + " sledujících"
+    : "🎯 Cíl nebyl splněn: " + d + " z +" + DAY1.cil + " sledujících";
+
+  const leak = $("#zaver-leak");
+  if (state.stopy.length > 0) {
+    leak.innerHTML =
+      "👁️ Internet si dnes zapsal <b>" + state.stopy.length + " věc</b> o tobě. A to, co zapíše, si pamatuje.";
+  } else {
+    leak.innerHTML = "👁️ Internet si dnes o tobě nezapsal nic. <b>Zatím.</b>";
+  }
+
+  showScreen("zaver");
+  if (hit) soundGood();
+  else soundDing();
+}
+
+/* ================= ZÁKLADNÍ POHYBY ================= */
+
+function bind() {
+  $("#btn-start").addEventListener("click", beginDay);
+
+  $$(".app[data-app]").forEach((btn) =>
+    btn.addEventListener("click", () => openApp(btn.dataset.app))
+  );
+  $$(".back-btn[data-app]").forEach((btn) =>
+    btn.addEventListener("click", goHome)
+  );
+  const homeBar = $("#home-indicator");
+  homeBar.addEventListener("click", goHome);
+  homeBar.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") goHome();
+  });
+
+  $("#btn-mute").addEventListener("click", (e) => {
+    state.muted = !state.muted;
+    e.currentTarget.textContent = state.muted ? "🔇" : "🔊";
+  });
+
+  $("#btn-restart").addEventListener("click", () => location.reload());
+
+  // formulář
+  $("#form-submit").addEventListener("click", () => submitForm());
+  $("#form-back").addEventListener("click", closeFormToChat);
+
+  // prohlížeč fotky
+  $("#photo-viewer").addEventListener("click", (e) => {
+    if (e.target.id === "photo-viewer") closePhotoViewer();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closePhotoViewer();
+  });
+}
+
+/* ================= START ================= */
+
+bind();
+startDay();
+$("#start-uvod").textContent = DAY1.uvod;

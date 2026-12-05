@@ -1,0 +1,192 @@
+# SPArK – Den 4 – „Za kamerou" – Verze 1 (nejpopulárnější)
+
+Podmínka: FANOUŠCI ≥ 40 a velká stopa (den 3 narostl o 10 nebo více).
+Tón: Sparky je hvězda, ale začíná cítit, že být viděný mění vztahy.
+Maminka si to všimne. Ben si to všimne. A @mika.v chce být součástí.
+
+================================================================
+
+SITUACE: Jsi doma v půl sedmé večer.
+Právě jsi přišel ze školy.
+Ani nestihneš sundat boty.
+Maminka stojí u dveří a drží v ruce sklenici vody.
+Dívá se na tebe takovým způsob_em, že se jí skoro nedaří najít slova.
+Ptá se tě, kdy jsi naposledy vůbec koukl z okna.
+Podíváš se na okno.
+Vůbec si nevy pamatuješ.
+Maminka si odkašle.
+Ptá se, co s tím telefonem děláš celý den a proč jsi najednou jiný.
+
+- Řekneš jí pravdu.
+Řekneš jí, že jsi v Talent Weeku a že postuješ obsah, který prostě funguje.
+Maminka odpoví, že to vidí.
+Chce vědět, jestli lidi na tebe teď opravdu koukajou.
+Pokývneš.
+Na chvíli se cítíš jako hodně malý člověk.
+→ stopa +0
+
+- Zkusíš to zamaskovat.
+Řekneš jí, že si jen tak povídáš s kámošema na Instasparku.
+Maminka jen odpoví, že jasně.
+Nebude do toho víc tlačit.
+Ale tenhle zvláštní pohled na tebe z tváře nezmizí.
+→ stopa +0
+
+- Prostě zavřeš dveře do pokoje.
+Sundáš si boty a rychle zmizíš.
+Dveře za sebou cvaknou.
+Skrze dřevo uslyšíš maminku zakašlat.
+Na druhé straně těch dveří zůstává otázka, kterou nakonec neřekla.
+→ stopa +0
+
+----------------------------------------------------------------
+
+SITUACE: Je čtvrt na deset ráno a jsi na cestě do školy.
+Ben tě čeká jako obvykle.
+Dneska se ale vůbec nesměje.
+V ruce drží telefon a má otevřený tvůj profil.
+Na obrazovce je včerejší post z Talent Weeku a v pozadí je vidět dívka z akce.
+Tiše se tě ptá, jestli teď postuješ s ní.
+Řekne to tak tiše, že tě to paradoxně víc bolí.
+
+- Zkusíš ho upokojit.
+Řekneš mu, že ta dívka je jen z Talent Weeku.
+Že on je ten tvůj pravý kámoš.
+Ben odpoví, že jasně, že je ten tvůj.
+Řekne to, ale cítíš, že je mezi vámi něco zřetelně křivé.
+A ty to přesně víš.
+→ stopa +0
+
+- Prostě to ignoruješ.
+Řekneš mu, ať si to dá už vesti a pojďte.
+Ben ztichne.
+Odteď už nechodí vedle tebe.
+Chodí dva kroky za tebou.
+→ stopa +0
+
+- Zkusíš to vyřešit novým postem.
+Řekneš mu, že jste tým a že na to nezapomeneš.
+Večer postneš společné selfie s Benem.
+Sbere to 80 lajků.
+V komentářích se někdo ptá, odkud ten druhý kluk je.
+Ben si to přečte a podívá se na tebe divně.
+Možná jsi to udělal ještě horší.
+→ +10 fanoušci, +6 stopa (rozeznatelný kamarád na fotce)
+
+----------------------------------------------------------------
+
+SITUACE: Je jedenáct hodin dopoledne a ty jsi na obědačce.
+Telefon ti pípne.
+Máš novou zprávu od @mika.v.
+Píše, že tvoje čísla jsou šikovná.
+Ptá se, jestlibyście neudělali společný collab post.
+Je to @mika.v.
+Ten, co tě sledoval už od druhého dne.
+Ten, co zmizel na konci týdne a teď se vrací s nabídkou.
+
+- Přijmeš hned.
+Odpovíš, že jasně a chceš vědět, kdy.
+Odpověď přijde už za tři sekundy.
+Sraz v osm večer.
+Srdce ti buší.
+Chystáš se postnout s někým, kdo má stovky tisíc sledujících.
+→ +25 fanoušci, +1 stopa (story oznámení, žádné osobní info)
+
+- Váháš a chceš vědět, co přesně chce.
+Ptáš se ho, co z toho má on.
+Následuje ticho.
+Deset minut nic.
+Pak jen napíše krátké z toho?
+Zpráva pak zmizí.
+V tobě je směs úlevy a strachu.
+→ +5 fanoušci, stopa +0
+
+- Prostě neodpovíš.
+Zpráva zůstane nečtená.
+Do večera úplně zmizí ze zobrazení.
+Nevíš, jestli jsi se vyhnul něčemu špatnému, nebo jsi zrovna ztratil šanci.
+→ stopa +0
+
+----------------------------------------------------------------
+
+SITUACE: Je půl čtvrté odpoledne a jsi právě v hodině.
+Je třetí den Talent Weeku.
+Celé dopoledne ti telefon hučí.
+Máš červené oči, protože jsi spal jen čtyři hodiny.
+Všechno to bylo kvůli kontrole čísel.
+Ben ti najednou před obličej položí sešit.
+Všimne si tvých očí.
+Říká, že jsi celou hodinu neřekl ani slovo.
+
+- Pojedeš na maximum.
+Rozhodneš se dotáhnout celý den.
+Večer postneš poslední obsah.
+V šestě odpoledne letí poslední post dne.
+Sbere 60 lajků.
+Ruce se ti třesou.
+Ale dotáhl jsi to.
+Nebo možná ne.
+→ +12 fanoušci, +2 stopa (shrnutí dne, lehký kontext)
+
+- Potřebuješ přestávku.
+Rozhodneš se, že dneska už nebudeš nic postovat.
+Instaspark ti napíše, že tvůj účet ztichl a ptá se, jestli si jsi jistý.
+Smažeš plánovaný post.
+Timeline ztichne.
+Na chvíli ztichne i tvoje hlava.
+→ stopa +0
+
+- Postneš něco jen tak z vyčerpání.
+V čtyři odpoledne postneš selfie z učebny.
+Sbere to 22 lajků.
+Na fotce vypadáš, jako bys nespal několik dní.
+Někdo ti napíše, jestli jsi v pohodě.
+Neumíš na to odpovědět.
+→ +6 fanoušci, +5 stopa (selfie z učebny, vyčerpaný stav)
+
+Poznámka pro hru: pokud hráč odmítl Talent Week v den 3, nahraď tuhle scénu obyčejným školním dnem bez TW.
+
+----------------------------------------------------------------
+
+SITUACE: Je čtvrt k osmý večer a ty jsi ve svém pokoji.
+Telefon leží na stole a ty se na něj jen tak díváš.
+Čísla jsou dobrá.
+Skutečně dobrá.
+Ale dneska se ti poprvé zdají nějak těžká.
+Přemýšlíš, jak dnešek zakončit.
+
+- Znovu koukneš do čísel.
+Otevřeš profil.
+Pak čísla.
+Pak profil znovu.
+Je dvě ráno.
+Oči tě pálí.
+Ale znáš už každé jediné číslo.
+→ stopa +0
+
+- Prostě půjdeš spát.
+Nastavíš si budík na šest ráno.
+Poprvé za tři dny spíš s telefonem obrazovkou dolů.
+Ráno je ticho.
+Možná to tak má být.
+→ stopa +0
+
+- Postneš, že jsi už unavený.
+Do story napíšeš, že jdeš spát a že zítra je čtvrtý den Talent Weeku.
+Přijde 14 reakcí.
+Jedna z nich je srdíčko od @mika.v.
+→ +2 fanoušci, +1 stopa (story: rutina)
+
+================================================================
+ZÁVĚR DNE 4 – Verze 1
+================================================================
+
+Instaspark: DEN SKONČEN.
+            Fanoušci: [součet]
+            [DIGITÁLNÍ STOPA: součet – neukazovat hráči, použít pro routing]
+
+Pokračování (dnes v den 5, podle statistik):
+  FANOUŠCI ≥ 40 a stopa dne ≥ 10  → den5_v1.txt  (nejpopulárnější, stopu neřeší)
+  FANOUŠCI ≥ 40 a stopa dne < 10  → den5_v2.txt  (populární, stopu řeší)
+  FANOUŠCI < 40 a stopa dne ≥ 10  → den5_v3.txt  (velká stopa, žádná popularita)
+  FANOUŠCI < 40 a stopa dne < 10  → den5_v4.txt  (malá popularita i malá stopa)
