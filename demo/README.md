@@ -26,6 +26,9 @@ python -m http.server 8000
   jsou zatím placeholdery.
 - Osobnější obsah = víc sledujících, ale **digitální stopa**, která se večer
   vrátí v připomínce a zobrazí se v závěru dne.
+- **Den 2** přichází po dni 1 automaticky — verzi vybírá routing podle
+  digitální stopy (`js/data.js` → `window.ROUTING`, pravidla v
+  `příběh/přehled.txt`). Postup se ukládá do prohlížeče (localStorage).
 
 ## Struktura
 

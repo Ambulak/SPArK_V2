@@ -716,6 +716,12 @@ html, body {
 }
 #input-jmeno:focus { border-color: var(--zelena); }
 #btn-start { width: 100%; }
+#btn-pokracovat {
+  width: 100%;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #4facfe, #2f6fed);
+  box-shadow: 0 4px 14px rgba(47, 111, 237, .4);
+}
 
 /* ---------- závěr dne ---------- */
 #overlay-zaver {
@@ -772,6 +778,8 @@ html, body {
   font-size: 13px; color: #8a8eb5;
   margin-bottom: 16px;
 }
+#zaver-deny:empty { display: none; }
+#btn-zaver-dalsi-den { width: 100%; margin-bottom: 8px; }
 #btn-restart { width: 100%; }
 
 /* ---------- responzivita ---------- */

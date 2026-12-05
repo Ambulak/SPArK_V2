@@ -1,10 +1,12 @@
 /* ============================================================
    Vlogger Go Life — demo
-   Engine: stavový automat, rendering UI, aplikace, animace.
-   Vlastní člen týmu A (viz UKOLY-TYM.md).
+   Engine: stavový automat, rendering UI, aplikace, animace,
+   multi-day routing a ukládání do localStorage.
+   Vlastní člen 1 (viz UKOLY-TYM.md).
 
-   Datový kontrakt: window.DEN1 z js/data.js (tým B).
-   Vizuální kontrakt: ID/třídy z index.html + css/style.css (tým C).
+   Datový kontrakt: window.DNY / window.ROUTING / window.GEORGE /
+   window.ZAVER z js/data.js.
+   Vizuální kontrakt: ID/třídy z index.html + css/style.css (tým 2).
    ============================================================ */
 (function () {
   "use strict";
@@ -15,10 +17,11 @@
   let stav = null;
 
   function novyStav(jmeno) {
-    const g = window.DEN1.george;
+    const g = window.GEORGE;
     return {
       jmeno,
-      den: window.DEN1.den,
+      den: 1,                   // interní ID dne (key ve window.DNY)
+      stopaZacatekDne: 0,       // pro routing „přírůstek stopy během dne"
       scenaIdx: 0,
       mode: "scena",            // scena |reakce| zaver
       sledujici: 0,
@@ -30,6 +33,33 @@
       transakce: g.transakce.slice(),
       _sponzor: false
     };
+  }
+
+  // data aktuálního dne
+  function dataDne() {
+    return window.DNY[stav.den];
+  }
+
+  // ---------- ukládání (localStorage) ----------
+  const SAVE_KEY = "vgl-demo-save";
+
+  function ulozHru() {
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(stav)); }
+    catch (e) { /* file:// nebo plná schránka — hru to nezastaví */ }
+  }
+
+  function nactiUlozenouHru() {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return null;
+      const s = JSON.parse(raw);
+      if (!s || !window.DNY[s.den]) return null;
+      return s;
+    } catch (e) { return null; }
+  }
+
+  function smazUlozenouHru() {
+    try { localStorage.removeItem(SAVE_KEY); } catch (e) {}
   }
 
   // ---------- pomocné ----------
@@ -99,7 +129,7 @@
 
   // ---------- George: události ----------
   function zkontrolujGeorge() {
-    for (const u of window.DEN1.george.udalosti) {
+    for (const u of window.GEORGE.udalosti) {
       if (u.podminka(stav)) {
         for (const t of u.transakce) {
           stav.transakce.push(Object.assign({ novy: true }, t));
@@ -121,7 +151,7 @@
   }
 
   function zobrazScenu(i) {
-    const scena = window.DEN1.sceny[i];
+    const scena = dataDne().sceny[i];
     stav.mode = "scena";
     stav.scenaIdx = i;
 
@@ -131,7 +161,7 @@
       $("panel-nazev").textContent = scena.nazev;
       $("panel-cas").textContent = scena.cas;
       nastavPodne(scena.cas);
-      $("lihta-ukol").textContent = `Den ${stav.den} · ${scena.ukol}`;
+      $("lihta-ukol").textContent = `Den ${dataDne().den} · ${scena.ukol}`;
       $("panel-text").textContent =
         typeof scena.text === "function" ? scena.text(stav) : scena.text;
 
@@ -166,7 +196,7 @@
     // aplikace delta
     const staryPocet = stav.sledujici;
     stav.sledujici = Math.max(0, stav.sledujici + v.sledujici);
-    stav.stopa = Math.max(stopa, v.stopa);
+    stav.stopa = Math.max(stav.stopa, v.stopa);
     stav.volby.push(v.id);
     if (v.footprint) stav.footprint.push(v.footprint);
     if (v.post) {
@@ -174,7 +204,7 @@
         {
           autor: stav.jmeno,
           laiky: v.laiky || 0,
-          _scenaId: window.DEN1.sceny[stav.scenaIdx].id,
+          _scenaId: dataDne().sceny[stav.scenaIdx].id,
           _volbaId: v.id
         },
         v.post
@@ -223,25 +253,44 @@
     }, 250);
 
     zkontrolujGeorge();
+    ulozHru();
   }
 
   function dalsi() {
     const dalsiIdx = stav.scenaIdx + 1;
-    if (dalsiIdx >= window.DEN1.sceny.length) {
+    if (dalsiIdx >= dataDne().sceny.length) {
       zaverDne();
     } else {
       zobrazScenu(dalsiIdx);
+      ulozHru();
     }
   }
 
-  // ---------- závěr dne ----------
+  // ---------- závěr dne + routing ----------
   function zaverDne() {
     stav.mode = "zaver";
-    const z = window.DEN1.zaver;
-    $("zaver-nadpis").textContent = z.nadpis;
+    const d = dataDne();
+    const z = d.zaver || window.ZAVER;
+    $("zaver-nadpis").textContent = `Den ${d.den} skončil`;
     $("zaver-pocet").textContent = "0";
-    $("zaver-deny").textContent = z.dalsiDen;
     $("zaver-george").textContent = z.georgeRadek(stav);
+
+    // routing: existuje další den pro tuto variantu?
+    const routing = window.ROUTING.poDni[stav.den];
+    const dalsiId = routing ? routing(stav) : null;
+    const btnDalsiDen = $("btn-zaver-dalsi-den");
+    if (dalsiId && window.DNY[dalsiId]) {
+      const nd = window.DNY[dalsiId];
+      btnDalsiDen.textContent =
+        `Pokračovat: Den ${nd.den}${nd.nazev ? " · " + nd.nazev : ""}`;
+      btnDalsiDen.classList.remove("skryto");
+      btnDalsiDen.onclick = () => zacitDen(dalsiId);
+      $("zaver-deny").textContent = "";
+    } else {
+      btnDalsiDen.classList.add("skryto");
+      btnDalsiDen.onclick = null;
+      $("zaver-deny").textContent = z.dalsiDen;
+    }
 
     const stopaBox = $("zaver-stopa");
     stopaBox.innerHTML = "";
@@ -261,6 +310,20 @@
     const pre = $("overlay-zaver");
     pre.classList.remove("skryto");
     animujPocet($("zaver-pocet"), 0, stav.sledujici, 900);
+    ulozHru();
+  }
+
+  // start nového dne (volá routing přes tlačítko v závěru)
+  function zacitDen(denId) {
+    stav.den = denId;
+    stav.scenaIdx = 0;
+    stav.stopaZacatekDne = stav.stopa;
+    $("overlay-zaver").classList.add("skryto");
+    $("panel").classList.remove("skryto");
+    const d = dataDne();
+    toast("🌅", `Den ${d.den}${d.nazev ? " · " + d.nazev : ""}`);
+    zobrazScenu(0);
+    ulozHru();
   }
 
   // ---------- aplikace ----------
@@ -315,10 +378,15 @@
       karta.appendChild(text);
       karta.appendChild(laiky);
 
-      // komentáře k příspěvku (z volby, která příspěvek vytvořila)
+      // komentáře k příspěvku (z volby, která příspěvek vytvořila);
+      // příspěvky přežívají mezi dny, takže hledáme ve všech dnech
       const komenty = document.createElement("div");
       komenty.className = "sg-komentare";
-      const scena = window.DEN1.sceny.find((s) => s.id === p._scenaId);
+      let scena = null;
+      for (const key of Object.keys(window.DNY)) {
+        scena = window.DNY[key].sceny.find((s) => s.id === p._scenaId);
+        if (scena) break;
+      }
       const volba = scena && scena.volby.find((v) => v.id === p._volbaId);
       if (volba) {
         for (const k of volba.komentar || []) {
@@ -414,8 +482,9 @@
 
   function otevriMenu() {
     if (!stav) return;
+    const d = dataDne();
     $("menu-info").textContent =
-      `Den ${stav.den} · ${stav.jmeno} · ♥ ${stav.sledujici} sledujících`;
+      `Den ${d.den}${d.nazev ? " · " + d.nazev : ""} · ${stav.jmeno} · ♥ ${stav.sledujici}`;
     $("menu").classList.remove("skryto");
   }
 
@@ -432,23 +501,38 @@
     $("ukol-badge").classList.toggle("skryto", bylSkryty);
   }
 
-  // ---------- start / restart ----------
-  function startHry() {
-    const zadane = $("input-jmeno").value.trim();
-    const jmeno = zadane.length ? zadane : "Sparky";
-    stav = novyStav(jmeno);
-
+  // ---------- start / pokračování / restart ----------
+  function zobrazHerniUI() {
     $("uvod").classList.add("skryto");
     $("lihta").classList.remove("skryto");
     $("panel").classList.remove("skryto");
     $("dock").classList.remove("skryto");
-    $("lihta-jmeno").textContent = jmeno;
+    $("lihta-jmeno").textContent = stav.jmeno;
     aktualizujListu();
+  }
+
+  function startHry() {
+    const zadane = $("input-jmeno").value.trim();
+    const jmeno = zadane.length ? zadane : "Sparky";
+    stav = novyStav(jmeno);
+    zobrazHerniUI();
     zobrazScenu(0);
     toast("👋", `Vítej na Sparkgramu, ${jmeno}!`);
+    ulozHru();
+  }
+
+  function pokracovat() {
+    const ulozena = nactiUlozenouHru();
+    if (!ulozena) return;
+    stav = ulozena;
+    stav.mode = "scena";
+    zobrazHerniUI();
+    zobrazScenu(stav.scenaIdx);
+    toast("📂", "Načtena uložená hra.");
   }
 
   function restart() {
+    smazUlozenouHru();
     location.reload();
   }
 
@@ -461,6 +545,12 @@
     $("btn-dalsi").addEventListener("click", dalsi);
     $("btn-restart").addEventListener("click", restart);
     $("btn-app-zpet").addEventListener("click", zavriApp);
+
+    // pokračování z uložené hry
+    if (nactiUlozenouHru()) {
+      $("btn-pokracovat").classList.remove("skryto");
+      $("btn-pokracovat").addEventListener("click", pokracovat);
+    }
 
     // dok: 3 kulatá tlačítka (telefon · úkol · menu)
     document.querySelectorAll(".ikona[data-dok]").forEach((btn) => {
@@ -486,7 +576,7 @@
     // debug/kontrakt pro tým: window.HRA.stav atd.
     window.HRA = {
       get stav() { return stav; },
-      startHry, zvol, dalsi, restart,
+      startHry, pokracovat, zvol, dalsi, zacitDen, restart,
       otevriApp, zavriApp,
       otevriTelefon, zavriTelefon, otevriMenu, zavriMenu, prepinUkol
     };
