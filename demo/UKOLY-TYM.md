@@ -74,10 +74,12 @@ a on ji provede. Tím se předejde konfliktům při mergování.
 5. Responzivita: velmi úzké/nízké okno, landscape hint.
 6. „Juice": přechody scén, toasty, count-up doladit rytmus.
 
-## Workflow bez konfliktů
+## Workflow — pracujeme přímo na `main`
 
-1. Každý větev z `main`: `feat/1-logika`, `feat/2-vizual`.
-2. Commit jen ve svých souborech → `git pull` → merge do `main`.
-3. Merge konflikt může vzniknout jen v `README.md`/`UKOLY-TYM.md`
-   (řeší ten, kdo mergeuje).
-4. Merítka: malý commit = malá změna = rychlý merge.
+1. Před začátkem práce: `git checkout main && git pull`.
+2. Commit **jen svých souborů** (člen 1: engine/data/index.html,
+   člen 2: style.css/room.js) → `git pull` znovu (kdyby druhý
+   stihl pushnout) → `git push`.
+3. Málo malých commitů = žádné konflikty. Ke konci dne vždy push.
+4. Konflikt nastane jen ve `README.md`/`UKOLY-TYM.md` — solve ten,
+   kdo pushuje poslední.
