@@ -12,7 +12,7 @@
     sceny: [
       {
         id: "d5v1-s1", cas: "7:30", nazev: "Starý post letí", ukol: "Zareaguj na starý post",
-        text: "Ležíš v posteli a hned sáhneš po mobilu. Tvůj úplně první post, ta snídaně z prvního rána, má najednou 10 000 zhlédnutí. V komentářích se píše: „Tak tady to začalo? Byl jsi už tehdy!“ Lidé se ptají, kde jsi byl všechny ty dny.",
+        text: "Ležíš v posteli a hned sáhneš po mobilu. Tvůj úplně první post, ta snídaně z prvního rána, se najednou šíří dál. V komentářích se píše: „Tak tady to začalo? Byl jsi už tehdy!“ Lidé se ptají, kde jsi byl všechny ty dny.",
         volby: [
           {
             id: "d5v1-s1-a", text: "Poděkovat: „Tady to začalo“",
@@ -150,7 +150,7 @@
     sceny: [
       {
         id: "d5v2-s1", cas: "7:15", nazev: "Starý výhled z okna", ukol: "Zareaguj na starý post",
-        text: "Probudíš se a ruka sama sáhne po telefonu. Tvůj starý post s výhledem z okna z druhého dne má 8 000 zhlédnutí. Někdo píše: „Tohle jsi ty? Mysleli jsme, že jsi jiný.“ Okno, ulice, dům naproti. Tohle je víc, než jsi chtěl ukázat.",
+        text: "Probudíš se a ruka sama sáhne po telefonu. Tvůj starý post s výhledem z okna z druhého dne se najednou šíří dál. Někdo píše: „Tohle jsi ty? Mysleli jsme, že jsi jiný.“ Okno, ulice, dům naproti. Tohle je víc, než jsi chtěl ukázat.",
         volby: [
           {
             id: "d5v2-s1-a", text: "Odpovědět: „Ano. A už bych to nepostoval“",
@@ -286,7 +286,7 @@
     sceny: [
       {
         id: "d5v3-s1", cas: "7:15", nazev: "Cesta do školy", ukol: "Zareaguj na starý post",
-        text: "Ležíš v posteli a ruka sama sáhne po telefonu. Starý post, kde vycházíš z domu, má 5 000 zhlédnutí. Komentáře jsou úplně jiné než dřív: „tohle je ale upřímný“, „já taky chodím pěšky, tak to chápu“. Stejná fotka, ale lidé najednou vidí někoho jiného.",
+        text: "Ležíš v posteli a ruka sama sáhne po telefonu. Starý post, kde vycházíš z domu, se najednou šíří dál. Komentáře jsou úplně jiné než dřív: „tohle je ale upřímný“, „já taky chodím pěšky, tak to chápu“. Stejná fotka, ale lidé najednou vidí někoho jiného.",
         volby: [
           {
             id: "d5v3-s1-a", text: "Poděkovat každému zvlášť",
@@ -392,7 +392,7 @@
       },
       {
         id: "d5v3-s5", cas: "20:00", nazev: "Konec dne", ukol: "Zakonči den",
-        text: "Jsi ve svém pokoji a sedíš nad číslem 7 400 zhlédnutí. Nevíš, jestli je to vítězství, nebo obyčejný den. Poprvé za tyhle týdny ti to v hlavě nesedí zle. Jak dnešek skončí?",
+        text: "Jsi ve svém pokoji a sedíš nad čísly zhlédnutí. Nevíš, jestli je to vítězství, nebo obyčejný den. Poprvé za tyhle týdny ti to v hlavě nesedí zle. Jak dnešek skončí?",
         volby: [
           {
             id: "d5v3-s5-a", text: "Postnout text a výhled z okna",
@@ -425,7 +425,7 @@
     sceny: [
       {
         id: "d5v4-s1", cas: "7:15", nazev: "Tichý post letí", ukol: "Zareaguj na komentáře",
-        text: "Ležíš v posteli a ruka sama sáhne po telefonu. Tvůj jediný post z týdne, ta malá tichá fotka, má 3 000 zhlédnutí. V komentářích: „tohle je ale klidný“, „já takhle chci vypadat“, „kdo tohle vlastně je?“ Nevíš, jestli se smát, nebo si lehnout zpátky.",
+        text: "Ležíš v posteli a ruka sama sáhne po telefonu. Tvůj jediný post z týdne, ta malá tichá fotka, se potichu šíří dál. V komentářích: „tohle je ale klidný“, „já takhle chci vypadat“, „kdo tohle vlastně je?“ Nevíš, jestli se smát, nebo si lehnout zpátky.",
         volby: [
           {
             id: "d5v4-s1-a", text: "Poděkovat každému zvlášť",
@@ -531,7 +531,7 @@
       },
       {
         id: "d5v4-s5", cas: "20:00", nazev: "Konec dne", ukol: "Zakonči den",
-        text: "Jsi ve svém pokoji a sedíš nad číslem 4 100 zhlédnutí. Malé číslo, nebo velké? Záleží, odkud se díváš. Poprvé za tyhle týdny ti to v hlavě nesedí zle. Jak dnešek skončí?",
+        text: "Jsi ve svém pokoji a sedíš nad čísly zhlédnutí. Malá, nebo velká? Záleží, odkud se díváš. Poprvé za tyhle týdny ti to v hlavě nesedí zle. Jak dnešek skončí?",
         volby: [
           {
             id: "d5v4-s5-a", text: "Postnout: „den byl klidný. a to je dobře.“",

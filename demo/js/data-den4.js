@@ -35,7 +35,7 @@
       },
       {
         id: "d4v1-s3", cas: "11:00", nazev: "Collab s @mika.v", ukol: "Odpověz @mika.v",
-        text: "Je jedenáct a jsi na obědačce. Telefon pípne a píše ti @mika.v, který má obrovské publikum. Říká, že tvoje čísla jsou šikovná, a ptá se na společný collab post. Je to ten, kdo tě sleduje od druhého dne a na konci týdne zmizel.",
+        text: "Je jedenáct a jsi na obědě. Telefon pípne a píše ti @mika.v, který má obrovské publikum. Říká, že tvoje čísla jsou šikovná, a ptá se na společný collab post. Je to ten, kdo tě sleduje od druhého dne a na konci týdne zmizel.",
         volby: [
           { id: "d4v1-s3-a", text: "Přijmeš hned", sledujici: 25, laiky: 150, stopa: 1,
             footprint: { typ: "rutina", popis: "Oznámil jsi, kdy budeš postovat s @mika.v." },
@@ -120,10 +120,10 @@
       },
       {
         id: "d4v2-s3", cas: "11:30", nazev: "Otázka od @mika.v", ukol: "Odpověz @mika.v",
-        text: "Je půl dvanácté a jsi na obědačce. Telefon pípne a píše ti @mika.v. Ptá se, jak vypadá tvůj pokoj. Díváš se na tu větu třikrát. Není to lajk ani follow, je to přímá otázka.",
+        text: "Je půl dvanácté a jsi na obědě. Telefon pípne a píše ti @mika.v. Ptá se, jak vypadá tvůj pokoj. Díváš se na tu větu třikrát. Není to lajk ani sledování, je to přímá otázka.",
         volby: [
           { id: "d4v2-s3-a", text: "Neodpovíš", sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "Zpráva zůstane nečtená. Sedíš v obědačce jako nikdo a právě tohle je tvoje obrana.", komentar: [] },
+            vysledek: "Zpráva zůstane nečtená. Sedíš u oběda jako nikdo a právě tohle je tvoje obrana.", komentar: [] },
           { id: "d4v2-s3-b", text: "Popřeš to", sledujici: 0, laiky: 0, stopa: 0, footprint: null,
             vysledek: "Napíšeš, že žádný pokoj nemáš. Následuje ticho. Je to první lež, kterou jsi někdy napsal.", komentar: [] },
           { id: "d4v2-s3-c", text: "Odpovíš vágně", sledujici: 0, laiky: 0, stopa: 0, footprint: null,
@@ -132,7 +132,7 @@
       },
       {
         id: "d4v2-s4", cas: "13:30", nazev: "Příliš dokonalý", ukol: "Odpověz Benovi",
-        text: "Je půl druhé a pořád jsi na obědačce. Ben ti přiloží telefon k obličeji s tvým profilem. Říká, že jsi příliš dokonalý. Navrhuje, ať postneš něco lidského, co ukáže, že jsi normální. Přesně to tvému profilu chybí, ale zároveň se toho nejvíc bojíš.",
+        text: "Je půl druhé a pořád jsi na obědě. Ben ti přiloží telefon k obličeji s tvým profilem. Říká, že jsi příliš dokonalý. Navrhuje, ať postneš něco lidského, co ukáže, že jsi normální. Přesně to tvému profilu chybí, ale zároveň se toho nejvíc bojíš.",
         volby: [
           { id: "d4v2-s4-a", text: "Postneš selfie s Benem", sledujici: 15, laiky: 90, stopa: 2,
             footprint: { typ: "kamarád", popis: "Ukázal jsi, jak vypadá tvůj kamarád Ben." },
@@ -183,12 +183,12 @@
             post: { emoji: "✍️", caption: "První den. Jsem v tom." } },
           { id: "d4v3-s1-c", text: "Nic nepostneš", sledujici: 0, laiky: 0, stopa: 0, footprint: null,
             vysledek: "Nejdřív se chceš podívat, co o tobě lidi píšou. Pod starým postem před domem najdeš nový komentář.",
-            komentar: [{ uzivatel: "kuba_88", text: "Cringe king vstoupil do TW, haha." }] }
+            komentar: [{ uzivatel: "kuba_88", text: "Král trapasu vstoupil do TW, haha." }] }
         ]
       },
       {
         id: "d4v3-s2", cas: "09:15", nazev: "Komentáře", ukol: "Reaguj na komentáře",
-        text: "Je čtvrt na deset a sedíš v hodině. Pod stolem ti zahučí telefon. Pod fotkou ze školního dvora se někdo ptá, jestli jsi ten kluk, co chodí do školy pěšky. Další píše, že jsi cringe king. Nikdo nepíše o samotném obsahu.",
+        text: "Je čtvrt na deset a sedíš v hodině. Pod stolem ti zahučí telefon. Pod fotkou ze školního dvora se někdo ptá, jestli jsi ten kluk, co chodí do školy pěšky. Další píše, že jsi král trapasu. Nikdo nepíše o samotném obsahu.",
         volby: [
           { id: "d4v3-s2-a", text: "Pojedeš v tom dál", sledujici: 6, laiky: 36, stopa: 1,
             footprint: { typ: "škola", popis: "Ukázal jsi, před jakou školou stojíš." },
@@ -206,7 +206,7 @@
       },
       {
         id: "d4v3-s3", cas: "11:30", nazev: "Collab jen pro tebe", ukol: "Odpověz @mika.v",
-        text: "Je půl dvanácté a jsi na obědačce. Píše ti @mika.v, že byste mohli udělat společný collab na Talent Weeku. Dodává, že to dělá jen pro tebe, protože s nováčky to nikdy nedělá. Je to ten s obrovským publikem, co tě sleduje od druhého dne.",
+        text: "Je půl dvanácté a jsi na obědě. Píše ti @mika.v, že byste mohli udělat společný collab na Talent Weeku. Dodává, že to dělá jen pro tebe, protože s nováčky to nikdy nedělá. Je to ten s obrovským publikem, co tě sleduje od druhého dne.",
         volby: [
           { id: "d4v3-s3-a", text: "Hned přijmeš", sledujici: 12, laiky: 72, stopa: 1,
             footprint: { typ: "rutina", popis: "Oznámil jsi společný collab na dnešní večer." },

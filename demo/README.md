@@ -1,11 +1,17 @@
-# Vlogger Go Life — demo (v1.0.1)
+# SPArK — sedm dní (demo)
 
-Hratelné demo české life-sim hry o mladém vloggerovi: úvodní obrazovka
-se zadáním jména, pokoj vykreslený jako SVG dioramata (den / ráno / večer /
-noc), telefon se šesti aplikacemi a krátký příběh **Den 1 → Den 2 (4 varianty)
-→ Den 3 (4 varianty) → finále „Stopa"** se čtyřmi epilogy. Každá volba mění
-počet sledujících a **digitální stopu**, která se později vrací v obsahu,
-zprávách i finále.
+Hratelná česká hra o chlapci Sparkym, který chce být na síti slavný.
+Všechno se odehrává v jeho pokoji (SVG diorama s dnem, večerem a nocí),
+telefon se šesti aplikacemi je po ruce. Hráč rozhoduje, co zveřejní.
+Příběh má **sedm dní**: den 1 (z kolegovy verze `mobil_spark2`) → dny 2–7
+(každý ve 4 verzích podle toho, jak se hráči dařilo) → **závěr**, kde se
+poprvé ukáže, co o sobě za sedm dní prozradil.
+
+**Skryté dopady:** hra počítá sledující a digitální stopu, ale **hráč je
+během hry nikdy neuvidí** — žádná delta, žádná pilulka u voleb, žádné
+procento ani upozornění po volbě. Ve Sparkgramu je jen celkový počet
+sledujících a ten se obnovuje až na začátku dalšího dne. Digitální stopa
+(včetně volby, která ji způsobila) a vývoj po dnech se ukážou až v závěru.
 
 ## Spuštění
 
@@ -20,28 +26,29 @@ python -m http.server 8000
 
 ## Hra
 
-- **Nahoře**: jméno, aktuální úkol/den a počet sledujících (♥). Žádné druhé
-  skóre ani popularita — peníze se zobrazují **jen v aplikaci George**.
-- **Panel uprostřed dole**: úkol a tlačítka rozhodnutí; po volbě komentáře
-  publika, delta sledujících a příběhový následek. U důležitých voleb je
-  vidět trade-off: osobnější obsah = víc sledujících, ale větší stopa.
+- **Nahoře**: jméno a aktuální úkol/den. Žádný počet sledujících, skóre
+  ani popularita — peníze jsou **jen v aplikaci George**.
+- **Panel uprostřed dole**: situace a tlačítka rozhodnutí. Po volbě se
+  ukáže jen příběhový následek a komentáře, bez čísel.
 - **Dole 3 ikony** (dok): Telefon (šest aplikací), Úkol (panel zpět),
   Menu (pokračovat / hrát znovu / zavřít).
-- **Digitální stopa** z dřívějších rozhodnutí se vrací v pozdějším obsahu,
-  ve zprávách a v závěru dne; routing verzí dne 2/3 i epilog finále ji
-  čte (`js/data.js` → `window.ROUTING`, pravidla v `příběh/přehled.txt`).
-- Postava reaguje výrazy (`.nadsene`, `.sad`, `.decidovany`, `.unaveny`)
-  a podnebí místnosti se mění podle času scény (`.rano`, `.vecer`, `.noc`).
+- **Trasování**: po každém dni se podle (skrytého) počtu sledujících a
+  stopy dne vybere jedna ze 4 verzí dalšího dne (`js/data-routing.js`,
+  pravidla ve scénáři `příběh/přehled.txt`). Název verze dne se hráči
+  nezobrazuje.
+- **Reakce postavy** na volbu je pro všechny volby stejná, aby výraz
+  neprozrazoval dopad; podnebí místnosti se mění podle času scény
+  (`.rano`, `.vecer`, `.noc`).
 - Postup se ukládá do prohlížeče (localStorage): **Pokračovat** načte
   rozehranou hru, **Hrát znovu** v Menu ji restartuje.
 
 ## Aplikace
 
-- **Sparkgram** — profil, příspěvky (emoji + caption), lajky a komentáře.
-- **George** — zůstatek, transakce a milníky; provize z lajků příspěvků.
-  Peníze jsou jen tady.
-- **Zprávy** — chat od Ben a dalších; podmíněné zprávy podle dne, stopy
-  a počtu fanoušků; badge nepřečtených.
+- **Sparkgram** — profil, příspěvky (emoji + popisek) a komentáře; počet sledujících se zobrazuje se zpožděním (aktualizace na začátku dne).
+- **George** — zůstatek, transakce a milníky; provize z příspěvků.
+  Peníze jsou jen tady, bez upozornění po volbě.
+- **Zprávy** — chat od Bena a dalších; podmíněné zprávy; nové zprávy se
+  kontrolují až na konci dne, ne hned po volbě.
 - **Hudba** — playlist laděný ke dnešní atmosféře.
 - **Hry** — dvě minihry (viz níže).
 - **Nastavení** — přepínač zvukových efektů a „Vždy večer".
@@ -70,27 +77,35 @@ index.html        # kostra: pódium, lišta, panel, dok, telefon, overlaye
 css/style.css     # paleta, layout, animace, výrazy postavy, podnebí
 css/room-art.css  # ambientní vrstvy scény pokoje (světlo, hloubka, juice)
 css/apps.css      # UI telefonu, doku a šesti aplikací
+css/telefon-tema.css # tmavé téma telefonu a aplikací (paleta kolegovy verze)
 js/room.js        # SVG místnost + postava (viewBox 430×932)
-js/data.js        # DNY, ROUTING, GEORGE, ZAVER, ZPRAVY, HUDBA, MINIGRA, POMOCNA
+js/data.js        # den 1–3, GEORGE, ZAVER (epilogy), ZPRAVY, HUDBA, MINIGRA, POMOCNA
+js/data-den4.js … data-den7.js  # dny 4–7 (4 verze každého), převedeno ze scénáře
+js/data-routing.js # trasování po dnech (prahy laděné simulací)
+js/data-zaver.js  # závěr: vývoj po dnech a odhalení stopy (interní den 10)
 js/minihry.js     # minihra „Troll lovec" (window.MINIHRA2)
 js/engine.js      # stavový automat, aplikace, ukládání, debug kontrakt window.HRA
 js/zvuk.js        # (nenačtený modul pro plnou verzi — window.ZVUK)
 ```
 
-Pořadí skriptů v `index.html`: `room.js` → `data.js` → `minihry.js` →
-`engine.js`. CSS: `style.css` → `room-art.css` → `apps.css`.
+Pořadí skriptů v `index.html`: `room.js` → `data.js` → `data-den4…7.js` →
+`data-routing.js` → `data-zaver.js` → `minihry.js` → `engine.js`.
+CSS: `style.css` → `room-art.css` → `apps.css` → `telefon-tema.css`.
 
 ## Datové kontrakty (pro AI/tým)
 
-- `window.DNY` — dny s interními ID: 1 = Den 1, 2–5 = varianty Dne 2,
-  6–9 = varianty Dne 3, 10 = finále „Stopa". Scéna: `{id, cas, nazev, ukol,
-  text, volby:[{id, text, popis, sledujici, laiky, stopa, footprint,
-  vysledek, komentar, post}]}`.
-- `window.ROUTING.poDni[denID](stav)` — další denID; po dni 3 vrací 10
-  (fallback finále). Tabulka pražů a simulace všech cest: hlavička `data.js`.
+- `window.DNY` — dny s interními ID: 1 = den 1 · 2–5 = den 2 · 6–9 = den 3 ·
+  11–14 = den 4 · 15–18 = den 5 · 19–22 = den 6 · 23–26 = den 7 ·
+  10 = závěr. Scéna: `{id, cas, nazev, ukol, text, volby:[{id, text,
+  sledujici, laiky, stopa (0–2), footprint:{typ,popis}|null, vysledek,
+  komentar, post}]}`. `popis` u voleb se nevykresluje.
+- `window.ROUTING.poDni[denID](stav)` — další denID; po dni 7 vrací 10.
+  Prahy: `ROUTING.prahy`, verze dnů: `ROUTING.verze` (`data-routing.js`).
 - `window.ZAVER` (+`.finale`) — závěr dne a kontrakt finálního overlaye
   (v demu jej obsluhuje scény DNY[10] fallback).
 - `window.POMOCNA` — `denniStopa(stav)`, `kumulativniStopa(stav)`.
+- Skrytý stav: `stav.sledujici`, `stav.stopa`, `stav.footprint[]` (s dnem
+  a volbou), `stav.denniHistorie[]` — zobrazí je jen závěr.
 - `window.HRA` — debug kontrakt enginu.
 
 Týmový plán sprintu: viz [SPRINT.md](../SPRINT.md) v kořenu repozitáře.

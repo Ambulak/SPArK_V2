@@ -1,5 +1,15 @@
 # SPArK V2 — ultimátní zapřáhnutí týmu 3 lidí
 
+> **AKTUÁLNÍ STAV (větev `integrace-7-dni`, 5. 12. 2026) — má přednost před starším textem níže.**
+> Hra má sedm dní a závěr (den 1 z kolegovy verze `mobil_spark2`, dny 2–3 naše, dny 4–7
+> ze scénáře). **Dopady voleb se hráči před závěrem NEZOBRAZUJÍ** — body níže, které
+> požadovaly viditelné delty, pilulky u voleb nebo stopu v souhrnu dne, jsou zrušeny
+> (viz `demo/README.md`). Trasování: `demo/js/data-routing.js`; závěr po dnech:
+> `demo/js/data-zaver.js`. Ověřeno: headless průchod dnů 1–7 + závěr (3 různé cesty,
+> bez chyb v konzoli, bez zobrazených dopadů), simulace 12 000 her: všech 24 verzí dnů 2–7
+> a všechny 4 epilogy dosažitelné (každá verze dne nejméně ~8 % her).
+
+
 **Cíl:** do neděle 6. 12. 2026 předat soudržné, krátké a hratelné demo Vlogger Go Life. Každý člen pracuje ve svém klonu repozitáře a se svou Claude/Copilot instancí. Nejdřív se spojí základní změny, pak běží tři jasně oddělené úkoly.
 
 > **Poznámka k revizi (3 místo 4):** Role 4 (integrace) neexistuje jako samostatná role — koordinace a merge právo přechází na člena 1, kontrolní práce si členové 2 a 3 rozdělí podle svých souborů. Rozdělení Role 4 je níže, v sekci „Role 4 — integrace, funkčnost a předání → rozdělení mezi 3 členy".

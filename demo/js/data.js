@@ -1,63 +1,20 @@
 /* ============================================================
-   Vlogger Go Life — demo
-   Obsah: GEORGE, ZAVER, ROUTING a DNY (scény, volby, komentáře).
-   Původní autor: člen 1. Aktuální péče dle TEAM_TASKS.md: člen 3 —
-   „Herní logika a krátký příběh“. Kontrakty měnit jen po domluvě
-   s členem 4 (integrátorem).
+   SPArK — sedm dní
+   Obsah tohoto souboru: GEORGE, ZAVER (epilogy), ZPRAVY, HUDBA, MINIGRA,
+   DNY 1–3 a POMOCNA. Další dny a trasování jsou v samostatných souborech:
+     data-den4.js … data-den7.js  — dny 4–7 (ID 11–26)
+     data-routing.js              — trasování a prahy (ROUTING)
+     data-zaver.js                — závěr (DNY[10])
 
-   STRUKTURA:
-   - window.DNY = { <internalID>: denObjekt }
-       denObjekt = { id, den (zobrazené číslo), nazev?, sceny: [...] }
-   - window.ROUTING.poDni[denID] = (stav) => dalšíDenID | undefined
-   - window.GEORGE, window.ZAVER — globální configy
-   - window.POMOCNA — index voleb (stopa per den) pro routing a finále
+   MAPA INTERNÍCH ID DNŮ (stav.den drží interní ID, ne zobrazené číslo):
+     1 · 2–5 (den 2) · 6–9 (den 3) · 11–14 (den 4) · 15–18 (den 5) ·
+     19–22 (den 6) · 23–26 (den 7) · 10 = závěr.
+   Den 1 je převzat z kolegovy verze (mobil_spark2/PHONE_DEMO).
 
-   MAPA INTERNÍCH ID (jak je vidí engine/routing):
-     1     = Den 1 „První krok" (společný)
-     2–5   = Den 2:  2=Zrcadlo(v3) · 3=Ticho(v4) · 4=Horečka(v1) · 5=Rámec(v2)
-     6–9   = Den 3 „Sedm minut slávy": 6=hvězda(v1) · 7=Rámec(v2) ·
-             8=Zrcadlo(v3) · 9=Ticho(v4)
-     10    = FINÁLE „Stopa“ — fallback den, který funguje s aktuálním
-             enginem (scény čtou stav: timeline, footprint, epilog).
-   POZOR: stav.den drží INTERNÍ ID dne, ne zobrazené číslo! Engine volá
-   zacitDen(denId) → stav.den = denId, dataDne() = DNY[stav.den] a routing
-   jako ROUTING.poDni[stav.den]. Zobrazené číslo dne je denObjekt.den;
-   POMOCNA.stopaIndex je též klíčovaný interním ID — vědomě konzistentní.
-
-   KONTRAKT PRO ČLENA 4 (integrátor) — finální overlay „Stopa“:
-     Teď: po dni 3 vrací ROUTING 10 → engine dohraje DNY[10] (fallback).
-     Člen 4 může po dni 3 místo toho zobrazit overlay z
-     window.ZAVER.finale — { cas, kroky[6] ({jmeno} nahradit za stav.jmeno),
-     epilogy[4] (první s platným podminka(stav); prahy číst z
-     finale.prahStopa / finale.prahFanousci — jeden zdroj pravdy),
-     endKarta { logo, text } }.
-     Pak stačí v ROUTING.poDni[6..9] vrátit "zaver" místo 10 — ale jen
-     spolu s enginem, který "zaver" umí: DNY["zaver"] neexistuje a bez
-     úpravy enginu zmizí tlačítko dalšího dne. Změna kontraktu = domluva
-     před merge.
-
-   ROUTING (demo) — matice 2×2 (fanoušci × stopa); ověřeno vyčerpávající
-   simulací všech 136 359 her (člen 3):
-   - po dni 1 (přírůstek stopy = stav.stopa, stopaZacatekDne = 0):
-       stopa ≥ 2 × fanoušci ≥ 15 → 4 „Horečka“  (video po pokoji)
-       stopa ≥ 2 × fanoušci < 15 → 2 „Zrcadlo“  (story s geolokací)
-       stopa < 2 × fanoušci ≥ 15 → 5 „Rámec“    (selfí + odpověď)
-       stopa < 2 × fanoušci < 15 → 3 „Ticho“    (setup · selfí + ignorovat)
-   - po dni 2 (denní stopa = POMOCNA.denniStopa — součet stop vybraných
-     voleb DNE, ne maximum jako u dne 1):
-       denní stopa ≥ 2 × fanoušci ≥ 35 → 6 „hvězda“
-       denní stopa ≥ 2 × fanoušci < 35 → 8 „Zrcadlo“
-       denní stopa < 2 × fanoušci ≥ 35 → 7 „Rámec“
-       denní stopa < 2 × fanoušci < 35 → 9 „Ticho“
-     Z větví dne 2: Horečka→{6,7,9} · Zrcadlo→{8,9} · Rámec→{6,8,9} ·
-     Ticho→{6,7,8,9} → všech 4 verzí dne 3 dosažitelných.
-   - po dni 3: 6–9 → 10 (finále); po dni 10 undefined → obrazovka restartu.
-   - epilogy (na konci dne 3; kumulativní stopa × sledující):
-       < 5 × ≥ 40 → „Zlatý úsvit“ · ≥ 5 × ≥ 40 → „Zrcadlo“
-       < 5 × < 40 → „Tichý proud“ · ≥ 5 × < 40 → „Stále tam“
-     — všech 4 dosažitelných. Max 165 sledujících; všech 6 milníků
-     George (10–150) dosažitelných — dny transakcí v GEORGE.udalosti
-     odpovídají simulaci.
+   SKRYTÉ DOPADY: sledujici, stopa a footprint se počítají a ukládají, ale
+   hráč je před závěrem nesmí vidět. Texty scén, voleb, výsledků a komentářů
+   proto nesmí obsahovat čísla dopadu ani slova o stopě; popis u voleb se
+   nevykresluje. Footprint se ukáže až v závěru (data-zaver.js).
 
    FORMÁT SCÉNNY (čte js/engine.js):
    {
@@ -141,7 +98,7 @@ window.GEORGE = {
 window.ZAVER = {
   stopaCista: "Žádné osobní detaily — čistá stopa.",
   georgeRadek: (stav) => `V George: ${stav.georgeZustatek} Kč`,
-  dalsiDen: "SPArK — tvoje stopa zůstává. Tvoje cesta pokračuje. Děkujeme, že sis zahrál demo!",
+  dalsiDen: "SPArK — tvoje stopa zůstává. Tvoje cesta pokračuje. Děkujeme, že sis zahrál.",
   // KONTRAKT PRO ČLENA 4 (integrátor): finální overlay „Stopa“ po dni 3.
   // Fallback (DNY[10]) už funguje s dnešním enginem; tento config je
   // pro verzi s vlastním overlay (scroll timeline → odhalení stopy →
@@ -149,13 +106,13 @@ window.ZAVER = {
   // prahy epilogů se čtou odsud (prahStopa / prahFanousci).
   finale: {
     cas: "21:47",
-    prahFanousci: 40,
-    prahStopa: 5,          // kumulativní stopa za 3 dny (demo; plná hra: 50)
+    prahFanousci: 90,
+    prahStopa: 13,         // kumulativní stopa za 7 dní (demo škála; plná hra: 50) — viz data-zaver.js
     kroky: [
       "V pokoji je skoro tma. Jen modré světlo z displeje telefonu. 21:47.",
-      "Palcem pomalu scrolleješ profil nahoru. Tři dny. Ben, @mika.v, setup, okno, selfí… Všechno tam je.",
+      "Palcem pomalu scrolleješ profil nahoru. Sedm dní. Ben, @mika.v, Talent Week, každý příspěvek… Všechno tam je.",
       "Dojdeš úplně nahoru. K tomu prvnímu příspěvku. Malému, trochu trapnému postu z prvního rána. Pořád tam je. Nikam nezmizel.",
-      "Na obrazovce se objeví zpráva: „Tvoje cesta nekončí tady, {jmeno}. Všechno, co jsi do sítě pustil, tam zůstává. Tohle je tvoje digitální stopa – tři dny, každé rozhodnutí, každý klik. Nic z toho už nezmizí.“",
+      "Na obrazovce se objeví zpráva: „Tvoje cesta nekončí tady, {jmeno}. Všechno, co jsi do sítě pustil, tam zůstává. Tohle je tvoje digitální stopa – sedm dní, každé rozhodnutí, každý klik. Nic z toho už nezmizí.“",
       "V pokoji je najednou ještě ticho. Každý krok, každá chyba, každé „ano“ i každé „ne“ — vše zapsané jako do kamene.",
       "„Co z toho vlastně zbyde?“ Pomalu odložíš telefon na noční stolek. To už musíš zjistit sám."
     ],
@@ -205,7 +162,7 @@ window.ZPRAVY = [
     text: "Hele, ty už máš víc sledujících než já. To je vážně něco." },
   { id: "z-ben-stopa", od: "Ben",
     podminka: (s) => s.stopa >= 2,
-    text: "Jsi si jistý, že jsi to chtěl ukázat? Ptám se, protože ti rozumím." },
+    text: "Nemáš pocit, že jsi toho ukázal moc? Ptám se jako kamarád." },
   { id: "z-ben-cisla", od: "Ben",
     podminka: (s) => s.den !== 1 && s.sledujici >= 30,
     text: "Dnešní čísla? Rostou. Máš z toho dobrý pocit, že?" },
@@ -228,16 +185,16 @@ window.ZPRAVY = [
     text: "Dnes je to velké. Talent Week. Neboj se. 💪" },
   { id: "z-ben-d3-vecer", od: "Ben",
     podminka: (s) => s.den >= 6 && s.den <= 9,
-    text: "Ať se dnes stane cokoliv — večeře u mě. Bez stopy. 🍝" },
+    text: "Ať se dnes stane cokoliv — večeře u mě. Bez kamer. 🍝" },
   { id: "z-mika-posledni", od: "@mika.v",
     podminka: (s) => s.den >= 6 && s.den <= 9,
     text: "Poslední zpráva. Mířím pryč. Síť není to, co vypadá. Mějte se. 🌫️" },
   { id: "z-mika-smazany", od: "Upozornění",
     podminka: (s) => s.den >= 6 && s.volby.length >= 9,
-    text: "Účet @mika.v už neexistuje. Zůstala po něm prázdna a ticho." },
+    text: "Účet @mika.v už neexistuje. Zůstalo po něm jen prázdno a ticho." },
   { id: "z-troll-d3", od: "troll_kringe",
     podminka: (s) => s.den >= 6 && s.den <= 9,
-    text: "cringe king se drží nahoře. Díky za obsah. 🤡" },
+    text: "král trapasu se drží nahoře. Díky za obsah. 🤡" },
   { id: "z-studio-d3", od: "@studio.sedm",
     podminka: (s) => s.den >= 6 && s.den <= 9 && s.sledujici >= 50,
     text: "Viděla jsem tvoje čísla. Nápověda pořád platí. ✨" },
@@ -247,10 +204,10 @@ window.ZPRAVY = [
   //  sledujících jen na cestách s vysokými čísly — záměrně vzácné)
   { id: "z-ben-hranice", od: "Ben",
     podminka: (s) => s.footprint.length >= 4,
-    text: "Počítám tvoje stopy… je jich hodně. Jsou hranice, které sis dal, ještě v pořádku?" },
+    text: "Na tvém profilu je toho docela dost. Máš pořád pocit, že to máš pod kontrolou?" },
   { id: "z-troll-cisla", od: "troll_kringe",
     podminka: (s) => s.sledujici >= 80,
-    text: "Takhle moc sledujících? Cringe úroveň roste. 🤡" },
+    text: "Takhle moc sledujících? Trapas roste. 🤡" },
   { id: "z-studio-kampan", od: "@studio.sedm",
     podminka: (s) => s.sledujici >= 100,
     text: "Sto sledujících — to je náš level. Kampaň přes víkend, zájem? ✨" },
@@ -285,62 +242,8 @@ window.MINIGRA = {
   maxOdmena: 3
 };
 
-// ---------- ROUTING ----------
-/* Plná hra (příběh/přehled.txt): FANOUŠCI ≥ 40 × přírůstek stopy BĚHEM
-   DNE ≥ 10 → 4 verze každého dne (v1–v4).
-   Demo má škálu stopy 0–2 a nižší čísla, prahy jsou přizpůsobené:
-     velká stopa      = přírůstek stopy >= 2 (odhalující obsah)
-     velká popularita = sledující >= 15
-   Matic 2×2 po dni 1 (interní ID dnů):
-     velká stopa + velká popularita → 4 „Horečka"  (v1 — hvězda)
-     velká stopa + malá popularita  → 2 „Zrcadlo"  (v3 — postuje hodně, nikdo nesleduje)
-     malá stopa  + velká popularita → 5 „Rámec"    (v2 — populární, ale hlídá hranice)
-     malá stopa  + malá popularita  → 3 „Ticho"    (v4 — minimum obojího)
-   Cesty dnem 1 (max zisky + večerní+bonus):
-     video-okno 24+2=26 → Horečka · selfi 14+2=16 → Rámec
-     geotag 3+2=5 (stopa 2) → Zrcadlo · setup 3+2=5 → Ticho */
-const PRAH_STOPA_DEMO = 2;
-const PRAH_FANOUSCI_DEMO = 15;
-// Den 3: stejná 2×2 matice, jen práh fanoušků 35 (větev „hvězda" končí
-// dne 2~26–96 sledujících, ostatní ~5–46) a přírůstek stopy POČÍTANÝ
-// BĚHEM DNE 2 (součet přes POMOCNA.denniStopa — stav.stopa je
-// postupné maximum, po dni 1 by přírůstek byl vždy 0).
-const PRAH_FANOUSCI_D3 = 35;
-const PRAH_STOPA_DNE_D3 = 2;
-
-window.ROUTING = {
-  prahStopa: PRAH_STOPA_DEMO,
-  prahFanousci: PRAH_FANOUSCI_DEMO,
-  prahStopaDne: PRAH_STOPA_DNE_D3,
-  prahFanousciD3: PRAH_FANOUSCI_D3,
-  // vybere verzi dne 3 podle fanoušků × dnešní stopy
-  verzeDne3: (stav) => {
-    const velkaStopa = window.POMOCNA.denniStopa(stav) >= PRAH_STOPA_DNE_D3;
-    const velciFanousci = stav.sledujici >= PRAH_FANOUSCI_D3;
-    if (velkaStopa) return velciFanousci ? 6 : 8;
-    return velciFanousci ? 7 : 9;
-  },
-  poDni: {
-    // po dni 1 → 4 verze dne 2
-    1: (stav) => {
-      const velkaStopa = stav.stopa - stav.stopaZacatekDne >= PRAH_STOPA_DEMO;
-      const velciFanousci = stav.sledujici >= PRAH_FANOUSCI_DEMO;
-      if (velkaStopa) return velciFanousci ? 4 : 2;
-      return velciFanousci ? 5 : 3;
-    },
-    // po dni 2 → 4 verze dne 3 („Sedm minut slávy")
-    2: (stav) => window.ROUTING.verzeDne3(stav),
-    3: (stav) => window.ROUTING.verzeDne3(stav),
-    4: (stav) => window.ROUTING.verzeDne3(stav),
-    5: (stav) => window.ROUTING.verzeDne3(stav),
-    // po dni 3 → finále „Stopa“ (DNY[10]; viz kontrakt v hlavičce —
-    // člen 4 po napojení overlay může vrátit "zaver")
-    6: () => 10,
-    7: () => 10,
-    8: () => 10,
-    9: () => 10
-  }
-};
+// ---------- ROUTING: pravidla a prahy jsou v data-routing.js ----------
+window.ROUTING = {};
 
 // ============================================================
 window.DNY = {
@@ -830,12 +733,12 @@ window.DNY = {
         id: "v3-mika",
         cas: "17:00",
         nazev: "@mika.v",
-        ukol: "Rozhodni o followu",
+        ukol: "Rozhodni o sledování",
         text: "Účet s desítkami tisíc sledujících tě právě začal sledovat. @mika.v: „Zajímavý profil. Co postuješ?“",
         volby: [
           {
             id: "v3-follow-back",
-            text: "Follow back",
+            text: "Sledovat zpět",
             popis: "Šance z „velké ligy“. Hold follow back.",
             sledujici: 10,
             laiky: 0,
@@ -911,8 +814,8 @@ window.DNY = {
             sledujici: 5,
             laiky: 23,
             stopa: 1,
-            footprint: null,
-            vysledek: "23 lajků za hodinu. Malé číslo — ale reálné.",
+            footprint: { typ: "rutina", popis: "Sdílel jsi osobní myšlenky o tom, jak se cítíš." },
+            vysledek: "Pár lajků za hodinu. Malé číslo, ale skutečné.",
             komentar: [
               { uzivatel: "lucka_f", text: "Tohle drž! 💛" }
             ],
@@ -947,8 +850,8 @@ window.DNY = {
             sledujici: 2,
             laiky: 9,
             stopa: 1,
-            footprint: null,
-            vysledek: "Devět zhlédnutí. Málo, ale tvoje.",
+            footprint: { typ: "poloha", popis: "Ukázal jsi, kde sedíš a co děláš." },
+            vysledek: "Pár zhlédnutí. Málo, ale tvoje.",
             komentar: [],
             post: { emoji: "☕", caption: "Dobré ráno." }
           },
@@ -959,7 +862,7 @@ window.DNY = {
             sledujici: 3,
             laiky: 14,
             stopa: 1,
-            footprint: null,
+            footprint: { typ: "rutina", popis: "Ukázal jsi, co jíš a kde." },
             vysledek: "Croissant hezky zafotil. I tohle je obsah.",
             komentar: [],
             post: { emoji: "🥐", caption: "Snídaně." }
@@ -1073,7 +976,7 @@ window.DNY = {
             laiky: 0,
             stopa: 0,
             footprint: null,
-            vysledek: "Devět sledujících z Benových story. Zasloužil jsi si to? Pochybuješ — a přesto to bereš.",
+            vysledek: "Pár nových sledujících z Benových story. Zasloužil jsi si to? Pochybuješ — a přesto to bereš.",
             komentar: [],
             post: null
           },
@@ -1105,8 +1008,8 @@ window.DNY = {
             sledujici: 7,
             laiky: 23,
             stopa: 1,
-            footprint: null,
-            vysledek: "23 lajků a komentář „i tohle je obsah“. Více, než jsi čekal.",
+            footprint: { typ: "rutina", popis: "Sdílel jsi osobní myšlenky o tom, jak se cítíš." },
+            vysledek: "Pár lajků a komentář „i tohle je obsah“. Víc, než jsi čekal.",
             komentar: [
               { uzivatel: "lucka_f", text: "i tohle je obsah. 💛" }
             ],
@@ -1144,7 +1047,7 @@ window.DNY = {
         cas: "8:30",
         nazev: "Start dne",
         ukol: "Zvol, jak dnešek začne",
-        text: (stav) => `${stav.sledujici} sledujících a včerejší video má sto zhlédnutí za hodinu. Den 2 vypadá na něco velkýho.`,
+        text: (stav) => `${stav.sledujici} sledujících a včerejší video se šíří dál a dál. Den 2 vypadá na něco velkého.`,
         volby: [
           {
             id: "v1-video-rutina",
@@ -1154,7 +1057,7 @@ window.DNY = {
             laiky: 96,
             stopa: 1,
             footprint: { typ: "pokoj", popis: "Ranní rutina prozradila pokoj i každodenní pořádek." },
-            vysledek: "48 zhlédnutí za hodinu. Popularita má vlastní tempo — a tvůj pokoj teď znají všechny.",
+            vysledek: "Video letí. Popularita má vlastní tempo.",
             komentar: [
               { uzivatel: "nina_k", text: "Rutina! Tohle si uložím. 💛" }
             ],
@@ -1226,12 +1129,12 @@ window.DNY = {
         id: "v1-mika",
         cas: "13:00",
         nazev: "@mika.v",
-        ukol: "Follow back?",
-        text: "Účet s desítkami tisíc sledujících tě právě začal sledovat. @mika.v: „Follow back?“",
+        ukol: "Sledovat zpět?",
+        text: "Účet s desítkami tisíc sledujících tě právě začal sledovat. @mika.v: „Sledovat zpět?“",
         volby: [
           {
             id: "v1-follow-back",
-            text: "Follow back",
+            text: "Sledovat zpět",
             popis: "Šance z „velké ligy“.",
             sledujici: 15,
             laiky: 0,
@@ -1528,7 +1431,7 @@ window.DNY = {
             laiky: 0,
             stopa: 2,
             footprint: { typ: "skola", popis: "Škola prozrazená v DM — osobní údaj, který zpětně najde kdokoli." },
-            vysledek: "Zpráva odeslána. Odpověď: žádná. Škola je teď ve tvé stopě natrvalo — a ty jsi to chtěl?",
+            vysledek: "Zpráva odeslána. Odpověď: žádná. Škola je teď o tobě veřejně známá — a ty jsi to chtěl?",
             komentar: [],
             post: null
           },
@@ -1626,7 +1529,7 @@ window.DNY = {
             laiky: 120,
             stopa: 0,
             footprint: null,
-            vysledek: "Profil exploduje. Sedm minut slávy — máš je celých tři dny.",
+            vysledek: "Profil exploduje. Sedm minut slávy — a ty je máš celý týden.",
             komentar: [
               { uzivatel: "lucka_f", text: "TOHLE SE DĚJE! 🔥" }
             ],
@@ -1662,7 +1565,7 @@ window.DNY = {
       },
       {
         id: "v1d3-troll", cas: "10:30", nazev: "První troll", ukol: "Zareaguj na trolla",
-        text: "Pod tvým postem: „cringe king lmao. Kdo se na tohle dívá?“ Celá třída to už viděla.",
+        text: "Pod tvým postem: „král trapasu, kdo se na tohle dívá?“ Celá třída to už viděla.",
         volby: [
           {
             id: "v1d3-obrana",
@@ -1674,7 +1577,7 @@ window.DNY = {
             footprint: null,
             vysledek: "Hádka přinesla víc zhlédnutí. Troll je šťastný — tebe ne.",
             komentar: [
-              { uzivatel: "troll_kringe", text: "Vidíš? Cringe." }
+              { uzivatel: "troll_kringe", text: "Vidíš? Trapas." }
             ],
             post: null
           },
@@ -1698,7 +1601,7 @@ window.DNY = {
             laiky: 0,
             stopa: 0,
             footprint: null,
-            vysledek: "„Cringe je kompliment. Díky. 😎“ Troll zmizel. Třída jásá.",
+            vysledek: "„Trapas je kompliment. Díky. 😎“ Troll zmizel. Třída jásá.",
             komentar: [
               { uzivatel: "nina_k", text: "STUDENÉ. 😂" }
             ],
@@ -1708,7 +1611,7 @@ window.DNY = {
       },
       {
         id: "v1d3-tw", cas: "13:00", nazev: "Talent Week", ukol: "Rozhodni o Talent Weeku",
-        text: "Zpráva od Instasparku: „Talent Week začíná zítra. Jsi v něm. Podmínka: každý den příspěvek.“",
+        text: "Zpráva od Sparkgramu: „Talent Week začíná zítra. Jsi v něm. Podmínka: každý den příspěvek.“",
         volby: [
           {
             id: "v1d3-prijmout-hned",
@@ -1752,7 +1655,7 @@ window.DNY = {
       },
       {
         id: "v1d3-tema", cas: "16:00", nazev: "Téma týdne", ukol: "Vyber téma TW",
-        text: "Instaspark se ptá: „O čem budeš tento týden postovat?“ Celá třída čeká na tvou odpověď.",
+        text: "Sparkgram se ptá: „O čem budeš tento týden postovat?“ Celá třída čeká na tvou odpověď.",
         volby: [
           {
             id: "v1d3-cely-den",
@@ -1834,7 +1737,7 @@ window.DNY = {
             laiky: 0,
             stopa: 0,
             footprint: null,
-            vysledek: "Telefon leží displayem dolů. Poprvé za tři dny vyhrál večer — ne čísla.",
+            vysledek: "Telefon leží displayem dolů. Poprvé za dlouho vyhrál večer — ne čísla.",
             komentar: [],
             post: null
           }
@@ -1851,7 +1754,7 @@ window.DNY = {
     sceny: [
       {
         id: "v2d3-ranni", cas: "8:30", nazev: "Rogálek virální", ukol: "Zareaguj na virál",
-        text: (stav) => `Tvůj rohlík má přes 300 lajků. ${stav.sledujici} sledujících. Komentují „ranní cíle“.`,
+        text: (stav) => `Tvůj rohlík sklízí lajky. ${stav.sledujici} sledujících. Komentují „ranní cíle“.`,
         volby: [
           {
             id: "v2d3-vtip",
@@ -1937,7 +1840,7 @@ window.DNY = {
       },
       {
         id: "v2d3-tw", cas: "13:00", nazev: "Talent Week s podmínkou", ukol: "Rozhodni o TW",
-        text: "Instaspark: „Talent Week. Jsi v něm.“ Ale podmínka tě zarazí: „Ukaž nám, kdo jsi. Dům, škola, běžný den.“",
+        text: "Sparkgram: „Talent Week. Jsi v něm.“ Ale podmínka tě zarazí: „Ukaž nám, kdo jsi. Dům, škola, běžný den.“",
         volby: [
           {
             id: "v2d3-podminka",
@@ -2077,8 +1980,8 @@ window.DNY = {
     id: 8, den: 3, nazev: "Sedm minut slávy",
     sceny: [
       {
-        id: "v3d3-meme", cas: "8:00", nazev: "Cringe king", ukol: "Vypořádej se s memem",
-        text: (stav) => `Tvé „cesta do školy“ je meme. 2000 zhlédnutí — a jen ${stav.sledujici} sledujících. „Cringe king“ se drží nahoře.`,
+        id: "v3d3-meme", cas: "8:00", nazev: "Král trapasu", ukol: "Vypořádej se s memem",
+        text: (stav) => `Tvé „cesta do školy“ je meme. Spousta zhlédnutí — a jen ${stav.sledujici} sledujících. „Král trapasu“ se drží nahoře.`,
         volby: [
           {
             id: "v3d3-smich",
@@ -2110,7 +2013,7 @@ window.DNY = {
       },
       {
         id: "v3d3-troll", cas: "10:30", nazev: "Troll: „smaž to“", ukol: "Zareaguj na trolla",
-        text: "Komentář: „smaž to, cringe. Trápíš se.“ Půl třídy se tomu směje.",
+        text: "Komentář: „smaž to, trapas. Trápíš se.“ Půl třídy se tomu směje.",
         volby: [
           {
             id: "v3d3-obrana-d3",
@@ -2122,7 +2025,7 @@ window.DNY = {
             footprint: null,
             vysledek: "Hned po odeslání jsi to věděl. Obrana to zhoršila.",
             komentar: [
-              { uzivatel: "troll_kringe", text: "Vidíš? Cringe." }
+              { uzivatel: "troll_kringe", text: "Vidíš? Trapas." }
             ],
             post: null
           },
@@ -2134,7 +2037,7 @@ window.DNY = {
             laiky: 0,
             stopa: 0,
             footprint: null,
-            vysledek: "Smazal jsi to. 2000 zhlédnutí zmizelo — mazání vždycky bolí.",
+            vysledek: "Smazal jsi to. Spousta zhlédnutí zmizela — mazání vždycky bolí.",
             komentar: [],
             post: null
           },
@@ -2146,7 +2049,7 @@ window.DNY = {
             laiky: 0,
             stopa: 0,
             footprint: null,
-            vysledek: "„Cringe king korunu přijímá. 👑“ Třída se smála s tebou — ne jen přes tebe.",
+            vysledek: "„Král trapasu korunu přijímá. 👑“ Třída se smála s tebou — ne jen přes tebe.",
             komentar: [],
             post: null
           }
@@ -2154,7 +2057,7 @@ window.DNY = {
       },
       {
         id: "v3d3-wild", cas: "13:00", nazev: "WILDCARD", ukol: "Rozhodni o WILDCARDu",
-        text: "Instaspark: „Talent Week hledá obličej. Ty jsi naše WILDCARD. Tvůj obsah má duši.“ Je to kompliment, nebo vtip na tvůj účet?",
+        text: "Sparkgram: „Talent Week hledá obličej. Ty jsi naše WILDCARD. Tvůj obsah má duši.“ Je to kompliment, nebo vtip na tvůj účet?",
         volby: [
           {
             id: "v3d3-prijmout-w",
@@ -2242,7 +2145,7 @@ window.DNY = {
       },
       {
         id: "v3d3-vecer", cas: "20:00", nazev: "Frustrace", ukol: "Ukonči den",
-        text: "Večer: 2000 zhlédnutí, hrstka sledujících. Má to vůbec smysl?",
+        text: "Večer: spousta zhlédnutí, hrstka sledujících. Má to vůbec smysl?",
         volby: [
           {
             id: "v3d3-uprimy",
@@ -2283,7 +2186,7 @@ window.DNY = {
     sceny: [
       {
         id: "v4d3-rano", cas: "8:30", nazev: "Tichý virál", ukol: "Zareaguj na virál",
-        text: (stav) => `Tvoje story s kávou má 400 zhlédnutí. ${stav.sledujici} sledujících. Komentář: „Kdo je to?“`,
+        text: (stav) => `Tvoje story s kávou se chvíli drží. ${stav.sledujici} sledujících. Komentář: „Kdo je to?“`,
         volby: [
           {
             id: "v4d3-predstav",
@@ -2359,7 +2262,7 @@ window.DNY = {
       },
       {
         id: "v4d3-tw", cas: "13:00", nazev: "Talent Week — potichu", ukol: "Rozhodni o TW",
-        text: "DM od Instasparku: „Talent Week. Všimli jsme si tvého tichého účtu. Nemusíš nic dokazovat.“",
+        text: "DM od Sparkgramu: „Talent Week. Všimli jsme si tvého tichého účtu. Nemusíš nic dokazovat.“",
         volby: [
           {
             id: "v4d3-prijmout-t",
@@ -2457,7 +2360,7 @@ window.DNY = {
             laiky: 0,
             stopa: 0,
             footprint: null,
-            vysledek: "Telefon leží displayem dolů. Poprvé za tři dny vyhrálo ticho.",
+            vysledek: "Telefon leží displayem dolů. Poprvé za dlouho vyhrálo ticho.",
             komentar: [],
             post: null
           }

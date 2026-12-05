@@ -221,6 +221,11 @@
     mistnost.classList.toggle("noc", h >= 21);
   }
 
+  // štítek dne pro hráče: jen číslo (název verze by prozrazoval vývoj hry)
+  function stitekDne(d) {
+    return d.id === 10 ? "Závěr" : `Den ${d.den}`;
+  }
+
   function zobrazScenu(i) {
     const scena = dataDne().sceny[i];
     stav.mode = "scena";
@@ -232,7 +237,7 @@
       $("panel-nazev").textContent = scena.nazev;
       $("panel-cas").textContent = scena.cas;
       nastavPodne(scena.cas);
-      $("lihta-ukol").textContent = `Den ${dataDne().den} · ${scena.ukol}`;
+      $("lihta-ukol").textContent = `${stitekDne(dataDne())} · ${scena.ukol}`;
       $("panel-text").textContent =
         typeof scena.text === "function" ? scena.text(stav) : scena.text;
 
@@ -331,7 +336,7 @@
     stav.mode = "zaver";
     const d = dataDne();
     const z = d.zaver || window.ZAVER;
-    $("zaver-nadpis").textContent = `Den ${d.den} skončil`;
+    $("zaver-nadpis").textContent = d.id === 10 ? "Konec" : `Den ${d.den} skončil`;
     // skryté dopady: interní denní záznam pro závěrečný přehled (nezobrazuje se)
     stav.denniHistorie = stav.denniHistorie || [];
     stav.denniHistorie = stav.denniHistorie.filter((h) => h.denId !== stav.den);
@@ -346,8 +351,8 @@
     const btnDalsiDen = $("btn-zaver-dalsi-den");
     if (dalsiId && window.DNY[dalsiId]) {
       const nd = window.DNY[dalsiId];
-      btnDalsiDen.textContent =
-        `Pokračovat: Den ${nd.den}${nd.nazev ? " · " + nd.nazev : ""}`;
+      // název verze dne se nezobrazuje — prozrazoval by, jak se hráči dařilo
+      btnDalsiDen.textContent = nd.id === 10 ? "Pokračovat" : `Pokračovat: Den ${nd.den}`;
       btnDalsiDen.classList.remove("skryto");
       btnDalsiDen.onclick = () => zacitDen(dalsiId);
       $("zaver-deny").textContent = "";
@@ -373,7 +378,7 @@
     $("overlay-zaver").classList.add("skryto");
     $("panel").classList.remove("skryto");
     const d = dataDne();
-    toast("🌅", `Den ${d.den}${d.nazev ? " · " + d.nazev : ""}`);
+    toast("🌅", stitekDne(d));
     zobrazScenu(0);
     zkontrolujNotifikace();
     ulozHru();
@@ -916,7 +921,7 @@
     if (!stav) return;
     const d = dataDne();
     $("menu-info").textContent =
-      `Den ${d.den}${d.nazev ? " · " + d.nazev : ""} · ${stav.jmeno}`;
+      `${stitekDne(d)} · ${stav.jmeno}`;
     $("menu").classList.remove("skryto");
   }
 

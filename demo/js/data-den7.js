@@ -132,7 +132,7 @@
             id: "d7v1-s5-c", text: "Přidat poslední story",
             sledujici: 0, laiky: 6, stopa: 1,
             footprint: { typ: "poloha", popis: "Ukázal jsi noční oblohu z místa, kde jsi byl." },
-            vysledek: "Napíšeš „Den 7, jdu spát“ a přidáš fotku noční oblohy. Přijdou tři reakce a sedmý den končí.",
+            vysledek: "Napíšeš „Den 7, jdu spát“ a přidáš fotku noční oblohy. Přijde pár reakcí a sedmý den končí.",
             komentar: [],
             post: { emoji: "🌙", caption: "Den 7, jdu spát." }
           }
@@ -267,7 +267,7 @@
             id: "d7v2-s5-c", text: "Přidat poslední story",
             sledujici: 0, laiky: 6, stopa: 1,
             footprint: { typ: "poloha", popis: "Ukázal jsi noční oblohu z místa, kde jsi byl." },
-            vysledek: "Napíšeš „Den 7, jdu spát“ a přidáš fotku noční oblohy. Přijdou tři reakce a sedmý den končí.",
+            vysledek: "Napíšeš „Den 7, jdu spát“ a přidáš fotku noční oblohy. Přijde pár reakcí a sedmý den končí.",
             komentar: [],
             post: { emoji: "🌙", caption: "Den 7, jdu spát." }
           }
@@ -340,7 +340,7 @@
             id: "d7v3-s3-a", text: "Velký reel ze sedmi dnů",
             sledujici: 10, laiky: 70, stopa: 2,
             footprint: { typ: "dům", popis: "Ukázal jsi svůj dům, ulici, školu i partu v jednom videu." },
-            vysledek: "Snídaně, dvůr, obědačka, Ben, ulice před domem. Za hodinu ho vidí spousta lidí. Víš, že v něm je všechno.",
+            vysledek: "Snídaně, dvůr, oběd, Ben, ulice před domem. Za hodinu ho vidí spousta lidí. Víš, že v něm je všechno.",
             komentar: [{ uzivatel: "ben_h", text: "Tohle je celý ty." }],
             post: { emoji: "🎬", caption: "Sedm dní v jednom reelu." }
           },
@@ -479,7 +479,7 @@
             id: "d7v4-s3-a", text: "Velký reel ze sedmi dnů",
             sledujici: 8, laiky: 56, stopa: 2,
             footprint: { typ: "dům", popis: "Ukázal jsi svůj dům, ulici, školu i partu v jednom videu." },
-            vysledek: "Snídaně, dvůr, obědačka, Ben, tvoje ulice. Sedm dní smrštěných do dvanácti vteřin. Víš, že v tom videu je všechno, včetně tebe.",
+            vysledek: "Snídaně, dvůr, oběd, Ben, tvoje ulice. Sedm dní smrštěných do dvanácti vteřin. Víš, že v tom videu je všechno, včetně tebe.",
             komentar: [{ uzivatel: "ben_h", text: "Tohle je celý ty." }],
             post: { emoji: "🎬", caption: "Sedm dní v jednom reelu." }
           },

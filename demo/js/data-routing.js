@@ -14,7 +14,7 @@
    Všechny hodnoty jsou skryté — hráč nikdy nevidí, podle čeho se den vybral.
    ============================================================ */
 (function () {
-  const R = window.ROUTING;
+  const R = window.ROUTING = window.ROUTING || {};
 
   // prahy podle právě dokončeného dne (1–6); ladí se simulací (viz SPRINT.md)
   R.prahy = {
