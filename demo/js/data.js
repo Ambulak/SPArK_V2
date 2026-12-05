@@ -172,7 +172,7 @@ window.ZPRAVY = [
     text: "Jsi si jistý, že jsi to chtěl ukázat? Ptám se, protože ti rozumím." },
   { id: "z-ben-cisla", od: "Ben",
     podminka: (s) => s.den !== 1 && s.sledujici >= 30,
-    text: "Dnešní čísla? Rostou to. Máš z toho dobrý pocit, že?" },
+    text: "Dnešní čísla? Rostou. Máš z toho dobrý pocit, že?" },
   { id: "z-mika-velky", od: "@mika.v",
     podminka: (s) => s.den !== 1 && s.sledujici >= 10,
     text: "Zajímavý profil. Sleduju ho už dlouho." },
@@ -189,7 +189,7 @@ window.ZPRAVY = [
   // --- Den 3 („Sedm minut slávy") ---
   { id: "z-ben-d3", od: "Ben",
     podminka: (s) => s.den >= 6 && s.den <= 9,
-    text: "Dnes je to veliké. Talent Week. Neboj se. 💪" },
+    text: "Dnes je to velké. Talent Week. Neboj se. 💪" },
   { id: "z-ben-d3-vecer", od: "Ben",
     podminka: (s) => s.den >= 6 && s.den <= 9,
     text: "Ať se dnes stane cokoliv — večeře u mě. Bez stopy. 🍝" },
@@ -204,7 +204,23 @@ window.ZPRAVY = [
     text: "cringe king se drží nahoře. Díky za obsah. 🤡" },
   { id: "z-studio-d3", od: "@studio.sedm",
     podminka: (s) => s.den >= 6 && s.den <= 9 && s.sledujici >= 50,
-    text: "Viděla jsem tvoje čísla. Nápověda pořád platí. ✨" }
+    text: "Viděla jsem tvoje čísla. Nápověda pořád platí. ✨" },
+
+  // --- podmíněné zprávy podle digitální stopy / fanoušků / dne ---
+  // (dosežitelnost ověřena simulací: footprint ≥ 4 ∈ max 8; ≥ 80 a ≥ 100
+  //  sledujících jen na cestách s vysokými čísly — záměrně vzácné)
+  { id: "z-ben-hranice", od: "Ben",
+    podminka: (s) => s.footprint.length >= 4,
+    text: "Počítám tvoje stopy… je jich hodně. Jsou hranice, které sis dal, ještě v pořádku?" },
+  { id: "z-troll-cisla", od: "troll_kringe",
+    podminka: (s) => s.sledujici >= 80,
+    text: "Takhle moc sledujících? Cringe úroveň roste. 🤡" },
+  { id: "z-studio-kampan", od: "@studio.sedm",
+    podminka: (s) => s.sledujici >= 100,
+    text: "Sto sledujících — to je náš level. Kampaň přes víkend, zájem? ✨" },
+  { id: "z-levandule-d3", od: "Levandule o.s.",
+    podminka: (s) => s.den >= 6 && s.den <= 9,
+    text: "Talent Week? Držíme palce — a hlavně: zůstaň sám sebou. 🌿" }
 ];
 
 // ---------- HUDBA (playlist v aplikaci Hudba) ----------
