@@ -92,7 +92,7 @@
         <circle cx="112" cy="124" r="15" fill="#ffe9a8"/>
         <circle cx="107" cy="120" r="3" fill="#f0d98e"/>
         <circle cx="117" cy="130" r="2.2" fill="#f0d98e"/>
-        <g fill="#ffffff" opacity="0.9">
+        <g class="hvezdy-okno" fill="#ffffff" opacity="0.9">
           <circle cx="52" cy="110" r="1.8"/>
           <circle cx="70" cy="132" r="1.4"/>
           <circle cx="58" cy="162" r="1.6"/>
@@ -111,8 +111,8 @@
     <rect x="10" y="66" width="154" height="10" rx="5" fill="#e05c7a"/>
   </g>
 
-  <!-- plakáty -->
-  <g>
+  <!-- plakáty (klikací — člen 3) -->
+  <g id="plakaty">
     <rect x="248" y="66" width="72" height="92" rx="6" fill="#ffd93d" stroke="#e8b52a" stroke-width="3"/>
     <path d="M284,86 l7,15 16,2 -12,11 3,16 -14,-8 -14,8 3,-16 -12,-11 16,-2 Z" fill="#ff7a00"/>
     <rect x="336" y="94" width="68" height="92" rx="6" fill="#ff6b6b" stroke="#e05555" stroke-width="3"/>
@@ -205,8 +205,8 @@
     <rect x="168" y="638" width="170" height="7" rx="3.5" fill="#d9a06c"/>
   </g>
 
-  <!-- monitor -->
-  <g>
+  <!-- monitor (klikací — člen 3) -->
+  <g id="monitor">
     <rect x="245" y="612" width="16" height="28" fill="#2d3250"/>
     <ellipse cx="253" cy="640" rx="26" ry="6" fill="#2d3250"/>
     <rect x="204" y="522" width="98" height="92" rx="9" fill="#2d3250"/>
@@ -218,6 +218,11 @@
     <rect x="219" y="566" width="22" height="26" rx="4" fill="#ffffff" opacity="0.85"/>
     <rect x="245" y="566" width="22" height="26" rx="4" fill="#ffffff" opacity="0.65"/>
     <rect x="271" y="566" width="18" height="26" rx="4" fill="#ffffff" opacity="0.5"/>
+    <!-- srdíčko vyletí z monitoru při react animaci (řídí CSS .monitor-react);
+         pozice napravo od monitoru, ať nepřekrývá obličej postavy -->
+    <g id="monitor-srdko">
+      <path d="M330,604 c-3.2,-4.4 -9.6,-2.2 -9.6,3.2 c0,4.4 6.2,7.8 9.6,11 c3.4,-3.2 9.6,-6.6 9.6,-11 c0,-5.4 -6.4,-7.6 -9.6,-3.2 Z" fill="#ff4d6d"/>
+    </g>
   </g>
 
   <!-- klávesnice + hrnek -->
@@ -326,8 +331,8 @@
     <rect x="388" y="600" width="12" height="8" rx="1" fill="#7ee8fa" opacity="0.8"/>
   </g>
 
-  <!-- ===== KOČIČKA NA KOBERCI ===== -->
-  <g>
+  <!-- ===== KOČIČKA NA KOBERCI (klikací — člen 3) ===== -->
+  <g id="kocka">
     <ellipse cx="300" cy="852" rx="42" ry="10" fill="#00000018"/>
     <path id="kocka-ocas" d="M330,838 q22,-4 18,-24 q-2,-10 -12,-10" fill="none" stroke="#f4a259" stroke-width="9" stroke-linecap="round"/>
     <ellipse cx="298" cy="838" rx="36" ry="17" fill="#f4a259"/>
@@ -336,15 +341,29 @@
     <path d="M258,822 l-2,-9 8,5 Z" fill="#f4a259"/>
     <path d="M276,820 l4,-8 4,8 Z" fill="#f4a259"/>
     <path d="M258,822 l-2,-9 8,5 Z M276,820 l4,-8 4,8 Z" fill="#e08b3e" opacity="0.5"/>
-    <path d="M262,832 q3,3 6,0 M272,832 q3,3 6,0" fill="none" stroke="#7a4a1e" stroke-width="2" stroke-linecap="round"/>
+    <!-- zavřené oči (spí) — CSS je schová, když se kočka probudí -->
+    <path class="kocka-oci-zavrene" d="M262,832 q3,3 6,0 M272,832 q3,3 6,0" fill="none" stroke="#7a4a1e" stroke-width="2" stroke-linecap="round"/>
+    <!-- otevřené oči (probuzená) — CSS je zobrazí -->
+    <g id="kocka-oci">
+      <circle cx="264.5" cy="831" r="2.4" fill="#2d3250"/>
+      <circle cx="275.5" cy="831" r="2.4" fill="#2d3250"/>
+      <circle cx="265.3" cy="830.2" r="0.9" fill="#ffffff"/>
+      <circle cx="276.3" cy="830.2" r="0.9" fill="#ffffff"/>
+    </g>
     <ellipse cx="270" cy="838" rx="2.6" ry="2" fill="#e08b3e"/>
+    <!-- „mňau“ bublina (CSS .prebuzena) -->
+    <g id="kocka-mnau">
+      <rect x="238" y="766" width="66" height="30" rx="15" fill="#ffffff"/>
+      <path d="M262,795 l6,11 l9,-11 Z" fill="#ffffff"/>
+      <text x="271" y="786" text-anchor="middle" font-size="15" font-weight="700" fill="#2d3250" font-family="Segoe UI, system-ui, sans-serif">mňau!</text>
+    </g>
   </g>
 
-  <!-- ===== ROSTLINKA (ve spodním rohu) ===== -->
-  <g>
+  <!-- ===== ROSTLINKA (ve spodním rohu, klikací — člen 3) ===== -->
+  <g id="rostlina">
     <ellipse cx="36" cy="906" rx="30" ry="8" fill="#00000022"/>
-    <path d="M36,846 q-20,-18 -8,-40 q14,10 12,38 Z" fill="#43b581"/>
-    <path d="M38,846 q22,-16 12,-40 q-16,8 -16,38 Z" fill="#57cc99"/>
+    <path class="list list-levy" d="M36,846 q-20,-18 -8,-40 q14,10 12,38 Z" fill="#43b581"/>
+    <path class="list list-pravy" d="M38,846 q22,-16 12,-40 q-16,8 -16,38 Z" fill="#57cc99"/>
     <path d="M37,850 q0,-28 0,-34" stroke="#2d8a5e" stroke-width="3" fill="none"/>
     <path d="M18,868 h38 l-6,38 h-26 Z" fill="#e07a5f"/>
     <rect x="14" y="862" width="46" height="10" rx="4" fill="#d1664a"/>
@@ -352,8 +371,112 @@
 
   <!-- večerní atmosférický overlay (řídí CSS třída .vecer) -->
   <rect id="noce-overlay" x="0" y="0" width="430" height="932" fill="#10143a" opacity="0" pointer-events="none"/>
+
+  <!-- ===== HVĚZDY NA ZDI (řídí CSS třída .noc na #mistnost — člen 3) =====
+       nad overlaym, aby v noci svítily; na zeď, kde nic jiného není -->
+  <g id="noce-hvezdy">
+    <circle cx="185" cy="110" r="2.2" fill="#ffffff"/>
+    <circle cx="215" cy="165" r="1.6" fill="#ffe9a8"/>
+    <circle cx="175" cy="235" r="2"   fill="#ffffff"/>
+    <circle cx="250" cy="300" r="1.7" fill="#ffe9a8"/>
+    <circle cx="200" cy="320" r="1.5" fill="#ffffff"/>
+    <circle cx="135" cy="330" r="1.6" fill="#ffffff"/>
+    <circle cx="300" cy="330" r="2"   fill="#ffe9a8"/>
+    <circle cx="95"  cy="395" r="2"   fill="#ffffff"/>
+    <circle cx="170" cy="400" r="2.2" fill="#ffe9a8"/>
+    <circle cx="320" cy="425" r="1.6" fill="#ffffff"/>
+    <circle cx="60"  cy="465" r="1.7" fill="#ffffff"/>
+  </g>
 </svg>`;
 
   const mistnost = document.getElementById("mistnost");
   if (mistnost) mistnost.innerHTML = SVG;
+
+  /* ===== INTERAKTIVNÍ POKOJ (člen 3) =====
+     Click listenery žijí tady — engine se jich nedotýká. Efekty
+     řídí css/style.css (třídy .prebuzena/.mrceni/.zavlni/.blesk/
+     .monitor-react). Animaci znovu spustíme odebráním třídy +
+     reflow, ať rychlejší klepání nepřeskočí efekt. */
+  function interaktivni(id, trida, dobaMs) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("click", () => {
+      el.classList.remove(trida);
+      el.getBoundingClientRect(); // reflow — restart animace
+      el.classList.add(trida);
+      clearTimeout(el._fxT);
+      el._fxT = setTimeout(() => el.classList.remove(trida), dobaMs);
+    });
+  }
+
+  // kočka: probudí se (otevřené oči + „mňau“) a ocas zrychlí (.mrceni)
+  const kocka = document.getElementById("kocka");
+  const kockaOcas = document.getElementById("kocka-ocas");
+  if (kocka && kockaOcas) {
+    kocka.addEventListener("click", () => {
+      kocka.classList.remove("prebuzena");
+      kockaOcas.classList.remove("mrceni");
+      kocka.getBoundingClientRect(); // reflow — restart animace
+      kocka.classList.add("prebuzena");
+      kockaOcas.classList.add("mrceni");
+      clearTimeout(kocka._fxT);
+      kocka._fxT = setTimeout(() => {
+        kocka.classList.remove("prebuzena");
+        kockaOcas.classList.remove("mrceni");
+      }, 2100);
+    });
+  }
+
+  interaktivni("rostlina", "zavlni", 1900);
+  interaktivni("plakaty", "blesk", 620);
+  interaktivni("monitor", "monitor-react", 1100);
+
+  /* ===== KONFETY (juice — kontrakt s enginem, osoba 2) =====
+     Engine při milníku / +10 sledujících jen přidá a po ~1,6 s
+     odebere třídu „konfety" na #stage. Tady MutationObserver
+     vyrobí kusy do vrstvy #fx-konfety; úklid zajišťuje timeout.
+     Bez enginu, který třídu používá, je vrstva neviditelná. */
+  const stage = document.getElementById("stage");
+  if (stage) {
+    const fx = document.createElement("div");
+    fx.id = "fx-konfety";
+    fx.setAttribute("aria-hidden", "true");
+    stage.appendChild(fx);
+
+    const BARVY = ["#ff7a00", "#ffd166", "#ff4d6d", "#2fa36b", "#4facfe", "#a78bfa"];
+    let fxT = null;
+
+    function spawnKonfety() {
+      fx.classList.add("aktivni");
+      fx.innerHTML = "";
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < 42; i++) {
+        const k = document.createElement("span");
+        k.className = "konfety-kousek";
+        const sirka = 6 + Math.round(Math.random() * 5);
+        k.style.width = sirka + "px";
+        k.style.height = (sirka + 3 + Math.round(Math.random() * 5)) + "px";
+        k.style.left = (Math.random() * 100).toFixed(1) + "%";
+        k.style.background = BARVY[i % BARVY.length];
+        if (Math.random() < 0.4) k.style.borderRadius = "50%";
+        k.style.setProperty("--posun", Math.round(Math.random() * 80 - 40) + "px");
+        k.style.setProperty("--rot", Math.round(Math.random() * 720 - 360) + "deg");
+        k.style.animationDuration = (1.15 + Math.random() * 0.9).toFixed(2) + "s";
+        k.style.animationDelay = (Math.random() * 0.3).toFixed(2) + "s";
+        frag.appendChild(k);
+      }
+      fx.appendChild(frag);
+      clearTimeout(fxT);
+      fxT = setTimeout(() => {
+        fx.classList.remove("aktivni");
+        fx.innerHTML = "";
+      }, 2700);
+    }
+
+    new MutationObserver(() => {
+      if (stage.classList.contains("konfety") && !fx.classList.contains("aktivni")) {
+        spawnKonfety();
+      }
+    }).observe(stage, { attributes: true, attributeFilter: ["class"] });
+  }
 })();
