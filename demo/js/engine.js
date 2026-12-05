@@ -38,7 +38,8 @@
       _nastaveni: { zvuk: false, vecerForce: false },
       // Hudba + mini-hra
       _hudba: null,
-      _nejlepsiSkore: 0
+      _nejlepsiSkore: 0,
+      _nejlepsiSkore2: 0
     };
   }
 
@@ -227,12 +228,19 @@
   }
 
   // ---------- scény ----------
-  // podnebí místnosti podle času scény (od 18:00 = večer);
-  // přepínač „Vždy večer" v Nastavení vynutí večer i přes den
+  // podnebí místnosti podle času scény; vrstvy jsou přírůstkové
+  // (kontrakt člena 1 — viz komentář u sekce „ČLEN 1 — FÁZE 2" v style.css):
+  //   .rano  — scény od 8:00 (h < 9), jen když není nucený večer
+  //   .vecer — od 18:00, nebo přepínač „Vždy večer" v Nastavení
+  //   .noc   — od 21:00 (finale scény 21:47+), kombinuje se .vecer
   function nastavPodne(cas) {
     const h = parseInt(String(cas || "9:00"), 10);
     const nucenyVecer = stav && stav._nastaveni && stav._nastaveni.vecerForce;
-    $("mistnost").classList.toggle("vecer", h >= 18 || !!nucenyVecer);
+    const vecer = h >= 18 || !!nucenyVecer;
+    const mistnost = $("mistnost");
+    mistnost.classList.toggle("vecer", vecer);
+    mistnost.classList.toggle("rano", h < 9 && !vecer);
+    mistnost.classList.toggle("noc", h >= 21);
   }
 
   function zobrazScenu(i) {
@@ -306,12 +314,26 @@
     });
     btn.classList.add("vybrana");
 
-    // animace postavy
+    // animace postavy + výraz (kontrakt člena 1: .react/.sad + výraz
+    // .nadsene / .decidovany / .unaveny podle typu volby a času scény)
     const mistnost = $("mistnost");
-    mistnost.classList.remove("react", "sad");
+    const vyskladaneVyrazy = ["react", "sad", "nadsene", "decidovany", "unaveny"];
+    mistnost.classList.remove(...vyskladaneVyrazy);
     void mistnost.offsetWidth; // restart animace
-    mistnost.classList.add(v.sledujici < 0 ? "sad" : "react");
-    setTimeout(() => mistnost.classList.remove("react", "sad"), 1200);
+    if (v.sledujici < 0) {
+      mistnost.classList.add("sad");
+    } else {
+      mistnost.classList.add("react");
+      const hSceny = parseInt(String((dataDne().sceny[stav.scenaIdx] || {}).cas || "9:00"), 10);
+      if (v.stopa > 0) {
+        mistnost.classList.add("decidovany");   // odvážná volba s stopou
+      } else if (hSceny >= 21) {
+        mistnost.classList.add("unaveny");      // pozitivní, ale pozdní noc
+      } else {
+        mistnost.classList.add("nadsene");      // radost z růstu
+      }
+    }
+    setTimeout(() => mistnost.classList.remove(...vyskladaneVyrazy), 1200);
 
     // čítač + lišta
     animujChip(v.sledujici >= 0);
@@ -638,6 +660,10 @@
   function stopHry() {
     hraTimery.forEach((t) => clearInterval(t));
     hraTimery = [];
+    // druhou mini-hru („Troll lovec“) ticho ukliď — přerušený běh se odměňuje ne
+    if (window.MINIHRA2 && typeof window.MINIHRA2.ukonci === "function") {
+      try { window.MINIHRA2.ukonci(); } catch (e) { /* hotová jako hotová */ }
+    }
   }
 
   function renderHry() {
@@ -663,6 +689,90 @@
       spustHru();
     });
     o.appendChild(uvod);
+
+    // druhá mini-hra „Troll lovec“ (js/minihry.js → window.MINIHRA2)
+    const m2 = window.MINIHRA2;
+    if (m2 && typeof m2.spust === "function") {
+      const uvod2 = document.createElement("div");
+      uvod2.className = "hry-uvod";
+      uvod2.innerHTML = `<span class="velike">👺</span>
+        <h3 class="hry-nazev"></h3>
+        <p class="hry-popis"></p>
+        <div class="hry-best"></div>
+        <button class="tlacitko-zelene hry-start">HRÁT</button>`;
+      uvod2.querySelector(".hry-nazev").textContent = m2.nazev;
+      uvod2.querySelector(".hry-popis").textContent = m2.popis;
+      uvod2.querySelector(".hry-best").textContent =
+        stav._nejlepsiSkore2 > 0
+          ? `Tvoje nejlepší skóre: ${stav._nejlepsiSkore2}`
+          : "Poprvé? Trollové nevyskakují sami od sebe.";
+      uvod2.querySelector(".hry-start").addEventListener("click", () => {
+        pip(660, 0.08, "triangle");
+        spustHru2();
+      });
+      o.appendChild(uvod2);
+    }
+  }
+
+  // ---------- Hry: druhá mini-hra „Troll lovec“ (MINIHRA2) ----------
+  function spustHru2() {
+    stopHry();
+    const o = $("app-obsah");
+    o.innerHTML = "";
+    const m2 = window.MINIHRA2;
+    if (!m2 || typeof m2.spust !== "function") { renderHry(); return; }
+
+    const platno = document.createElement("div");
+    platno.className = "hry-platno";
+    o.appendChild(platno);
+
+    // odměnu počítá engine stejně jako u MINIGRA; při přerušeném běhu
+    // MINIHRA2 onKonec nevolá → odměna se nedopíše (kontrakt minihry.js)
+    m2.spust(platno, stav, (skore) => doHra2Koniec(skore));
+  }
+
+  function doHra2Koniec(skore) {
+    const o = $("app-obsah");
+    if (!o || !stav) return;
+    const m2 = window.MINIHRA2;
+    if (!m2) return;
+
+    const key = m2.stavKlic || "_nejlepsiSkore2";
+    const bylNejlepsi = skore > (stav[key] || 0);
+    if (bylNejlepsi) stav[key] = skore;
+
+    const odmena = Math.min(m2.maxOdmena, Math.floor(skore / m2.odmenaNaBod));
+    if (odmena > 0) {
+      stav.sledujici += odmena;
+      aktualizujListu();
+      animujChip(true);
+      toast("👺", `+${odmena} sledujících z Troll lovce!`);
+    }
+
+    o.innerHTML = "";
+    const konec = document.createElement("div");
+    konec.className = "hry-konec";
+    konec.innerHTML = `<span class="velike">${bylNejlepsi ? "🏆" : "👺"}</span>
+      <h3 class="hry-vysledek"></h3>
+      <p class="hry-best"></p>
+      <div class="hry-odmena"></div>
+      <button class="tlacitko-zelene hry-start">Hrát znovu</button>`;
+    konec.querySelector(".hry-vysledek").textContent =
+      bylNejlepsi ? `Nové nejlepší skóre: ${skore}!` : `Skóre: ${skore} chycených trollů`;
+    konec.querySelector(".hry-best").textContent =
+      `Nejlepší skóre: ${stav[key]} · Odměna od ${m2.odmenaNaBod} bodů (+1 ♥)`;
+    const odmenaEl = konec.querySelector(".hry-odmena");
+    if (odmena > 0) {
+      odmenaEl.textContent = `+${odmena} ♥ sledujících přímo do profilu!`;
+      pip(880, 0.12);
+    } else {
+      odmenaEl.textContent = "Tentokrát bez odměny — zpět do toho!";
+    }
+    konec.querySelector(".hry-start").addEventListener("click", () => spustHru2());
+    o.appendChild(konec);
+
+    if (odmena > 0) zkontrolujNotifikace();
+    ulozHru();
   }
 
   function spustHru() {
@@ -819,7 +929,7 @@
     sekce.innerHTML = `<h3>O hře</h3>
       <p>Vlogger Go Life — demo. Tvoje čísla, stopy a transakce se ukládají do prohlížeče (localStorage).</p>
       <p>Hru restartuješ v Menu → „Hrát znovu“.</p>
-      <p>Verze 1.0 · Inspirováno hrami Vlogger Go Viral a BitLife</p>`;
+      <p>Verze 1.0.1 · Inspirováno hrami Vlogger Go Viral a BitLife</p>`;
     o.appendChild(sekce);
   }
 
@@ -915,6 +1025,7 @@
     s._zpravyVidenoPocet = s._zpravyVidenoPocet || 0;
     s._nastaveni = Object.assign({ zvuk: false, vecerForce: false }, s._nastaveni);
     s._nejlepsiSkore = s._nejlepsiSkore || 0;
+    s._nejlepsiSkore2 = s._nejlepsiSkore2 || 0;
     return s;
   }
 
