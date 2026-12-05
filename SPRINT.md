@@ -1,6 +1,8 @@
-# SPArK V2 — ultimátní zapřáhnutí týmu 4 lidí
+# SPArK V2 — ultimátní zapřáhnutí týmu 3 lidí
 
-**Cíl:** do neděle 6. 12. 2026 předat soudržné, krátké a hratelné demo Vlogger Go Life. Každý člen pracuje ve svém klonu repozitáře a se svou Claude/Copilot instancí. Nejdřív se spojí základní změny, pak běží čtyři jasně oddělené úkoly.
+**Cíl:** do neděle 6. 12. 2026 předat soudržné, krátké a hratelné demo Vlogger Go Life. Každý člen pracuje ve svém klonu repozitáře a se svou Claude/Copilot instancí. Nejdřív se spojí základní změny, pak běží tři jasně oddělené úkoly.
+
+> **Poznámka k revizi (3 místo 4):** Role 4 (integrace) neexistuje jako samostatná role — koordinace a merge právo přechází na člena 1, kontrolní práce si členové 2 a 3 rozdělí podle svých souborů. Rozdělení Role 4 je níže, v sekci „Role 4 — integrace, funkčnost a předání → rozdělení mezi 3 členy".
 
 Tento dokument je pracovní rozkaz, ne další zadání pro AI, aby „vymyslela plán“. Každá instance má číst svou roli, upravit přidělené soubory a připravit výsledek ke sloučení.
 
@@ -34,13 +36,13 @@ Plán a pokyny k jeho importu jsou uvnitř balíčku.
 
 1. Nikdo nepracuje přímo na main.
 2. Všichni začínají z totožného, koordinátorem potvrzeného origin/main.
-3. Každý upravuje pouze své soubory. Potřebná změna mimo vlastní roli jde přes požadavek integrátorovi.
+3. Každý upravuje pouze své soubory. Potřebná změna mimo vlastní roli jde přes požadavek koordinátorovi (člen 1).
 4. Nejdřív přečti současný kód; nepřepisuj funkce, které už fungují.
 5. Nepřidávej React, Three.js, balíčky ani build. Demo musí zůstat spustitelné otevřením demo/index.html.
 6. Používej vlastní kresby a grafické prvky. Vizuální reference je inspirace pro kompozici a energii, ne zdroj cizích assetů.
 7. Herní texty česky, stručně: nejvýše dvě krátké věty v jedné replice.
 8. Každá role odevzdá změnu v malé větvi a popíše: co změnila, jak se to ověřilo, co zbývá.
-9. Integrátor jako jediný slučuje pull requesty. Žádné force pushování, hromadné přepisování ani mazání cizích změn.
+9. Koordinátor (člen 1) jako jediný slučuje pull requesty. Žádné force pushování, hromadné přepisování ani mazání cizích změn.
 
 ## Role 1 — hlavní scéna a postava
 
@@ -69,7 +71,7 @@ Plán a pokyny k jeho importu jsou uvnitř balíčku.
 
 **Zadání pro Claude:**
 
-> Pracuj přímo v projektu SPArK_V2, hlavní demo je ve složce demo/. Udělej vizuální práci, ne další návrh. Uprav jen demo/js/room.js, demo/css/room-art.css a případně nové vlastní soubory v demo/assets/room/. Zachovej viewBox 430×932 a existující SVG ID postava, postava-hlava, postava-oci, postava-jiskry, monitor-displej, kruzovkova-svetla, kocka-ocas. Postavu udrž vycentrovanou a viditelnou, scénu výrazně propracuj vlastními SVG/CSS detaily, dotáhni světlo a den/večer/noc. Nesahej do jiných souborů; případné požadavky na HTML/engine pošli integrátorovi. Připrav malý PR se screenshoty 390×844 a 1920×1080, popisem změn a ručního ověření.
+> Pracuj přímo v projektu SPArK_V2, hlavní demo je ve složce demo/. Udělej vizuální práci, ne další návrh. Uprav jen demo/js/room.js, demo/css/room-art.css a případně nové vlastní soubory v demo/assets/room/. Zachovej viewBox 430×932 a existující SVG ID postava, postava-hlava, postava-oci, postava-jiskry, monitor-displej, kruzovkova-svetla, kocka-ocas. Postavu udrž vycentrovanou a viditelnou, scénu výrazně propracuj vlastními SVG/CSS detaily, dotáhni světlo a den/večer/noc. Nesahej do jiných souborů; případné požadavky na HTML/engine pošli koordinátorovi (člen 1). Připrav malý PR se screenshoty 390×844 a 1920×1080, popisem změn a ručního ověření.
 
 ## Role 2 — telefon, aplikace a vizuální rozhraní
 
@@ -97,7 +99,7 @@ Plán a pokyny k jeho importu jsou uvnitř balíčku.
 
 **Zadání pro Claude:**
 
-> Dokonči vizuální vrstvu telefonu a aplikací v SPArK_V2. Pracuj pouze v demo/css/apps.css a případně demo/assets/ui/. Kód enginu čti, ale neupravuj. Vylaď HUD, telefon, dok a obrazovky Sparkgramu, George, Zpráv, Hudby, Her a Nastavení. Hra zobrazuje jen sledující; peníze patří pouze do George. Zachovej postavu viditelnou, štítky změny sledujících a digitální stopy čitelné a všechna tlačítka ovladatelná. Použij vlastní grafické prvky. Odevzdej změnu a snímky 390×844 / 1920×1080; chybějící DOM nebo chování napiš integrátorovi místo editace jeho souborů.
+> Dokonči vizuální vrstvu telefonu a aplikací v SPArK_V2. Pracuj pouze v demo/css/apps.css a případně demo/assets/ui/. Kód enginu čti, ale neupravuj. Vylaď HUD, telefon, dok a obrazovky Sparkgramu, George, Zpráv, Hudby, Her a Nastavení. Hra zobrazuje jen sledující; peníze patří pouze do George. Zachovej postavu viditelnou, štítky změny sledujících a digitální stopy čitelné a všechna tlačítka ovladatelná. Použij vlastní grafické prvky. Odevzdej změnu a snímky 390×844 / 1920×1080; chybějící DOM nebo chování napiš koordinátorovi (člen 1) místo editace jeho souborů.
 
 ## Role 3 — krátký příběh, volby a důsledky
 
@@ -129,43 +131,50 @@ Plán a pokyny k jeho importu jsou uvnitř balíčku.
 
 > Zkrať a zostři skutečný demo příběh v SPArK_V2. Uprav pouze demo/js/data.js. Nezakládej znovu části, které už existují. Čti příběh/shrnuti.md, pravidla a současný data.js. Uprav dialogy tak, aby byly konkrétní, česky přirozené a nejvýše dvě krátké věty na repliku. Každá důležitá volba musí ukázat trade-off mezi růstem sledujících a digitální stopou a její důsledek se musí vrátit později. Zachovej datové schéma, všechna ID, routing, ukládání kompatibilní s enginem, zprávy, George a čtyři epilogy. Dny 4–7 do dema nepřidávej. Odevzdej jen data.js a route tabulku; žádné jiné soubory neupravuj.
 
-## Role 4 — integrace, funkčnost a předání
+## Role 4 — integrace, funkčnost a předání (rozdělena mezi 3 členy)
 
-**Mise:** zajistit, že všechny hotové části tvoří jednu hru, kterou tým dokáže spustit a předvést.
+**Mise:** zajistit, že všechny hotové části tvoří jednu hru, kterou tým dokáže spustit a předvést. Protože v týmu nejsou 4 lidé, Role 4 neexistuje jako samostatná; rozchází se na koordinaci (člen 1) a kontrolní práce (členové 2 a 3 podle níže).
+
+**Rozdělení mezi 3 členy:**
+
+| Práce Role 4 | Koho se týká | Jak |
+|---|---|---|
+| Fáze 0: kontrolní větev, patch, společný baseline | **Člen 1 (koordinátor + merge právo)** | Koordinátor zakládá kontrolní větev, sjednotí origin/main a je jediný, kdo merguje PR (řídí se pravidly Role 4 níže). |
+| Bod 2: průchod D1 → D2 → D3 → DNY[10], save/load, restart, návrat z aplikací | **Člen 2** | Ruční QA po sloučení na main; chyby v enginu hlásí koordinátorovi, neopravuje je přímo. |
+| Body 3 + 6: obě minihry, HUD (jen sledující), peníze jen v George | **Člen 3** | Ověří minihry a datový kontrakt; data.js drží, takže kontrakt ověřuje nejlépe. |
+| Bod 8: README + finální kontrolní checklist | **Člen 2** | Aktualizuje README.md; checklist shromažďuje od všech. |
+| Bod 5: pořadí skriptů, připojení CSS v index.html | **Člen 1** | Drží index.html jako součást koordinace baseline. |
 
 **Vlastní soubory:**
 
-- demo/js/engine.js
-- demo/index.html
-- demo/README.md
-- po dohodě týmový plán, pokud se ukládá do repozitáře
+- demo/js/engine.js, demo/index.html, demo/README.md — **jen koordinátor (člen 1)**
 
-**Nedotýkej se:** data.js, room.js, room-art.css, apps.css, style.css, cizích assetů.
+**Nedotýkej se:** data.js, room.js, room-art.css, apps.css, style.css, cizích assetů. (Člen 2 a 3 neupravují ani engine/index/README — ty posílají koordinátorovi.)
 
-**Konkrétní práce:**
+**Konkrétní práce (kontrolní body, rozdělené podle tabulky výše):**
 
 1. Zajisti kontrolní větev pro první patch a rozeslání přes pull request; nikdo nezačne z neověřené grafika-mistnost.
 2. Po sloučení prvního patch baselinu ověř celé demo na společném main. Zkontroluj start, pojmenování, pokračování, restart, trasu D1 → D2 → D3 → DNY[10], ukládání a návrat z aplikací.
 3. Zkontroluj všech šest aplikací a obě minihry. Troll lovec se musí zastavit při zavření nebo změně aplikace; odměna a skóre se připíší jen po dokončení.
 4. Udržuj herní data kompatibilní. Když je potřeba změna datové struktury, požádej člověka 3.
-5. Udržuj obrazové kontrakty. Připojení CSS a modulů řeší integrátor v index.html. Aktuální pořadí skriptů: room.js, data.js, minihry.js, engine.js. Samostatný zvuk.js zůstává nenačtený, protože engine má vlastní zvuk.
+5. Udržuj obrazové kontrakty. Připojení CSS a modulů řeší koordinátor (člen 1) v index.html. Aktuální pořadí skriptů: room.js, data.js, minihry.js, engine.js. Samostatný zvuk.js zůstává nenačtený, protože engine má vlastní zvuk.
 6. Zkontroluj, že v horní liště je jen počet sledujících a že peníze jsou pouze v George.
 7. Oprav jen skutečné chyby. Nepřepisuj CSS nebo SVG; pošli přesnou reprodukci jejich vlastníkovi.
 8. Aktualizuj README podle skutečného stavu a připrav finální kontrolní checklist pro předvádějícího.
 
 **Hotovo, když:** lze otevřít demo/index.html přímo v prohlížeči a bez chyby projít celý demo průchod; save/load a restart fungují; šest aplikací a dvě minihry se otevřou a zavřou; README odpovídá buildu; PR obsahuje screenshoty a kontrolní výsledek.
 
-**Větev:** feat/demo-integration
+**Větev:** feat/demo-integration — **není samostatná**; koordinátorem je člen 1, kontrolní body plní člen 2 a 3 podle tabulky rozdělení. Člen 1 při mergingu drží větev feat/demo-integration jen pokud někdo potřebuje oddělené integrační změny v engine/index/README.
 
-**Zadání pro Claude:**
+**Zadání pro Claude (člen 1 — koordinátor + integrace):**
 
-> Jsi integrátor dema SPArK_V2. Nejdřív ověř živý GitHub stav a přenes startovací patch na kontrolní větev. Pak integruj práci ostatních přes jejich PR. Upravuj pouze demo/js/engine.js, demo/index.html a demo/README.md. Zajisti průchod D1 → D2 → D3 → DNY[10], start/continue/restart, všech šest aplikací, obě minihry, ukládání a správné zobrazení sledujících / peněz. Zachovej datové a SVG kontrakty; cizí soubory neopravuj přímo. Proveď ruční průchod v prohlížeči na výsledné společné větvi a přilož seznam ověřených kroků. Ty jediný slučuješ PR do main.
+> Jsi koordinátor a integrátor dema SPArK_V2 (tým mají tři lidé, nikdo samostatný integrátor). Nejdřív ověř živý GitHub stav a přenes startovací patch na kontrolní větev. Pak integruj práci členů 2 a 3 přes jejich PR. Upravuj pouze demo/js/engine.js, demo/index.html a demo/README.md. Zajisti průchod D1 → D2 → D3 → DNY[10], start/continue/restart, všech šest aplikací, obě minihry, ukládání a správné zobrazení sledujících / peněz — nebo nech člena 2 a 3 ať tyto kontrolní body ručně ověří a ty výsledky zapracuješ. Zachovej datové a SVG kontrakty; cizí soubory neopravuj přímo. Proveď ruční průchod v prohlížeči na výsledné společné větvi a přilož seznam ověřených kroků. Ty jediný slučuješ PR do main.
 
 ## Git a pořadí slučování
 
 ### Fáze 0 — předání společného základu
 
-Koordinátor (role 4) v existujícím klonu:
+Koordinátor (člen 1; původně role 4) v existujícím klonu:
 
 1. Zkontroluje nezcommitnuté změny a aktuální větev.
 2. Zjistí nejnovější origin/main v živém GitHub repozitáři.
@@ -173,36 +182,35 @@ Koordinátor (role 4) v existujícím klonu:
 4. Spustí ruční první průchod a otevře PR.
 5. Po schválení sloučí patch do main a oznámí týmu přesný společný commit.
 
-Když patch už tým přenesl a sloučil, role 4 jen ověří commit a pokračuje.
+Když patch už tým přenesl a sloučil, koordinátor jen ověří commit a pokračuje.
 
-### Fáze 1 — čtyři souběžné větve
+### Fáze 1 — tři souběžné větve
 
 Každý po potvrzení nového společného main vytvoří právě svou větev:
 
-- feat/room-art
-- feat/apps-ui
-- feat/story-demo
-- feat/demo-integration
+- feat/room-art (člen 1, který je zároveň koordinátor)
+- feat/apps-ui (člen 2)
+- feat/story-demo (člen 3)
 
-Role 1–3 pracují paralelně. Role 4 drží vlastní změny v engine/index/README odděleně a provádí kontrolu kontraktů. Žádný člověk nezačne na jiné větvi kvůli „rychlé opravě“.
+Role 1–3 pracují paralelně. Člen 1 (koordinátor) drží vlastní změny v engine/index/README odděleně (feat/demo-integration, jen pokud jsou potřeba) a provádí kontrolu kontraktů. Člen 2 a 3 plní kontrolní body z rozdělení Role 4. Žádný člověk nezačne na jiné větvi kvůli „rychlé opravě“.
 
 ### Fáze 2 — PR a pořadí merge
 
-Integrátor slučuje:
+Merge právo má koordinátor (člen 1). Sjednocuje:
 
 1. feat/story-demo — první, protože engine závisí na schématu a obsahu.
 2. feat/room-art — po kontrole SVG ID a screenshotů.
 3. feat/apps-ui — po kontrole všech aplikací a rozložení.
-4. feat/demo-integration — poslední, znovu založenou/aktualizovanou proti hlavní větvi po předchozích mergech.
+4. feat/demo-integration (pokud existuje) — poslední, znovu založená/aktualizovaná proti hlavní větvi po předchozích mergech.
 
-Každý PR obsahuje jen soubory vlastníka. Po každém sloučení role 4 aktualizuje svou větku a kontroluje konflikty. Změny na main jsou výsledkem review; nikdo neprovádí force push.
+Každý PR obsahuje jen soubory vlastníka. Po každém sloučení koordinátor aktualizuje své větve a kontroluje konflikty. Změny na main jsou výsledkem review; nikdo neprovádí force push.
 
 ## Časový plán do předání
 
 - **T+0 až T+20 min:** ověřit Git základ, přenést patch a rozdat role.
 - **T+20 až T+100 min:** tři paralelní práce; první použitelná verze každé části, žádné dlouhé návrhové dokumenty.
 - **T+100 až T+130 min:** PR review, opravy kontraktů a vizuální screenshoty.
-- **T+130 až T+180 min:** merge v daném pořadí, role 4 řeší skutečné integrační chyby.
+- **T+130 až T+180 min:** merge v daném pořadí, koordinátor (člen 1) s členy 2 a 3 řeší skutečné integrační chyby.
 - **T+180 až T+240 min:** společný průchod, opravy P0, označení verze demo 1.0.1.
 - **Po T+240 min:** feature freeze. Jen opravy, které brání spuštění nebo dokončení dema.
 
