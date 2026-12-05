@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Vlogger Go Life — demo</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="stage">
+
+  <!-- Místnost (SVG vkládá js/room.js) -->
+  <div id="mistnost" aria-hidden="true"></div>
+
+  <!-- Horní lišta: jméno + úkol, sledující. Žádné skóre popularity. -->
+  <header id="lihta" class="skryto">
+    <div id="lihta-vlevo">
+      <div id="lihta-avatar">★</div>
+      <div id="lihta-jmeno">Sparky</div>
+      <div id="lihta-ukol">Den 1</div>
+    </div>
+    <div id="lihta-vpravo" title="Sledující">
+      <span id="lihta-srdce">♥</span>
+      <span id="lihta-pocet">0</span>
+    </div>
+  </header>
+
+  <!-- Toasty (reakce, notifikace) -->
+  <div id="toasty" aria-live="polite"></div>
+
+  <!-- Panel úkolu / rozhodnutí -->
+  <section id="panel" class="skryto">
+    <div id="panel-zahlavi">
+      <span id="panel-hvezda">★</span>
+      <span id="panel-nazev">Úkol</span>
+      <span id="panel-cas"></span>
+      <span id="panel-instaspark">Sparkgram</span>
+    </div>
+    <div id="panel-text"></div>
+
+    <!-- móda: volby -->
+    <div id="panel-volby"></div>
+
+    <!-- móda: reakce (komentáře + delta + následek) -->
+    <div id="panel-react" class="skryto">
+      <div id="react-komentare"></div>
+      <div id="react-delta" class="skryto"></div>
+      <div id="react-vysledek"></div>
+      <button id="btn-dalsi" class="tlacitko-zelene">Pokračovat</button>
+    </div>
+  </section>
+
+  <!-- Spodní dok: 3 kulatá tlačítka (telefon · úkol · menu) -->
+  <nav id="dock" class="skryto" aria-label="Herní nabídka">
+    <button class="ikona ikona--telefon" data-dok="telefon" aria-label="Telefon">
+      <svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><line x1="10" y1="18.5" x2="14" y2="18.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Telefon</span><i id="telefon-badge" class="badge-dok skryto"></i>
+    </button>
+    <button class="ikona ikona--ukol" data-dok="ukol" aria-label="Úkol">
+      <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Úkol</span><i id="ukol-badge" class="badge-dok skryto"></i>
+    </button>
+    <button class="ikona ikona--menu" data-dok="menu" aria-label="Menu">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <span>Menu</span>
+    </button>
+  </nav>
+
+  <!-- Telefon: domovská obrazovka s aplikacemi -->
+  <div id="telefon" class="skryto" role="dialog" aria-modal="true">
+    <div id="telefon-zahlavi">
+      <button id="btn-telefon-zpet" aria-label="Zavřít telefon">‹</button>
+      <span id="telefon-nazev">Telefon</span>
+      <span id="telefon-jmeno"></span>
+    </div>
+    <div id="telefon-mrezka">
+      <button class="ap-btn ap--sparkgram" data-app="sparkgram">
+        <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="9" r="1.2" fill="currentColor"/></svg>
+        <span>Sparkgram</span>
+      </button>
+      <button class="ap-btn ap--george" data-app="george">
+        <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <span>George</span><i id="ap-george-badge" class="badge-dok skryto"></i>
+      </button>
+      <button class="ap-btn ap--hudba" data-app="hudba">
+        <svg viewBox="0 0 24 24"><path d="M9 18V5l10-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/></svg>
+        <span>Hudba</span>
+      </button>
+      <button class="ap-btn ap--zpravy" data-app="zpravy">
+        <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span>Zprávy</span>
+      </button>
+      <button class="ap-btn ap--hry" data-app="hry">
+        <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 11v4M5 13h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="12" r="1.3" fill="currentColor"/><circle cx="18.5" cy="14" r="1.3" fill="currentColor"/></svg>
+        <span>Hry</span>
+      </button>
+      <button class="ap-btn ap--nastaveni" data-app="nastaveni">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Nastavení</span>
+      </button>
+    </div>
+    <div id="telefon-syper">
+      <span id="telefon-syper-tecka"></span>
+    </div>
+  </div>
+
+  <!-- Menu hry -->
+  <div id="menu" class="skryto" role="dialog" aria-modal="true">
+    <div id="menu-karta">
+      <h2>Menu</h2>
+      <div id="menu-info"></div>
+      <button id="btn-menu-pokracovat" class="tlacitko-zelene">Pokračovat</button>
+      <button id="btn-menu-restart" class="tlacitko-seda">Hrát znovu</button>
+      <button id="btn-menu-zavrit" class="tlacitko-seda">Zavřít</button>
+    </div>
+  </div>
+
+  <!-- Překrytí aplikací (Sparkgram, George, placeholdery) -->
+  <div id="app-prekryti" class="skryto" role="dialog" aria-modal="true">
+    <div id="app-zahlavi">
+      <button id="btn-app-zpet" aria-label="Zavřít">‹</button>
+      <span id="app-nazev"></span>
+    </div>
+    <div id="app-obsah"></div>
+  </div>
+
+  <!-- Úvodní obrazovka: logo + zadání jména -->
+  <div id="uvod">
+    <div id="uvod-karta">
+      <div id="uvod-logo">
+        <div id="uvod-hvezda">★</div>
+        <h1>VLOGGER<br>GO LIFE</h1>
+        <div id="uvod-subtitle">Demo · Den 1</div>
+      </div>
+      <label id="uvod-popis" for="input-jmeno">Jak se budeš profileru? Nebo radši přezdívka?</label>
+      <input id="input-jmeno" type="text" maxlength="16" placeholder="Sparky" autocomplete="off">
+      <button id="btn-start" class="tlacitko-zelene">Start</button>
+    </div>
+  </div>
+
+  <!-- Závěr dne -->
+  <div id="overlay-zaver" class="skryto" role="dialog" aria-modal="true">
+    <div id="zaver-karta">
+      <h2 id="zaver-nadpis">Den 1 skončil</h2>
+      <div id="zaver-sledujici">
+        <span id="zaver-srdce">♥</span>
+        <span id="zaver-pocet">0</span>
+        <span id="zaver-jednotka">sledujících</span>
+      </div>
+      <div id="zaver-stopa-sekce">
+        <h3>Digitální stopa</h3>
+        <div id="zaver-stopa"></div>
+      </div>
+      <div id="zaver-george"></div>
+      <div id="zaver-deny">Den 2 — brzy…</div>
+      <button id="btn-restart" class="tlacitko-zelene">Hrát znovu</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/room.js"></script>
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+</body>
+</html>
