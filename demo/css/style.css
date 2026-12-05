@@ -239,11 +239,11 @@ html, body {
   font-size: 13px;
   line-height: 1.35;
   box-shadow: var(--stin-mekký);
-  animation: toast-vjezd .2s ease;
+  animation: toast-vjezd .3s cubic-bezier(.21, 1.02, .55, 1.18);
   display: flex; gap: 8px; align-items: flex-start;
 }
 .toast .toast-ikona { font-size: 16px; flex-shrink: 0; }
-@keyframes toast-vjezd { from { transform: translateY(-12px); opacity: 0; } }
+@keyframes toast-vjezd { from { transform: translateY(-14px) scale(.96); opacity: 0; } }
 .toast.odchaz { animation: toast-odchod .25s ease forwards; }
 @keyframes toast-odchod { to { transform: translateY(-8px); opacity: 0; } }
 
@@ -259,7 +259,7 @@ html, body {
   box-shadow: var(--stin-mekký);
   padding: 14px 16px 16px;
   z-index: 15;
-  transition: opacity .2s, transform .2s;
+  transition: opacity .24s ease, transform .26s cubic-bezier(.21, 1.02, .55, 1.15);
 }
 #panel.prechod { opacity: 0; transform: translateX(-50%) translateY(8px); }
 
@@ -971,10 +971,14 @@ html, body {
   from { transform: translateY(0) rotate(-8deg); }
   to { transform: translateY(-480px) rotate(8deg); }
 }
-.hry-srdcko.pryc { animation: hry-pryc .18s ease forwards; }
-@keyframes hry-pryc {
-  40% { transform: scale(1.5); opacity: 1; }
-  100% { transform: scale(.2); opacity: 0; }
+/* FIX (člen 3): původní .pryc nahrazoval animaci hry-stoupat a srdíčko
+   se „teleportovalo" zpátky ke spodní hraně plátna. Teď .pryc animuje
+   jen nezávislé vlastnosti scale + opacity — transform z hry-stoupat
+   běží dál, srdíčko praská tam, kde zrovna letí. */
+.hry-srdcko.pryc {
+  scale: 1.6;
+  opacity: 0;
+  transition: scale .16s ease-out, opacity .16s ease-out;
 }
 
 /* ---------- Nastavení: přepínače ---------- */
@@ -1023,3 +1027,395 @@ html, body {
 .nst-sekce h3 { font-size: 13px; color: #5a63c7; margin-bottom: 6px; }
 .nst-sekce p { margin-bottom: 6px; }
 .nst-sekce p:last-child { margin-bottom: 0; }
+
+/* ============================================================
+   ČLEN 3 — VIZUÁL: noc · interaktivní pokoj · finální obrazovka
+   · juice · responzivita. Přídavné sekce — původní kód výše
+   zůstal nedotčený (kromě opravy .pryc výše v souboru).
+   ============================================================ */
+
+/* ---------- NOC: třetí podnebí (.noc na #mistnost) ----------
+   Kontrakt pro engine (osoba 2), v nastavPodne() vedle .vecer:
+
+     const noc = h >= 21;
+     $("mistnost").classList.toggle("noc", noc);
+
+   .noc se přidává i při zapnutém .vecer (přechody jsou plynulé:
+   overlay 0.3 → 0.45, světélka silnější, na zdi se rozsvítí
+   hvězdy #noce-hvezdy z room.js). */
+#mistnost.noc #noce-overlay { opacity: 0.45; }
+#mistnost.noc #svetlky-zari {
+  opacity: 1;
+  filter: brightness(1.45) saturate(1.3);
+  transition: opacity 1.4s ease, filter 1.4s ease;
+  animation: zari-tah 2.8s ease-in-out infinite alternate;
+}
+@keyframes zari-tah {
+  from { filter: brightness(1.3) saturate(1.2); }
+  to   { filter: brightness(1.6) saturate(1.4); }
+}
+/* v noci je haló kroužkového světla výraznější */
+#mistnost.noc #kruzovkova-svetla circle:last-child { opacity: 0.3; }
+
+/* hvězdy na zdi (SVG skupina #noce-hvezdy — vkládá room.js) */
+#noce-hvezdy { opacity: 0; transition: opacity 1.4s ease; pointer-events: none; }
+#mistnost.noc #noce-hvezdy { opacity: 1; }
+#noce-hvezdy circle { animation: hz-trepot 3s ease-in-out infinite alternate; }
+#noce-hvezdy circle:nth-of-type(3n)   { animation-duration: 2.2s; animation-delay: .4s; }
+#noce-hvezdy circle:nth-of-type(3n+1) { animation-duration: 3.6s; animation-delay: .9s; }
+@keyframes hz-trepot { from { opacity: .35; } to { opacity: 1; } }
+
+/* hvězdy v okně: v noci výraznější */
+#mistnost.noc .hvezdy-okno { opacity: 1; }
+#mistnost.noc .hvezdy-okno circle { animation: hz-trepot 2.6s ease-in-out infinite alternate; }
+
+/* ---------- INTERAKTIVNÍ POKOJ (click listenery v room.js) ----------
+   Objekty: #kocka, #rostlina, #plakaty, #monitor — engine do nich
+   nemění nic, room.js si vlastní třídy řídí sám:
+   .prebuzena + .mrceni (kočka), .zavlni (rostlina),
+   .blesk (plakát), .monitor-react (monitor). */
+#kocka, #rostlina, #plakaty, #monitor { cursor: pointer; }
+#kocka:hover, #rostlina:hover, #plakaty:hover, #monitor:hover { filter: brightness(1.07); }
+
+/* kočička: probuzení — otevřené oči, „mňau“ bublina, zrychlený ocas */
+#kocka-oci { display: none; }
+#kocka.prebuzena .kocka-oci-zavrene { display: none; }
+#kocka.prebuzena #kocka-oci { display: block; }
+#kocka-ocas.mrceni { animation-duration: .45s; }
+#kocka-mnau { opacity: 0; pointer-events: none; transform-box: fill-box; transform-origin: center bottom; }
+#kocka.prebuzena #kocka-mnau { animation: mnau-vylet 2s ease forwards; }
+@keyframes mnau-vylet {
+  0%   { opacity: 0; transform: translateY(6px) scale(.7); }
+  12%  { opacity: 1; transform: translateY(0) scale(1.05); }
+  22%  { transform: translateY(0) scale(1); }
+  70%  { opacity: 1; transform: translateY(-6px) scale(1); }
+  100% { opacity: 0; transform: translateY(-14px) scale(.9); }
+}
+
+/* rostlina: zavlní listy */
+#rostlina .list { transform-box: fill-box; transform-origin: bottom center; }
+#rostlina.zavlni .list { animation: list-zavlni .9s ease-in-out 2; }
+#rostlina.zavlni .list-pravy { animation-delay: .12s; }
+@keyframes list-zavlni {
+  0%, 100% { transform: rotate(0deg); }
+  30%      { transform: rotate(6deg); }
+  70%      { transform: rotate(-5deg); }
+}
+
+/* plakát: blesk */
+#plakaty.blesk rect, #plakaty.blesk path { animation: blesk-plakatu .55s ease; }
+@keyframes blesk-plakatu {
+  0%   { filter: brightness(1); }
+  30%  { filter: brightness(1.9) saturate(1.35) drop-shadow(0 0 10px rgba(255, 217, 61, .8)); }
+  100% { filter: brightness(1); }
+}
+
+/* monitor: react animace — blikání displeje + srdíčko vyletí */
+#monitor.monitor-react #monitor-displej {
+  animation: pulz 5s ease-in-out infinite alternate, displej-blik .85s ease;
+}
+@keyframes displej-blik {
+  0%, 100% { filter: brightness(1); }
+  25%      { filter: brightness(1.8); }
+  50%      { filter: brightness(1.1); }
+  75%      { filter: brightness(1.6); }
+}
+#monitor-srdko { opacity: 0; pointer-events: none; transform-box: fill-box; transform-origin: center; }
+#monitor.monitor-react #monitor-srdko { animation: srdko-vylet 1s ease forwards; }
+@keyframes srdko-vylet {
+  0%   { opacity: 0; transform: translateY(6px) scale(.5); }
+  25%  { opacity: 1; transform: translateY(-4px) scale(1.1); }
+  100% { opacity: 0; transform: translateY(-30px) scale(1); }
+}
+
+/* ---------- FINÁLNÍ OBRAZOVKA „Stopa" — třídy .zaver-* ----------
+   Kontrakt pro engine (osoba 2): finální overlay má kostru
+   <div class="zaver-final"> … </div> s těmito třídami:
+     .zaver-final            — celá obrazovka (tmavý gradient, fade-in)
+     .zaver-final-nadpis     — titulek (např. „Stopa")
+     .zaver-final-popis      — úvodní text
+     .zaver-timeline         — scroll okno (maska nahoře/dole)
+     .zaver-timeline-vnitri  — automatický pomalý scroll (26 s)
+     .zaver-timeline-radek   — jeden řádek timeline
+     .zaver-timeline-cas     — čas/štek u řádku
+     .zaver-krok             — krokový text; zpoždění: style="--zaver-i: 0,1,2…"
+                               (každý krok o 1.4 s později)
+     .zaver-stopy            — kontejner footprint položek
+     .stopa-polozka          — položka stopy se září (uvnitř .zaver-final)
+     .zaver-epilog           — karta epilogu
+     .zaver-epilog-nadpis    — nadpis epilogu (ZLATÝ ÚSVIT / …)
+     .zaver-epilog-text      — text epilogu
+     .zaver-shrnuti          — proužek statistik (dny/♥/Kč/stopy)
+     .zaver-shrnuti-polozka  — jedna statistika (<b>hodnota</b> popisek)
+   Tlačítka reusejí existující .tlacitko-zelene / .tlacitko-seda. */
+.zaver-final {
+  position: absolute;
+  inset: 0;
+  z-index: 55;
+  background: radial-gradient(130% 90% at 50% 0%, #262d63 0%, #14173a 52%, #0b0d20 100%);
+  color: #eef0ff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 30px 18px calc(22px + env(safe-area-inset-bottom));
+  overflow: hidden;
+  animation: zaver-final-vjezd .9s ease;
+}
+@keyframes zaver-final-vjezd { from { opacity: 0; } }
+.zaver-final-nadpis {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-align: center;
+  margin-bottom: 6px;
+  text-shadow: 0 0 22px rgba(255, 122, 0, .4);
+}
+.zaver-final-popis {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #aab0dd;
+  text-align: center;
+  max-width: 330px;
+  margin-bottom: 16px;
+}
+.zaver-timeline {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  max-width: 380px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 10%, #000 84%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 10%, #000 84%, transparent);
+}
+.zaver-timeline-vnitri {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 8px 4px;
+  animation: zaver-scroll 26s linear forwards;
+}
+@keyframes zaver-scroll {
+  from { transform: translateY(6%); }
+  to   { transform: translateY(calc(-100% + 300px)); }
+}
+.zaver-timeline-radek {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #dfe3ff;
+}
+.zaver-timeline-cas {
+  flex-shrink: 0;
+  min-width: 46px;
+  padding-top: 1px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #8f96c9;
+  font-variant-numeric: tabular-nums;
+}
+.zaver-krok {
+  opacity: 0;
+  animation: zaver-krok-vjezd .9s ease forwards;
+  animation-delay: calc(var(--zaver-i, 0) * 1.4s);
+}
+@keyframes zaver-krok-vjezd {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.zaver-stopy {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+  max-width: 360px;
+  margin: 12px 0 4px;
+}
+.zaver-final .stopa-polozka {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: rgba(255, 255, 255, .07);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 14px;
+  padding: 10px 13px;
+  font-size: 13px;
+  line-height: 1.4;
+  animation: stopa-zare 1.4s ease forwards;
+}
+@keyframes stopa-zare {
+  40%  { box-shadow: 0 0 24px rgba(255, 179, 71, .55); border-color: rgba(255, 179, 71, .85); }
+  100% { box-shadow: 0 0 12px rgba(255, 179, 71, .28); border-color: rgba(255, 209, 102, .5); }
+}
+.zaver-final .stopa-ikona { flex-shrink: 0; font-size: 16px; }
+.zaver-epilog {
+  width: 100%;
+  max-width: 360px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .97), rgba(238, 240, 255, .93));
+  color: var(--ui-text);
+  border-radius: 20px;
+  padding: 20px 22px;
+  text-align: center;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .5), 0 0 34px rgba(255, 122, 0, .16);
+  animation: zaver-krok-vjezd .8s ease backwards;
+  animation-delay: calc(1.2s + var(--zaver-i, 0) * 1.4s);
+  margin-top: 12px;
+}
+.zaver-epilog-nadpis {
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  color: var(--spark);
+  margin-bottom: 8px;
+}
+.zaver-epilog-text {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #3a3e66;
+}
+.zaver-shrnuti {
+  display: flex;
+  gap: 9px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 14px 0 4px;
+}
+.zaver-shrnuti-polozka {
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .15);
+  border-radius: 12px;
+  padding: 8px 13px;
+  font-size: 11px;
+  color: #cfd4ff;
+  text-align: center;
+  min-width: 74px;
+}
+.zaver-shrnuti-polozka b {
+  display: block;
+  font-size: 17px;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 1px;
+}
+
+/* ---------- JUICE: konfety + blikání ----------
+   Kontrakt pro engine (osoba 2): při milníku George / +10 sledujících
+   jen přidá a po ~1,6 s odebere třídu „konfety" na #stage:
+
+     const stage = document.getElementById("stage");
+     stage.classList.add("konfety");
+     setTimeout(() => stage.classList.remove("konfety"), 1600);
+
+   O efekty se stará room.js (MutationObserver + vrstva #fx-konfety,
+   kterou sama vloží do #stage). Engine o konfety nic neřeší. */
+#fx-konfety {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 60;
+}
+#fx-konfety::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(65% 45% at 50% 28%, rgba(255, 209, 102, .4), transparent 72%);
+}
+#fx-konfety.aktivni::before { animation: konfety-blik .95s ease forwards; }
+@keyframes konfety-blik {
+  0%   { opacity: 0; }
+  25%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+.konfety-kousek {
+  position: absolute;
+  top: -24px;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  animation: konfety-pad linear forwards;
+  will-change: top, transform;
+}
+@keyframes konfety-pad {
+  from { top: -24px; transform: translateX(0) rotate(0deg); }
+  to   { top: 104%;  transform: translateX(var(--posun, 0px)) rotate(var(--rot, 360deg)); }
+}
+
+/* badge na ikonách: jemný pulz, ať notifikace upoutají */
+.badge-dok { animation: badge-pulz 1.8s ease-in-out infinite; }
+@keyframes badge-pulz {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.18); }
+}
+
+/* ---------- přístupnost: focus-visible ---------- */
+.tlacitko-volba:focus-visible,
+.tlacitko-zelene:focus-visible,
+.tlacitko-seda:focus-visible,
+.ap-btn:focus-visible,
+.ikona:focus-visible,
+.prepinac:focus-visible,
+#btn-app-zpet:focus-visible,
+#btn-telefon-zpet:focus-visible {
+  outline: 3px solid #ffd23f;
+  outline-offset: 2px;
+}
+
+/* ---------- RESPONZIVITA ---------- */
+
+/* mobil (< 620 px): pódium je full-width, ať se nic neořezává */
+@media (max-width: 619px) {
+  #toasty { max-width: calc(100% - 20px); }
+  #dock { padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); }
+  #panel-volby { gap: 7px; }
+  .hry-uvod, .hry-konec { padding: 30px 16px; }
+  .msg-bubble { max-width: 88%; }
+}
+
+/* velmi úzké okno (< 340 px): vše compact, ať se vejde dock i telefon */
+@media (max-width: 339px) {
+  #lihta { height: 54px; padding: 0 8px; }
+  #lihta-jmeno { max-width: 76px; font-size: 13.5px; }
+  #lihta-ukol { max-width: 72px; font-size: 10.5px; }
+  .ikona { width: 64px; }
+  .ikona svg { width: 42px; height: 42px; padding: 9px; }
+  .ikona span { font-size: 9.5px; max-width: 60px; }
+  #panel { padding: 11px 12px 13px; }
+  #panel-text { font-size: 13px; margin-bottom: 9px; }
+  .tlacitko-volba { font-size: 13px; padding: 9px 11px; }
+  .koment-text { font-size: 12px; }
+  #react-delta { font-size: 15px; }
+  #telefon-mrezka { gap: 13px 4px; padding: 8px 10px 22px; }
+  .ap-btn svg { width: 50px; height: 50px; padding: 11px; border-radius: 14px; }
+  .ap-btn span { font-size: 9.5px; }
+  .hry-srdcko { font-size: 26px; }
+  #zaver-pocet { font-size: 36px; }
+  #zaver-karta { padding: 20px 16px; }
+}
+
+/* landscape hint: čistě CSS, jen na dotykovém zařízení se širokým
+   oknem — #stage::after (žádný kolizní pseudo-element na #stage
+   jinde v souboru není). */
+@media (orientation: landscape) and (max-height: 540px) and (pointer: coarse) {
+  #stage::after {
+    content: "📱 Otoč telefon do výšky pro nejlepší zážitek";
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 80;
+    pointer-events: none;
+    white-space: nowrap;
+    background: rgba(12, 14, 34, .82);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: var(--radius-tlaci);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .4);
+    animation: hint-vjezd .4s ease;
+  }
+}
+@keyframes hint-vjezd { from { opacity: 0; transform: translateX(-50%) translateY(-8px); } }
