@@ -139,16 +139,21 @@
 }
 
 /* náhled dopadu na samotném tlačítku volby (engine přidává .volba-delta;
-   checklist: „všechny volby zobrazují, jak mění sledující a digitální stopu") */
+   checklist: „všechny volby zobrazují, jak mění sledující a digitální stopu").
+   Pilulka je ABSOLUTNÍ vpravo nahoře — tlačítko si tím nepřidává na výšce,
+   ať panel nezakrývá postavu (mise Role 1). */
+.tlacitko-volba { position: relative; }
 .tlacitko-volba .volba-delta {
-  display: inline-block;
-  margin-top: 5px;
+  position: absolute;
+  top: 9px;
+  right: 10px;
   padding: 2px 9px;
   border-radius: 999px;
   background: rgba(255, 255, 255, .22);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: .02em;
+  white-space: nowrap;
 }
 
 /* ============================================================
