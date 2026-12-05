@@ -1,0 +1,666 @@
+/* ============================================================
+   Vlogger Go Life — demo/css/apps.css
+   Role 2: telefon, aplikace a vizuální rozhraní (větev feat/apps-ui).
+
+   Přídavná vrstva NAVAZUJÍCÍ na css/style.css — ten se připojuje
+   první, tento soubor až za ním (order linků v index.html řeší
+   koordinátor). Principy:
+     • nic nemazat ani nepřepisovat funční styl — jen doladit vzhled,
+     • zachovat všechna ID/třídy, na které sáhl engine.js,
+     • HUD nahoře = jen ♥ sledující, peníze jen v aplikaci George,
+     • postava v pokoji zůstává vidět (nic nepřikládáme do středu),
+     • klikací plochy ≥ ~44 px, text nepřetéká,
+     • animace respektují prefers-reduced-motion.
+
+   Obsah:
+     1) Tokeny a pomocné proměnné
+     2) Herní HUD (#lihta) + chip sledujících
+     3) Toasty
+     4) Panel úkolu / volby (čitelnost štítků)
+     5) Dok (#dock)
+     6) Badge tečky (#telefon-badge, #ukol-badge, #ap-*-badge)
+     7) Telefon: domovská obrazovka (#telefon, #telefon-mrezka)
+     8) Překrytí aplikací: jednotné hlavičky + tint podle aplikace
+     9) Sparkgram (.sg-*)
+    10) George (.gc-*)
+    11) Zprávy (.msg-*)
+    12) Hudba (.hud-*)
+    13) Hry (.hry-*) + Troll lovec (.troll-lovec-*)
+    14) Nastavení (.nst-*)
+    15) Karty: menu, úvod, závěr dne
+    16) Responzivita (nízký viewport, úzké okno)
+    17) Přístupnost: prefers-reduced-motion
+   ============================================================ */
+
+/* ============================================================
+   1) TOKENY — sjednocené rozestupy, stíny a barvy aplikací
+   ============================================================ */
+:root {
+  /* poloměry a stíny karet */
+  --apps-r-karta:   18px;
+  --apps-r-mala:    12px;
+  --apps-stin-karta: 0 3px 14px rgba(20, 22, 43, .08);
+  --apps-stin-karta-hover: 0 8px 22px rgba(20, 22, 43, .14);
+  --apps-stin-karta-tmn:  0 18px 44px rgba(8, 10, 28, .45);
+
+  /* přechody */
+  --apps-prechod: .16s cubic-bezier(.4, 0, .2, 1);
+
+  /* barvy aplikací (ladí se s ikonami v index.html) */
+  --apps-sparkgram: #ff4d6d;
+  --apps-sparkgram-svetla: #ff9a56;
+  --apps-george:   #1fa860;
+  --apps-george-svetla: #43e97b;
+  --apps-hudba:    #7357d6;
+  --apps-hudba-svetla: #a18cd1;
+  --apps-zpravy:   #2f80ed;
+  --apps-zpravy-svetla: #4facfe;
+  --apps-hry:      #e2404f;
+  --apps-hry-svetla: #f77062;
+  --apps-nastaveni: #6b7488;
+
+  /* text */
+  --apps-text-svetly: #6a6e96;
+}
+
+/* ============================================================
+   2) HERNÍ HUD (#lihta) — jen jméno, úkol a ♥ sledující.
+      Žádná popularita, žádné druhé skóre (kontrakt dema).
+   ============================================================ */
+#lihta {
+  background: linear-gradient(180deg, rgba(15, 17, 40, .82), rgba(18, 20, 46, .60));
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .28);
+}
+
+/* avatar v liště: jemný zlatý prstenec, ať je čitelný na tmavé */
+#lihta-avatar {
+  box-shadow: 0 0 0 2px rgba(255, 210, 63, .55), 0 3px 8px rgba(0, 0, 0, .30);
+}
+
+/* štítek úkolu: čitelný na tmavém podkladu */
+#lihta-ukol {
+  background: rgba(255, 255, 255, .14);
+  border-color: rgba(255, 255, 255, .22);
+  letter-spacing: .01em;
+}
+
+/* čítač sledujících: bílá pilulka s měkkým stínem */
+#lihta-vpravo {
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .25);
+  letter-spacing: .02em;
+}
+
+/* delta chip (+/− sledujících): animace z style.css (pop/tres)
+   zůstávají; přidáváme jen barevnou záři podle znaménka. */
+#lihta-vpravo.pop {
+  animation: pop .35s ease, apps-chip-zare-plus .6s ease;
+}
+#lihta-vpravo.minus {
+  animation: tres .35s ease, apps-chip-zare-minus .6s ease;
+}
+@keyframes apps-chip-zare-plus {
+  30% { box-shadow: 0 0 0 5px rgba(47, 163, 107, .38), 0 3px 10px rgba(0, 0, 0, .25); }
+}
+@keyframes apps-chip-zare-minus {
+  30% { box-shadow: 0 0 0 5px rgba(214, 69, 80, .38), 0 3px 10px rgba(0, 0, 0, .25); }
+}
+
+/* ============================================================
+   3) TOASTY — jemnější vjezd + hlubší stín (odchod řídí engine)
+   ============================================================ */
+.toast {
+  box-shadow: 0 8px 24px rgba(20, 22, 43, .30), 0 0 0 1px rgba(20, 22, 43, .05);
+  animation: apps-toast-vjezd .32s cubic-bezier(.21, 1.02, .55, 1.18);
+}
+@keyframes apps-toast-vjezd {
+  from { transform: translateY(-16px) scale(.94); opacity: 0; }
+}
+
+/* ============================================================
+   4) PANEL ÚKOLU — čitelnost rozhodnutí a štítků
+      (změna sledujících i digitální stopy musí zůstat čitelná)
+   ============================================================ */
+#panel {
+  box-shadow: var(--apps-stin-karta-tmn);
+  border: 1px solid rgba(255, 255, 255, .55);
+}
+
+/* popis volby: o něco kontrastněji, ať se ztratí ve gradientu */
+.tlacitko-volba .volba-popis {
+  opacity: .95;
+  font-weight: 600;
+}
+
+/* delta reacts (+/− ♥): jasnější chip, ať je výsledek volby na první pohled */
+#react-delta {
+  box-shadow: 0 2px 8px rgba(20, 22, 43, .10);
+  letter-spacing: .01em;
+}
+
+/* ============================================================
+   5) DOK (#dock) — 3 kulatá tlačítka: sjednocené stíny a stavy
+   ============================================================ */
+#dock {
+  border-top: 1px solid rgba(255, 255, 255, .07);
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, .30);
+}
+
+.ikona svg {
+  transition: transform var(--apps-prechod), box-shadow var(--apps-prechod), filter var(--apps-prechod);
+}
+
+/* pressed / hover stavy: barevná záře podle tlačítka */
+.ikona--telefon:hover svg,
+.ikona--telefon:focus-visible svg {
+  box-shadow: 0 6px 18px rgba(47, 111, 237, .60);
+  filter: brightness(1.08);
+}
+.ikona--ukol:hover svg,
+.ikona--ukol:focus-visible svg {
+  box-shadow: 0 6px 18px rgba(47, 163, 107, .60);
+  filter: brightness(1.08);
+}
+.ikona--menu:hover svg,
+.ikona--menu:focus-visible svg {
+  box-shadow: 0 6px 18px rgba(115, 87, 214, .60);
+  filter: brightness(1.08);
+}
+.ikona:active svg {
+  filter: brightness(.95);
+}
+
+/* ============================================================
+   6) BADGE TEČKA — pulz už existuje v style.css; přidáváme
+      rozšiřující prstenec („ping"), aby notifikace jemně upoutaly.
+   ============================================================ */
+.badge-dok::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 77, 109, .65);
+  animation: apps-badge-ping 1.8s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes apps-badge-ping {
+  0%        { transform: scale(.7); opacity: .9; }
+  70%, 100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* ============================================================
+   7) TELEFON — domovská obrazovka
+      (hlavička, mřížka 3×2, postupný vjezd ikon, pressed stavy)
+   ============================================================ */
+#telefon {
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(115, 87, 214, .28), transparent 60%),
+    linear-gradient(165deg, #2b2f55 0%, #1f2244 60%, #171a38 100%);
+}
+
+#telefon-zahlavi {
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+  background: rgba(12, 14, 34, .25);
+}
+
+/* tlačítko „zpet" v telefonu: ~44 px klikací plocha (kontrakt) */
+#btn-telefon-zpet {
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
+  background: rgba(255, 255, 255, .16);
+  transition: background var(--apps-prechod), transform var(--apps-prechod);
+}
+#btn-telefon-zpet:hover { background: rgba(255, 255, 255, .26); }
+#btn-telefon-zpet:active { transform: scale(.92); }
+
+/* jméno profilu v hlavičce telefonu: ať nepřetéká */
+#telefon-jmeno {
+  border: 1px solid rgba(255, 255, 255, .14);
+}
+
+/* mřížka aplikací: dlaždice vbíhají postupně vlnou (animace se
+   přehraje při každém otevření, protože #telefon přepíná display) */
+#telefon-mrezka .ap-btn {
+  animation: apps-ikona-vjezd .34s cubic-bezier(.21, 1.02, .55, 1.18) backwards;
+}
+#telefon-mrezka .ap-btn:nth-child(1) { animation-delay: .02s; }
+#telefon-mrezka .ap-btn:nth-child(2) { animation-delay: .06s; }
+#telefon-mrezka .ap-btn:nth-child(3) { animation-delay: .10s; }
+#telefon-mrezka .ap-btn:nth-child(4) { animation-delay: .14s; }
+#telefon-mrezka .ap-btn:nth-child(5) { animation-delay: .18s; }
+#telefon-mrezka .ap-btn:nth-child(6) { animation-delay: .22s; }
+@keyframes apps-ikona-vjezd {
+  from { transform: translateY(14px) scale(.86); opacity: 0; }
+}
+
+/* ikony aplikací: sladěné stíny + pressed stav */
+.ap-btn svg {
+  transition: box-shadow var(--apps-prechod), filter var(--apps-prechod);
+}
+.ap-btn:active svg { filter: brightness(.92); }
+
+/* barevná záře pod ikonami podle aplikace (hover/focus) */
+.ap--sparkgram:hover svg,  .ap--sparkgram:focus-visible svg  { box-shadow: 0 8px 20px rgba(255, 77, 109, .55); }
+.ap--george:hover svg,     .ap--george:focus-visible svg     { box-shadow: 0 8px 20px rgba(31, 168, 96, .55); }
+.ap--hudba:hover svg,      .ap--hudba:focus-visible svg      { box-shadow: 0 8px 20px rgba(115, 87, 214, .55); }
+.ap--zpravy:hover svg,     .ap--zpravy:focus-visible svg     { box-shadow: 0 8px 20px rgba(47, 128, 237, .55); }
+.ap--hry:hover svg,        .ap--hry:focus-visible svg        { box-shadow: 0 8px 20px rgba(226, 64, 79, .55); }
+.ap--nastaveni:hover svg,  .ap--nastaveni:focus-visible svg  { box-shadow: 0 8px 20px rgba(107, 116, 136, .55); }
+
+/* domovská lišta telefonu (tečka dole) — jemný lesk */
+#telefon-syper-tecka {
+  box-shadow: 0 0 10px rgba(255, 255, 255, .35);
+}
+
+/* ============================================================
+   8) PŘEKRYTÍ APLIKACÍ — jednotné hlavičky a tint podle aplikace.
+      Tintování přes :has() je progresivní vylepšení: prohlížeč
+      bez podpory zobrazí neutrální bílou hlavičku (nic se nerozbije).
+   ============================================================ */
+#app-zahlavi {
+  border-bottom: 1px solid rgba(20, 22, 43, .06);
+  box-shadow: 0 2px 10px rgba(20, 22, 43, .10);
+}
+
+/* tlačítko „zpet" v aplikacích: ~44 px klikací plocha (kontrakt) */
+#btn-app-zpet {
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
+  transition: background var(--apps-prechod), transform var(--apps-prechod), color var(--apps-prechod);
+}
+#btn-app-zpet:active { transform: scale(.92); }
+
+/* jemný fade+slide obsahu při otevření aplikace */
+#app-obsah {
+  animation: apps-obsah-vjezd .30s ease;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(20, 22, 43, .22) transparent;
+}
+@keyframes apps-obsah-vjezd {
+  from { opacity: 0; transform: translateY(10px); }
+}
+#app-obsah::-webkit-scrollbar { width: 8px; }
+#app-obsah::-webkit-scrollbar-thumb {
+  background: rgba(20, 22, 43, .18);
+  border-radius: 4px;
+}
+#app-obsah::-webkit-scrollbar-track { background: transparent; }
+
+/* --- Sparkgram: teplý růžovo-oranžový tint --- */
+#app-prekryti:has(.sg-profil) #app-obsah {
+  background:
+    radial-gradient(110% 50% at 50% 0%, rgba(255, 77, 109, .09), transparent 62%),
+    #f2f3fa;
+}
+#app-prekryti:has(.sg-profil) #app-nazev { color: #e0446a; }
+#app-prekryti:has(.sg-profil) #btn-app-zpet { background: #ffe9ee; color: #e0446a; }
+
+/* --- George: zelený tint (peníze JEN tady — kontrakt dema) --- */
+#app-prekryti:has(.gc-zustatek) #app-obsah {
+  background:
+    radial-gradient(110% 50% at 50% 0%, rgba(67, 233, 123, .10), transparent 62%),
+    #f2f3fa;
+}
+#app-prekryti:has(.gc-zustatek) #app-nazev { color: #178a4e; }
+#app-prekryti:has(.gc-zustatek) #btn-app-zpet { background: #e2f7ec; color: #178a4e; }
+
+/* --- Zprávy: modrý tint --- */
+#app-prekryti:has(.msg-seznam) #app-obsah {
+  background:
+    radial-gradient(110% 50% at 50% 0%, rgba(47, 128, 237, .09), transparent 62%),
+    #f2f3fa;
+}
+#app-prekryti:has(.msg-seznam) #app-nazev { color: #2465c2; }
+#app-prekryti:has(.msg-seznam) #btn-app-zpet { background: #e4efff; color: #2465c2; }
+
+/* --- Hudba: fialový tint --- */
+#app-prekryti:has(.hud-hlava) #app-obsah {
+  background:
+    radial-gradient(110% 50% at 50% 0%, rgba(115, 87, 214, .10), transparent 62%),
+    #f2f3fa;
+}
+#app-prekryti:has(.hud-hlava) #app-nazev { color: #5f47b8; }
+#app-prekryti:has(.hud-hlava) #btn-app-zpet { background: #eee9fb; color: #5f47b8; }
+
+/* --- Hry: červeno-korálový tint (obě minihry) --- */
+#app-prekryti:has(:is(.hry-uvod, .hry-konec, .hry-platno)) #app-obsah {
+  background:
+    radial-gradient(110% 50% at 50% 0%, rgba(226, 64, 79, .09), transparent 62%),
+    #f2f3fa;
+}
+#app-prekryti:has(:is(.hry-uvod, .hry-konec, .hry-platno)) #app-nazev { color: #c93342; }
+#app-prekryti:has(:is(.hry-uvod, .hry-konec, .hry-platno)) #btn-app-zpet { background: #fdeaea; color: #c93342; }
+
+/* --- Nastavení: neutrálně šedý tint --- */
+#app-prekryti:has(.nst-karta) #app-obsah {
+  background:
+    radial-gradient(110% 50% at 50% 0%, rgba(107, 116, 136, .12), transparent 62%),
+    #f2f3fa;
+}
+#app-prekryti:has(.nst-karta) #app-nazev { color: #4d5567; }
+#app-prekryti:has(.nst-karta) #btn-app-zpet { background: #eceef4; color: #4d5567; }
+
+/* ============================================================
+   9) SPARKGRAM — feed: profil, příspěvky (emoji + caption + laiky),
+      komentáře. Kartičky sjednocené, podklad náhledu se u příspěvků
+      mírně obměňuje.
+   ============================================================ */
+.sg-profil {
+  border: 1px solid rgba(20, 22, 43, .05);
+  box-shadow: var(--apps-stin-karta);
+  position: relative;
+  overflow: hidden;
+}
+/* tenký gradientový proužek nahoře — aplikace je snadno rozpoznatelná */
+.sg-profil::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--spark-svetla), var(--srdce), #b06ab3);
+}
+.sg-profil > div:last-child { min-width: 0; }
+
+.sg-avatar {
+  box-shadow: 0 4px 14px rgba(255, 122, 0, .35);
+}
+
+.sg-statistiky span { position: relative; }
+.sg-statistiky span + span { padding-left: 16px; }
+.sg-statistiky span + span::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 15%;
+  height: 70%;
+  width: 1px;
+  background: var(--ui-ramecek);
+}
+
+.sg-prispevek {
+  border: 1px solid rgba(20, 22, 43, .05);
+  box-shadow: var(--apps-stin-karta);
+  transition: box-shadow var(--apps-prechod), transform var(--apps-prechod);
+}
+.sg-prispevek:hover {
+  box-shadow: var(--apps-stin-karta-hover);
+}
+
+/* mini-avatar u příspěvků má zlatý prstenec (profil@) */
+.sg-mini-avatar {
+  box-shadow: 0 0 0 2px rgba(255, 210, 63, .45);
+}
+
+/* thumb: dvě jemné varianty gradientu, feed působí živěji */
+#app-obsah > .sg-prispevek:nth-child(odd) .sg-thumb {
+  background: linear-gradient(160deg, #ffe9d6, #ffd6e0);
+}
+#app-obsah > .sg-prispevek:nth-child(even) .sg-thumb {
+  background: linear-gradient(160deg, #dfe9ff, #f4e3ff);
+}
+
+.sg-prispevek-text { line-height: 1.45; }
+
+.sg-prispevek-laiky {
+  color: var(--srdce);
+  letter-spacing: .01em;
+}
+
+/* komentáře u příspěvku: oddělené linkou od lajků */
+.sg-komentare {
+  border-top: 1px solid #f0f1fa;
+  margin-top: 4px;
+  padding-top: 10px;
+}
+
+.sg-prazdno { letter-spacing: .01em; }
+
+/* ============================================================
+   10) GEORGE — zůstatek, transakce. Peníze jen zde (kontrakt).
+   ============================================================ */
+.gc-zustatek {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .25);
+}
+/* dekorativní kruhy — karta působí „bankovně", text zůstává čitelný */
+.gc-zustatek::before,
+.gc-zustatek::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .13);
+  pointer-events: none;
+}
+.gc-zustatek::before { width: 150px; height: 150px; right: -44px; top: -58px; }
+.gc-zustatek::after  { width: 90px;  height: 90px;  right: 34px;  bottom: -46px; }
+.gc-zustatek .popis,
+.gc-zustatek .castka { position: relative; z-index: 1; }
+
+.gc-transakce {
+  border: 1px solid rgba(20, 22, 43, .05);
+  box-shadow: var(--apps-stin-karta);
+}
+
+.gc-radek { transition: background var(--apps-prechod); }
+.gc-radek:hover { background: #f8fbf9; }
+
+/* částky jako pilulky: + zelená, − červená, okamžitě čitelné */
+.gc-radek .castka.plus {
+  background: #e9f9f0;
+  padding: 3px 10px;
+  border-radius: var(--radius-tlaci);
+}
+.gc-radek .castka.minus {
+  background: #fdeaea;
+  padding: 3px 10px;
+  border-radius: var(--radius-tlaci);
+}
+
+/* ============================================================
+   11) ZPRÁVY — karty zpráv (chat od Bena, @mika.v, studia, sponzora).
+       „Neprečtené" značí badge v telefonu (řídí engine).
+   ============================================================ */
+.msg-seznam { padding-top: 6px; }
+
+.msg-avatar {
+  box-shadow: 0 0 0 2px #fff, 0 3px 8px rgba(20, 22, 43, .18);
+}
+
+.msg-bubble {
+  border: 1px solid rgba(47, 128, 237, .10);
+  border-radius: 6px 18px 18px 18px;
+  box-shadow: 0 3px 12px rgba(47, 128, 237, .10);
+  transition: box-shadow var(--apps-prechod), transform var(--apps-prechod);
+}
+.msg-bubble:hover {
+  box-shadow: 0 6px 18px rgba(47, 128, 237, .16);
+  transform: translateY(-1px);
+}
+
+.msg-od { letter-spacing: .02em; }
+.msg-text { color: #2c3057; }
+
+/* ============================================================
+   12) HUDBA — playlist skladeb; „hrající" skladba zvýrazníme
+       levým pruhem a fialovým titulkem.
+   ============================================================ */
+.hud-hlava {
+  border: 1px solid rgba(255, 255, 255, .22);
+  position: relative;
+  overflow: hidden;
+}
+.hud-hlava::after {
+  content: "";
+  position: absolute;
+  width: 130px; height: 130px;
+  right: -40px; top: -56px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .12);
+  pointer-events: none;
+}
+.hud-hlava > span,
+.hud-hlava > div { position: relative; z-index: 1; }
+
+.hud-seznam {
+  border: 1px solid rgba(20, 22, 43, .05);
+  box-shadow: var(--apps-stin-karta);
+}
+
+.hud-skladba { transition: background var(--apps-prechod), box-shadow var(--apps-prechod); }
+.hud-skladba:hover { background: #f7f8ff; }
+
+.hud-skladba.hraje {
+  box-shadow: inset 3px 0 0 var(--apps-hudba);
+}
+.hud-skladba.hraje .hud-info b { color: var(--apps-hudba); }
+
+.hud-cover {
+  background: linear-gradient(145deg, #f4f6ff, #e9e2fb);
+  box-shadow: inset 0 0 0 1px rgba(115, 87, 214, .12);
+}
+
+.hud-play { transition: transform var(--apps-prechod); }
+.hud-skladba:hover .hud-play { transform: scale(1.25); }
+
+.hud-paticka { letter-spacing: .01em; }
+
+/* ============================================================
+   13) HRY — minihry „Lajky déšť" (engine) a „Troll lovec"
+       (minihry.js → window.MINIHRA2). Platno sdílejí.
+   ============================================================ */
+/* úvod/konec minihry jako karta, ať to nevypadá jako holý text */
+.hry-uvod, .hry-konec {
+  background: #fff;
+  border: 1px solid rgba(20, 22, 43, .05);
+  border-radius: var(--apps-r-karta);
+  box-shadow: var(--apps-stin-karta);
+}
+.hry-uvod h3, .hry-konec h3 { letter-spacing: .01em; }
+.hry-uvod p, .hry-konec p { color: var(--apps-text-svetly); }
+
+.hry-best { letter-spacing: .01em; }
+
+.hry-odmena {
+  border: 1px solid rgba(255, 77, 109, .25);
+  box-shadow: 0 2px 8px rgba(255, 77, 109, .12);
+}
+
+/* platno obou her: jemný vnitřní rám + záře, srdíčka/trollové
+   mají vlastní inline pozici z JS — CSS je jen doplňuje */
+.hry-platno {
+  border: 1px solid rgba(255, 255, 255, .10);
+  box-shadow: inset 0 2px 14px rgba(0, 0, 0, .4), 0 8px 24px rgba(20, 22, 43, .18);
+}
+
+/* --- Lajky déšť: srdíčko --- */
+.hry-srdcko {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+/* --- Troll lovec: HUD + kartičky trollů ---
+   Trollové mají pozici/velikost inline z minihry.js; sem dáváme
+   vzhled „kartičky" (background, radius, stín) a jistotu dotyku. */
+.troll-lovec-hud .troll-lovec-skore { color: #c4b5fd; }
+.troll-lovec-hud .troll-lovec-cas { color: #e9e4ff; }
+
+.troll-lovec-troll {
+  padding: 6px 9px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, rgba(167, 139, 250, .30), rgba(30, 32, 66, .55));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .38), inset 0 0 0 1.5px rgba(196, 181, 253, .40);
+  line-height: 1;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  z-index: 1;
+}
+
+/* ============================================================
+   14) NASTAVENÍ — přepínače a sekce „O hře"
+   ============================================================ */
+.nst-karta {
+  border: 1px solid rgba(20, 22, 43, .05);
+  box-shadow: var(--apps-stin-karta);
+}
+
+/* klikací plocha přepínače ~44 px i na výšku — ::before zvětší
+   hitbox tlačítka bez jakékoliv změny vzhledu */
+.prepinac::before {
+  content: "";
+  position: absolute;
+  inset: -9px -8px;
+}
+
+.prepinac {
+  transition: background .2s, box-shadow var(--apps-prechod);
+}
+.prepinac.zap {
+  box-shadow: 0 2px 10px rgba(47, 163, 107, .40);
+}
+.prepinac:not(.zap):hover { background: #c7cbe0; }
+
+.nst-sekce {
+  border: 1px solid rgba(20, 22, 43, .05);
+  box-shadow: var(--apps-stin-karta);
+}
+.nst-sekce h3 { letter-spacing: .02em; }
+
+/* ============================================================
+   15) KARTY — menu, úvod, závěr dne: jednotný design
+       (stejný poloměr, stín, jemný prstenec).
+   ============================================================ */
+#menu-karta, #uvod-karta, #zaver-karta {
+  box-shadow: var(--apps-stin-karta-tmn), 0 0 0 1px rgba(255, 255, 255, .07);
+}
+
+/* úvodní karta: brandový gradientový prstenec (titulková obrazovka) */
+#uvod-karta {
+  border: 3px solid transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(120deg, var(--spark-svetla), var(--srdce) 55%, #7357d6) border-box;
+}
+
+/* závěr dne: srdce a stopa ať mají klidný kontrast */
+#zaver-srdce { text-shadow: 0 2px 8px rgba(255, 77, 109, .35); }
+#zaver-stopa-sekce { border: 1px solid rgba(90, 99, 199, .10); }
+#zaver-george { border: 1px solid rgba(31, 168, 96, .14); }
+
+/* ============================================================
+   16) RESPONZIVITA — nízký viewport a úzké okno: doladujeme média
+       ze style.css, ať se vejde dock, mřížka i platno her.
+   ============================================================ */
+@media (max-height: 620px) {
+  #telefon-zahlavi { padding: 8px 12px; }
+  #telefon-mrezka { gap: 12px 8px; padding: 6px 18px 16px; }
+  .ap-btn { gap: 5px; }
+  .ap-btn svg { width: 52px; height: 52px; padding: 12px; }
+  .ap-btn span { font-size: 10px; }
+  #telefon-syper { padding: 6px 0 calc(8px + env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 359px) {
+  #telefon-mrezka { gap: 10px 4px; padding: 6px 10px 14px; }
+  .ap-btn svg { width: 50px; height: 50px; padding: 11px; }
+  .gc-radek { font-size: 12.5px; }
+  .msg-bubble { padding: 7px 11px; }
+}
+
+/* ============================================================
+   17) PŘÍSTUPNOST — prefers-reduced-motion: vypne animace i
+       přechody (jediné !important v souboru — musí spolehlivě
+       přebít animace z style.css i z vlastních pravidel níže).
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
