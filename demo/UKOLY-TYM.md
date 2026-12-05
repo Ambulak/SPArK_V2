@@ -1,5 +1,9 @@
 # Rozdělení úkolů — tým 2 členů
 
+> **Novinka:** práce se rozděluje i mezi 4 agenty (každý na svém PC) —
+> viz [UKOLY-4-AGENTU.md](UKOLY-4-AGENTU.md). Tenhle dokument zůstává
+> platný pro práci ve dvou.
+
 Cíl: dva lidé dělají **celou aplikaci**, každý ve svých souborech,
 při slučování nevznikají konflikty.
 Větev: `main` (demo je v složce `demo/`).
