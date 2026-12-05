@@ -138,6 +138,19 @@
   letter-spacing: .01em;
 }
 
+/* náhled dopadu na samotném tlačítku volby (engine přidává .volba-delta;
+   checklist: „všechny volby zobrazují, jak mění sledující a digitální stopu") */
+.tlacitko-volba .volba-delta {
+  display: inline-block;
+  margin-top: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .22);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
 /* ============================================================
    5) DOK (#dock) — 3 kulatá tlačítka: sjednocené stíny a stavy
    ============================================================ */

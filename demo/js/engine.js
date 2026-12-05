@@ -272,6 +272,15 @@
           p.textContent = v.popis;
           btn.appendChild(p);
         }
+        // náhled dopadu přímo ve volbě — checklist „všechny volby zobrazují,
+        // jak mění sledující a digitální stopu" (pill styluje apps.css)
+        const pill = document.createElement("span");
+        pill.className = "volba-delta";
+        const tokenu = [];
+        if (v.sledujici) tokenu.push((v.sledujici > 0 ? "+" : "") + v.sledujici + " ♥");
+        if (v.stopa) tokenu.push("stopa +" + v.stopa);
+        pill.textContent = tokenu.length ? tokenu.join(" · ") : "bez dopadu";
+        btn.appendChild(pill);
         btn.addEventListener("click", () => zvol(v, btn));
         volbyBox.appendChild(btn);
       }
