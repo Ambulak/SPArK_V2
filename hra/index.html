@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sparky — Vlogger Go Life</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ SVG MÍSTNOST + POSTAVA ============ -->
+  <svg id="mistnost" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet"
+       width="100%" height="100%" aria-label="Pokojíček Sparkyho">
+    <defs>
+      <linearGradient id="grad-stena" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2b2f55"/>
+        <stop offset="1" stop-color="#1f2244"/>
+      </linearGradient>
+      <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="7" result="b"/>
+        <feMerge>
+          <feMergeNode in="b"/><feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+      <filter id="glow-silny" x="-80%" y="-80%" width="260%" height="260%">
+        <feGaussianBlur stdDeviation="14" result="b"/>
+        <feMerge>
+          <feMergeNode in="b"/><feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+
+    <!-- zadní stěna -->
+    <rect x="0" y="0" width="1600" height="620" fill="url(#grad-stena)"/>
+    <!-- boiserie -->
+    <rect x="0" y="470" width="1600" height="150" fill="#262a4d"/>
+    <rect x="0" y="466" width="1600" height="6" fill="#1c1f3d"/>
+
+    <!-- podlaha -->
+    <rect x="0" y="620" width="1600" height="280" fill="#6b4f3a"/>
+    <g stroke="#5d4433" stroke-width="3">
+      <line x1="0" y1="680" x2="1600" y2="680"/>
+      <line x1="0" y1="745" x2="1600" y2="745"/>
+      <line x1="0" y1="815" x2="1600" y2="815"/>
+      <line x1="0" y1="880" x2="1600" y2="880"/>
+      <line x1="220" y1="620" x2="180" y2="680"/>
+      <line x1="640" y1="620" x2="620" y2="680"/>
+      <line x1="1050" y1="620" x2="1040" y2="680"/>
+      <line x1="1420" y1="620" x2="1420" y2="680"/>
+      <line x1="120" y1="680" x2="70" y2="745"/>
+      <line x1="520" y1="680" x2="490" y2="745"/>
+      <line x1="940" y1="680" x2="925" y2="745"/>
+      <line x1="1330" y1="680" x2="1330" y2="745"/>
+      <line x1="300" y1="745" x2="240" y2="815"/>
+      <line x1="760" y1="745" x2="740" y2="815"/>
+      <line x1="1180" y1="745" x2="1175" y2="815"/>
+      <line x1="1520" y1="745" x2="1525" y2="815"/>
+    </g>
+    <!-- koberček -->
+    <ellipse cx="800" cy="820" rx="330" ry="70" fill="#3d4270"/>
+    <ellipse cx="800" cy="820" rx="330" ry="70" fill="none" stroke="#4d548c" stroke-width="6"/>
+    <ellipse cx="800" cy="820" rx="290" ry="56" fill="none" stroke="#4d548c" stroke-width="2" opacity=".6"/>
+
+    <!-- LED pásy -->
+    <rect class="led" x="120" y="12" width="1360" height="9" rx="4.5" fill="#ff5e62" filter="url(#glow)"/>
+    <rect class="led" x="40" y="466" width="1520" height="8" rx="4" fill="#ff5e62" filter="url(#glow)"/>
+
+    <!-- stropní světlo -->
+    <circle cx="800" cy="40" r="26" fill="#ffe9a8" opacity=".92" filter="url(#glow-silny)"/>
+    <circle cx="800" cy="40" r="60" fill="#ffe9a8" opacity=".12"/>
+
+    <!-- okno -->
+    <g>
+      <rect x="88" y="108" width="304" height="314" rx="10" fill="#41467c"/>
+      <rect x="102" y="122" width="276" height="286" rx="4" fill="#10132e"/>
+      <!-- měsíček a hvězdy -->
+      <circle cx="322" cy="182" r="27" fill="#ffe9a8"/>
+      <circle cx="311" cy="175" r="27" fill="#10132e" opacity=".35"/>
+      <g fill="#ffe9a8">
+        <circle cx="140" cy="160" r="3"/>
+        <circle cx="185" cy="230" r="2.2"/>
+        <circle cx="250" cy="150" r="2.6"/>
+        <circle cx="150" cy="300" r="2.2"/>
+        <circle cx="230" cy="360" r="2.8"/>
+        <circle cx="330" cy="300" r="2.2"/>
+        <circle cx="280" cy="250" r="1.8"/>
+      </g>
+      <!-- dělíky -->
+      <rect x="236" y="122" width="8" height="286" fill="#41467c"/>
+      <rect x="102" y="260" width="276" height="8" fill="#41467c"/>
+      <!-- zavinovačky -->
+      <path d="M 62 96 q 26 0 26 26 l 0 288 q 0 26 -26 26 q -14 -160 0 -340 z" fill="#4a4f8a"/>
+      <path d="M 418 96 q -26 0 -26 26 l 0 288 q 0 26 26 26 q 14 -160 0 -340 z" fill="#4a4f8a"/>
+      <rect x="52" y="88" width="376" height="14" rx="7" fill="#5a63c7"/>
+    </g>
+
+    <!-- plakát 1: rakieta + hvězda -->
+    <g>
+      <rect x="520" y="150" width="140" height="160" rx="6" fill="#22254a" stroke="#41467c" stroke-width="6"/>
+      <path d="M 590 180 q 22 34 14 84 l -28 0 q -8 -50 14 -84 z" fill="#ffb347"/>
+      <path d="M 576 250 l -14 26 l 20 -8 z" fill="#ff5e62"/>
+      <path d="M 604 250 l 14 26 l -20 -8 z" fill="#ff5e62"/>
+      <circle cx="590" cy="212" r="8" fill="#3ad0ff"/>
+      <path d="M 632 178 l 4 10 l 10 4 l -10 4 l -4 10 l -4 -10 l -10 -4 l 10 -4 z" fill="#ffe9a8"/>
+    </g>
+
+    <!-- plakát 2: "#1" štít -->
+    <g>
+      <rect x="950" y="140" width="140" height="160" rx="6" fill="#22254a" stroke="#41467c" stroke-width="6"/>
+      <path d="M 1020 168 l 46 16 l 0 52 q 0 40 -46 58 q -46 -18 -46 -58 l 0 -52 z"
+            fill="#5a63c7" stroke="#7b5cff" stroke-width="4"/>
+      <text x="1020" y="248" text-anchor="middle" font-size="52" font-weight="800"
+            fill="#ffe9a8" font-family="Segoe UI, sans-serif">#1</text>
+    </g>
+
+    <!-- regál -->
+    <g>
+      <rect x="1180" y="240" width="240" height="12" rx="4" fill="#8a5a3b"/>
+      <rect x="1180" y="316" width="240" height="12" rx="4" fill="#8a5a3b"/>
+      <!-- květináč -->
+      <rect x="1200" y="212" width="36" height="28" rx="5" fill="#ff5e62"/>
+      <g fill="#2fa36b">
+        <ellipse cx="1210" cy="200" rx="9" ry="14" transform="rotate(-24 1210 200)"/>
+        <ellipse cx="1228" cy="196" rx="9" ry="16"/>
+        <ellipse cx="1244" cy="202" rx="8" ry="13" transform="rotate(24 1244 202)"/>
+      </g>
+      <!-- knihy -->
+      <rect x="1276" y="196" width="18" height="44" rx="3" fill="#3ad0ff"/>
+      <rect x="1298" y="202" width="16" height="38" rx="3" fill="#ffb347"/>
+      <!-- trofejka -->
+      <path d="M 1368 200 l 36 0 l 0 14 q 0 18 -18 22 q -18 -4 -18 -22 z" fill="#ffe9a8"/>
+      <rect x="1380" y="234" width="12" height="6" fill="#ffe9a8"/>
+      <rect x="1372" y="238" width="28" height="6" rx="3" fill="#e0c477"/>
+      <!-- spodní pult: foto rámeček + hvězda -->
+      <rect x="1230" y="272" width="44" height="44" rx="4" fill="#41467c"/>
+      <rect x="1238" y="280" width="28" height="28" rx="2" fill="#ffb347" opacity=".8"/>
+      <path d="M 1350 282 l 5 12 l 13 2 l -9 9 l 2 13 l -11 -6 l -11 6 l 2 -13 l -9 -9 l 13 -2 z" fill="#ffe9a8"/>
+    </g>
+
+    <!-- postel -->
+    <g>
+      <rect x="58" y="478" width="28" height="300" rx="10" fill="#8a5a3b"/>
+      <rect x="70" y="620" width="404" height="150" rx="16" fill="#8a5a3b"/>
+      <rect x="86" y="770" width="26" height="46" rx="6" fill="#6e4629"/>
+      <rect x="432" y="770" width="26" height="46" rx="6" fill="#6e4629"/>
+      <!-- přikrývka s vlnkou -->
+      <path d="M 86 640 q 30 -22 60 0 q 30 22 60 0 q 30 -22 60 0 q 30 22 60 0 q 30 -22 60 0 q 30 22 60 0
+               l 0 96 q 0 14 -14 14 l -332 0 q -14 0 -14 -14 z" fill="#5a63c7"/>
+      <path d="M 86 668 q 30 -20 60 0 q 30 20 60 0 q 30 -20 60 0 q 30 20 60 0 q 30 -20 60 0 q 30 20 60 0"
+            fill="none" stroke="#7b83e0" stroke-width="5" opacity=".7"/>
+      <!-- polštář -->
+      <rect x="102" y="586" width="118" height="52" rx="16" fill="#f0f0f8" transform="rotate(-4 161 612)"/>
+      <!-- plyšová hvězda (motív Sparky) -->
+      <path d="M 356 596 l 9 20 l 22 3 l -16 15 l 4 22 l -19 -11 l -19 11 l 4 -22 l -16 -15 l 22 -3 z"
+            fill="#ffb347" stroke="#ff8c1a" stroke-width="3"/>
+      <circle cx="350" cy="620" r="2.6" fill="#22254a"/>
+      <circle cx="362" cy="620" r="2.6" fill="#22254a"/>
+      <path d="M 351 628 q 5 5 10 0" fill="none" stroke="#22254a" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+
+    <!-- stůl -->
+    <g>
+      <rect x="1150" y="560" width="410" height="26" rx="8" fill="#7a5a3e"/>
+      <rect x="1172" y="586" width="22" height="196" rx="6" fill="#5d4433"/>
+      <rect x="1516" y="586" width="22" height="196" rx="6" fill="#5d4433"/>
+      <!-- modrý odlesk monitoru na stole -->
+      <ellipse cx="1355" cy="566" rx="95" ry="9" fill="#3ad0ff" opacity=".2"/>
+    </g>
+
+    <!-- monitor -->
+    <g>
+      <rect x="1345" y="502" width="20" height="58" fill="#22254a"/>
+      <rect x="1308" y="550" width="94" height="12" rx="6" fill="#22254a"/>
+      <rect x="1240" y="330" width="230" height="172" rx="12" fill="#22254a"/>
+      <rect class="monitor-displej" x="1252" y="342" width="206" height="148" rx="6"
+            fill="#3ad0ff" filter="url(#glow)"/>
+      <!-- logo hvězda + 3 posty jako sloupečky -->
+      <path d="M 1290 366 l 6 13 l 14 2 l -10 10 l 2 14 l -12 -7 l -12 7 l 2 -14 l -10 -10 l 14 -2 z"
+            fill="#ffffff" opacity=".9"/>
+      <g fill="#1f2244" opacity=".55">
+        <rect x="1330" y="404" width="26" height="66" rx="5"/>
+        <rect x="1366" y="382" width="26" height="88" rx="5"/>
+        <rect x="1402" y="420" width="26" height="50" rx="5"/>
+      </g>
+    </g>
+
+    <!-- mikrofon -->
+    <g>
+      <ellipse cx="1110" cy="558" rx="28" ry="9" fill="#22254a"/>
+      <rect x="1106" y="452" width="8" height="106" fill="#22254a"/>
+      <rect x="1094" y="408" width="32" height="50" rx="16" fill="#22254a"/>
+      <g stroke="#41467c" stroke-width="2.4">
+        <line x1="1098" y1="420" x2="1122" y2="420"/>
+        <line x1="1098" y1="428" x2="1122" y2="428"/>
+        <line x1="1098" y1="436" x2="1122" y2="436"/>
+      </g>
+      <circle class="mikro-led" cx="1110" cy="414" r="3.4" fill="#ff5e62"/>
+    </g>
+
+    <!-- ============ POSTAVA (chibi, původ v patách) ============ -->
+    <g transform="translate(800,810)">
+      <g id="postava">
+        <!-- stín pod nohama -->
+        <ellipse class="postava__stin" cx="0" cy="4" rx="118" ry="22" fill="rgba(0,0,0,.25)"/>
+
+        <!-- tělo: nohy, kalhoty, mikina s kapucí -->
+        <g class="postava__teles">
+          <!-- kapuce (za hlavou) -->
+          <ellipse cx="0" cy="-290" rx="76" ry="46" fill="#ff8c1a"/>
+          <!-- nohy / kalhoty -->
+          <rect x="-58" y="-156" width="46" height="132" rx="20" fill="#2e3560"/>
+          <rect x="12" y="-156" width="46" height="132" rx="20" fill="#2e3560"/>
+          <!-- tenisky -->
+          <path d="M -66 -34 q 0 -14 14 -14 l 26 0 l 0 34 q 0 14 -14 14 l -12 0 q -14 0 -14 -14 z" fill="#f2f2f7"/>
+          <path d="M 26 -48 l 26 0 q 14 0 14 14 l 0 20 q 0 14 -14 14 l -12 0 q -14 0 -14 -14 z" fill="#f2f2f7"/>
+          <rect x="-66" y="-14" width="40" height="8" rx="4" fill="#ff7a00"/>
+          <rect x="26" y="-14" width="40" height="8" rx="4" fill="#ff7a00"/>
+          <!-- mikina -->
+          <rect x="-84" y="-296" width="168" height="152" rx="46" fill="#ffb347"/>
+          <!-- kapsa -->
+          <path d="M -46 -176 Q 0 -148 46 -176" fill="none" stroke="#ff8c1a" stroke-width="9" stroke-linecap="round"/>
+          <!-- šňůrky -->
+          <line x1="-16" y1="-286" x2="-13" y2="-248" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+          <line x1="16" y1="-286" x2="13" y2="-248" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="-13" cy="-244" r="4.4" fill="#fff"/>
+          <circle cx="13" cy="-244" r="4.4" fill="#fff"/>
+          <!-- levá paže (spuštěná) -->
+          <path d="M -64 -268 Q -96 -246 -100 -202" fill="none" stroke="#ff8c1a"
+                stroke-width="34" stroke-linecap="round"/>
+          <circle cx="-101" cy="-196" r="15" fill="#ffd9b3"/>
+        </g>
+
+        <!-- hlava -->
+        <g class="postava__hlava">
+          <circle cx="0" cy="-372" r="80" fill="#ffd9b3"/>
+          <!-- vlasy — vztyčené „jiskry“ -->
+          <path d="M -84 -372 L -100 -448 L -58 -430 L -48 -500 L -12 -452 L 8 -524
+                   L 34 -452 L 66 -496 L 62 -428 L 98 -444 L 84 -370
+                   Q 0 -330 -84 -372 Z" fill="#ff7a00"/>
+          <!-- tváře -->
+          <ellipse cx="-50" cy="-340" rx="11" ry="7" fill="#ff9db1" opacity=".55"/>
+          <ellipse cx="50" cy="-340" rx="11" ry="7" fill="#ff9db1" opacity=".55"/>
+          <!-- oči (normální) -->
+          <g class="postava__oci">
+            <circle cx="-30" cy="-364" r="9" fill="#22254a"/>
+            <circle cx="30" cy="-364" r="9" fill="#22254a"/>
+            <circle cx="-27" cy="-368" r="3" fill="#fff"/>
+            <circle cx="33" cy="-368" r="3" fill="#fff"/>
+          </g>
+          <!-- oči (smutné, půlměsíce) -->
+          <g class="postava__oci-sed">
+            <path d="M -40 -362 Q -30 -372 -20 -362" fill="none" stroke="#22254a"
+                  stroke-width="5" stroke-linecap="round"/>
+            <path d="M 20 -362 Q 30 -372 40 -362" fill="none" stroke="#22254a"
+                  stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <!-- pusa -->
+          <path class="postava__usmiv" d="M -20 -330 Q 0 -312 20 -330" fill="none"
+                stroke="#22254a" stroke-width="5" stroke-linecap="round"/>
+          <path class="postava__pousmiv" d="M -16 -320 Q 0 -334 16 -320" fill="none"
+                stroke="#22254a" stroke-width="5" stroke-linecap="round"/>
+        </g>
+
+        <!-- pravá paže s telefonem -->
+        <g class="postava__ruka">
+          <path d="M 62 -268 Q 98 -262 112 -234" fill="none" stroke="#ff8c1a"
+                stroke-width="34" stroke-linecap="round"/>
+          <circle cx="116" cy="-228" r="15" fill="#ffd9b3"/>
+          <g class="postava__telefon" transform="translate(94,-296) rotate(10)">
+            <rect x="0" y="0" width="36" height="64" rx="7" fill="#22254a"/>
+            <rect class="telefon-displej" x="4" y="6" width="28" height="48" rx="4"
+                  fill="#3ad0ff" filter="url(#glow)"/>
+            <circle cx="18" cy="58" r="2.6" fill="#41467c"/>
+          </g>
+        </g>
+
+        <!-- sparkly u hlavy (skryté) -->
+        <g class="postava__sparkly" fill="#ffe9a8">
+          <path d="M -124 -436 l 5 12 l 12 5 l -12 5 l -5 12 l -5 -12 l -12 -5 l 12 -5 z"/>
+          <path d="M 132 -470 l 4 10 l 10 4 l -10 4 l -4 10 l -4 -10 l -10 -4 l 10 -4 z"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+
+  <!-- ============ HORNÍ LIŠTA ============ -->
+  <div id="lista">
+    <div class="lista-leva">
+      <div class="avatar">⭐</div>
+      <span class="jmeno">Sparky</span>
+      <span id="lista-cas" class="chip">Den 1</span>
+    </div>
+    <div class="chip chip--srdce">
+      <span id="srdce-ikona" class="srdce-ikona">♥</span>
+      <span id="lista-fanousci">0</span>
+    </div>
+  </div>
+
+  <!-- ============ TOASTY ============ -->
+  <div id="toasty" aria-live="polite"></div>
+
+  <!-- ============ SPODNÍ PANEL ============ -->
+  <div id="panel">
+    <div id="panel-zahlavi">
+      <span class="panel-hvizda">⭐</span>
+      <span id="panel-nazev">…</span>
+      <span id="panel-cas"></span>
+      <span class="panel-chip">Instaspark</span>
+    </div>
+    <p id="panel-text"></p>
+    <div id="panel-volby"></div>
+  </div>
+
+  <!-- ============ OVERLAY — ZÁVĚR DNE ============ -->
+  <div id="overlay-zaver" class="skryto">
+    <div class="zaver-karta">
+      <h2>Den 1 skončil</h2>
+      <p class="zaver-popis">Sparky si jde odpočinout…</p>
+      <div id="zaver-fanousci" class="zaver-velke">0</div>
+      <div class="zaver-jednotka">sledujících</div>
+      <h3>Digitální stopa</h3>
+      <div id="zaver-stopa"></div>
+      <ul id="zaver-footprint"></ul>
+      <p class="zaver-dalej">Den 2 — brzy…</p>
+      <button id="btn-restart">Hrát znovu</button>
+    </div>
+  </div>
+
+  <script src="js/data/den1.js"></script>
+  <script src="js/engine.js"></script>
+</body>
+</html>
