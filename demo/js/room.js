@@ -217,14 +217,15 @@
   </g>
 
   <!-- ===== PRACOVNÍ ZONA (kroužkovka + stůl + monitor + postava + kamera) =====
-       Celá zóna je zabalená v jednom <g> s translate(0,-170): rozhodovací
+       Celá zóna je zabalená v jednom <g> s translate(-65,-240): rozhodovací
        panel (#panel, bottom 108 px) dřív zakrýval postavu i při volbě
-       (hlava ve viewBox y≈480–540, panel začíná ≈350–420). Posunem výš
-       zůstává postava nad panelem a kompozice u stolu se nemění —
+       (hlava ve viewBox y≈480–540, panel začíná ≈350–420). Posunem výš a
+       doleva (police začíná až na x=236) zůstává postava nad panelem a
+       kompozice u stolu se nemění —
        CSS animace uvnitř zóny (#postava idle, #monitor-displej pulz,
        #kruzovkova-svetla svit, #kamera-rec blik) se transformace
        obalu skládají, protože animují vnořené skupiny. -->
-  <g id="pracovni-zona" transform="translate(0,-170)">
+  <g id="pracovni-zona" transform="translate(-65,-240)">
   <!-- ===== KROUŽKOVÁ SVĚTLA (vlevo od stolu) ===== -->
   <g id="kruzovkova-svetla">
     <rect x="141" y="614" width="8" height="182" rx="4" fill="#3a3f5c"/>
