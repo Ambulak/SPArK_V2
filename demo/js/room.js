@@ -216,6 +216,15 @@
     <rect x="104" y="768" width="14" height="24" rx="4" fill="#96653e"/>
   </g>
 
+  <!-- ===== PRACOVNÍ ZONA (kroužkovka + stůl + monitor + postava + kamera) =====
+       Celá zóna je zabalená v jednom <g> s translate(0,-170): rozhodovací
+       panel (#panel, bottom 108 px) dřív zakrýval postavu i při volbě
+       (hlava ve viewBox y≈480–540, panel začíná ≈350–420). Posunem výš
+       zůstává postava nad panelem a kompozice u stolu se nemění —
+       CSS animace uvnitř zóny (#postava idle, #monitor-displej pulz,
+       #kruzovkova-svetla svit, #kamera-rec blik) se transformace
+       obalu skládají, protože animují vnořené skupiny. -->
+  <g id="pracovni-zona" transform="translate(0,-170)">
   <!-- ===== KROUŽKOVÁ SVĚTLA (vlevo od stolu) ===== -->
   <g id="kruzovkova-svetla">
     <rect x="141" y="614" width="8" height="182" rx="4" fill="#3a3f5c"/>
@@ -376,6 +385,7 @@
     <rect x="386" y="598" width="16" height="12" rx="2" fill="#22254a"/>
     <rect x="388" y="600" width="12" height="8" rx="1" fill="#7ee8fa" opacity="0.8"/>
   </g>
+  </g><!-- /pracovni-zona -->
 
   <!-- ===== KOČIČKA NA KOBERCI (klikací — člen 3) ===== -->
   <g id="kocka">
