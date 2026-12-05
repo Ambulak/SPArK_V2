@@ -37,6 +37,19 @@
       <stop offset="0.55" stop-color="#b4577a"/>
       <stop offset="1" stop-color="#f2a15d"/>
     </linearGradient>
+    <!-- ráno (člen 1, fáze 2): teplé svítání + paprsek + tint -->
+    <linearGradient id="g-nebe-rano" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd9a0"/>
+      <stop offset="1" stop-color="#cdeffd"/>
+    </linearGradient>
+    <linearGradient id="g-paprspek" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6d8" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#fff6d8" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="g-rano-tint" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#ffbe64" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffbe64" stop-opacity="0"/>
+    </linearGradient>
     <clipPath id="c-okno">
       <rect x="32" y="88" width="110" height="176" rx="6"/>
     </clipPath>
@@ -76,6 +89,8 @@
     <g clip-path="url(#c-okno)">
       <rect id="okno-nebe-den" x="32" y="88" width="110" height="176" fill="url(#g-nebe-den)"/>
       <rect id="okno-nebe-vecer" x="32" y="88" width="110" height="176" fill="url(#g-nebe-vecer)"/>
+      <!-- ráno (řídí CSS třída .rano na #mistnost) -->
+      <rect id="okno-nebe-rano" x="32" y="88" width="110" height="176" fill="url(#g-nebe-rano)"/>
       <!-- den: slunce + mraky -->
       <g id="okno-den">
         <circle cx="118" cy="118" r="24" fill="#ffd166" opacity="0.3"/>
@@ -168,6 +183,20 @@
     <line x1="240" y1="876" x2="240" y2="932"/>
   </g>
   <rect x="0" y="580" width="430" height="10" fill="#00000022"/>
+
+  <!-- RANNÍ PAPRSEK Z OKNA (člen 1, fáze 2 — viditelný jen při .rano;
+       pod nábytkem, aby světlo „za“ ním padalo) + prach ve světle -->
+  <g id="rano-paprspek">
+    <path d="M150,92 L150,270 L235,660 L400,660 Z" fill="url(#g-paprspek)"/>
+  </g>
+  <g id="prach" fill="#fff8e0">
+    <circle cx="196" cy="310" r="2"/>
+    <circle cx="238" cy="420" r="1.5"/>
+    <circle cx="272" cy="500" r="2.4"/>
+    <circle cx="310" cy="580" r="1.6"/>
+    <circle cx="182" cy="392" r="1.4"/>
+    <circle cx="252" cy="612" r="2"/>
+  </g>
 
   <!-- koberček -->
   <ellipse cx="212" cy="806" rx="180" ry="82" fill="#ffc2cf"/>
@@ -304,8 +333,25 @@
       <!-- velký úsměv (nadšené) / pusa „o" (překvapení) -->
       <path id="postava-smich" d="M247,520 q8,10 16,0" fill="none" stroke="#c96a4a" stroke-width="2.8" stroke-linecap="round"/>
       <ellipse id="postava-oceko" cx="255" cy="524" rx="3" ry="3.8" fill="none" stroke="#c96a4a" stroke-width="2.4"/>
-      <!-- hvězdička do vlasů (motiv Sparky) -->
-      <path d="M228,492 l2.6,5.2 5.7,.8 -4.1,4 1,5.7 -5.2,-2.7 -5.1,2.7 1,-5.7 -4.2,-4 5.7,-.8 Z" fill="#ffd166" stroke="#e8b52a" stroke-width="1.2"/>
+      <!-- unavený: přivřené oči + vřečka (přepíná CSS třída .unaveny — člen 1, fáze 2) -->
+      <g class="oci-unaveny">
+        <path d="M240,513 q5,4 10,0" fill="none" stroke="#2d3250" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M260,513 q5,4 10,0" fill="none" stroke="#2d3250" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+      <g class="vrecka-unaveny" fill="none" stroke="#e8a0a0" stroke-width="1.8" stroke-linecap="round" opacity="0.85">
+        <path d="M241,519 q4,2.5 8,0"/>
+        <path d="M261,519 q4,2.5 8,0"/>
+      </g>
+      <!-- rozhodné obočí (přepíná CSS třída .decidovany — člen 1, fáze 2) -->
+      <g class="oboci-rozhodne">
+        <path d="M238,502 q6,0 11,4" fill="none" stroke="#e05c00" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M261,506 q5,-4 10,-4" fill="none" stroke="#e05c00" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <!-- pusa: rovná (unavený) / sebavedomá (rozhodný) -->
+      <path class="pusa-rovna" d="M249,525 q6,1 12,0" fill="none" stroke="#c96a4a" stroke-width="2.6" stroke-linecap="round"/>
+      <path class="pusa-sirdko" d="M248,523 q7,4 13,-2" fill="none" stroke="#c96a4a" stroke-width="2.6" stroke-linecap="round"/>
+      <!-- hvězdička do vlasů (motiv Sparky — bliká: CSS #postava-hvezdicka) -->
+      <path id="postava-hvezdicka" d="M228,492 l2.6,5.2 5.7,.8 -4.1,4 1,5.7 -5.2,-2.7 -5.1,2.7 1,-5.7 -4.2,-4 5.7,-.8 Z" fill="#ffd166" stroke="#e8b52a" stroke-width="1.2"/>
     </g>
     <!-- jiskry (react) -->
     <g id="postava-jiskry">
@@ -326,7 +372,7 @@
     <rect x="362" y="592" width="46" height="32" rx="7" fill="#3a3f5c"/>
     <circle cx="368" cy="608" r="10" fill="#22254a"/>
     <circle cx="368" cy="608" r="5.5" fill="#7ee8fa"/>
-    <circle cx="401" cy="599" r="3.4" fill="#ff4d6d"/>
+    <circle id="kamera-rec" cx="401" cy="599" r="3.4" fill="#ff4d6d"/>
     <rect x="386" y="598" width="16" height="12" rx="2" fill="#22254a"/>
     <rect x="388" y="600" width="12" height="8" rx="1" fill="#7ee8fa" opacity="0.8"/>
   </g>
@@ -368,6 +414,9 @@
     <path d="M18,868 h38 l-6,38 h-26 Z" fill="#e07a5f"/>
     <rect x="14" y="862" width="46" height="10" rx="4" fill="#d1664a"/>
   </g>
+
+  <!-- ranní teplý tint (řídí CSS třída .rano — člen 1, fáze 2) -->
+  <rect id="rano-tint" x="0" y="0" width="430" height="932" fill="url(#g-rano-tint)" opacity="0" pointer-events="none"/>
 
   <!-- večerní atmosférický overlay (řídí CSS třída .vecer) -->
   <rect id="noce-overlay" x="0" y="0" width="430" height="932" fill="#10143a" opacity="0" pointer-events="none"/>
