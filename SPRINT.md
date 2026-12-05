@@ -235,6 +235,47 @@ Pokud máte méně času, zachovejte stejné pořadí. Vyřaďte nové funkce a 
 - [ ] V konzoli není chyba, která blokuje hru.
 - [ ] README a týmový plán popisují přesně sloučenou verzi.
 
+## Stav QA — 5. 12. 2026 (po sloučení Role 1–4 do main)
+
+Sloučeno do main koordinátorem: `feat/room-art` (room-art.css), `feat/apps-ui`
+(apps.css), `feat/demo-integration` (engine/index/README v1.0.1).
+Společný commit: **2518596**.
+
+**Statická QA** (python -I, skript v temp adresáři): **47/47 PASS**
+
+- index.html: všechny reference existují; pořadí CSS `style → room-art → apps`;
+  skriptů `room → data → minihry → engine`; `zvuk.js` záměrně nenačtený
+  (Role 4 bod 5 — engine má vlastní zvuk).
+- CSS: style/room-art/apps vyvážené závorky; room-art.css cílí jen na
+  `#mistnost` a SVG pokoje, je pod UI a neblokuje dotyk.
+- data.js: dny 1–10, 122 voleb, ID unikátní, `cas` platný, žádné C1 znaky,
+  žádná anglictina v českých řetězcích.
+- Kontrakty: engine (MINIHRA2 `spust`/`ukonci`, `_nejlepsiSkore2`, `.rano`/
+  `.noc`, výrazy `.nadsene`/`.decidovany`/`.unaveny`), room.js (SVG ID +
+  viewBox 430×932), minihry.js (`window.MINIHRA2`) — OK.
+- **Simulace routingu** (Python, přesná logika ROUTING + POMOCNA): po dni 1
+  dosažitelné všechny 4 verze D2 (2–5), po dni 2 všechny 4 verze D3 (6–9),
+  ve finále všechny 4 epilogy (prahy 40 fanoušků / 5 stopy).
+
+**Headless smoke** (Edge headless, harness v temp, hra z `file://`): start →
+scéna dne 1, Sparkgram i noc/večer se vykreslí; konzole bez chyb; probe
+neměřil žádný prvek přes viewport (0 overflow).
+
+**Otevřené body (předvedení / manualně):**
+
+1. **Postava za rozhodovacím panelem.** `#panel` (bottom 108px, výška ~375px)
+   překrývá viewBox y≈350–650; postava sedí u stolu v 454–648 → během
+   rozhodování není vidět (popírá misi Role 1 „postava viditelná během
+   hraní"). Dvě řešení: (a) posunout postavu+stůl o ~140 jednotek nahoru
+   v room.js (Role 1), nebo (b) sbalitelný panel na chip (otevírání přes
+   dok „Úkol") — úprava engine + CSS. Rozhoduje tým/Role 1.
+2. **Snímky 390×844 a 1920×1080.** Headless Edge tohoto buildu ignoruje
+   `--window-size` (layout 496×704, screenshot ořezaný) — pixelové mobílní/
+   desktop snímky doplnit v pravém prohlížeči; checklistový bod „rozhraní se
+   nerozbije v 390×844 a 1920×1080" zatím ručně neověřen.
+3. Položky checklistu vyžadující člověka v prohlížeči (zvuk zap/vyp, minihry
+   za běhu, save/load, restart, návrat z aplikací) projít před předvedením.
+
 ## Definice hotového dema
 
 Demo je hotové, když nový člověk bez vysvětlování otevře hru, pochopí základní volbu, zahraje si krátký příběh, uvidí následky digitální stopy, otevře aplikace v telefonu a dostane jeden smysluplný závěr. Vizuální kvalita, krátký obsah a stabilní průchod mají přednost před přidáváním dalšího rozsahu.
