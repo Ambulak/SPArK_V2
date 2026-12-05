@@ -262,16 +262,43 @@
           <path d="M241,512 q4,4 8,0" fill="none" stroke="#2d3250" stroke-width="2.4" stroke-linecap="round"/>
           <path d="M261,512 q4,4 8,0" fill="none" stroke="#2d3250" stroke-width="2.4" stroke-linecap="round"/>
         </g>
+        <!-- nadšené: velké lesklé oči -->
+        <g class="oci-nadsene">
+          <circle cx="245" cy="512" r="5.6" fill="#2d3250"/>
+          <circle cx="265" cy="512" r="5.6" fill="#2d3250"/>
+          <circle cx="243" cy="509.6" r="2.4" fill="#ffffff"/>
+          <circle cx="263" cy="509.6" r="2.4" fill="#ffffff"/>
+          <circle cx="247.8" cy="514.2" r="1" fill="#ffffff" opacity=".9"/>
+          <circle cx="267.8" cy="514.2" r="1" fill="#ffffff" opacity=".9"/>
+        </g>
+        <!-- překvapení: vykulené oči -->
+        <g class="oci-prekwap">
+          <circle cx="245" cy="512" r="6" fill="#ffffff" stroke="#2d3250" stroke-width="1.4"/>
+          <circle cx="265" cy="512" r="6" fill="#ffffff" stroke="#2d3250" stroke-width="1.4"/>
+          <circle cx="245" cy="512.5" r="2.3" fill="#2d3250"/>
+          <circle cx="265" cy="512.5" r="2.3" fill="#2d3250"/>
+        </g>
       </g>
-      <!-- obočí -->
-      <path d="M240,504 q5,-3 9,-1" fill="none" stroke="#e05c00" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M261,503 q4,-2 9,1" fill="none" stroke="#e05c00" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- obočí (výchozí / nadzvednuté — přepíná CSS) -->
+      <g id="postava-oboci">
+        <g class="oboci-vychodni">
+          <path d="M240,504 q5,-3 9,-1" fill="none" stroke="#e05c00" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M261,503 q4,-2 9,1" fill="none" stroke="#e05c00" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+        <g class="oboci-hore">
+          <path d="M239,500 q5,-4 10,-2" fill="none" stroke="#e05c00" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M261,499 q4,-3 10,1" fill="none" stroke="#e05c00" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+      </g>
       <!-- tváře -->
       <circle cx="238" cy="521" r="4.6" fill="#ffb3c1" opacity="0.65"/>
       <circle cx="272" cy="521" r="4.6" fill="#ffb3c1" opacity="0.65"/>
       <!-- pusa: úsměv / chmouř (přepíná CSS třída .sad) -->
       <path id="postava-usmev" d="M249,522 q6,6 12,0" fill="none" stroke="#c96a4a" stroke-width="2.6" stroke-linecap="round"/>
       <path id="postava-chmouc" d="M249,526 q6,-5 12,0" fill="none" stroke="#c96a4a" stroke-width="2.6" stroke-linecap="round"/>
+      <!-- velký úsměv (nadšené) / pusa „o" (překvapení) -->
+      <path id="postava-smich" d="M247,520 q8,10 16,0" fill="none" stroke="#c96a4a" stroke-width="2.8" stroke-linecap="round"/>
+      <ellipse id="postava-oceko" cx="255" cy="524" rx="3" ry="3.8" fill="none" stroke="#c96a4a" stroke-width="2.4"/>
       <!-- hvězdička do vlasů (motiv Sparky) -->
       <path d="M228,492 l2.6,5.2 5.7,.8 -4.1,4 1,5.7 -5.2,-2.7 -5.1,2.7 1,-5.7 -4.2,-4 5.7,-.8 Z" fill="#ffd166" stroke="#e8b52a" stroke-width="1.2"/>
     </g>

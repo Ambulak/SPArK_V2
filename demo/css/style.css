@@ -114,6 +114,31 @@ html, body {
 #mistnost.sad #postava-usmev  { display: none; }
 #mistnost.sad #postava-chmouc { display: block; }
 
+/* ---------- výrazy: nadšené oči (.nadsene), překvapení (.prekwapeni) ----------
+   Třídy přidává engine (člen 1) na #mistnost; k testování stačí v konzoli:
+   document.getElementById("mistnost").classList.add("prekwapeni") */
+.oci-nadsene, .oci-prekwap, .oboci-hore, #postava-smich, #postava-oceko { display: none; }
+
+#mistnost.nadsene .oci-tecka     { display: none; }
+#mistnost.nadsene .oci-nadsene   { display: block; }
+#mistnost.nadsene #postava-usmev { display: none; }
+#mistnost.nadsene #postava-smich { display: block; }
+
+/* pozitivní reakce (react): nadšené oči + velký úsměv během skoku */
+#mistnost.react .oci-tecka     { display: none; }
+#mistnost.react .oci-nadsene   { display: block; }
+#mistnost.react #postava-usmev { display: none; }
+#mistnost.react #postava-smich { display: block; }
+
+/* překvapení: vykulené oči (bez blikání), nadzvednuté obočí, pusa „o" */
+#mistnost.prekwapeni #postava-oci      { animation: none; }
+#mistnost.prekwapeni .oci-tecka        { display: none; }
+#mistnost.prekwapeni .oci-prekwap      { display: block; }
+#mistnost.prekwapeni .oboci-vychodni   { display: none; }
+#mistnost.prekwapeni .oboci-hore       { display: block; }
+#mistnost.prekwapeni #postava-usmev    { display: none; }
+#mistnost.prekwapeni #postava-oceko    { display: block; }
+
 /* ---------- podnebí: den ↔ večer ----------
    Třídu .vecer na #mistnost přidává engine podle času scény. */
 #okno-nebe-vecer, #okno-mesic, #svetlky-zari {
