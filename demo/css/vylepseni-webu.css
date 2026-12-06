@@ -1,0 +1,213 @@
+/* ============================================================
+   SPArK — vylepseni-webu.css
+   Poslední vrstva: celkový vzhled webu (pozadí, úvodní obrazovka,
+   dok, panel, tlačítka, přechody). Jen vzhled — žádná ID ani logika.
+   Odebrání řádku <link> ze spark.html vrátí předchozí vzhled.
+   ============================================================ */
+
+:root {
+  --v-sklo: rgba(24, 27, 58, .62);
+  --v-sklo-okraj: rgba(255, 255, 255, .14);
+  --v-zar: 0 0 0 1px var(--v-sklo-okraj), 0 18px 50px rgba(0, 0, 0, .45);
+}
+
+/* ---------- pozadí stránky: jemná „aurora“ + hvězdný prach ---------- */
+html, body { background: #0d0f26; }
+body::before {
+  content: ""; position: fixed; inset: -20%; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(40% 35% at 18% 22%, rgba(108, 99, 255, .34), transparent 70%),
+    radial-gradient(38% 40% at 82% 18%, rgba(255, 122, 0, .22), transparent 70%),
+    radial-gradient(45% 40% at 70% 85%, rgba(255, 77, 109, .22), transparent 70%),
+    radial-gradient(40% 40% at 12% 82%, rgba(47, 163, 107, .20), transparent 70%);
+  animation: v-aurora 22s ease-in-out infinite alternate;
+}
+body::after {
+  /* na PC je ::after použité hláškou o telefonu (opravy.css) — jen mimo ni */
+  pointer-events: none;
+}
+body:not(.zar-pc)::after, body.zar-pc:not(.hra)::after {
+  content: ""; position: fixed; inset: 0; z-index: -1;
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 18%, #fff8, transparent 60%),
+    radial-gradient(1.4px 1.4px at 78% 12%, #fff9, transparent 60%),
+    radial-gradient(1px 1px at 34% 72%, #fff7, transparent 60%),
+    radial-gradient(1.4px 1.4px at 90% 64%, #fff8, transparent 60%),
+    radial-gradient(1px 1px at 55% 30%, #fff6, transparent 60%),
+    radial-gradient(1.2px 1.2px at 6% 58%, #fff7, transparent 60%),
+    radial-gradient(1px 1px at 66% 92%, #fff7, transparent 60%);
+  animation: v-tmavni 5s ease-in-out infinite alternate;
+}
+@keyframes v-aurora { from { transform: translate3d(-2%, -1%, 0) scale(1); } to { transform: translate3d(2%, 2%, 0) scale(1.08); } }
+@keyframes v-tmavni { from { opacity: .55; } to { opacity: 1; } }
+
+/* pódium: tenký světelný rám */
+@media (min-width: 480px) {
+  #stage { box-shadow: var(--v-zar), 0 0 90px rgba(108, 99, 255, .22); }
+}
+
+/* ---------- úvodní obrazovka ---------- */
+#uvod {
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgba(108, 99, 255, .35), transparent 70%),
+    rgba(12, 14, 34, .62);
+  backdrop-filter: blur(7px) saturate(1.2);
+  -webkit-backdrop-filter: blur(7px) saturate(1.2);
+}
+#uvod-karta {
+  background: linear-gradient(180deg, rgba(36, 40, 86, .92), rgba(20, 22, 50, .94));
+  border: 1px solid var(--v-sklo-okraj);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .12);
+  border-radius: 28px;
+}
+#uvod-hvezda {
+  filter: drop-shadow(0 0 16px rgba(255, 150, 40, .65));
+}
+#uvod-logo h1 {
+  font-size: 40px; letter-spacing: 3px; font-weight: 900;
+  background: linear-gradient(120deg, #ffb347 0%, #ff7a00 35%, #ff4d6d 70%, #c77dff 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: v-prelev 6s ease-in-out infinite alternate;
+}
+@keyframes v-prelev { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+#uvod-subtitle {
+  background: rgba(255, 255, 255, .1); color: #d6d9ff;
+  border: 1px solid var(--v-sklo-okraj); letter-spacing: .5px;
+}
+#uvod-menu > * { animation: v-vjezd .45s cubic-bezier(.2, .9, .3, 1.1) both; }
+#uvod-menu > *:nth-child(2) { animation-delay: .06s; }
+#uvod-menu > *:nth-child(3) { animation-delay: .12s; }
+#uvod-menu > *:nth-child(4) { animation-delay: .18s; }
+#uvod-menu > *:nth-child(5) { animation-delay: .24s; }
+@keyframes v-vjezd { from { opacity: 0; transform: translateY(14px); } }
+
+/* ---------- tlačítka ---------- */
+.tlacitko-zelene, .tlacitko-seda {
+  transition: transform .14s cubic-bezier(.2, .9, .3, 1.3), filter .14s, box-shadow .2s, background .2s;
+}
+.tlacitko-zelene {
+  position: relative; overflow: hidden;
+  box-shadow: 0 6px 18px rgba(47, 163, 107, .45), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.tlacitko-zelene::after {
+  content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .35), transparent);
+  transform: skewX(-18deg); transition: left .5s;
+}
+.tlacitko-zelene:hover::after { left: 130%; }
+.tlacitko-zelene:hover { box-shadow: 0 10px 26px rgba(47, 163, 107, .55), inset 0 1px 0 rgba(255, 255, 255, .4); }
+.tlacitko-zelene:active, .tlacitko-seda:active { transform: scale(.97); filter: brightness(.96); }
+.tlacitko-seda:hover { box-shadow: 0 6px 16px rgba(0, 0, 0, .25); }
+
+/* ---------- spodní dok: sklo + aktivní stav ---------- */
+#dock {
+  background: linear-gradient(180deg, rgba(18, 20, 46, .35), rgba(14, 16, 38, .88));
+  border-top: 1px solid var(--v-sklo-okraj);
+  backdrop-filter: blur(12px) saturate(1.3);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+}
+.ikona svg { box-shadow: 0 6px 16px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .35); transition: box-shadow .2s; }
+.ikona:hover svg { box-shadow: 0 10px 22px rgba(0, 0, 0, .5), 0 0 0 3px rgba(255, 255, 255, .18), inset 0 1px 0 rgba(255, 255, 255, .4); }
+
+/* ---------- herní panel ---------- */
+#panel {
+  border: 1px solid rgba(34, 37, 74, .08);
+  box-shadow: 0 14px 40px rgba(10, 12, 34, .45), 0 2px 0 rgba(255, 255, 255, .7) inset;
+}
+#panel-volby > * { transition: transform .14s, box-shadow .2s, background .2s, border-color .2s; }
+#panel-volby > *:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(34, 37, 74, .18); }
+
+/* ---------- horní lišta a toasty ---------- */
+#lihta { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+#lihta-avatar { box-shadow: 0 0 0 2px rgba(255, 255, 255, .5), 0 4px 12px rgba(255, 122, 0, .5); }
+#toasty > * { animation: v-toast .35s cubic-bezier(.2, .9, .3, 1.2) both; }
+@keyframes v-toast { from { opacity: 0; transform: translateY(-10px) scale(.96); } }
+
+/* ---------- menu, overlaye ---------- */
+#menu-karta, #app-prekryti { animation: karta-vjezd .3s ease; }
+
+/* ---------- přístupnost: výrazný focus, méně pohybu ---------- */
+:focus-visible { outline: 3px solid #ffd166; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after, #uvod-logo h1, #uvod-menu > *, #toasty > * { animation: none !important; }
+  .tlacitko-zelene::after { display: none; }
+}
+
+#uvod-tagline { margin: 10px 0 0; font-size: 13px; color: #aeb3e6; letter-spacing: .3px; }
+
+/* ---------- horní lišta: větší štítek dne + počet sledujících ---------- */
+#lihta-ukol { font-size: 13.5px; font-weight: 800; padding: 4px 11px; max-width: 170px; }
+#lihta-vpravo { gap: 4px; padding: 5px 11px; font-size: 14px; }
+#lihta-popis { display: none; font-size: 11px; font-weight: 700; color: #6a6f9c; }
+@media (min-width: 400px) { #lihta-popis { display: inline; } }
+@media (max-width: 399px) { #lihta-ukol { max-width: 120px; } }
+@media (max-width: 359px) { #lihta-ukol { font-size: 11px; max-width: 72px; } #lihta-popis { display: none; } }
+
+/* ============================================================
+   Animace „bublina“: okna se vynoří z místa, kde je spouští
+   (panel Úkol z ikony Úkol, telefon z ikony Telefon, oznámení
+   shora z lišty, menu ze středu doku). Pružné zvětšení z malého bodu.
+   ============================================================ */
+@keyframes v-bublina-panel {
+  0%   { opacity: 0; transform: translateX(-50%) translateY(46px) scale(.25); border-radius: 60px; }
+  55%  { opacity: 1; transform: translateX(-50%) translateY(-6px) scale(1.05); }
+  78%  { transform: translateX(-50%) translateY(2px) scale(.985); }
+  100% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
+@keyframes v-bublina {
+  0%   { opacity: 0; transform: scale(.2); }
+  55%  { opacity: 1; transform: scale(1.06); }
+  78%  { transform: scale(.98); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes v-bublina-toast {
+  0%   { opacity: 0; transform: translateY(-18px) scale(.3); }
+  55%  { opacity: 1; transform: translateY(3px) scale(1.06); }
+  80%  { transform: translateY(-1px) scale(.98); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes v-bublina-odchod {
+  to { opacity: 0; transform: translateY(-10px) scale(.4); }
+}
+
+/* panel úkolu: vyjede z ikony Úkol (vlevo dole) */
+#panel { transform-origin: 18% 100%; animation: v-bublina-panel .55s cubic-bezier(.2, .85, .3, 1) both; }
+#panel.prechod { transform: translateX(-50%) translateY(12px) scale(.9); transition: opacity .2s ease, transform .22s ease; }
+
+/* oznámení: vyskočí shora jako bublina a odchází zmenšením */
+.toast { transform-origin: 20% 0; animation: v-bublina-toast .5s cubic-bezier(.2, .85, .3, 1) both; }
+.toast.odchaz { animation: v-bublina-odchod .25s ease forwards; }
+
+/* menu, hlavní karty a překryvy */
+#menu-karta, #uvod-karta, #app-prekryti { transform-origin: 50% 90%; animation: v-bublina .5s cubic-bezier(.2, .85, .3, 1) both; }
+
+/* telefon: pružné otevření z ikony (třídy .otevira / .zavira řídí engine) */
+#telefon.otevira { animation: v-bublina .5s cubic-bezier(.2, .85, .3, 1) both; }
+
+/* panel s reakcemi a výsledkem */
+#panel-react:not(.skryto) { transform-origin: 50% 0; animation: v-bublina .45s cubic-bezier(.2, .85, .3, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  #panel, .toast, #menu-karta, #uvod-karta, #app-prekryti, #telefon.otevira, #panel-react { animation: none !important; }
+}
+
+/* ---------- zavírání bublinou (třídu .zavira-bub dává engine) ---------- */
+@keyframes v-bublina-zpet-panel {
+  0%   { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+  30%  { transform: translateX(-50%) translateY(-4px) scale(1.04); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(46px) scale(.2); border-radius: 60px; }
+}
+@keyframes v-bublina-zpet {
+  0%   { opacity: 1; transform: scale(1); }
+  30%  { transform: scale(1.04); }
+  100% { opacity: 0; transform: scale(.2); }
+}
+#panel.zavira-bub { animation: v-bublina-zpet-panel .24s ease-in both; pointer-events: none; }
+#menu.zavira-bub #menu-karta, #app-prekryti.zavira-bub { animation: v-bublina-zpet .24s ease-in both; pointer-events: none; }
+#menu.zavira-bub { pointer-events: none; }
+/* telefon: původní zavírací animace stejným stylem */
+#telefon.zavira { animation: v-bublina-zpet .22s ease-in both; }
+@media (prefers-reduced-motion: reduce) {
+  #panel.zavira-bub, #menu.zavira-bub #menu-karta, #app-prekryti.zavira-bub, #telefon.zavira { animation: none !important; }
+}

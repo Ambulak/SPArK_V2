@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="css/telefon-tema.css">
 <link rel="stylesheet" href="css/opravy.css">
 <link rel="stylesheet" href="css/room-vylepseni.css">
+<link rel="stylesheet" href="css/vylepseni-webu.css">
 </head>
 <body>
 
@@ -24,6 +25,9 @@
       <div id="lihta-avatar">★</div>
       <div id="lihta-jmeno">Sparky</div>
       <div id="lihta-ukol">Den 1</div>
+    </div>
+    <div id="lihta-vpravo" title="Sledující">
+      <span id="lihta-srdce">♥</span><span id="lihta-pocet">0</span><span id="lihta-popis">sledujících</span>
     </div>
   </header>
 
@@ -70,7 +74,7 @@
   <!-- Telefon: kolegova aplikace (telefon/), den 1 se hraje celý v ní.
        Hra s ní mluví přes postMessage (viz engine.js: syncTelefon). -->
   <div id="telefon" class="skryto" role="dialog" aria-modal="true">
-    <iframe id="telefon-okno" src="telefon/index.html" title="Telefon"></iframe>
+    <iframe id="telefon-okno" src="telefon/telefon.html" title="Telefon"></iframe>
   </div>
 
   <!-- Ikona telefonu v pokoji: velká, dobře vidět, mimo postavu -->
@@ -123,6 +127,7 @@
         <div id="uvod-hvezda">★</div>
         <h1>SPArK</h1>
         <div id="uvod-subtitle">Sedm dní</div>
+        <p id="uvod-tagline">Co po sobě zanecháš online?</p>
       </div>
       <div id="uvod-menu">
         <button id="btn-pokracovat" class="tlacitko-zelene skryto">Pokračovat</button>
@@ -199,7 +204,7 @@
         <li>📲 Adresu pošli žákům. Všichni musí být ve stejné WiFi.</li>
         <li>⏹️ Server ukončíš v okně klávesami <b>Ctrl+C</b>.</li>
       </ul>
-      <p class="lektori-pozn">Bez serveru jde hra spustit i otevřením souboru demo/index.html.</p>
+      <p class="lektori-pozn">Bez serveru jde hra spustit i otevřením souboru demo/spark.html.</p>
       <button id="btn-lektori-zavrit" class="tlacitko-zelene">Rozumím</button>
     </div>
   </div>
@@ -260,6 +265,7 @@
 <script src="telefon/sceny-den6.js"></script>
 <script src="telefon/sceny-den7.js"></script>
 <script src="js/minihry.js"></script>
+<script src="js/hudba.js"></script>
 <script src="js/engine.js"></script>
 </body>
 </html>

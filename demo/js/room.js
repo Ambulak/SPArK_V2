@@ -205,15 +205,32 @@
   <!-- ===== POSTEL (vlevo) ===== -->
   <ellipse cx="64" cy="788" rx="66" ry="16" fill="#00000022"/>
   <g>
-    <rect x="10" y="556" width="108" height="26" rx="8" fill="#b07a4f"/>
-    <rect x="14" y="576" width="100" height="200" rx="12" fill="#f6f1e7"/>
-    <rect x="24" y="586" width="80" height="42" rx="12" fill="#ffffff" stroke="#e5ddcc" stroke-width="2"/>
-    <path d="M14,646 q50,-14 100,0 v118 a12,12 0 0 1 -12,12 h-76 a12,12 0 0 1 -12,-12 Z" fill="#6c63ff"/>
-    <path d="M14,646 q50,-14 100,0 v14 q-50,-12 -100,0 Z" fill="#857de0"/>
+    <!-- čelo postele: dřevěné s deskami a špičkami -->
+    <rect x="8" y="548" width="112" height="44" rx="10" fill="#8f5d38"/>
+    <rect x="8" y="548" width="112" height="9" rx="4.5" fill="#b07a4f"/>
+    <g stroke="#6e4325" stroke-width="2" opacity=".55"><line x1="46" y1="558" x2="46" y2="590"/><line x1="82" y1="558" x2="82" y2="590"/></g>
+    <circle cx="14" cy="548" r="6" fill="#b07a4f" stroke="#6e4325" stroke-width="1.6"/>
+    <circle cx="114" cy="548" r="6" fill="#b07a4f" stroke="#6e4325" stroke-width="1.6"/>
+    <!-- matrace + prostěradlo -->
+    <rect x="14" y="582" width="100" height="196" rx="14" fill="#e9e2f5" stroke="#cfc6e3" stroke-width="2"/>
+    <!-- polštáře -->
+    <rect x="20" y="590" width="42" height="34" rx="12" fill="#ffffff" stroke="#dcd3ec" stroke-width="2"/>
+    <rect x="66" y="592" width="42" height="32" rx="12" fill="#ffd9e6" stroke="#f0b4c8" stroke-width="2"/>
+    <path d="M28,602 q12,-5 26,0 M74,603 q12,-5 26,0" fill="none" stroke="#e5ddcc" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+    <!-- deka s vzorem -->
+    <path d="M14,640 q50,-14 100,0 v122 a14,14 0 0 1 -14,14 h-72 a14,14 0 0 1 -14,-14 Z" fill="#6c63ff"/>
+    <path d="M14,640 q50,-14 100,0 v16 q-50,-12 -100,0 Z" fill="#b9b3ff"/>
+    <path d="M14,656 q50,-12 100,0" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 5" opacity=".7"/>
+    <g fill="#8b84ff" opacity=".85"><circle cx="34" cy="684" r="3"/><circle cx="64" cy="676" r="3"/><circle cx="94" cy="684" r="3"/><circle cx="34" cy="736" r="3"/><circle cx="94" cy="736" r="3"/><circle cx="64" cy="750" r="3"/></g>
+    <path d="M20,770 q44,6 88,0" fill="none" stroke="#4f47d6" stroke-width="3" opacity=".5"/>
+    <!-- záhyby a stín dekého -->
+    <path d="M30,668 q6,40 -2,84 M98,668 q-6,40 2,84" fill="none" stroke="#5148d9" stroke-width="2.4" opacity=".35" stroke-linecap="round"/>
     <!-- plyšová hvězda -->
-    <path d="M64,700 l6,12 13,2 -9,9 2,13 -12,-6 -12,6 2,-13 -9,-9 13,-2 Z" fill="#ffd166" stroke="#e8b52a" stroke-width="2"/>
-    <rect x="10" y="768" width="14" height="24" rx="4" fill="#96653e"/>
-    <rect x="104" y="768" width="14" height="24" rx="4" fill="#96653e"/>
+    <path d="M64,698 l6,12 13,2 -9,9 2,13 -12,-6 -12,6 2,-13 -9,-9 13,-2 Z" fill="#ffd166" stroke="#e8b52a" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="60" cy="714" r="1.6" fill="#5a3b00"/><circle cx="69" cy="714" r="1.6" fill="#5a3b00"/><path d="M60,719 q4.5,3.5 9,0" fill="none" stroke="#5a3b00" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- nožičky -->
+    <rect x="10" y="772" width="14" height="22" rx="4" fill="#8f5d38"/>
+    <rect x="104" y="772" width="14" height="22" rx="4" fill="#8f5d38"/>
   </g>
 
   <!-- ===== PRACOVNÍ ZONA (kroužkovka + stůl + monitor + postava + kamera) =====
@@ -228,11 +245,12 @@
   <g id="pracovni-zona" transform="translate(-65,-240)">
   <!-- ===== KROUŽKOVÁ SVĚTLA (vlevo od stolu) ===== -->
   <g id="kruzovkova-svetla">
-    <rect x="141" y="614" width="8" height="182" rx="4" fill="#3a3f5c"/>
-    <path d="M127,800 h36 l6,10 h-48 Z" fill="#2d3250"/>
-    <circle cx="145" cy="588" r="30" fill="none" stroke="#ffffff" stroke-width="10"/>
-    <circle cx="145" cy="588" r="30" fill="none" stroke="#fffbe8" stroke-width="4" opacity="0.9"/>
-    <circle cx="145" cy="588" r="40" fill="#fffbe8" opacity="0.14"/>
+    <!-- stolní kroužkové světlo na rohu stolu (ne na zemi, ať nestojí v posteli) -->
+    <rect x="188" y="612" width="5" height="27" rx="2" fill="#3a3f5c"/>
+    <rect x="180" y="634" width="22" height="6" rx="3" fill="#2d3250"/>
+    <circle cx="190" cy="594" r="26" fill="#fffbe8" opacity="0.14"/>
+    <circle cx="190" cy="594" r="17" fill="none" stroke="#ffffff" stroke-width="7"/>
+    <circle cx="190" cy="594" r="17" fill="none" stroke="#fffbe8" stroke-width="3" opacity="0.9"/>
   </g>
 
   <!-- ===== STŮL UPROSTŘED ===== -->

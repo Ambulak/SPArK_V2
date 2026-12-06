@@ -988,7 +988,7 @@ DNY.11.sceny[0].id	d4v1-s1
 DNY.11.sceny[0].cas	6:45
 DNY.11.sceny[0].nazev	Máma u dveří
 DNY.11.sceny[0].ukol	Odpověz Mámě
-DNY.11.sceny[0].text	Je půl sedmé ráno a ani nestihneš vyjít z pokoje. Máma stojí ve dveřích se sklenicí vody. Ptá se, jestli za oknem ještě něco existuje. Pak se zeptá, co s tím telefonem děláš celý den a proč se najednou tolik změnilo.
+DNY.11.sceny[0].text	Je půl sedmé ráno a ani nestihneš vyjít z pokoje. Máma stojí ve dveřích se sklenicí vody. Ptá se, jestli se dnes aspoň jednou podíváš z okna. Pak se zeptá, co s tím telefonem děláš celý den a proč se najednou tolik změnilo.
 DNY.11.sceny[0].volby[0].id	d4v1-s1-a
 DNY.11.sceny[0].volby[0].text	Řekneš jí pravdu
 DNY.11.sceny[0].volby[0].vysledek	Řekneš jí o Talent Weeku. Máma chce vědět, jestli se na tebe lidi opravdu dívají. Pokývneš a na chvíli ti je jaksi úzko.
@@ -1022,7 +1022,7 @@ DNY.11.sceny[2].id	d4v1-s3
 DNY.11.sceny[2].cas	11:00
 DNY.11.sceny[2].nazev	Collab s @mika.v
 DNY.11.sceny[2].ukol	Odpověz @mika.v
-DNY.11.sceny[2].text	Je jedenáct a jsi na obědě. Telefon pípne a píše ti @mika.v, který má obrovské publikum. Říká, že tvoje čísla jsou šikovná, a ptá se na společný collab post. Je to ten, kdo tě sleduje od druhého dne.
+DNY.11.sceny[2].text	Je jedenáct a jsi na obědě. Telefon pípne a píše ti @mika.v, který má obrovské publikum. Říká, že se mu líbí, co postuješ, a ptá se na společný collab post. Je to ten, kdo tě sleduje od druhého dne.
 DNY.11.sceny[2].volby[0].id	d4v1-s3-a
 DNY.11.sceny[2].volby[0].text	Přijmeš hned
 DNY.11.sceny[2].volby[0].footprint.typ	rutina

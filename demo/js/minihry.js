@@ -42,7 +42,7 @@
 
   let aktivni = null; // { platno, stav, onKonec, skore, zbyva, hotova, timery }
 
-  // Pípnutí při chycení trolla. js/zvuk.js se v index.html nenačítá, takže
+  // Pípnutí při chycení trolla. js/zvuk.js se v spark.html nenačítá, takže
   // vlastní krátký pípák (stejně jako engine.pip): respektuje Nastavení →
   // Zvukové efekty (HRA.prefs.zvuk) a vybitou baterii; vše v try/catch.
   let pipCtx = null;

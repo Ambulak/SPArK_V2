@@ -11,7 +11,7 @@
      • doplní textury stěny a podlahy, lištu, koberec, rámeček,
        lampičku, parapet … (vše jen dekorace bez ID).
    Barvy postavy řídí CSS proměnné v css/room-vylepseni.css podle
-   body[data-vzhled="kluk"|"holka"]. Odebrání souboru z index.html
+   body[data-vzhled="kluk"|"holka"]. Odebrání souboru z spark.html
    vrátí původní vzhled.
    ============================================================ */
 (function () {
@@ -381,7 +381,7 @@
 
   // nové široké dveře (původní se schovají)
   const DVERE = `
-    <g id="dvere-nove" transform="translate(-4 0)">
+    <g id="dvere-nove" transform="translate(-4 44)">
       <!-- stín zdi kolem a otvor -->
       <rect x="274" y="284" width="156" height="262" rx="8" fill="#2a6ea0" opacity=".28"/>
       <!-- rám -->
@@ -407,9 +407,9 @@
         <rect x="312" y="420" width="30" height="96" rx="3"/><rect x="368" y="420" width="30" height="96" rx="3"/>
       </g>
       <!-- klika s štítkem -->
-      <rect x="298" y="402" width="9" height="30" rx="4" fill="#e8b52a" stroke="#8a6a10" stroke-width="1.6"/>
-      <circle cx="302" cy="412" r="4.4" fill="#ffd166" stroke="#8a6a10" stroke-width="1.4"/>
-      <rect x="296" y="418" width="14" height="5" rx="2.5" fill="#ffd166" stroke="#8a6a10" stroke-width="1.2"/>
+      <rect x="396" y="402" width="9" height="30" rx="4" fill="#e8b52a" stroke="#8a6a10" stroke-width="1.6"/>
+      <circle cx="400" cy="412" r="4.4" fill="#ffd166" stroke="#8a6a10" stroke-width="1.4"/>
+      <rect x="394" y="418" width="14" height="5" rx="2.5" fill="#ffd166" stroke="#8a6a10" stroke-width="1.2"/>
       <!-- panty -->
       <g fill="#6e4325" stroke="#43260f" stroke-width="1.2">
         <rect x="295" y="330" width="5" height="12" rx="2"/><rect x="295" y="474" width="5" height="12" rx="2"/>
@@ -420,7 +420,7 @@
       <rect x="274" y="284" width="14" height="256" fill="url(#rv-stin-dveri)"/>
     </g>
     <!-- rohožka -->
-    <g class="rv-dek">
+    <g class="rv-dek" transform="translate(0 44)">
       <ellipse cx="357" cy="548" rx="76" ry="9" fill="#000" opacity=".16"/>
       <rect x="288" y="530" width="138" height="22" rx="7" fill="#d1664a" stroke="#8f3a24" stroke-width="2"/>
       <rect x="294" y="535" width="126" height="12" rx="4" fill="none" stroke="#ffe0b8" stroke-width="1.6" stroke-dasharray="6 4"/>

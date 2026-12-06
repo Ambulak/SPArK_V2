@@ -86,11 +86,17 @@ body[data-vzhled="holka"] { --kalhoty: #5a2d7a; --podrazka: #ff6fb1; --tkanicka:
 }
 #mistnost.houpe #noha-l { animation: noha-klep .45s ease-in-out infinite alternate; }
 #mistnost.houpe #noha-p { animation: noha-klep .45s ease-in-out .22s infinite alternate; }
-@keyframes houpani-stran {
-  from { transform: translateX(-7px) rotate(-4deg); }
-  to   { transform: translateX(7px) rotate(4deg); }
+/* celé tělo se hýbe společně: židle + nohy jedou s tělem (kolečková židle) */
+#mistnost.houpe #postava-zidle, #mistnost.react #postava-zidle, #mistnost.nadsene #postava-zidle,
+#mistnost.houpe #postava-zidle-spodek, #mistnost.react #postava-zidle-spodek, #mistnost.nadsene #postava-zidle-spodek,
+#mistnost.houpe #postava-nohy, #mistnost.react #postava-nohy, #mistnost.nadsene #postava-nohy {
+  animation: houpani-podvozek .9s ease-in-out infinite alternate;
 }
+@keyframes houpani-podvozek { from { transform: translateX(-5px); } to { transform: translateX(5px); } }
+@keyframes houpani-stran {
+  from { transform: translateX(-5px) rotate(-2.5deg); }
+  
 @keyframes noha-klep { from { transform: translateY(0); } to { transform: translateY(-3px); } }
 @media (prefers-reduced-motion: reduce) {
-  #mistnost.houpe #postava-houpani, #mistnost.houpe #noha-l, #mistnost.houpe #noha-p { animation: none; }
+  #mistnost.houpe #postava-houpani, #mistnost.houpe #noha-l, #mistnost.houpe #noha-p, #mistnost.houpe #postava-zidle, #mistnost.houpe #postava-zidle-spodek, #mistnost.houpe #postava-nohy { animation: none; }
 }

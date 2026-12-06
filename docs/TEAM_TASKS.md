@@ -15,9 +15,9 @@ osobní obsah = víc sledujících, ale skrytá digitální stopa.
 - `js/zvuk.js` — `window.ZVUK = { init, play(jmeno), vypniZapni(zap), jeZaply(), podnebi(p) }`,
   WebAudio SFX + ambient, bez side-effects, vypnuto defaultně.
 - `js/minihry.js` — `window.MINIHRA2` („Troll lovec"), odměna +1 za 50 bodů, max +3.
-- `js/engine.js` + `index.html` — smyčka Den 1→3→finále (fallback `DNY[10]`),
+- `js/engine.js` + `spark.html` — smyčka Den 1→3→finále (fallback `DNY[10]`),
   localStorage, mini-aplikace, notifikace, debug kontrakt `window.HRA`.
-- **Ještě neexistuje:** script tagy pro `zvuk.js`/`minihry.js` v `index.html`,
+- **Ještě neexistuje:** script tagy pro `zvuk.js`/`minihry.js` v `spark.html`,
   finální overlay z `ZAVER.finale`, napojení `.nadsene`/`.prekwapeni`/`.noc`
   v enginu, živé komentáře. To je práce člena 4 (integrace).
 
@@ -37,7 +37,7 @@ osobní obsah = víc sledujících, ale skrytá digitální stopa.
    `příběh/`, contracty `window.*`, CSS třídy, DOM ID) se nejdřív domluv
    s integrátorem (PR popis + zpráva týmu).
 5. Hra musí **běžet po otevření přímo z disku** (`file://`, dvojité
-   kliknutí na `index.html`): žádný build, žádné npm, žádná síť, žádné
+   kliknutí na `spark.html`): žádný build, žádné npm, žádná síť, žádné
    dependency.
 6. Veškerý text hry je **česky**, krátký: max 1–2 věty na řádek.
 7. Před pushem: `git pull --rebase origin main` (kdyby integrátor
@@ -58,7 +58,7 @@ do zadání PR). Výstup =yleslené SVG + CSS animace v existujících souborech
 - `demo/js/room.js`
 - `demo/assets/` (nová grafika — obrázky, CC0 packy)
 
-**Soubory, kterým se vyhýbá:** `demo/index.html`, `demo/js/engine.js`,
+**Soubory, kterým se vyhýbá:** `demo/spark.html`, `demo/js/engine.js`,
 `demo/js/data.js`, `demo/js/zvuk.js`, `demo/js/minihry.js`, `README.md`.
 
 **Podúkoly:**
@@ -86,7 +86,7 @@ třídou na `#mistnost`.
 > Tvůj úkol: **grafika pokoje, postavy a prostředí** podle vizuální
 > reference, kterou ti dodá integrátor (vlož ji do zadání). Uprav POUZE
 > `demo/css/style.css`, `demo/js/room.js` a novou grafiku v `demo/assets/`.
-> NESMÍŠ měnit `index.html`, `js/engine.js`, `js/data.js`, `js/zvuk.js`,
+> NESMÍŠ měnit `spark.html`, `js/engine.js`, `js/data.js`, `js/zvuk.js`,
 > `js/minihry.js`, `README.md`. Pracuj na větvi `grafika-mistnost`
 > (z aktuálního `main`), nemazej cizí práci, existující contracty zachovej:
 > SVG ID (`#postava`, `#postava-hlava`, `#postava-oci`, `#postava-jiskry`,
@@ -110,10 +110,10 @@ třídou na `#mistnost`.
 **Cíl a výstup:** propracované UI hry — horní lišta (den · úkol · čísla),
 spodní dok s 3 kulatými ikonami, telefon se 6 aplikacemi (Sparkgram feed,
 George transkace, Zprávy, Hudba, Hry, Nastavení) a script tagy pro nové
-moduly. Výstup = `index.html` + nový `demo/css/ui.css`.
+moduly. Výstup = `spark.html` + nový `demo/css/ui.css`.
 
 **Soubory, které upravuje:**
-- `demo/index.html`
+- `demo/spark.html`
 - `demo/css/ui.css` (NOVÝ soubor — solely yours)
 
 **Soubory, kterým se vyhýbá:** `demo/css/style.css` (člen 1),
@@ -134,12 +134,12 @@ moduly. Výstup = `index.html` + nový `demo/css/ui.css`.
 5. Zprávy / Hudba / Hry / Nastavení: jednotný design mini-obrazovek
    (sekce `.msg-*`, `.hud-*`, `.hry-*`, `.nst-*` už v `style.css` jsou —
    nepřepisuj je, jen je v `ui.css` doplň).
-6. **Script tagy**: přidat do `index.html` `<script src="js/zvuk.js">`
+6. **Script tagy**: přidat do `spark.html` `<script src="js/zvuk.js">`
    a `<script src="js/minihry.js">` (za `room.js`, před `engine.js`)
    + `<link>` na `ui.css` (až po `style.css`).
 
 **Hotovo když:** všech 6 aplikací se otevírá z `file://`; `zvuk.js` a
-`minihry.js` se v `index.html` načítají (pořadí: room → data → zvuk →
+`minihry.js` se v `spark.html` načítají (pořadí: room → data → zvuk →
 minihry → engine); `ui.css` se načte po `style.css`; badge a chip animace
 mají CSS; na 360px i desktopu nic nepřetéká.
 
@@ -150,7 +150,7 @@ mají CSS; na 360px i desktopu nic nepřetéká.
 > `demo/`) — česká webová hra „Vlogger Go Life" (portrait: pokoj + telefon
 > s 6 aplikacemi). Běh z `file://`, žádný build/npm/síť. Tvůj úkol:
 > **herní rozhraní** — horní lišta, dok, telefon, Sparkgram, George a
-> mini-aplikace. Uprav POUZE `demo/index.html` a vytvoř/ns `demo/css/ui.css`.
+> mini-aplikace. Uprav POUZE `demo/spark.html` a vytvoř/ns `demo/css/ui.css`.
 > NESMÍŠ měnit `css/style.css`, `js/room.js`, `js/data.js`, `js/engine.js`,
 > `js/zvuk.js`, `js/minihry.js`, `README.md`. Větev: `ui-rozhrani` z
 > aktuálního `main`. Zachovej stávající ID/třídy, na které sáhl engine:
@@ -161,7 +161,7 @@ mají CSS; na 360px i desktopu nic nepřetéká.
 > (příspěvky,laiky, komentáře), (4) George (zůstatek, transakce, badge),
 > (5) design Zpráv/Hudby/Hry/Nastavení (doplň existující `.msg-*`,
 > `.hud-*`, `.hry-*`, `.nst-*` sectionly, nepřepisuj), (6) přidej do
-> `index.html` script tagy `js/zvuk.js` a `js/minihry.js` (po `room.js`,
+> `spark.html` script tagy `js/zvuk.js` a `js/minihry.js` (po `room.js`,
 > před `engine.js`) a `<link>` na `ui.css` až po `style.css`. Hotovo
 > když: všech 6 aplikací funguje z `file://`, moduly se načítají, nic
 > nepřetéká na 360px. Commit messages ukonči `Co-Authored-By: Claude Code
@@ -180,7 +180,7 @@ George, hudba, minihra).
 **Soubory, které upravuje:**
 - `demo/js/data.js` (JEN tento)
 
-**Soubory, kterým se vyhýbá:** cokoli jiného — `index.html`, `engine.js`,
+**Soubory, kterým se vyhýbá:** cokoli jiného — `spark.html`, `engine.js`,
 `style.css`, `room.js`, `zvuk.js`, `minihry.js`, `README.md`.
 
 **Podúkoly:**
@@ -207,7 +207,7 @@ a kontrakt `ZAVER.finale`.
 > Pracuješ na repozitáři https://github.com/Ambulak/SPArK_V2.git (složka
 > `demo/`) — česká webová hra „Vlogger Go Life". Běh z `file://`, žádný
 > build/npm/síť. Tvůj úkol: **herní logika a příběh**. Uprav POUZE
-> `demo/js/data.js`. NESMÍŠ měnit nic jiného (žádný `index.html`,
+> `demo/js/data.js`. NESMÍŠ měnit nic jiného (žádný `spark.html`,
 > `engine.js`, CSS, `zvuk.js`, `minihry.js`, README). Větev:
 > `logika-pribeh` z aktuálního `main`. Contracty, které MUSÍŠ zachovat:
 > `window.DNY` (scény: `{id, cas, nazev, ukol, text: string|(stav)=>string,
@@ -241,7 +241,7 @@ udržované `zvuk.js`/`minihry.js` + aktuální `README.md` + sloučené PR.
 - `demo/README.md`, `UKOLY-TYM.md`, `UKOLY-4-AGENTU.md` (dokumentace)
 
 **Soubory, kterým se vyhýbá:** `demo/css/style.css`, `demo/js/room.js`
-(člen 1), `demo/index.html`, `demo/css/ui.css` (člen 2),
+(člen 1), `demo/spark.html`, `demo/css/ui.css` (člen 2),
 `demo/js/data.js` (člen 3) — změny v nich zadává přes PR popis / domluvu.
 
 **Podúkoly:**
@@ -272,7 +272,7 @@ README aktuální; všechny PR sloučené v pořadí.
 > Pracuješ na repozitáři https://github.com/Ambulak/SPArK_V2.git (složka
 > `demo/`) — česká webová hra „Vlogger Go Life". Běh z `file://`, žádný
 > build/npm/síť. Jsi **integrátor**. Tvůj úkol: propojit graphics (člen 1:
-> `style.css`+`room.js`), UI (člen 2: `index.html`+`ui.css`), data
+> `style.css`+`room.js`), UI (člen 2: `spark.html`+`ui.css`), data
 > (člen 3: `data.js`) a moduly zvuk/hry (`zvuk.js`, `minihry.js` —
 > contracty `window.ZVUK = {init, play, vypniZapni, jeZaply, podnebi}` a
 > `window.MINIHRA2`). Upravuj POUZE `demo/js/engine.js`, `demo/js/zvuk.js`,

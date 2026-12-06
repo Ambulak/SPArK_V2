@@ -51,7 +51,7 @@ Plán a pokyny k jeho importu jsou uvnitř balíčku.
 2. Všichni začínají z totožného, koordinátorem potvrzeného origin/main.
 3. Každý upravuje pouze své soubory. Potřebná změna mimo vlastní roli jde přes požadavek koordinátorovi (člen 1).
 4. Nejdřív přečti současný kód; nepřepisuj funkce, které už fungují.
-5. Nepřidávej React, Three.js, balíčky ani build. Demo musí zůstat spustitelné otevřením demo/index.html.
+5. Nepřidávej React, Three.js, balíčky ani build. Demo musí zůstat spustitelné otevřením demo/spark.html.
 6. Používej vlastní kresby a grafické prvky. Vizuální reference je inspirace pro kompozici a energii, ne zdroj cizích assetů.
 7. Herní texty česky, stručně: nejvýše dvě krátké věty v jedné replice.
 8. Každá role odevzdá změnu v malé větvi a popíše: co změnila, jak se to ověřilo, co zbývá.
@@ -160,7 +160,7 @@ Plán a pokyny k jeho importu jsou uvnitř balíčku.
 
 **Vlastní soubory:**
 
-- demo/js/engine.js, demo/index.html, demo/README.md — **jen koordinátor (člen 1)**
+- demo/js/engine.js, demo/spark.html, demo/README.md — **jen koordinátor (člen 1)**
 
 **Nedotýkej se:** data.js, room.js, room-art.css, apps.css, style.css, cizích assetů. (Člen 2 a 3 neupravují ani engine/index/README — ty posílají koordinátorovi.)
 
@@ -175,13 +175,13 @@ Plán a pokyny k jeho importu jsou uvnitř balíčku.
 7. Oprav jen skutečné chyby. Nepřepisuj CSS nebo SVG; pošli přesnou reprodukci jejich vlastníkovi.
 8. Aktualizuj README podle skutečného stavu a připrav finální kontrolní checklist pro předvádějícího.
 
-**Hotovo, když:** lze otevřít demo/index.html přímo v prohlížeči a bez chyby projít celý demo průchod; save/load a restart fungují; šest aplikací a dvě minihry se otevřou a zavřou; README odpovídá buildu; PR obsahuje screenshoty a kontrolní výsledek.
+**Hotovo, když:** lze otevřít demo/spark.html přímo v prohlížeči a bez chyby projít celý demo průchod; save/load a restart fungují; šest aplikací a dvě minihry se otevřou a zavřou; README odpovídá buildu; PR obsahuje screenshoty a kontrolní výsledek.
 
 **Větev:** feat/demo-integration — **není samostatná**; koordinátorem je člen 1, kontrolní body plní člen 2 a 3 podle tabulky rozdělení. Člen 1 při mergingu drží větev feat/demo-integration jen pokud někdo potřebuje oddělené integrační změny v engine/index/README.
 
 **Zadání pro Claude (člen 1 — koordinátor + integrace):**
 
-> Jsi koordinátor a integrátor dema SPArK_V2 (tým mají tři lidé, nikdo samostatný integrátor). Nejdřív ověř živý GitHub stav a přenes startovací patch na kontrolní větev. Pak integruj práci členů 2 a 3 přes jejich PR. Upravuj pouze demo/js/engine.js, demo/index.html a demo/README.md. Zajisti průchod D1 → D2 → D3 → DNY[10], start/continue/restart, všech šest aplikací, obě minihry, ukládání a správné zobrazení sledujících / peněz — nebo nech člena 2 a 3 ať tyto kontrolní body ručně ověří a ty výsledky zapracuješ. Zachovej datové a SVG kontrakty; cizí soubory neopravuj přímo. Proveď ruční průchod v prohlížeči na výsledné společné větvi a přilož seznam ověřených kroků. Ty jediný slučuješ PR do main.
+> Jsi koordinátor a integrátor dema SPArK_V2 (tým mají tři lidé, nikdo samostatný integrátor). Nejdřív ověř živý GitHub stav a přenes startovací patch na kontrolní větev. Pak integruj práci členů 2 a 3 přes jejich PR. Upravuj pouze demo/js/engine.js, demo/spark.html a demo/README.md. Zajisti průchod D1 → D2 → D3 → DNY[10], start/continue/restart, všech šest aplikací, obě minihry, ukládání a správné zobrazení sledujících / peněz — nebo nech člena 2 a 3 ať tyto kontrolní body ručně ověří a ty výsledky zapracuješ. Zachovej datové a SVG kontrakty; cizí soubory neopravuj přímo. Proveď ruční průchod v prohlížeči na výsledné společné větvi a přilož seznam ověřených kroků. Ty jediný slučuješ PR do main.
 
 ## Git a pořadí slučování
 
@@ -231,7 +231,7 @@ Pokud máte méně času, zachovejte stejné pořadí. Vyřaďte nové funkce a 
 
 ## Předváděcí checklist
 
-- [x] Demo se otevře dvojklikem na demo/index.html.
+- [x] Demo se otevře dvojklikem na demo/spark.html.
 - [x] Hráč zadá jméno a může pokračovat v uloženém průběhu.
 - [x] Postava je ve scéně vycentrovaná a rozpoznatelná.
 - [x] Všechny volby zobrazují, jak mění sledující a digitální stopu.
@@ -276,7 +276,7 @@ neměřil žádný prvek přes viewport (0 overflow).
 
 **Důkazy k zaškrtnutým bodům checklistu** (5. 12., po mergech Role 1–4):
 
-- Otevření z `file://`: headless Edge načte `demo/index.html` přímo bez
+- Otevření z `file://`: headless Edge načte `demo/spark.html` přímo bez
   serveru, hra naběhne na úvodní obrazovku — stejná cesta jako dvojklik.
 - Jméno + pokračování: test „s8" — při existující save je tlačítko
   „Pokračovat ve hře" viditelné, po kliknutí mizí `#uvod`, `#panel` je

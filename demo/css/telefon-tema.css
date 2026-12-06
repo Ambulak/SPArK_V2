@@ -61,6 +61,9 @@
 #panel #panel-nazev { color: #f2f0ff; }
 #panel #panel-cas { background: rgba(255, 255, 255, .12); color: #cfc8f5; }
 #panel #panel-text { white-space: pre-line; }
+/* komentáře po volbě jsou na světlé kartě: text zdědil bílou z tmavého panelu a nebyl vidět */
+#panel .koment-text { color: #22254a; }
+#panel .koment-text b { color: #4a53b8; }
 
 /* telefon = kolegova aplikace v iframe přes celé pódium */
 #telefon { background: #0d0b14; padding: 0; }

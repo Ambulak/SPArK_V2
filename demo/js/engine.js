@@ -6,7 +6,7 @@
 
    Datový kontrakt: window.DNY / window.ROUTING / window.GEORGE /
    window.ZAVER z js/data.js.
-   Vizuální kontrakt: ID/třídy z index.html + css/style.css (tým 2).
+   Vizuální kontrakt: ID/třídy z spark.html + css/style.css (tým 2).
    ============================================================ */
 (function () {
   "use strict";
@@ -112,7 +112,7 @@
 
   // toasty: max 2 naráz
   const toastFronta = [];
-  function toast(ikona, text, priKlepnuti) {
+  function toast(ikona, text, priKlepnuti, trvale) {
     const box = $("toasty");
     const el = document.createElement("div");
     el.className = "toast";
@@ -129,6 +129,7 @@
       const starsi = toastFronta.shift();
       if (starsi && starsi.parentNode) starsi.parentNode.removeChild(starsi);
     }
+    if (trvale) return el;   // ukázkové oznámení v návodu zmizí, až ho návod odstraní
     // doba podle délky textu, ať ji hráč stihne přečíst
     const doba = Math.min(9000, 3800 + String(text).length * 55);
     setTimeout(() => {
@@ -139,15 +140,32 @@
         if (i >= 0) toastFronta.splice(i, 1);
       }, 260);
     }, doba);
+    return el;
   }
 
   // Sledující se ve hře ukazují jen jako celkový počet ve Sparkgramu a jen
   // „zpožděně": snímek se obnoví až na začátku dne, ne hned po volbě.
   function obnovZobrazeneSledujici() {
     stav.sledujiciZobr = stav.sledujici;
+    aktualizujListu();
   }
 
-  function aktualizujListu() { /* HUD žádný počet neukazuje */ }
+  // Horní lišta ukazuje počet sledujících — stejné „zpožděné“ číslo jako Sparkgram
+  // (mění se až na začátku dne), takže neprozradí dopad právě udělané volby.
+  let posledniPocetListy = null;
+  function aktualizujListu() {
+    const el = $("lihta-pocet");
+    if (!el || !stav) return;
+    const n = Math.max(0, Math.round(stav.sledujiciZobr || 0));
+    el.textContent = n.toLocaleString("cs-CZ");
+    if (posledniPocetListy !== null && n !== posledniPocetListy) {
+      const box = $("lihta-vpravo");
+      const trida = n > posledniPocetListy ? "pop" : "minus";
+      box.classList.remove("pop", "minus"); void box.offsetWidth; box.classList.add(trida);
+      setTimeout(() => box.classList.remove(trida), 700);
+    }
+    posledniPocetListy = n;
+  }
 
   // ---------- nastavení mimo uloženou hru (zvuk, tutorial) ----------
   // Přežije restart i novou hru; zvukové efekty jsou výchozně zapnuté.
@@ -234,6 +252,7 @@
       toast("🔋", "Baterie pod 20 %. Nabije se v pokoji, nebo kup powerbanku v aplikaci George.");
     }
     if (stav.baterie > 30) stav._bat20 = false;
+    autoHudbaStart();   // po nabití / po skončení ukolébavky se podkres sám vrátí
     ukazBaterii();
   }
 
@@ -284,6 +303,7 @@
   function ukolebavka() {
     if (!prefs.zvuk || baterieVybita() || !zvukCtx()) return;
     stopHudba();
+    autoPauzaDo = Date.now() + 12000;   // po dobu ukolébavky automatická hudba mlčí
     if (stav) stav._hudba = null;
     UKOLEBAVKA_AKORDY.forEach((a, i) => {
       setTimeout(() => {
@@ -295,22 +315,47 @@
   }
 
   function stopHudba() {
-    if (hudbaTimer) { clearInterval(hudbaTimer); hudbaTimer = null; }
+    if (hudbaTimer) { hudbaTimer = null; }
+    if (window.HUDBA) window.HUDBA.stop();
+    autoBezi = false;
   }
+
+  // ---------- automatická hudba ----------
+  // Po startu hry (první klepnutí povolí zvuk v prohlížeči) hraje podkres bez konce.
+  // Skladbu generuje js/hudba.js: akordové postupy, pad, basa, arpeggio, melodie, jemné bicí,
+  // každých 8 taktů nová tónina, tempo a styl, takže se nikdy přesně neopakuje.
+  // Nestojí baterii (na rozdíl od hudby ze seznamu v telefonu). Ručně pustená nebo zastavená
+  // hudba má přednost.
+  let autoBezi = false;
+  let autoVypnuto = false;      // hráč hudbu v telefonu zastavil sám
+  let autoPauzaDo = 0;          // např. po dobu ukolébavky
+  function hudbaPovolena() { return !!prefs.zvuk && !baterieVybita(); }
+  function hudbaInit() {
+    if (window.HUDBA && !hudbaInit.hotovo) {
+      hudbaInit.hotovo = true;
+      window.HUDBA.init({
+        ctx: () => zvukCtx(),
+        smi: () => hudbaPovolena(),
+        plus: () => !!(stav && stav.nakupy && stav.nakupy.indexOf("hudbaplus") >= 0)
+      });
+    }
+    return !!window.HUDBA;
+  }
+  function autoHudbaBezi() { return autoBezi && !!window.HUDBA && window.HUDBA.bezi(); }
+  function autoHudbaStop() {
+    if (autoBezi && window.HUDBA) window.HUDBA.stop();
+    autoBezi = false;
+  }
+  function autoHudbaStart() {
+    if (!hudbaInit() || autoHudbaBezi() || hudbaTimer || !stav || stav._hudba || autoVypnuto) return;
+    if (!hudbaPovolena() || Date.now() < autoPauzaDo || !zvukCtx()) return;
+    autoBezi = window.HUDBA.start("auto");
+  }
+
   function hrajNaladu(n) {
     stopHudba();
-    hudbaIdx = 0;
-    const krok = () => {
-      try {
-        const x = n.noty[hudbaIdx % n.noty.length];
-        const dur = (n.interval / 1000) * 1.8;
-        (Array.isArray(x) ? x : [x]).forEach((f) => ton(f, dur, n.vlna, n.vol));
-        if (n.bas && hudbaIdx % 4 === 0) ton(n.noty[0] / 2, dur * 1.5, "sine", n.vol * 1.4);
-      } catch (e) { /* hudba je nepovinná */ }
-      hudbaIdx++;
-    };
-    krok();
-    hudbaTimer = setInterval(krok, n.interval);
+    if (!hudbaInit()) return;
+    if (window.HUDBA.start(n.id)) hudbaTimer = true;
   }
 
   // ---------- George: události + provize ----------
@@ -403,6 +448,7 @@
         setTimeout(() => { if (!telefonOtevren()) toast("📋", `Nový úkol: ${scena.ukol}`, ukazUkol); }, 500);
       }
       $("lihta-ukol").textContent = `${stitekDne(dataDne())} · ${scena.ukol}`;
+      aktualizujListu();
       $("panel-text").textContent =
         typeof scena.text === "function" ? scena.text(stav) : scena.text;
 
@@ -575,7 +621,7 @@
     ukazBaterii();
     obnovZobrazeneSledujici();
     $("overlay-zaver").classList.add("skryto");
-    $("panel").classList.remove("skryto");
+    ukazPanel();
     const d = dataDne();
     toast("🌅", stitekDne(d));
     zobrazScenu(0);
@@ -798,6 +844,7 @@
       const klik = () => {
         if (hraje) {
           stopHudba();
+          autoVypnuto = true;
           stav._hudba = null;
         } else if (baterieVybita()) {
           toast("🪫", "Baterie je vybitá. Hudba jde pustit, až se telefon nabije.");
@@ -821,7 +868,7 @@
     const paticka = document.createElement("div");
     paticka.className = "hud-paticka";
     const nal = NALADY.find((n) => n.id === stav._hudba);
-    paticka.textContent = nal ? "Hraje: " + nal.title : "Klepni na náladu. Dalším klepnutím ji zastavíš.";
+    paticka.textContent = nal ? "Hraje: " + nal.title : (autoHudbaBezi() ? "Na pozadí hraje automatická hudba. Klepni na náladu a vybereš si vlastní." : "Klepni na náladu. Dalším klepnutím ji zastavíš.");
     o.appendChild(paticka);
     if (nal) {
       const stop = document.createElement("button");
@@ -829,6 +876,7 @@
       stop.textContent = "■ Zastavit hudbu";
       stop.addEventListener("click", () => {
         stopHudba();
+        autoVypnuto = true;
         stav._hudba = null;
         renderHudba();
         ulozHru();
@@ -1090,7 +1138,7 @@
         prefs.zvuk = !prefs.zvuk;
         ulozPrefs();
         telefonPosli({ type: "zvuk", zap: prefs.zvuk });
-        if (prefs.zvuk) pip(660, 0.1);
+        if (prefs.zvuk) { pip(660, 0.1); autoHudbaStart(); }
       }
     ));
     const zar = document.createElement("div");
@@ -1171,12 +1219,30 @@
     else if (app === "hry") renderHry();
     else if (app === "nastaveni") renderNastaveni();
     else renderPlaceholder(app);
+    zrusZavirani($("app-prekryti"));
     $("app-prekryti").classList.remove("skryto");
+  }
+
+  // Zavření „bublinou“: okno se nejdřív zmenší zpět k místu, odkud vyjelo, pak se skryje.
+  // Animace hru nikdy nezdrží (pojistka časovačem) a reaguje na rychlé otevření zpět.
+  function schovejBublinou(el) {
+    if (!el || el.classList.contains("skryto") || el.classList.contains("zavira-bub")) return;
+    el.classList.add("zavira-bub");
+    el._bubTimer = setTimeout(() => {
+      el.classList.add("skryto");
+      el.classList.remove("zavira-bub");
+    }, 240);
+  }
+  function ukazPanel() { zrusZavirani($("panel")); $("panel").classList.remove("skryto"); }
+  function zrusZavirani(el) {
+    if (!el) return;
+    clearTimeout(el._bubTimer);
+    el.classList.remove("zavira-bub");
   }
 
   function zavriApp() {
     stopHry(); // ukonči případnou rozjetou hru
-    $("app-prekryti").classList.add("skryto");
+    schovejBublinou($("app-prekryti"));
   }
 
   // ---------- telefon (kolegova aplikace v iframe), menu, úkol ----------
@@ -1204,6 +1270,7 @@ Co udělat: ${scena.ukol}`;
 Kam jít: ${d.kde} (klepni na oznámení nebo v Kalendáři na dnešní úkol)
 Co udělat: ${d.co}`;
     $("lihta-ukol").textContent = `${stitekDne(dataDne())} · ${d.nazev}`;
+    aktualizujListu();
     $("telefon-fab").classList.add("novy-ukol");
   }
 
@@ -1372,17 +1439,18 @@ Co udělat: ${d.co}`;
     const d = dataDne();
     $("menu-info").textContent =
       `${stitekDne(d)} · ${stav.jmeno}`;
+    zrusZavirani($("menu"));
     $("menu").classList.remove("skryto");
   }
 
   function zavriMenu() {
-    $("menu").classList.add("skryto");
+    schovejBublinou($("menu"));
   }
 
   // Úkol se vždy dá najít: panel s aktuálním úkolem se ukáže (i když ho hráč předtím schoval)
   function ukazUkol() {
     if (!stav || stav.mode === "zaver") return;
-    $("panel").classList.remove("skryto");
+    ukazPanel();
     $("ukol-badge").classList.add("skryto");
   }
 
@@ -1390,8 +1458,9 @@ Co udělat: ${d.co}`;
   function prepinUkol() {
     if (!stav || stav.mode === "zaver") return;
     const panel = $("panel");
-    const bylSkryty = panel.classList.contains("skryto");
-    panel.classList.toggle("skryto");
+    const bylSkryty = panel.classList.contains("skryto") || panel.classList.contains("zavira-bub");
+    if (bylSkryty) { zrusZavirani(panel); panel.classList.remove("skryto"); }
+    else schovejBublinou(panel);
     $("ukol-badge").classList.toggle("skryto", bylSkryty);
   }
 
@@ -1399,7 +1468,7 @@ Co udělat: ${d.co}`;
   function zobrazHerniUI() {
     $("uvod").classList.add("skryto");
     $("lihta").classList.remove("skryto");
-    $("panel").classList.remove("skryto");
+    ukazPanel();
     $("dock").classList.remove("skryto");
     document.body.classList.add("hra");
     aplikujVzhled();
@@ -1408,6 +1477,7 @@ Co udělat: ${d.co}`;
     ukazKulisu();
     ukazBaterii();
     aktualizujListu();
+    autoHudbaStart();
   }
 
   // ---------- prolog a návod se šipkami ----------
@@ -1422,7 +1492,7 @@ Co udělat: ${d.co}`;
     { cil: '.ikona[data-dok="ukol"]', text: "Úkol: tady si připomeneš, co máš dnes udělat." },
     { cil: '.ikona[data-dok="telefon"]', text: "Telefon: foť, piš zprávy a čti komentáře. Pod ikonou vidíš baterii." },
     { cil: '.ikona[data-dok="menu"]', text: "Menu: nastavení, zvuk a návrat do hlavního menu." },
-    { cil: "#toasty", text: "Nahoře vyskočí oznámení: nová zpráva, nová scéna nebo upozornění na baterii." }
+    { cil: "#toasty", ukazka: true, text: "Nahoře vyskočí oznámení: nová zpráva, nová scéna nebo upozornění na baterii. Takhle vypadá zkušební oznámení. Klepnutím na skutečné oznámení se otevře to, co přišlo." }
   ];
   let prologIdx = 0, navodIdx = 0, poNavodu = null;
 
@@ -1444,6 +1514,17 @@ Co udělat: ${d.co}`;
     const dal = poNavodu; poNavodu = null;
     if (dal) dal();
   }
+  let navodToast = null;
+  function uklidNavodToast() {
+    if (!navodToast) return;
+    const t = navodToast; navodToast = null;
+    t.classList.add("odchaz");
+    setTimeout(() => {
+      if (t.parentNode) t.parentNode.removeChild(t);
+      const i = toastFronta.indexOf(t);
+      if (i >= 0) toastFronta.splice(i, 1);
+    }, 260);
+  }
   function ukazNavod() {
     navodIdx = 0;
     $("navod").classList.remove("skryto");
@@ -1451,6 +1532,18 @@ Co udělat: ${d.co}`;
   }
   function vykresliNavod() {
     const k = NAVOD[navodIdx];
+    if (k.ukazka && !navodToast) {
+      // zkušební oznámení: skutečný toast, ať hráč vidí, jak oznámení vypadá
+      toastFronta.splice(0).forEach(t => { if (t.parentNode) t.parentNode.removeChild(t); });   // ať je zkušební oznámení nahoře samo
+      navodToast = toast("🔔", "Sparkgram: Nová zpráva od Báry", null, true);
+      toastFronta.length = 0; toastFronta.push(navodToast);
+      // oznámení při vjezdu mění polohu: zvýraznění ho krátce sleduje
+      let n = 0;
+      const sled = setInterval(() => {
+        if (++n > 8 || !navodToast || $("navod").classList.contains("skryto") || !NAVOD[navodIdx].ukazka) { clearInterval(sled); return; }
+        vykresliNavod();
+      }, 100);
+    } else if (!k.ukazka) uklidNavodToast();
     const el = document.querySelector(k.cil);
     const sv = $("navod-sv"), sip = $("navod-sipka"), bub = $("navod-bublina");
     $("navod-krok").textContent = `${navodIdx + 1} / ${NAVOD.length}`;
@@ -1459,7 +1552,9 @@ Co udělat: ${d.co}`;
     const W = window.innerWidth, H = window.innerHeight;
     let r = el ? el.getBoundingClientRect() : null;
     // prázdný box oznámení nemá výšku: zvýrazni místo, kde se oznámení objeví
-    if (el && el.id === "toasty" && (!r.width || !r.height)) {
+    if (el && el.id === "toasty" && navodToast && navodToast.parentNode) {
+      r = navodToast.getBoundingClientRect();   // zvýrazni zkušební oznámení
+    } else if (el && el.id === "toasty" && (!r.width || !r.height)) {
       const sr = $("stage").getBoundingClientRect();
       const w = Math.min(300, sr.width - 20);
       r = { left: sr.left + 10, top: sr.top + 66, width: w, height: 54, right: sr.left + 10 + w, bottom: sr.top + 120 };
@@ -1484,6 +1579,7 @@ Co udělat: ${d.co}`;
     if (navodIdx < NAVOD.length - 1) { navodIdx++; vykresliNavod(); } else konecNavod();
   }
   function konecNavod() {
+    uklidNavodToast();
     $("navod").classList.add("skryto");
     prefs.uvodHotovy = true; ulozPrefs();
   }
@@ -1495,6 +1591,7 @@ Co udělat: ${d.co}`;
   }
 
   function startHry() {
+    autoVypnuto = false;
     const zadane = $("input-jmeno").value.trim();
     const jmeno = zadane.length ? zadane : "Sparky";
     stav = novyStav(jmeno);
@@ -1746,6 +1843,10 @@ Co udělat: ${d.co}`;
     $("navod-preskocit").addEventListener("click", konecNavod);
     window.addEventListener("resize", () => { if (!$("navod").classList.contains("skryto")) vykresliNavod(); });
     $("btn-menu-navod").addEventListener("click", () => { zavriMenu(); ukazNavod(); });
+    // prohlížeč pustí zvuk až po klepnutí: první klepnutí nebo klávesa spustí automatickou hudbu
+    const prvniGesto = () => { autoHudbaStart(); if (autoHudbaBezi()) { document.removeEventListener("pointerdown", prvniGesto, true); document.removeEventListener("keydown", prvniGesto, true); } };
+    document.addEventListener("pointerdown", prvniGesto, true);
+    document.addEventListener("keydown", prvniGesto, true);
     potvrzene($("btn-menu-restart"), "Opravdu chceš smazat dosavadní postup?", restart);
     $("btn-menu-hlavni").addEventListener("click", () => { ulozHru(); location.reload(); });
 
@@ -1833,11 +1934,11 @@ Co udělat: ${d.co}`;
     })();
 
     // !!!!!!!! DEV CHEAT — ODSTRANIT PŘED FINÁLNÍ VERZÍ (viz DEV-CHEATS-ODSTRANIT.md) !!!!!!!!
-    // zkratka pro testování: index.html?den=2 … ?den=7 začne novou hru rovnou ve zvoleném dni
+    // zkratka pro testování: spark.html?den=2 … ?den=7 začne novou hru rovnou ve zvoleném dni
     const skok = parseInt((location.search.match(/[?&]den=(\d)/) || [])[1], 10);
     const prvniIdDne = { 2: 2, 3: 6, 4: 11, 5: 15, 6: 19, 7: 23 };
     // !!!!!!!! DEV CHEAT — ODSTRANIT PŘED FINÁLNÍ VERZÍ (viz DEV-CHEATS-ODSTRANIT.md) !!!!!!!!
-    // index.html?konec: ukázka konce hry s ukázkovou stopou (pro testování reportu)
+    // spark.html?konec: ukázka konce hry s ukázkovou stopou (pro testování reportu)
     if (/[?&]konec/.test(location.search)) {
       stav = novyStav("Sparky");
       stav.den1Hotovo = true;

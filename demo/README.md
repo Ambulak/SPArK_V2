@@ -15,7 +15,7 @@ sledujících a ten se obnovuje až na začátku dalšího dne. Digitální stop
 
 ## Spuštění
 
-Dvojklik na `index.html` — čistý HTML/CSS/JS, bez buildu, závislostí,
+Dvojklik na `spark.html` — čistý HTML/CSS/JS, bez buildu, závislostí,
 sítě i serveru (funguje z `file://`).
 
 Volitelně přes server (např. na mobilu):
@@ -73,7 +73,7 @@ python -m http.server 8000
 ## Struktura
 
 ```
-index.html        # kostra: pódium, lišta, panel, dok, telefon, overlaye
+spark.html        # kostra: pódium, lišta, panel, dok, telefon, overlaye
 css/style.css     # paleta, layout, animace, výrazy postavy, podnebí
 css/room-art.css  # ambientní vrstvy scény pokoje (světlo, hloubka, juice)
 css/apps.css      # UI telefonu, doku a šesti aplikací
@@ -88,7 +88,7 @@ js/engine.js      # stavový automat, aplikace, ukládání, debug kontrakt wind
 js/zvuk.js        # (nenačtený modul pro plnou verzi — window.ZVUK)
 ```
 
-Pořadí skriptů v `index.html`: `room.js` → `data.js` → `data-den4…7.js` →
+Pořadí skriptů v `spark.html`: `room.js` → `data.js` → `data-den4…7.js` →
 `data-routing.js` → `data-zaver.js` → `minihry.js` → `engine.js`.
 CSS: `style.css` → `room-art.css` → `apps.css` → `telefon-tema.css`.
 

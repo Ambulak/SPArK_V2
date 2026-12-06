@@ -3,7 +3,7 @@
    Role 2: telefon, aplikace a vizuální rozhraní (větev feat/apps-ui).
 
    Přídavná vrstva NAVAZUJÍCÍ na css/style.css — ten se připojuje
-   první, tento soubor až za ním (order linků v index.html řeší
+   první, tento soubor až za ním (order linků v spark.html řeší
    koordinátor). Principy:
      • nic nemazat ani nepřepisovat funční styl — jen doladit vzhled,
      • zachovat všechna ID/třídy, na které sáhl engine.js,
@@ -46,7 +46,7 @@
   /* přechody */
   --apps-prechod: .16s cubic-bezier(.4, 0, .2, 1);
 
-  /* barvy aplikací (ladí se s ikonami v index.html) */
+  /* barvy aplikací (ladí se s ikonami v spark.html) */
   --apps-sparkgram: #ff4d6d;
   --apps-sparkgram-svetla: #ff9a56;
   --apps-george:   #1fa860;

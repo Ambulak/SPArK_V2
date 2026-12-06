@@ -4,7 +4,7 @@
 Každý brief je samostatný: zkopíruj celý prompt do svého agenta na svém PC.
 
 Repo: https://github.com/Ambulak/SPArK_V2.git · větev: `main` · hra: `demo/`
-(stačí double-klik na `demo/index.html`, běží z `file://`).
+(stačí double-klik na `demo/spark.html`, běží z `file://`).
 
 ## Co už hra umí (nebourat)
 
@@ -113,7 +113,7 @@ kontrakt pro enginu (jak finále startuje), seznam oprav.
 **Dělá z hry zážitek.** Finální obrazovka, reakce postavy, Sparkgram
 který „žije".
 
-**Soubory (smíš měnit):** `demo/js/engine.js`, `demo/index.html`
+**Soubory (smíš měnit):** `demo/js/engine.js`, `demo/spark.html`
 
 **Úkoly:**
 1. **Finální flow**: po dni 3 (routing vrací finále dle kontraktu od
@@ -131,7 +131,7 @@ který „žije".
    pokud neexistují, nic se neděje).
 4. **Notifikace a badge**: doladit Zprávy/George badge + toasty;
    new-day summary (krátký toast „Den X: +Y sledujících, +Z Kč").
-5. **Kontrakty ostatních**: do `index.html` přidej `<script>` tagy
+5. **Kontrakty ostatních**: do `spark.html` přidej `<script>` tagy
    `js/zvuk.js` a `js/minihry.js` (osoba 4); engine je volá opatrně
    (`if (window.ZVUK) …`, `if (window.MINIHRA2) …`) — bez nich hra
    běží dál. Volitelně: `h >= 21 → #mistnost.classList.add("noc")`
@@ -150,10 +150,10 @@ Jsi engine vývojář hry „Vlogger Go Life" (demo), repozitář na tvém PC
 (Windows + Git Bash). Hra běží z file:// — žádná síť/build/závislosti.
 Nemáš node/jq/gh; Python 3.13 ano — skripty piš do dočasné složky,
 spouštěj `python -I` (heredoc ničí češtinu). Smíš měnit JEN:
-demo/js/engine.js a demo/index.html. Commituj jen tyto soubory, malé
+demo/js/engine.js a demo/spark.html. Commituj jen tyto soubory, malé
 commity, před pushnutím `git pull`.
 
-Čti celý: demo/js/engine.js, demo/index.html, demo/js/data.js (hlavička
+Čti celý: demo/js/engine.js, demo/spark.html, demo/js/data.js (hlavička
 formátu + ZAVER/ROUTING — osoba 1 právě přidává Den 3 id 6–9 a
 ZAVER.finale; když ještě nejsou v main, napoj genericky podle kontraktu
 níže), demo/css/style.css (~ř. 110–145: třídy .nadsene/.prekwapeni).
@@ -314,7 +314,7 @@ Commituj jen tyto soubory, malé commity, před pushnutím `git pull`.
 Čti (read-only): demo/js/engine.js (jak se aplikace otevírají —
 otevriApp/renderHry, přepínač zvuku v renderNastaveni, pip() funkce),
 demo/js/data.js (window.MINIGRA — vzor konfigurace mini-hry, ZAVER),
-demo/index.html (kde budou tvé script tagy — přidá je osoba 2).
+demo/spark.html (kde budou tvé script tagy — přidá je osoba 2).
 
 Vytvoř:
 1) demo/js/zvuk.js — window.ZVUK = { init, play(jmeno), vypniZapni(zap),

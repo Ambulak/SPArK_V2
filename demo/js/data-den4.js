@@ -8,7 +8,7 @@
     sceny: [
       {
         id: "d4v1-s1", cas: "6:45", nazev: "Máma u dveří", ukol: "Odpověz Mámě",
-        text: "Je půl sedmé ráno a ani nestihneš vyjít z pokoje. Máma stojí ve dveřích se sklenicí vody. Ptá se, jestli za oknem ještě něco existuje. Pak se zeptá, co s tím telefonem děláš celý den a proč se najednou tolik změnilo.",
+        text: "Je půl sedmé ráno a ani nestihneš vyjít z pokoje. Máma stojí ve dveřích se sklenicí vody. Ptá se, jestli se dnes aspoň jednou podíváš z okna. Pak se zeptá, co s tím telefonem děláš celý den a proč se najednou tolik změnilo.",
         volby: [
           { id: "d4v1-s1-a", text: "Řekneš jí pravdu", sledujici: 0, laiky: 0, stopa: 0, footprint: null,
             vysledek: "Řekneš jí o Talent Weeku. Máma chce vědět, jestli se na tebe lidi opravdu dívají. Pokývneš a na chvíli ti je jaksi úzko.", komentar: [] },
@@ -35,7 +35,7 @@
       },
       {
         id: "d4v1-s3", cas: "11:00", nazev: "Collab s @mika.v", ukol: "Odpověz @mika.v",
-        text: "Je jedenáct a jsi na obědě. Telefon pípne a píše ti @mika.v, který má obrovské publikum. Říká, že tvoje čísla jsou šikovná, a ptá se na společný collab post. Je to ten, kdo tě sleduje od druhého dne.",
+        text: "Je jedenáct a jsi na obědě. Telefon pípne a píše ti @mika.v, který má obrovské publikum. Říká, že se mu líbí, co postuješ, a ptá se na společný collab post. Je to ten, kdo tě sleduje od druhého dne.",
         volby: [
           { id: "d4v1-s3-a", text: "Přijmeš hned", sledujici: 25, laiky: 150, stopa: 1,
             footprint: { typ: "rutina", popis: "Veřejně oznámeno, kdy budeš postovat s @mika.v." },

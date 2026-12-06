@@ -3,7 +3,7 @@
    Role 1: umělecká vrstva pokoje, postavy a prostředí
    (větev feat/room-art).
 
-   Přídavná vrstva NAVAZUJÍCÍ na css/style.css — v index.html se
+   Přídavná vrstva NAVAZUJÍCÍ na css/style.css — v spark.html se
    připojuje až za ním (order: style.css → room-art.css → apps.css).
    Principy (stejné jako u apps.css):
      • nic nepřepisuje funční styl ani ID/třídy enginu — jen při-

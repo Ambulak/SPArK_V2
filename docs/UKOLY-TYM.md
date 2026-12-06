@@ -12,7 +12,7 @@ Větev: `main` (demo je v složce `demo/`).
 
 | Soubor | Vlastník | Kdo smí měnit |
 |---|---|---|
-| `index.html` | **1** (logik) | jen 1; druhý žádá změny |
+| `spark.html` | **1** (logik) | jen 1; druhý žádá změny |
 | `js/engine.js` | **1** (logik) | jen 1 |
 | `js/data.js` | **1** (logik) | jen 1 |
 | `css/style.css` | **2** (vizuál) | jen 2 |
@@ -33,7 +33,7 @@ a on ji provede. Tím se předejde konfliktům při mergování.
 
 - **1 čte data z `js/data.js`** — formát scény je zdokumentovaný v hlavičce
   `data.js` (text může být řetězec nebo funkce `(stav) => string`).
-- **2 vidí ID/třídy v `index.html`** — animace postavy běží na ID
+- **2 vidí ID/třídy v `spark.html`** — animace postavy běží na ID
   `#postava`, `#postava-hlava`, `#postava-oci`, `#postava-jiskry`,
   `#monitor-displej`, `#kruzovkova-svetla`, `#kocka-ocas`; stavové třídy
   `[react]` / `[sad]` / `[vecer]` přidává engine na `#mistnost`.
@@ -62,7 +62,7 @@ a on ji provede. Tím se předejde konfliktům při mergování.
 
 ## Další úkoly
 
-### Člen 1 — logika a obsah (`js/engine.js`, `js/data.js`, `index.html`)
+### Člen 1 — logika a obsah (`js/engine.js`, `js/data.js`, `spark.html`)
 1. ~~**DEN 2 routing**~~ ✓ hotovo (`window.DNY` + `window.ROUTING.poDni`).
 2. ~~**DEN 2 obsah**~~ ✓ hotovo (verze „Zrcadlo" + „Ticho"); zbývá napsat
    verze „Horečka" (v1) a „Rámec" (v2) pro vyšší čísla.
@@ -71,7 +71,7 @@ a on ji provede. Tím se předejde konfliktům při mergování.
 5. Obsah placeholder aplikací (Hudba / Zprávy / Hry / Nastavení) —
    mini-obrazovky místo „Již brzy".
 6. Zvukové efekty (volitelné, přepínač v Nastavení).
-7. Revize `index.html`, když člen 2 potřebuje změnu kontraktu.
+7. Revize `spark.html`, když člen 2 potřebuje změnu kontraktu.
 
 ### Člen 2 — vizuál a pocit (`css/style.css`, `js/room.js`)
 1. Doladění místnosti a postavy (proporce, stíny, barvy) — den/večer hotové.

@@ -18,7 +18,22 @@ except ImportError:
 
 CILENY_PORT = 8000
 WEB_SLOZKA = "demo"
+VSTUPNI_STRANKA = "/spark.html"  # hra nemá index.html; adresa / se přesměruje sem
 MDNS_JMENO = "spark"
+
+
+class Obsluha(http.server.SimpleHTTPRequestHandler):
+    """Statický server; kořen „/“ otevře spark.html."""
+
+    def do_GET(self):
+        if self.path in ("/", "") or self.path.startswith("/?"):
+            self.path = VSTUPNI_STRANKA + self.path[1:] if self.path.startswith("/?") else VSTUPNI_STRANKA
+        super().do_GET()
+
+    def do_HEAD(self):
+        if self.path in ("/", ""):
+            self.path = VSTUPNI_STRANKA
+        super().do_HEAD()
 
 
 def najdi_ip():
@@ -92,7 +107,7 @@ def main():
         print("Zavři jiný běžící server a zkus to znovu.")
         sys.exit(1)
 
-    server = http.server.ThreadingHTTPServer(("0.0.0.0", port), http.server.SimpleHTTPRequestHandler)
+    server = http.server.ThreadingHTTPServer(("0.0.0.0", port), Obsluha)
 
     # mDNS: hru najdou i jako http://spark.local:port (Windows/Mac/iPhone)
     mdns_jde = False

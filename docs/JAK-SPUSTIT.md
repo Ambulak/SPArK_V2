@@ -1,6 +1,6 @@
 # SPArK — lokální start (start.bat)
 
-Spustí hlavní web (složku `demo/`) na počítači tak, aby se k němu mohli
+Spustí hlavní web (složku `demo/`, vstup `spark.html`) na počítači tak, aby se k němu mohli
 připojit i ostatní zařízení ve stejné síti (telefony, tablety, jiná PC).
 
 **Vše, co je potřeba, udělá sám — stačí dvojklik na `start.bat`.**

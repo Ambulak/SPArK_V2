@@ -6,7 +6,7 @@ Object.assign(window.TSCENY, {
   "d4v1-s1": {
     typ: "chat", od: "Máma", podtitul: "máma",
     banner: { icon: "💬", text: "Máma: Stojí ve dveřích a chce si s tebou promluvit." },
-    zpravy: ["Je půl sedmé a já už stojím u tvých dveří 🥛", "Existuje za oknem ještě něco jiného než telefon?", "Co s ním děláš celý den? Hodně se změnilo."],
+    zpravy: ["Je půl sedmé a já už stojím u tvých dveří 🥛", "Podíváš se dnes aspoň jednou z okna?", "Co s ním děláš celý den? Hodně se změnilo."],
     odpoved: { "d4v1-s1-a": "Je to Talent Week, mami.", "d4v1-s1-b": "Jen si píšu s kámoši.", "d4v1-s1-c": "Musím jít, pa." },
     reakce: { "d4v1-s1-b": "Jasně, nebudu tlačit." }
   },
@@ -20,7 +20,7 @@ Object.assign(window.TSCENY, {
   "d4v1-s3": {
     typ: "chat", od: "@mika.v", podtitul: "velké publikum",
     banner: { icon: "💬", text: "@mika.v: Poslal ti zprávu o společném postu." },
-    zpravy: ["Tvoje čísla jsou šikovná 👀", "Co kdybychom udělali společný collab post?"],
+    zpravy: ["Líbí se mi, co postuješ 👀", "Co kdybychom udělali společný collab post?"],
     odpoved: { "d4v1-s3-a": "Jasně, jdu do toho!", "d4v1-s3-b": "A co z toho máš ty?" },
     reakce: { "d4v1-s3-a": "Dneska v osm. Nezapomeň." }
   },
