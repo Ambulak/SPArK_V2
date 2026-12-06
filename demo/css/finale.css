@@ -1,0 +1,125 @@
+/* ============================================================
+   SPArK — finale.css
+   Styly závěrečného zážitku (#finale, js/finale.js).
+   Noční paleta hry; karty světlé kvůli čitelnosti a tisku.
+   ============================================================ */
+#finale {
+  position: absolute; inset: 0; z-index: 75;
+  background: radial-gradient(120% 80% at 50% 0%, #2a2f6b 0%, #151838 55%, #0c0e22 100%);
+  color: #e9ebff;
+  display: flex; flex-direction: column;
+}
+#finale-scroll { scrollbar-width: thin; scrollbar-color: #5a63c7 transparent; flex: 1; overflow-y: auto; overflow-x: hidden; padding: 20px 14px 84px; -webkit-overflow-scrolling: touch; }
+.fin-obal { width: min(560px, 100%); margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+#finale h2 { font-size: 26px; text-align: center; }
+#finale h3 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #aab2ff; margin-bottom: 4px; }
+#finale h4 { font-size: 14px; color: #1d2150; margin: 12px 0 4px; }
+#finale p, #finale li { font-size: 14.5px; line-height: 1.55; }
+.fin-male { font-size: 13px !important; color: #b9bde6; }
+#finale .fin-spoj .fin-male { color: #5b6090; }
+
+.fin-uvod { text-align: center; padding: 18px 6px 4px; }
+.fin-hvezda { font-size: 46px; color: #ffd166; text-shadow: 0 0 22px rgba(255, 209, 102, .6); }
+.fin-jmeno { color: #b9bde6; margin-bottom: 8px; }
+.fin-uvod p { margin-bottom: 8px; }
+
+.fin-sekce { background: transparent; }
+.fin-krok { display: none; }
+.fin-krok.fin-vidi { display: block; }
+.fin-animuje .fin-krok.fin-vidi { animation: fin-vjezd .6s ease both; }
+@keyframes fin-vjezd { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* časová osa */
+.fin-osa { list-style: none; position: relative; margin: 10px 0 0; padding: 0 0 0 22px; display: flex; flex-direction: column; gap: 10px; }
+.fin-osa::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(#5a63c7, #8a6cff); border-radius: 2px; }
+.fin-den { position: relative; background: #f4f6ff; color: #1d2150; border-radius: 16px; padding: 12px 13px; }
+.fin-den::before { content: ""; position: absolute; left: -21px; top: 17px; width: 12px; height: 12px; border-radius: 50%; background: #ffd166; border: 2px solid #151838; }
+.fin-den-hlavicka { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.fin-den-cislo { font-weight: 800; font-size: 16px; color: #3b43a8; }
+.fin-den-pocet { font-size: 12px; background: #e0e4fb; color: #3b43a8; border-radius: 999px; padding: 2px 10px; font-weight: 700; }
+.fin-prazdny { color: #5b6090; }
+.fin-stopa { border: 1px solid #dfe2f2; border-left: 4px solid #5a63c7; border-radius: 10px; background: #fff; margin-top: 6px; padding: 7px 10px; }
+.fin-stopa summary { cursor: pointer; display: flex; flex-direction: column; gap: 3px; list-style: none; font-size: 14px; }
+.fin-stopa summary::-webkit-details-marker { display: none; }
+.fin-stopa summary::after { content: "Proč to záleží ▾"; font-size: 12px; color: #5a63c7; font-weight: 700; }
+.fin-stopa[open] summary::after { content: "Skrýt ▴"; }
+.fin-stopa-volba { font-weight: 700; }
+.fin-stopa-typ { font-size: 11.5px; letter-spacing: .04em; text-transform: uppercase; color: #6b6f99; }
+.fin-stopa p { margin: 6px 0 0; font-size: 13.5px !important; }
+.fin-tip { background: #eaf8ef; border-radius: 8px; padding: 6px 8px; }
+
+/* graf */
+.fin-krok > .fin-graf, .fin-graf { width: 100%; height: auto; display: block; background: #f4f6ff; border-radius: 14px; margin: 8px 0 4px; }
+.fin-g-mrizka { stroke: #d4d8f0; stroke-width: 1; stroke-dasharray: 3 3; }
+.fin-g-popis, .fin-g-osa { fill: #5b6090; font-size: 9.5px; }
+.fin-g-hodnota { fill: #d6336c; font-size: 10.5px; font-weight: 800; }
+.fin-g-sloupec { fill: #b9bff0; }
+.fin-g-cara { fill: none; stroke: #d6336c; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.fin-g-bod { fill: #fff; stroke: #d6336c; stroke-width: 2; }
+.fin-animuje .fin-vidi .fin-g-cara { animation: fin-cara 1.8s ease both; }
+.fin-animuje .fin-vidi .fin-g-bod { animation: fin-bod .4s ease both; animation-delay: var(--zpozdeni, 0s); }
+@keyframes fin-cara { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes fin-bod { from { opacity: 0; } to { opacity: 1; } }
+.fin-legenda { display: flex; gap: 14px; font-size: 12.5px; color: #b9bde6; margin-bottom: 8px; }
+.fin-leg::before { content: ""; display: inline-block; vertical-align: middle; margin-right: 6px; }
+.fin-leg-cara::before { width: 16px; height: 3px; background: #ff6b8e; border-radius: 2px; }
+.fin-leg-sloupec::before { width: 10px; height: 10px; background: #b9bff0; border-radius: 2px; }
+
+/* spojování drobností */
+.fin-spoj { background: #f4f6ff; color: #1d2150; border-radius: 16px; padding: 14px 13px; }
+#finale .fin-spoj h3 { color: #3b43a8; }
+.fin-spoj p { margin-bottom: 8px; }
+.fin-skupiny { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+@media (max-width: 380px) { .fin-skupiny { grid-template-columns: 1fr; } }
+.fin-skupina { background: #fff; border: 1px dashed #c3c8ea; border-radius: 12px; padding: 8px 9px; }
+.fin-skupina.ma { border: 2px solid #5a63c7; }
+.fin-skupina-nadpis { font-weight: 800; font-size: 13px; color: #3b43a8; margin-bottom: 4px; }
+.fin-kousek { display: flex; flex-direction: column; font-size: 12.5px; line-height: 1.4; margin-top: 5px; padding: 5px 7px; background: #eef0f8; border-radius: 8px; }
+.fin-kousek b { font-size: 11.5px; color: #5a63c7; }
+.fin-kousek-prazdny { color: #8a8eb5; background: transparent; padding: 0; }
+.fin-animuje .fin-vidi .fin-skupina.ma { animation: fin-kus .6s ease both; }
+.fin-animuje .fin-vidi .fin-skupina.ma:nth-child(2) { animation-delay: .25s; }
+.fin-animuje .fin-vidi .fin-skupina.ma:nth-child(3) { animation-delay: .5s; }
+.fin-animuje .fin-vidi .fin-skupina.ma:nth-child(4) { animation-delay: .75s; }
+@keyframes fin-kus { from { opacity: 0; transform: scale(.88) translateY(8px); } to { opacity: 1; transform: none; } }
+.fin-vety { padding-left: 20px; display: flex; flex-direction: column; gap: 5px; }
+.fin-dobre li::marker { color: #1fa860; }
+
+/* epilog a reflexe */
+.fin-epilog { text-align: center; padding: 18px 12px; border-radius: 16px; background: linear-gradient(160deg, #3b43a8, #6a3fb5); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+#finale .fin-epilog h3 { color: #ffd166; font-size: 22px; letter-spacing: 0; text-transform: none; margin: 4px 0 8px; }
+.fin-epilog-stitek { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #cdd2ff; }
+.fin-epilog-text { font-size: 15.5px !important; }
+.fin-karta-konec { margin-top: 12px; font-size: 12.5px; color: #cdd2ff; }
+.fin-reflexe { background: #f4f6ff; color: #1d2150; border-radius: 16px; padding: 14px 13px; }
+#finale .fin-reflexe h3 { color: #3b43a8; margin-top: 4px; }
+#finale .fin-reflexe .fin-male { color: #5b6090; margin-bottom: 6px; }
+.fin-reflexe .fin-vety { margin-bottom: 10px; }
+.fin-tlacitka { display: none; flex-direction: column; gap: 8px; }
+.fin-tlacitka.fin-vidi { display: flex; }
+.fin-tl { width: 100%; }
+#finale-preskocit { position: absolute; right: 12px; bottom: 12px; z-index: 2; box-shadow: 0 6px 18px rgba(0,0,0,.4); }
+#finale-preskocit.skryto { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fin-animuje .fin-krok.fin-vidi, .fin-g-cara, .fin-g-bod, .fin-skupina { animation: none !important; }
+}
+
+/* tisk / PDF: celý obsah, světlé pozadí, bez tlačítek */
+@media print {
+  html, body { height: auto !important; overflow: visible !important; background: #fff !important; display: block !important; }
+  body * { visibility: hidden; }
+  #stage { position: static !important; width: auto !important; height: auto !important; max-height: none !important; overflow: visible !important; }
+  #finale, #finale * { visibility: visible; }
+  #finale { position: absolute !important; left: 0; top: 0; width: 100%; background: #fff !important; color: #1d2150 !important; display: block; }
+  #finale-scroll { overflow: visible !important; padding: 0 12px; }
+  #finale .fin-krok, #finale .fin-krok.fin-vidi { display: block !important; animation: none !important; }
+  .fin-tlacitka, #finale-preskocit { display: none !important; }
+  #finale h3, #finale .fin-epilog h3, #finale .fin-epilog-stitek, #finale .fin-karta-konec { color: #3b43a8 !important; }
+  .fin-male { color: #5b6090; }
+  .fin-legenda { color: #5b6090; }
+  .fin-den, .fin-stopa, .fin-skupina, .fin-epilog { break-inside: avoid; }
+  .fin-epilog { background: #eef0f8 !important; color: #1d2150; box-shadow: none; }
+  .fin-epilog h3, .fin-epilog-stitek, .fin-karta-konec { color: #3b43a8 !important; }
+  .fin-hvezda { color: #c99700; text-shadow: none; }
+}

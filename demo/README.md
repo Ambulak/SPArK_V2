@@ -83,6 +83,7 @@ js/data.js        # den 1–3, GEORGE, ZAVER (epilogy), ZPRAVY, HUDBA, MINIGRA, 
 js/data-den4.js … data-den7.js  # dny 4–7 (4 verze každého), převedeno ze scénáře
 js/data-routing.js # trasování po dnech (prahy laděné simulací)
 js/data-zaver.js  # závěr: vývoj po dnech a odhalení stopy (interní den 10)
+js/finale.js       # závěrečné finále (#finale): časová osa stop, graf sledujících, spojování drobností, epilog, reflexe; css/finale.css
 js/minihry.js     # minihra „Troll lovec" (window.MINIHRA2)
 js/engine.js      # stavový automat, aplikace, ukládání, debug kontrakt window.HRA
 js/zvuk.js        # (nenačtený modul pro plnou verzi — window.ZVUK)

@@ -68,7 +68,7 @@
       },
       {
         id: "zav-3", cas: "21:55", nazev: "Sedm dní", ukol: "Podívej se na čísla",
-        text: (stav) => vyvojPoDnech(stav),
+        text: "Den po dni. Příspěvky, komentáře, lidé, kteří se objevili a zase zmizeli. Dohromady dávají jiný obraz než každá věc zvlášť.",
         volby: [
           neutralni("zav-3-dal", "Co z toho zbylo?", "Čísla jsou jedna věc. Teď to, co za nimi stojí."),
           neutralni("zav-3-pockat", "Ještě chvilku", "Čísla se nemění. Změnit se dá jen to, co přijde.")
@@ -76,7 +76,7 @@
       },
       {
         id: "zav-4", cas: "21:58", nazev: "Co je vidět", ukol: "Projdi, co bylo prozrazeno",
-        text: (stav) => prozrazeno(stav),
+        text: "Za každým příspěvkem stálo rozhodnutí. Některá byla rychlá, jiná promyšlená. Teď je uvidíš vedle sebe.",
         volby: [
           neutralni("zav-4-dal", "Dočíst závěr", "Většina z toho nepřipadala důležitá. Dávalo to smysl, než se čas zastavil."),
           neutralni("zav-4-zpet", "Vrátit se na začátek", "Vrátit se nejde. Jde jen jít dál.")
@@ -84,13 +84,10 @@
       },
       {
         id: "zav-5", cas: "22:03", nazev: "Epilog", ukol: "Odlož telefon",
-        text: (stav) => {
-          const e = F.epilogy.find((ep) => ep.podminka(stav)) || F.epilogy[2];
-          return `${e.nadpis}\n${e.text}`;
-        },
+        text: "Palec se zastaví. Pod ním leží celý týden, poskládaný do jednoho obrazu.",
         volby: [
-          neutralni("zav-5-odlozit", "Odložit telefon", "Pomalu ho odložíš na noční stolek. Co z toho zbyde, to už je na tobě."),
-          neutralni("zav-5-zustat", "Ještě chvíli se dívat", "Dívat se můžeš dlouho. Důležité je, co uděláš potom.")
+          neutralni("zav-5-odlozit", "Odložit telefon", "Pomalu ho odložíš na noční stolek. Obraz se ale otevře dál."),
+          neutralni("zav-5-zustat", "Ještě chvíli se dívat", "Dívat se můžeš dlouho. Obraz se stejně otevře dál.")
         ]
       }
     ]

@@ -180,6 +180,7 @@
       const v = f.volbaId && VOLBY[f.volbaId];
       return {
         den: f.den || 0,
+        klic: k,
         volba: f.volba || "",
         popis: f.popis || "",
         kategorie: t.nazev,

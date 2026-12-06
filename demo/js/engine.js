@@ -632,13 +632,16 @@
     $("panel").classList.add("skryto");
     $("ukol-badge").classList.add("skryto");
     const pre = $("overlay-zaver");
-    pre.classList.remove("skryto");
+    // závěr hry (den 10): místo běžné karty se otevře finále (js/finale.js)
+    if (d.id === 10 && window.FINALE) { pre.classList.add("skryto"); window.FINALE.otevri(stav); }
+    else pre.classList.remove("skryto");
     zkontrolujNotifikace();
     ulozHru();
   }
 
   // start nového dne (volá routing přes tlačítko v závěru)
   function zacitDen(denId) {
+    if (window.FINALE) window.FINALE.zavri();
     stav.den = denId;
     stav.scenaIdx = 0;
     stav.stopaZacatekDne = stav.stopa;
@@ -1703,6 +1706,7 @@ Co udělat: ${d.co}`;
   // report digitální stopy: co je stopa, co po sobě hráč zanechal a proč na tom záleží
   function otevriReport() {
     if (!stav || !window.REPORT) return;
+    if (window.FINALE) { window.FINALE.otevri(stav); return; }   // finále nahrazuje samostatný report
     const r = window.REPORT.sestav(stav);
     const box = $("report-obsah");
     box.innerHTML = "";
@@ -1965,7 +1969,7 @@ Co udělat: ${d.co}`;
     const prvniIdDne = { 2: 2, 3: 6, 4: 11, 5: 15, 6: 19, 7: 23 };
     // !!!!!!!! DEV CHEAT — ODSTRANIT PŘED FINÁLNÍ VERZÍ (viz DEV-CHEATS-ODSTRANIT.md) !!!!!!!!
     // spark.html?konec: ukázka konce hry s ukázkovou stopou (pro testování reportu)
-    if (/[?&]konec/.test(location.search)) {
+    if (/[?&]konec\b/.test(location.search)) {
       stav = novyStav("Sparky");
       stav.den1Hotovo = true;
       stav.sledujici = stav.sledujiciZobr = 120;

@@ -128,13 +128,13 @@ window.ZAVER = {
         id: "zlaty-usvit",
         nadpis: "Zlatý úsvit",
         podminka: (s) => window.POMOCNA.kumulativniStopa(s) < window.ZAVER.finale.prahStopa && s.sledujici >= window.ZAVER.finale.prahFanousci,
-        text: "Tvůj profil má velký dosah, ale část života sis nechal jen pro sebe. Lidé neznají tvou adresu, školu ani pokoj. Podíváš se na svou digitální stopu a usměješ se. Tohle jsi chtěl ukázat světu."
+        text: "Tvůj profil má velký dosah, ale část života zůstala jen tvoje. Lidé neznají tvou adresu, školu ani pokoj. Podíváš se na svou digitální stopu a usměješ se. Přesně tohle svět vidět mohl."
       },
       {
         id: "zrcadlo-epilog",
         nadpis: "Zrcadlo",
         podminka: (s) => window.POMOCNA.kumulativniStopa(s) >= window.ZAVER.finale.prahStopa && s.sledujici >= window.ZAVER.finale.prahFanousci,
-        text: "Získal jsi pozornost, ale něco tě to stálo. Na internetu zůstaly záběry domu, školy i rodiny. Podíváš se na profil a zavřeš oči. Tušil jsi, že toho sdílíš moc — jen sis nechtěl připustit, kolik."
+        text: "Pozornost přišla, ale něco stála. Na internetu zůstaly záběry domu, školy i rodiny. Podíváš se na profil a zavřeš oči. Pocit, že sdílíš moc, tu byl celou dobu. Jen se nechtělo přiznat, kolik."
       },
       {
         id: "tichy-proud",
