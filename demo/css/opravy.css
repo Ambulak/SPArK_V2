@@ -77,19 +77,21 @@
 #input-jmeno::placeholder { color: #8c91c4; }
 #uvod-potvrzeni p { font-size: 14px; line-height: 1.45; color: #e4e6ff; margin-bottom: 4px; }
 
-#jak-hrat {
+#jak-hrat, #lektori {
   position: absolute; inset: 0; z-index: 62;
   background: rgba(8, 10, 28, .8);
   display: flex; align-items: center; justify-content: center; padding: 20px;
 }
-#jak-karta {
+#jak-karta, #lektori-karta {
   width: min(330px, 100%); background: #1b1d3f; color: #f2f0ff;
   border-radius: 22px; padding: 22px 20px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, .5), 0 0 0 1px rgba(255, 255, 255, .08);
   display: flex; flex-direction: column; gap: 12px;
 }
-#jak-karta h2 { font-size: 20px; text-align: center; }
-#jak-karta ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.4; }
+#jak-karta h2, #lektori-karta h2 { font-size: 20px; text-align: center; }
+.lektori-uvod { font-size: 14px; }
+.lektori-pozn { font-size: 12px; color: #a49ec4; line-height: 1.4; }
+#jak-karta ul, #lektori-karta ul { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.4; }
 
 /* menu v průběhu hry: tlačítka ať jsou čitelná */
 #menu-karta .tlacitko-seda { background: #eef0f8; color: #1d2150; }
@@ -298,3 +300,32 @@ body.zar-pc #panel { max-height: calc(100% - 184px); overflow-y: auto; }
 /* nový úkol v telefonu: ikona telefonu v pokoji pulzuje */
 #telefon-fab.novy-ukol .fab-ikona { animation: fab-pulz 1.2s ease-in-out infinite; }
 @keyframes fab-pulz { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(255,255,255,0)); } 50% { transform: scale(1.12); filter: drop-shadow(0 0 10px rgba(255,214,102,.95)); } }
+
+#lektori-karta { max-height: calc(100% - 8px); overflow-y: auto; }
+
+/* ---------- report digitální stopy ---------- */
+#report { position: absolute; inset: 0; z-index: 70; background: rgba(8, 10, 28, .85); display: flex; align-items: center; justify-content: center; padding: 14px; }
+#report.skryto { display: none; }
+#report-karta { width: min(420px, 100%); max-height: 100%; overflow-y: auto; background: #fff; color: #1d2150; border-radius: 20px; padding: 20px 18px; box-shadow: 0 20px 50px rgba(0,0,0,.5); display: flex; flex-direction: column; gap: 10px; }
+#report-obsah h2 { font-size: 22px; text-align: center; }
+#report-obsah .report-jmeno { text-align: center; color: #6b6f99; margin-bottom: 4px; }
+#report-obsah h3 { font-size: 13px; letter-spacing: .07em; text-transform: uppercase; color: #5a63c7; margin: 14px 0 6px; }
+#report-obsah p, #report-obsah li { font-size: 14px; line-height: 1.5; }
+#report-obsah p { margin-bottom: 6px; }
+#report-obsah ul, #report-obsah ol { padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.report-hod { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.report-uroven { background: #5a63c7; color: #fff; border-radius: 999px; padding: 4px 14px; font-weight: 800; font-size: 14px; }
+.report-pocet { font-size: 13px; color: #6b6f99; }
+.report-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 6px; }
+.report-chip { background: #eef0f8; border-radius: 999px; padding: 3px 10px; font-size: 12px; }
+.report-polozka { border: 1px solid #dfe2f2; border-left: 4px solid #5a63c7; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; background: #fafbff; }
+.report-den { font-size: 12px; font-weight: 800; color: #5a63c7; margin-bottom: 4px; }
+.report-tip { background: #eaf8ef; border-radius: 8px; padding: 6px 8px; }
+.report-tl { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+@media print {
+  body * { visibility: hidden; }
+  #report, #report * { visibility: visible; }
+  #report { position: absolute; inset: auto; left: 0; top: 0; width: 100%; background: #fff; padding: 0; display: block; }
+  #report-karta { max-height: none; overflow: visible; box-shadow: none; width: 100%; }
+  .report-tl { display: none; }
+}

@@ -1,3 +1,6 @@
+> # ⚠️ POZOR: V KÓDU JSOU DEV CHEATY (`devskip`, `?den=`, `?konec`) — PŘED FINÁLNÍ VERZÍ ODSTRANIT!
+> Podrobnosti: [DEV-CHEATS-ODSTRANIT.md](DEV-CHEATS-ODSTRANIT.md)
+
 # SPArK V2 — ultimátní zapřáhnutí týmu 3 lidí
 
 > **AKTUÁLNÍ STAV (větev `integrace-7-dni`, 5. 12. 2026) — má přednost před starším textem níže.**

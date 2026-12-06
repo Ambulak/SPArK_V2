@@ -129,6 +129,7 @@
         <button id="btn-nova" class="tlacitko-zelene">Nová hra</button>
         <button id="btn-uvod-nastaveni" class="tlacitko-seda">⚙️ Nastavení</button>
         <button id="btn-uvod-jak" class="tlacitko-seda">❓ Jak hrát</button>
+        <button id="btn-uvod-lektori" class="tlacitko-seda">🎓 Pro lektory</button>
       </div>
       <div id="uvod-potvrzeni" class="skryto">
         <p id="uvod-potvrzeni-text"></p>
@@ -187,6 +188,22 @@
   </div>
 
   <!-- Jak hrát (z hlavního menu) -->
+  <div id="lektori" class="skryto" role="dialog" aria-modal="true" aria-label="Pro lektory">
+    <div id="lektori-karta">
+      <h2>Pro lektory</h2>
+      <p class="lektori-uvod">Jak spustit hru pro celou třídu přes <b>start.bat</b>:</p>
+      <ul>
+        <li>📁 Soubory <b>start.bat</b>, <b>serve.py</b>, <b>mdns.py</b> a složka <b>demo</b> musí zůstat pohromadě.</li>
+        <li>🖱️ Dvojklikni na <b>start.bat</b>. Najde nebo nainstaluje Python a nastaví firewall (potvrď okno).</li>
+        <li>🌐 V okně se vypíše adresa, třeba <b>http://192.168.1.42:8000</b>, případně <b>http://spark.local:8000</b>.</li>
+        <li>📲 Adresu pošli žákům. Všichni musí být ve stejné WiFi.</li>
+        <li>⏹️ Server ukončíš v okně klávesami <b>Ctrl+C</b>.</li>
+      </ul>
+      <p class="lektori-pozn">Bez serveru jde hra spustit i otevřením souboru demo/index.html.</p>
+      <button id="btn-lektori-zavrit" class="tlacitko-zelene">Rozumím</button>
+    </div>
+  </div>
+
   <div id="jak-hrat" class="skryto" role="dialog" aria-modal="true">
     <div id="jak-karta">
       <h2>Jak hrát</h2>
@@ -209,7 +226,18 @@
       <h2 id="zaver-nadpis">Den 1 skončil</h2>
       <div id="zaver-deny"></div>
       <button id="btn-zaver-dalsi-den" class="tlacitko-zelene skryto">Pokračovat</button>
+      <button id="btn-report" class="tlacitko-zelene skryto">📋 Report digitální stopy</button>
       <button id="btn-restart" class="tlacitko-zelene">Hrát znovu</button>
+    </div>
+  </div>
+
+  <div id="report" class="skryto" role="dialog" aria-modal="true" aria-label="Report digitální stopy">
+    <div id="report-karta">
+      <div id="report-obsah"></div>
+      <div class="report-tl">
+        <button id="btn-report-tisk" class="tlacitko-seda">🖨️ Vytisknout nebo uložit jako PDF</button>
+        <button id="btn-report-zavrit" class="tlacitko-zelene">Zavřít</button>
+      </div>
     </div>
   </div>
 
@@ -224,6 +252,7 @@
 <script src="js/data-den7.js"></script>
 <script src="js/data-routing.js"></script>
 <script src="js/data-zaver.js"></script>
+<script src="js/report.js"></script>
 <script src="telefon/sceny-den2.js"></script>
 <script src="telefon/sceny-den3.js"></script>
 <script src="telefon/sceny-den4.js"></script>

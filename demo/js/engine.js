@@ -453,7 +453,8 @@
       // u každé položky si pamatujeme den a volbu pro závěrečný přehled
       stav.footprint.push(Object.assign({}, v.footprint, {
         den: opt.den || dataDne().den,
-        volba: v.text
+        volba: v.text,
+        volbaId: v.id
       }));
     }
     if (v.post) {
@@ -542,6 +543,8 @@
     const btnDalsiDen = $("btn-zaver-dalsi-den");
     // den se nedá zopakovat: „Hrát znovu“ je na konci dne jen po posledním dni
     $("btn-restart").classList.toggle("skryto", !!(dalsiId && window.DNY[dalsiId]));
+    // na konci hry: report digitální stopy
+    $("btn-report").classList.toggle("skryto", d.id !== 10);
     if (dalsiId && window.DNY[dalsiId]) {
       const nd = window.DNY[dalsiId];
       // název verze dne se nezobrazuje — prozrazoval by, jak se hráči dařilo
@@ -1574,6 +1577,85 @@ Co udělat: ${d.co}`;
     $("uvod-potvrzeni").classList.toggle("skryto", krok !== "potvrzeni");
     if (krok === "jmeno") setTimeout(() => $("input-jmeno").focus(), 50);
   }
+  // report digitální stopy: co je stopa, co po sobě hráč zanechal a proč na tom záleží
+  function otevriReport() {
+    if (!stav || !window.REPORT) return;
+    const r = window.REPORT.sestav(stav);
+    const box = $("report-obsah");
+    box.innerHTML = "";
+    const el = (tag, cls, text) => {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text !== undefined) e.textContent = text;
+      return e;
+    };
+    box.appendChild(el("h2", "", "Report digitální stopy"));
+    box.appendChild(el("p", "report-jmeno", stav.jmeno));
+
+    box.appendChild(el("h3", "", "Co je digitální stopa"));
+    r.uvod.forEach((t) => box.appendChild(el("p", "", t)));
+
+    box.appendChild(el("h3", "", "Tvoje stopa po sedmi dnech"));
+    const hod = el("div", "report-hod");
+    hod.appendChild(el("span", "report-uroven", r.hodnoceni.uroven));
+    hod.appendChild(el("span", "report-pocet", `${r.hodnoceni.pocet} ${r.hodnoceni.pocet === 1 ? "prozrazená věc" : r.hodnoceni.pocet >= 2 && r.hodnoceni.pocet <= 4 ? "prozrazené věci" : "prozrazených věcí"}`));
+    box.appendChild(hod);
+    box.appendChild(el("p", "", r.hodnoceni.text));
+    if (r.kategorie.length) {
+      const chips = el("div", "report-chips");
+      r.kategorie.forEach((k) => chips.appendChild(el("span", "report-chip", `${k.nazev} ×${k.pocet}`)));
+      box.appendChild(chips);
+    }
+
+    if (r.polozky.length) {
+      box.appendChild(el("h3", "", "Co po tobě zůstalo a proč na tom záleží"));
+      r.polozky.forEach((p) => {
+        const c = el("div", "report-polozka");
+        c.appendChild(el("div", "report-den", `Den ${p.den} · ${p.kategorie}`));
+        const a = el("p", "");
+        a.appendChild(el("b", "", "Tvoje volba: "));
+        a.appendChild(document.createTextNode(p.volba ? `„${p.volba}“` : "Příspěvek"));
+        c.appendChild(a);
+        const b = el("p", "");
+        b.appendChild(el("b", "", "Co z toho zbylo: "));
+        b.appendChild(document.createTextNode(p.popis));
+        c.appendChild(b);
+        const d2 = el("p", "");
+        d2.appendChild(el("b", "", "Proč na tom záleží: "));
+        d2.appendChild(document.createTextNode(p.proc));
+        c.appendChild(d2);
+        const e2 = el("p", "report-tip");
+        e2.appendChild(el("b", "", "Příště: "));
+        e2.appendChild(document.createTextNode(p.tip));
+        c.appendChild(e2);
+        box.appendChild(c);
+      });
+    } else {
+      box.appendChild(el("p", "", "Žádná zveřejněná věc neprozradila nic osobního. Takhle to vypadá, když si před každým příspěvkem položíš otázku, co z něj zbude."));
+    }
+
+    if (r.dobre.length || r.dnyBezStopy.length) {
+      box.appendChild(el("h3", "", "Co se ti povedlo"));
+      if (r.dobre.length) {
+        const ul = el("ul", "");
+        r.dobre.forEach((t) => ul.appendChild(el("li", "", t)));
+        box.appendChild(ul);
+      }
+      if (r.dnyBezStopy.length) {
+        box.appendChild(el("p", "", `Dny bez prozrazení osobních údajů: ${r.dnyBezStopy.join(", ")}.`));
+      }
+    }
+
+    box.appendChild(el("h3", "", "Pět pravidel na příště"));
+    const ol = el("ol", "");
+    r.pravidla.forEach((t) => ol.appendChild(el("li", "", t)));
+    box.appendChild(ol);
+
+    $("report").classList.remove("skryto");
+    $("report").scrollTop = 0;
+    $("report-karta").scrollTop = 0;
+  }
+
   function otevriJak() { $("jak-hrat").classList.remove("skryto"); }
 
   // zařízení: „telefon“ = úzké svislé pódium, „pc“ = širší rozložení (pokoj + telefon vedle sebe)
@@ -1631,6 +1713,11 @@ Co udělat: ${d.co}`;
     $("btn-jmeno-zpet").addEventListener("click", () => uvodKrok("menu"));
     $("btn-uvod-nastaveni").addEventListener("click", () => otevriApp("nastaveni"));
     $("btn-uvod-jak").addEventListener("click", otevriJak);
+    $("btn-report").addEventListener("click", otevriReport);
+    $("btn-report-zavrit").addEventListener("click", () => $("report").classList.add("skryto"));
+    $("btn-report-tisk").addEventListener("click", () => window.print());
+    $("btn-uvod-lektori").addEventListener("click", () => $("lektori").classList.remove("skryto"));
+    $("btn-lektori-zavrit").addEventListener("click", () => $("lektori").classList.add("skryto"));
     $("btn-jak-zavrit").addEventListener("click", () => $("jak-hrat").classList.add("skryto"));
 
     // ikona telefonu v pokoji
@@ -1668,12 +1755,106 @@ Co udělat: ${d.co}`;
       startHry, pokracovat, zvol, dalsi, zacitDen, restart,
       otevriApp, zavriApp, bateriePosun, ukolebavka,
       get prefs() { return prefs; },
-      otevriTelefon, zavriTelefon, otevriMenu, zavriMenu, prepinUkol, ukazNavod
+      otevriTelefon, zavriTelefon, otevriMenu, zavriMenu, prepinUkol, ukazNavod, otevriReport
     };
 
+    // !!!!!!!! DEV CHEAT — ODSTRANIT PŘED FINÁLNÍ VERZÍ (viz DEV-CHEATS-ODSTRANIT.md) !!!!!!!!
+    // vývojářský cheat: napiš na klávesnici „devskip" (mimo textová pole) → panel pro přeskakování dnů
+    (function () {
+      let psano = "";
+      const KOD = "devskip";
+      const DNY_ID = { 2: [2, 3, 4, 5], 3: [6, 7, 8, 9], 4: [11, 12, 13, 14], 5: [15, 16, 17, 18], 6: [19, 20, 21, 22], 7: [23, 24, 25, 26] };
+      function zajistiHru() {
+        if (!stav) {
+          stav = novyStav("Sparky");
+          zobrazHerniUI();
+        }
+        stav.den1Hotovo = true;
+        try { zavriTelefon(); } catch (e) { /* telefon ještě není otevřený */ }
+        ["overlay-zaver", "report", "menu"].forEach((id) => { const e = $(id); if (e) e.classList.add("skryto"); });
+      }
+      function skokNaDen(den, varianta) {
+        zajistiHru();
+        zacitDen(DNY_ID[den][varianta]);
+        ulozHru();
+      }
+      function dalsiScena() {
+        zajistiHru();
+        if (stav.mode === "reakce" || stav.mode === "scena") {
+          const idx = stav.scenaIdx + 1;
+          if (idx >= dataDne().sceny.length) zaverDne(true);
+          else { zobrazScenu(idx); ulozHru(); }
+        }
+      }
+      function otevriDev() {
+        if ($("dev-panel")) { $("dev-panel").remove(); return; }
+        const p = document.createElement("div");
+        p.id = "dev-panel";
+        p.style.cssText = "position:fixed;top:10px;right:10px;z-index:9999;background:#111;color:#0f0;font:12px monospace;padding:10px;border:1px solid #0f0;border-radius:8px;display:flex;flex-direction:column;gap:6px;max-width:220px";
+        const nadpis = document.createElement("div");
+        nadpis.textContent = "DEV · přeskakování";
+        p.appendChild(nadpis);
+        const sel = document.createElement("select");
+        sel.style.cssText = "background:#000;color:#0f0;border:1px solid #0f0";
+        [1, 2, 3, 4].forEach((n) => { const o = document.createElement("option"); o.value = n - 1; o.textContent = "varianta dne " + n; sel.appendChild(o); });
+        p.appendChild(sel);
+        const radek = document.createElement("div");
+        radek.style.cssText = "display:flex;flex-wrap:wrap;gap:4px";
+        [2, 3, 4, 5, 6, 7].forEach((d) => {
+          const b = document.createElement("button");
+          b.textContent = "Den " + d;
+          b.style.cssText = "background:#000;color:#0f0;border:1px solid #0f0;cursor:pointer";
+          b.addEventListener("click", () => { skokNaDen(d, parseInt(sel.value, 10)); p.remove(); });
+          radek.appendChild(b);
+        });
+        p.appendChild(radek);
+        const akce = [
+          ["Další scéna", dalsiScena],
+          ["Závěr (den 10)", () => { zajistiHru(); zacitDen(10); ulozHru(); p.remove(); }],
+          ["Zavřít panel", () => p.remove()]
+        ];
+        akce.forEach(([txt, fn]) => {
+          const b = document.createElement("button");
+          b.textContent = txt;
+          b.style.cssText = "background:#000;color:#0f0;border:1px solid #0f0;cursor:pointer";
+          b.addEventListener("click", fn);
+          p.appendChild(b);
+        });
+        document.body.appendChild(p);
+      }
+      document.addEventListener("keydown", (e) => {
+        const c = e.target;
+        if (c && (c.tagName === "INPUT" || c.tagName === "TEXTAREA" || c.isContentEditable)) { psano = ""; return; }
+        if (e.key.length !== 1) return;
+        psano = (psano + e.key.toLowerCase()).slice(-KOD.length);
+        if (psano === KOD) { psano = ""; otevriDev(); }
+      });
+      window.HRA.dev = { skokNaDen, dalsiScena, otevriDev };
+    })();
+
+    // !!!!!!!! DEV CHEAT — ODSTRANIT PŘED FINÁLNÍ VERZÍ (viz DEV-CHEATS-ODSTRANIT.md) !!!!!!!!
     // zkratka pro testování: index.html?den=2 … ?den=7 začne novou hru rovnou ve zvoleném dni
     const skok = parseInt((location.search.match(/[?&]den=(\d)/) || [])[1], 10);
     const prvniIdDne = { 2: 2, 3: 6, 4: 11, 5: 15, 6: 19, 7: 23 };
+    // !!!!!!!! DEV CHEAT — ODSTRANIT PŘED FINÁLNÍ VERZÍ (viz DEV-CHEATS-ODSTRANIT.md) !!!!!!!!
+    // index.html?konec: ukázka konce hry s ukázkovou stopou (pro testování reportu)
+    if (/[?&]konec/.test(location.search)) {
+      stav = novyStav("Sparky");
+      stav.den1Hotovo = true;
+      stav.sledujici = stav.sledujiciZobr = 120;
+      stav.footprint.push(
+        { typ: "pokoj", popis: "Na profilovce byla vidět tvoje ložnice.", den: 1, volba: "🪞 Zrcadlové selfie z ložnice", volbaId: "d1-zrcadlo" },
+        { typ: "poloha", popis: "U příspěvku byla označená kavárna, ve které sedíš.", den: 1, volba: "📍 Označit místo? Ať všichni vědí, kde jsem.", volbaId: "d1-tag" },
+        { typ: "kamarád", popis: "Ben byl na fotce označen bez ptaní.", den: 1, volba: "🏷️ Tagnu ho rovnou", volbaId: "d1-tagrovnou" },
+        { typ: "domov", popis: "Dveře do domu prozrazeny — číslo schované, ale přece jen.", den: 3, volba: "Dveře bez čísla" }
+      );
+      stav.volby.push("d1-blok", "d1-varovat");
+      stav.denniHistorie = [];
+      stav.den = 10;
+      stav.scenaIdx = 4;
+      zobrazHerniUI();
+      zaverDne(true);
+    }
     if (prvniIdDne[skok]) {
       stav = novyStav("Sparky");
       stav.den1Hotovo = true;
