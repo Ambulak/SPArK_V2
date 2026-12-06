@@ -211,3 +211,22 @@ body:not(.zar-pc)::after, body.zar-pc:not(.hra)::after {
 @media (prefers-reduced-motion: reduce) {
   #panel.zavira-bub, #menu.zavira-bub #menu-karta, #app-prekryti.zavira-bub, #telefon.zavira { animation: none !important; }
 }
+
+/* ---------- postava zùstává vidìt i v nižším oknì ----------
+   Panel je nad dokem a v nízkém oknì by zakryl tìlo Sparkyho. Pracovní zónu proto
+   (CSS má pøednost pøed atributem transform z room-postava.js) posuneme výš
+   a panel zkompaktníme: menší odsazení, text i tlaèítka. Volby zùstávají celé a klikací. */
+@media (max-height: 780px) {
+  #pracovni-zona { transform: translate(-65px, -205px); }
+  body #panel { padding: 9px 12px 11px; }
+  body #panel-zahlavi { margin-bottom: 5px; }
+  body #panel-text { font-size: 13px; line-height: 1.35; margin-bottom: 7px; }
+  body #panel-volby { gap: 5px; }
+  body #panel-volby .tlacitko-volba { padding: 7px 11px; font-size: 13px; min-height: 0; }
+}
+@media (max-height: 640px) {
+  #pracovni-zona { transform: translate(-65px, -225px); }
+  body #panel { padding: 7px 11px 9px; }
+  body #panel-text { font-size: 12.5px; margin-bottom: 5px; }
+  body #panel-volby .tlacitko-volba { padding: 6px 10px; font-size: 12.5px; }
+}
