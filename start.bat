@@ -4,6 +4,8 @@ rem ============================================================
 rem  SPArK - spusti hlavni web (slozku demo) pro celou sit
 rem  Osetreno: chybici Python (auto-stahnuti + ticha instalace),
 rem  Microsoft Store stub pythonu, 32/64 bit, firewall, porty
+rem  Rezim tridy: ucitel zada pocet zaku, kazdy zak dostane
+rem  vlastni port (vlastni ulozeni) + tabule s QR kody
 rem ============================================================
 cd /d "%~dp0"
 
@@ -11,7 +13,41 @@ echo.
 echo  === SPArK - lokalni server ===
 echo.
 
-rem ---------- 1) Najdi pouzitelny Python ----------
+rem ---------- 1) Pocet zaku (prijde i jako start.bat 30) ----------
+rem Prazdny vstup = 0 (jedna adresa na celou tridu). Pred kazdym ctenim
+rem promennou resetujeme, ať pri vyčerpání vstupu (EOF) nekolečeme ve smyčce.
+set "ZACI="
+if not "%~1"=="" set "ZACI=%~1"
+if not "%ZACI%"=="" goto zaci-kontrola
+set "ZACI="
+set /p ZACI=  Kolik zaku bude hrat? [0-99, Enter = jedna adresa na celou tridu]:
+if not "%ZACI%"=="" goto zaci-kontrola
+set "ZACI=0"
+:zaci-kontrola
+rem (a) jen cista cisla - bez pismen a specialnich znaku
+set "ZACI_SMELE="
+for /f "delims=0123456789" %%c in ("%ZACI%") do set "ZACI_SMELE=1"
+if defined ZACI_SMELE goto zaci-pta
+rem (b) max 3 cify (porovnam po predpristaveni znaciku; delsi = pryvit)
+set "ZACI_KR=%ZACI%Z"
+set "ZACI_KR=%ZACI_KR:~0,4%"
+if not "%ZACI_KR%"=="%ZACI%Z" goto zaci-pta
+rem (c) rozsah 0-99 (max 3 cify, tak presah nenastane)
+if %ZACI% GTR 99 goto zaci-pta
+echo.
+echo  [1/4] Zaku na hru: %ZACI%
+goto zaci-hotovo
+:zaci-pta
+echo.
+echo  Prosim zadej cislo 0-99 (Enter = 0, t.j. jedna adresa na celou tridu).
+set "ZACI="
+set /p ZACI=  Kolik zaku bude hrat?:
+if not "%ZACI%"=="" goto zaci-kontrola
+set "ZACI=0"
+goto zaci-kontrola
+:zaci-hotovo
+
+rem ---------- 2) Najdi pouzitelny Python ----------
 set "PYEXE="
 set "PYOPT="
 
@@ -51,12 +87,12 @@ if not defined PYEXE (
 if not defined PYEXE if exist "%SYSTEMROOT%\python.exe" set "PYEXE=%SYSTEMROOT%\python.exe"
 
 if defined PYEXE (
-    echo  [1/3] Python nalezen: %PYEXE%
+    echo  [2/4] Python nalezen: %PYEXE%
     goto firewall
 )
 
-rem ---------- 2) Python chybi - stahneme a nainstalujeme ----------
-echo  [1/3] Python nenalezen - stahuji a ticho instaluji ...
+rem ---------- 3) Python chybi - stahneme a nainstalujeme ----------
+echo  [2/4] Python nenalezen - stahuji a ticho instaluji ...
 echo        Stahovani cca 25 MB, trva to chvili.
 set "PYVER=3.12.7"
 set "ARCH=amd64"
@@ -115,11 +151,11 @@ if not defined PYEXE (
 echo        Python nainstalovan: %PYEXE%
 
 :firewall
-rem ---------- 3) Firewall pravidlo pro sit ----------
+rem ---------- 4) Firewall pravidlo pro sit ----------
 netsh advfirewall firewall show rule name=SPArK-Web | findstr /i "SPArK-Web" >nul
 if not errorlevel 1 goto server
 
-echo  [2/3] Pridavam pravidlo do Windows firewallu ...
+echo  [3/4] Pridavam pravidlo do Windows firewallu ...
 echo        (moze se zobrit okno o opravnici - potvr)
 powershell -NoProfile -Command "Start-Process -FilePath netsh.exe -ArgumentList 'advfirewall firewall add rule name=SPArK-Web dir=in action=allow protocol=TCP localport=8000-8099 profile=private,domain' -Verb RunAs -Wait" >nul 2>&1
 netsh advfirewall firewall show rule name=SPArK-Web | findstr /i "SPArK-Web" >nul
@@ -131,10 +167,10 @@ if not errorlevel 1 (
 )
 
 :server
-rem ---------- 4) Spust server ----------
-echo  [3/3] Spoustim web ...
+rem ---------- 5) Spust server ----------
+echo  [4/4] Spoustim web ...
 echo.
-"%PYEXE%" %PYOPT% serve.py
+"%PYEXE%" %PYOPT% serve.py --zaci %ZACI%
 echo.
 echo  Server skoncil.
 pause

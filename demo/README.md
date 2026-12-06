@@ -24,6 +24,11 @@ python -m http.server 8000
 # pak http://localhost:8000/demo/
 ```
 
+Pro celou třídu: **`start.bat`** v kořenu repozitáře. Učitel zadá počet
+žáků — každý žák dostane vlastní port (a tím vlastní uložení průběhu,
+uložení běží v `localStorage`, který je vázaný na adresu), hlavní port
+podá tabuli třídy s QR kódy. Detaily v `docs/JAK-SPUSTIT.md`.
+
 ## Hra
 
 - **Nahoře**: jméno a aktuální úkol/den. Žádný počet sledujících, skóre
