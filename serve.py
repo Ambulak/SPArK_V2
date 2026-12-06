@@ -11,7 +11,10 @@ import subprocess
 import sys
 import threading
 
-import mdns
+try:
+    import mdns  # volitelné: jméno spark.local; bez něj stačí IP adresa
+except ImportError:
+    mdns = None
 
 CILENY_PORT = 8000
 WEB_SLOZKA = "demo"
@@ -40,7 +43,7 @@ def vse_ip():
     ips = []
     try:
         out = subprocess.run(
-            ["ipconfig"], capture_output=True, text=True, timeout=6
+            ["ipconfig"], capture_output=True, text=True, errors="replace", timeout=6
         ).stdout
         for line in out.splitlines():
             if "IPv4" in line:
@@ -69,6 +72,11 @@ def volny_port(cil):
 
 
 def main():
+    # konzole s českou kódovou stránkou nesmí shodit výpis diakritiky
+    try:
+        sys.stdout.reconfigure(errors="replace")
+    except Exception:
+        pass
     # Sloužíme složku demo (hlavní web) — leží vedle tohoto skriptu
     web = os.path.join(os.path.dirname(os.path.abspath(__file__)), WEB_SLOZKA)
     if not os.path.isdir(web):
@@ -88,7 +96,7 @@ def main():
 
     # mDNS: hru najdou i jako http://spark.local:port (Windows/Mac/iPhone)
     mdns_jde = False
-    if ip != "127.0.0.1" and "BEZ_MDNS" not in os.environ:
+    if mdns is not None and ip != "127.0.0.1" and "BEZ_MDNS" not in os.environ:
         try:
             odp = mdns.Odpoved(ip, port, MDNS_JMENO)
             threading.Thread(target=odp.spustit, daemon=True).start()
