@@ -1,0 +1,100 @@
+/* Scény dnů 2–7: pozadí fotoaparátu, náhled fotky, psaní, animace */
+
+/* pozadí míst (stěna nahoře, podlaha/stůl dole) */
+.scene-wall.m-pokoj  { background: linear-gradient(180deg, #453b63, #322a4d); }
+.scene-desk.m-pokoj  { background: linear-gradient(180deg, #8a5a33, #6b421f); }
+.scene-wall.m-kuchyn { background: linear-gradient(180deg, #f1d9a7, #d9b979); }
+.scene-desk.m-kuchyn { background: linear-gradient(180deg, #b98b57, #8d6538); }
+.scene-wall.m-skola  { background: linear-gradient(180deg, #5a7d5d, #3f5e45); }
+.scene-desk.m-skola  { background: linear-gradient(180deg, #9a7650, #6f5236); }
+.scene-wall.m-chodba { background: linear-gradient(180deg, #7b8fb5, #566a8f); }
+.scene-desk.m-chodba { background: linear-gradient(180deg, #a3a7b3, #7b8090); }
+.scene-wall.m-autobus{ background: linear-gradient(180deg, #4b6a8a, #2f4a66); }
+.scene-desk.m-autobus{ background: linear-gradient(180deg, #5b5f6a, #3d4048); }
+.scene-wall.m-ulice  { background: linear-gradient(180deg, #86b6e0, #bfd9ee); }
+.scene-desk.m-ulice  { background: linear-gradient(180deg, #7d8088, #5a5d66); }
+.scene-wall.m-park   { background: linear-gradient(180deg, #8fd0ec, #cdeaf5); }
+.scene-desk.m-park   { background: linear-gradient(180deg, #6bb06b, #478a4e); }
+.scene-wall.m-kavarna{ background: linear-gradient(180deg, #2e4a6b, #1f3a5f 60%, #16283f); }
+.scene-desk.m-kavarna{ background: linear-gradient(180deg, #6d4c33, #4e3520); }
+.scene-wall.m-studio { background: linear-gradient(180deg, #2a1d4a, #1a1133); }
+.scene-desk.m-studio { background: linear-gradient(180deg, #3b2f5e, #261c42); }
+.scene-wall.m-jidelna{ background: linear-gradient(180deg, #e7c9a0, #cfa878); }
+.scene-desk.m-jidelna{ background: linear-gradient(180deg, #c2c7cf, #9ba1ac); }
+.scene-wall.m-hriste { background: linear-gradient(180deg, #9ad0f0, #d7ecf7); }
+.scene-desk.m-hriste { background: linear-gradient(180deg, #c97b4a, #a35f35); }
+.scene-wall.m-vecer  { background: linear-gradient(180deg, #1c1740, #2d2358); }
+.scene-desk.m-vecer  { background: linear-gradient(180deg, #4a3566, #31224a); }
+
+/* předměty ve scéně: popisek je vidět vždy (každý předmět je volba) */
+.scene-obj-host .scene-obj-label { opacity: 1; max-width: 150px; white-space: normal; text-align: center; line-height: 1.2; }
+.scene-obj-host .scene-obj-emoji { font-size: 46px; }
+
+/* náhled fotky */
+.foto-host { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.foto-host.m-pokoj  { background: linear-gradient(160deg, #453b63, #8a5a33 75%); }
+.foto-host.m-kuchyn { background: linear-gradient(160deg, #f1d9a7, #b98b57); }
+.foto-host.m-skola  { background: linear-gradient(160deg, #5a7d5d, #9a7650); }
+.foto-host.m-chodba { background: linear-gradient(160deg, #7b8fb5, #a3a7b3); }
+.foto-host.m-autobus{ background: linear-gradient(160deg, #4b6a8a, #5b5f6a); }
+.foto-host.m-ulice  { background: linear-gradient(160deg, #86b6e0, #7d8088); }
+.foto-host.m-park   { background: linear-gradient(160deg, #8fd0ec, #6bb06b); }
+.foto-host.m-kavarna{ background: linear-gradient(160deg, #2e4a6b, #6d4c33); }
+.foto-host.m-studio { background: linear-gradient(160deg, #2a1d4a, #3b2f5e); }
+.foto-host.m-jidelna{ background: linear-gradient(160deg, #e7c9a0, #c2c7cf); }
+.foto-host.m-hriste { background: linear-gradient(160deg, #9ad0f0, #c97b4a); }
+.foto-host.m-vecer  { background: linear-gradient(160deg, #1c1740, #4a3566); }
+.foto-host-emoji { font-size: 84px; filter: drop-shadow(0 8px 12px rgba(0,0,0,.4)); animation: foto-pop .35s cubic-bezier(.2,1.3,.4,1); }
+.foto-host-popis { font-size: 12px; color: #fff; background: rgba(0,0,0,.45); padding: 3px 12px; border-radius: 999px; max-width: 86%; text-align: center; }
+@keyframes foto-pop { from { transform: scale(.6); opacity: 0; } }
+
+/* psaní v chatu a vyskakování bublin */
+.bubble.psani { display: inline-flex; gap: 4px; padding: 10px 14px; }
+.bubble.psani i { width: 7px; height: 7px; border-radius: 50%; background: #9ca3af; animation: psani 1s infinite ease-in-out; }
+.bubble.psani i:nth-child(2) { animation-delay: .15s; }
+.bubble.psani i:nth-child(3) { animation-delay: .3s; }
+@keyframes psani { 0%, 80%, 100% { transform: translateY(0); opacity: .5; } 40% { transform: translateY(-4px); opacity: 1; } }
+.pop { animation: bublina-pop .25s ease-out; }
+@keyframes bublina-pop { from { transform: translateY(8px) scale(.94); opacity: 0; } }
+
+/* oznámení: zachvění */
+.notif-banner.vibruj { animation: banner-vjezd .35s ease-out, banner-tres .5s .35s ease; }
+@keyframes banner-vjezd { from { transform: translateY(-120%); } }
+@keyframes banner-tres { 0%, 100% { translate: 0; } 20% { translate: -4px; } 40% { translate: 4px; } 60% { translate: -3px; } 80% { translate: 3px; } }
+
+/* karty scén */
+.host-karta .choice-btn.vybrana { border-color: var(--accent); background: rgba(124, 58, 237, .25); }
+.host-karta .choice-btn:disabled { opacity: .6; cursor: default; }
+.host-post { display: flex; align-items: center; gap: 10px; background: var(--card-2); border-radius: 12px; padding: 8px 10px; margin-bottom: 8px; }
+.host-post-emoji { font-size: 30px; }
+.host-post-popis { font-size: 12px; color: var(--muted); }
+.host-komentar { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 10px; font-size: 13px; line-height: 1.4; }
+.host-komentar b { display: block; font-size: 12px; margin-bottom: 1px; }
+.host-komentar.mine { justify-content: flex-end; text-align: right; }
+.host-radky { max-height: 170px; }
+
+/* Úkoly: podtitul řádku, odznak, karta výsledku */
+.moment .m-title { display: flex; flex-direction: column; gap: 1px; }
+.moment .m-sub { font-size: 11px; color: var(--muted); }
+.app { position: relative; }
+.app-badge { position: absolute; top: 2px; right: 14px; width: 12px; height: 12px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 0 2px #0f0f14; animation: fab-pulz-t 1.2s ease-in-out infinite; }
+.app-badge.hidden { display: none; }
+@keyframes fab-pulz-t { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+.host-vysledek { position: absolute; inset: 0; z-index: 60; background: rgba(5, 5, 10, .72); display: flex; align-items: flex-end; padding: 14px; }
+.host-vysledek.hidden { display: none; }
+.hv-karta { width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; animation: bublina-pop .3s ease-out; max-height: 80%; overflow-y: auto; }
+.hv-kick { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.hv-karta p { font-size: 14px; line-height: 1.5; }
+.hv-kom { font-size: 12.5px; background: var(--card-2); border-radius: 10px; padding: 7px 10px; }
+
+/* zadání nad fotoaparátem */
+.cam-zadani { flex: 0 0 auto; background: #15131f; border-bottom: 1px solid var(--line); font-size: 12px; line-height: 1.4; max-height: 38%; overflow-y: auto; }
+.cam-zadani.hidden { display: none; }
+.cz-hlava { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 12px; background: none; border: 0; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.cz-stitek { font-size: 10px; letter-spacing: .1em; color: #c4b5fd; background: rgba(139, 92, 246, .25); border-radius: 6px; padding: 2px 6px; flex: 0 0 auto; }
+.cz-ukol { flex: 1; font-weight: 600; font-size: 13px; }
+.cz-sip { color: var(--muted); }
+.cz-telo { padding: 0 12px 10px; color: #d1d5db; }
+.cz-telo p { margin-bottom: 4px; }
+.cz-telo b { color: #fff; }
+.cam-zadani.sbaleno .cz-telo { display: none; }

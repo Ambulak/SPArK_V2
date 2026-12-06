@@ -112,10 +112,15 @@
 
   // toasty: max 2 naráz
   const toastFronta = [];
-  function toast(ikona, text) {
+  function toast(ikona, text, priKlepnuti) {
     const box = $("toasty");
     const el = document.createElement("div");
     el.className = "toast";
+    if (priKlepnuti) {
+      el.style.cursor = "pointer";
+      el.style.pointerEvents = "auto";
+      el.addEventListener("click", () => { priKlepnuti(); el.classList.add("odchaz"); });
+    }
     el.innerHTML = `<span class="toast-ikona">${ikona}</span><span></span>`;
     el.lastChild.textContent = text;
     box.appendChild(el);
@@ -204,7 +209,7 @@
     if (f) {
       f.textContent = (v <= 0 ? "🪫 " : "🔋 ") + v + " %";
       f.classList.toggle("nizka", v <= 20);
-      f.title = v <= 0 ? "Baterie 0 %: ticho, žádná hudba. Zavři telefon, nabije se." : "Baterie";
+      f.title = v <= 0 ? "Baterie je vybitá. Zvuky i hudba jsou vypnuté. V pokoji telefon nabiješ." : "Baterie";
     }
     const h = $("hud-bat");
     if (h) h.textContent = "Baterie " + v + " %";
@@ -223,7 +228,7 @@
     if (stav.baterie <= 0 && pred > 0) {
       stopHudba();
       stav._hudba = null;
-      toast("🪫", "Baterie 0 %: ticho, žádná hudba. Zavři telefon, nabije se.");
+      toast("🪫", "Baterie je vybitá. Zvuky i hudba jsou vypnuté. V pokoji telefon nabiješ.");
     } else if (stav.baterie <= 20 && pred > 20 && !stav._bat20) {
       stav._bat20 = true;
       toast("🔋", "Baterie pod 20 %. Nabije se v pokoji, nebo kup powerbanku v aplikaci George.");
@@ -329,7 +334,7 @@
     if (castka <= 0) return;
     stav.transakce.push({
       novy: true,
-      popis: "Provize z příspěvku",
+      popis: "Odměna za příspěvek",
       castka,
       den: `Den ${dataDne().den}`
     });
@@ -350,7 +355,7 @@
     if (badge) badge.classList.toggle("skryto", neprectene.length === 0);
     if (viditelne.length > (stav._zpravyVidenoPocet || 0)) {
       stav._zpravyVidenoPocet = viditelne.length;
-      toast("💬", "Nová zpráva v Zprávách.");
+      toast("💬", "Máš novou zprávu.");
       pip(440, 0.08);
     }
   }
@@ -395,7 +400,7 @@
       nastavPodne(scena.cas);
       $("mistnost").classList.toggle("rodina", !!scena.rodina);
       if (stav.den !== 1 && stav.den !== 10) {
-        setTimeout(() => toast("🔔", scena.nazev), 500);
+        setTimeout(() => { if (!telefonOtevren()) toast("📋", `Nový úkol: ${scena.ukol}`, ukazUkol); }, 500);
       }
       $("lihta-ukol").textContent = `${stitekDne(dataDne())} · ${scena.ukol}`;
       $("panel-text").textContent =
@@ -403,7 +408,20 @@
 
       const volbyBox = $("panel-volby");
       volbyBox.innerHTML = "";
-      for (const v of scena.volby) {
+      if (jeTelefonniDen()) {
+        // dny 2–7: rozhodnutí se dělají v telefonu (oznámení → aplikace → volba);
+        // v Úkolu je to oznámení, které telefon dostal: kam jít a co udělat
+        $("panel-text").textContent = textUkolu(scena, window.TSCENY && window.TSCENY[scena.id]);
+        const btn = document.createElement("button");
+        btn.className = "tlacitko-volba";
+        const b = document.createElement("span");
+        b.textContent = "📱 Otevřít telefon";
+        btn.appendChild(b);
+        btn.addEventListener("click", otevriTelefon);
+        volbyBox.appendChild(btn);
+        $("telefon-fab").classList.add("novy-ukol");
+        if (telefonOtevren()) syncTelefon();
+      } else for (const v of scena.volby) {
         const btn = document.createElement("button");
         btn.className = "tlacitko-volba";
         const b = document.createElement("span");
@@ -467,7 +485,7 @@
     tlacitka.forEach((b) => {
       if (b !== btn) b.classList.add("ztlumena");
     });
-    btn.classList.add("vybrana");
+    if (btn) btn.classList.add("vybrana");
 
     // animace postavy: pro všechny volby stejná neutrální reakce
     // (výraz nesmí prozradit dopad volby)
@@ -583,7 +601,7 @@
     { skup: "Ozdoby do pokoje", id: "retez", ikona: "💡", nazev: "Světelný řetěz", popis: "Teplá světýlka pod stropem.", cena: 45 },
     { skup: "Ozdoby do pokoje", id: "plakat", ikona: "🌟", nazev: "Plakát SPArK", popis: "Velká hvězda na zdi.", cena: 55 },
     { skup: "Ozdoby do pokoje", id: "lampa", ikona: "🔮", nazev: "Lávová lampa", popis: "Pomalu se vlní a hezky svítí.", cena: 70 },
-    { skup: "Vychytávky", id: "powerbanka", ikona: "🔋", nazev: "Powerbanka", popis: "Hned dobije 50 % baterie. Jde koupit i víckrát.", cena: 40, opakovane: true },
+    { skup: "Vychytávky", id: "powerbanka", ikona: "🔋", nazev: "Powerbanka", popis: "Okamžitě dobije polovinu baterie. Můžeš ho koupit opakovaně.", cena: 40, opakovane: true },
     { skup: "Vychytávky", id: "motiv", ikona: "🎨", nazev: "Neonový motiv telefonu", popis: "Barevnější vzhled telefonu.", cena: 60 },
     { skup: "Vychytávky", id: "hudbaplus", ikona: "🎹", nazev: "Hudba+", popis: "Odemkne v Hudbě náladu Neon.", cena: 80 }
   ];
@@ -603,7 +621,7 @@
     ukazKulisu();
     if (p.id === "motiv") telefonPosli({ type: "motiv", zap: true });
     nakupCeka = null;
-    nakupZprava = `Koupeno: ${p.nazev}. Nový zůstatek: ${stav.georgeZustatek} Kč.`;
+    nakupZprava = `Zakoupeno: ${p.nazev}. Zůstatek: ${stav.georgeZustatek} Kč.`;
     pip(880, 0.12, "triangle");
     ulozHru();
     renderGeorge();
@@ -718,10 +736,10 @@
 
   function renderPlaceholder(app) {
     const placeholderY = {
-      hudba:     { ikona: "🎵", nazev: "Hudba", text: "Tvůj playlister s feedem beatů. Připravujeme." },
+      hudba:     { ikona: "🎵", nazev: "Hudba", text: "Hudební knihovna s novými beaty. Připravujeme." },
       zpravy:    { ikona: "💬", nazev: "Zprávy", text: "Schránka zpráv od sledujících. Připravujeme." },
       hry:       { ikona: "🎮", nazev: "Hry", text: "Chytlavé hry na přestávky. Připravujeme." },
-      nastaveni: { ikona: "⚙️", nazev: "Nastavení", text: "Privace, theme a notifikace. Připravujeme." }
+      nastaveni: { ikona: "⚙️", nazev: "Nastavení", text: "Soukromí, vzhled a oznámení. Připravujeme." }
     };
     const p = placeholderY[app] || { ikona: "📱", nazev: "Aplikace", text: "Již brzy." };
     const o = $("app-obsah");
@@ -919,10 +937,10 @@
     konec.querySelector(".hry-vysledek").textContent =
       bylNejlepsi ? `Nové nejlepší skóre: ${skore}!` : `Skóre: ${skore} chycených trollů`;
     konec.querySelector(".hry-best").textContent =
-      `Nejlepší skóre: ${stav[key]} · Odměna od ${m2.odmenaNaBod} bodů (+1 ♥)`;
+      `Nejlepší skóre: ${stav[key]} · Odměna od ${m2.odmenaNaBod} bodů`;
     const odmenaEl = konec.querySelector(".hry-odmena");
     if (odmena > 0) {
-      odmenaEl.textContent = `+${odmena} ♥ sledujících přímo do profilu!`;
+      odmenaEl.textContent = `Odměna za hru se připíše na tvůj profil.`;
       pip(880, 0.12);
     } else {
       odmenaEl.textContent = "Tentokrát bez odměny — zpět do toho!";
@@ -1011,10 +1029,10 @@
     konec.querySelector(".hry-vysledek").textContent =
       bylNejlepsi ? `Nové nejlepší skóre: ${skore}!` : `Skóre: ${skore} chycených srdíček`;
     konec.querySelector(".hry-best").textContent =
-      `Nejlepší skóre: ${stav._nejlepsiSkore} · Odměna od ${mg.odmenaNaBod} bodů (+1 ♥)`;
+      `Nejlepší skóre: ${stav._nejlepsiSkore} · Odměna od ${mg.odmenaNaBod} bodů`;
     const odmenaEl = konec.querySelector(".hry-odmena");
     if (odmena > 0) {
-      odmenaEl.textContent = `+${odmena} ♥ sledujících přímo do profilu!`;
+      odmenaEl.textContent = `Odměna za hru se připíše na tvůj profil.`;
       pip(880, 0.12);
     } else {
       odmenaEl.textContent = "Tentokrát bez odměny — zpět do toho!";
@@ -1063,7 +1081,7 @@
 
     karta.appendChild(radek(
       "Zvukové efekty",
-      "Pípnutí tlačítek, fotoaparátu a notifikací. Hudba se pouští zvlášť.",
+      "Pípnutí tlačítek, fotoaparátu a oznámení. Hudbu ovládáš zvlášť.",
       prefs.zvuk,
       () => {
         prefs.zvuk = !prefs.zvuk;
@@ -1074,7 +1092,7 @@
     ));
     const zar = document.createElement("div");
     zar.className = "nst-radek";
-    zar.innerHTML = '<div><div class="nst-popis">Zařízení</div><div class="nst-vpopis">Podle toho se uspořádá hra.</div></div>';
+    zar.innerHTML = '<div><div class="nst-popis">Zařízení</div><div class="nst-vpopis">Hra se přizpůsobí zařízení.</div></div>';
     const zb = document.createElement("div");
     zb.className = "nst-zarizeni";
     [["telefon", "📱 Telefon"], ["pc", "🖥️ Počítač"]].forEach(([id, txt]) => {
@@ -1159,6 +1177,89 @@
   }
 
   // ---------- telefon (kolegova aplikace v iframe), menu, úkol ----------
+  // text Úkolu: oznámení z telefonu + kam jít + co udělat
+  const KDE_JIT = { kamera: "📷 Fotoaparát", chat: "💬 Zprávy", komentar: "📸 Sparkgram, komentáře", panel: "📸 Sparkgram" };
+  function textUkolu(scena, d) {
+    d = d || {};
+    const oznameni = d.banner && d.banner.text ? d.banner.text : scena.nazev;
+    let kde = KDE_JIT[d.typ] || "📱 Telefon";
+    if (d.typ === "chat" && d.od) kde = `💬 Zprávy, konverzace s ${d.od}`;
+    if (d.typ === "panel" && d.app === "zpravy") kde = "💬 Zprávy";
+    if (d.typ === "panel" && d.app === "sparkbook") kde = "📘 SparkBook";
+    if (d.typ === "panel" && d.app === "snapspark") kde = "👻 SnapSpark";
+    return `🔔 ${oznameni}
+Kam jít: ${kde} (klepni na oznámení nebo v Kalendáři na dnešní úkol)
+Co udělat: ${scena.ukol}`;
+  }
+
+  // den 1: oznámení z telefonu se zapíše do Úkolu
+  function ukolZTelefonu(d) {
+    if (!stav || stav.den !== 1 || stav.den1Hotovo) return;
+    $("panel-nazev").textContent = d.nazev || "";
+    if (d.cas) $("panel-cas").textContent = d.cas;
+    $("panel-text").textContent = `🔔 ${d.text}
+Kam jít: ${d.kde} (klepni na oznámení nebo v Kalendáři na dnešní úkol)
+Co udělat: ${d.co}`;
+    $("lihta-ukol").textContent = `${stitekDne(dataDne())} · ${d.nazev}`;
+    $("telefon-fab").classList.add("novy-ukol");
+  }
+
+  // dny 2–7 se hrají v telefonu; den 1 má vlastní průběh a závěr (den 10) zůstává v pokoji
+  function jeTelefonniDen() {
+    return !!stav && stav.den !== 1 && stav.den !== 10;
+  }
+
+  // balíček aktuální scény pro telefon (text voleb a příspěvky, které hráč uvidí; žádné dopady)
+  function scenaProTelefon() {
+    if (!stav || stav.mode !== "scena" || !jeTelefonniDen()) return null;
+    const sc = dataDne().sceny[stav.scenaIdx];
+    if (!sc) return null;
+    return {
+      id: sc.id, cas: sc.cas, nazev: sc.nazev, ukol: sc.ukol,
+      text: typeof sc.text === "function" ? sc.text(stav) : sc.text,
+      volby: sc.volby.map((v) => ({
+        id: v.id, text: v.text,
+        post: v.post ? { emoji: v.post.emoji, caption: v.post.caption } : null
+      }))
+    };
+  }
+
+  // plán dne pro aplikaci Úkoly v telefonu (jen čas, název a úkol; žádné dopady)
+  function denPlanProTelefon() {
+    if (!jeTelefonniDen()) return null;
+    const dd = dataDne();
+    return {
+      den: dd.den, idx: stav.scenaIdx,
+      hotovoAkt: stav.mode === "reakce",
+      konec: stav.mode === "zaver",
+      polozky: dd.sceny.map((s) => ({ id: s.id, cas: s.cas, nazev: s.nazev, ukol: s.ukol }))
+    };
+  }
+
+  // volba z telefonu: stejné zpracování jako klepnutí na volbu v pokoji
+  function scenaVolbaZTelefonu(d) {
+    if (!stav || stav.mode !== "scena") return;
+    const sc = dataDne().sceny[stav.scenaIdx];
+    if (!sc || sc.id !== d.id) return;
+    const v = sc.volby.find((x) => x.id === d.volba);
+    if (!v) return;
+    zvol(v, null);
+    // výsledek se ukáže přímo v telefonu; dál se jde tlačítkem (zprávou „scena-dal")
+    telefonPosli({
+      type: "scena-vysledek", id: sc.id, nazev: sc.nazev, vysledek: v.vysledek,
+      komentar: (v.komentar || []).map((k) => ({ uzivatel: k.uzivatel, text: k.text })),
+      posledni: stav.scenaIdx + 1 >= dataDne().sceny.length
+    });
+    syncTelefon();
+  }
+
+  // hráč v telefonu potvrdil výsledek: příští úkol, nebo konec dne
+  function scenaDalZTelefonu() {
+    if (!stav || stav.mode !== "reakce") return;
+    dalsi();
+    if (stav.mode === "zaver") zavriTelefon();
+  }
+
   function telefonPosli(msg) {
     const okno = $("telefon-okno");
     if (okno && okno.contentWindow) {
@@ -1187,7 +1288,9 @@
         emoji: p.emoji, caption: p.caption, komentare: komentareKPostu(p), den: p._denZobr
       })),
       zpravy: zpravyViditelne().map((z) => ({ od: z.od, text: z.text })),
-      snapshot: stav.telefon || null
+      snapshot: stav.telefon || null,
+      scena: scenaProTelefon(),
+      denPlan: denPlanProTelefon()
     });
   }
 
@@ -1204,6 +1307,7 @@
       t.classList.add("otevira");
       telTimer = setTimeout(() => t.classList.remove("otevira"), 340);
     }
+    $("telefon-fab").classList.remove("novy-ukol");
     syncTelefon();
     ukazBaterii();
     // otevřením telefonu se zprávy označí jako přečtené
@@ -1249,6 +1353,9 @@
     else if (d.type === "zavrit") zavriTelefon();
     else if (d.type === "otevriApp") otevriApp(d.app);
     else if (d.type === "den1-hotovo") dokonciDen1(d);
+    else if (d.type === "scena-volba") scenaVolbaZTelefonu(d);
+    else if (d.type === "scena-dal") scenaDalZTelefonu();
+    else if (d.type === "ukol") ukolZTelefonu(d);
     else if (d.type === "zvuk") { prefs.zvuk = !!d.zap; ulozPrefs(); }
     else if (d.type === "tutorial-hotovo") { prefs.tutorialHotovy = true; ulozPrefs(); }
     else if (d.type === "fan-blok") {
@@ -1267,6 +1374,13 @@
 
   function zavriMenu() {
     $("menu").classList.add("skryto");
+  }
+
+  // Úkol se vždy dá najít: panel s aktuálním úkolem se ukáže (i když ho hráč předtím schoval)
+  function ukazUkol() {
+    if (!stav || stav.mode === "zaver") return;
+    $("panel").classList.remove("skryto");
+    $("ukol-badge").classList.add("skryto");
   }
 
   // Přepne viditelnost panelu úkolu; badge připomíná, že panel je schovaný.
@@ -1498,7 +1612,7 @@
     });
     // dvojklik na Pokračovat nesmí přeskočit scénu (tlačítko je ještě 180 ms vidět)
     $("btn-dalsi").addEventListener("click", () => { if (stav && stav.mode === "reakce") dalsi(); });
-    potvrzene($("btn-restart"), "Opravdu? Smaže postup", restart);
+    potvrzene($("btn-restart"), "Opravdu chceš smazat dosavadní postup?", restart);
     $("btn-app-zpet").addEventListener("click", zavriApp);
 
     // hlavní menu: pokračovat · nová hra · nastavení · jak hrát
@@ -1545,7 +1659,7 @@
     $("navod-preskocit").addEventListener("click", konecNavod);
     window.addEventListener("resize", () => { if (!$("navod").classList.contains("skryto")) vykresliNavod(); });
     $("btn-menu-navod").addEventListener("click", () => { zavriMenu(); ukazNavod(); });
-    potvrzene($("btn-menu-restart"), "Opravdu? Smaže postup", restart);
+    potvrzene($("btn-menu-restart"), "Opravdu chceš smazat dosavadní postup?", restart);
     $("btn-menu-hlavni").addEventListener("click", () => { ulozHru(); location.reload(); });
 
     // debug/kontrakt pro tým: window.HRA.stav atd.
@@ -1556,6 +1670,16 @@
       get prefs() { return prefs; },
       otevriTelefon, zavriTelefon, otevriMenu, zavriMenu, prepinUkol, ukazNavod
     };
+
+    // zkratka pro testování: index.html?den=2 … ?den=7 začne novou hru rovnou ve zvoleném dni
+    const skok = parseInt((location.search.match(/[?&]den=(\d)/) || [])[1], 10);
+    const prvniIdDne = { 2: 2, 3: 6, 4: 11, 5: 15, 6: 19, 7: 23 };
+    if (prvniIdDne[skok]) {
+      stav = novyStav("Sparky");
+      stav.den1Hotovo = true;
+      zobrazHerniUI();
+      zacitDen(prvniIdDne[skok]);
+    }
   }
 
   if (document.readyState === "loading") {

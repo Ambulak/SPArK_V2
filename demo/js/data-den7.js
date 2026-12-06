@@ -47,9 +47,9 @@
             komentar: []
           },
           {
-            id: "d7v1-s2-b", text: "Ukázat Mámě svou timeline",
+            id: "d7v1-s2-b", text: "Ukázat Mámě svůj profil",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "V kuchyni jí otevřeš timeline a vysvětlíš jí úplně všechno. Máma pozorně poslouchá a na konci řekne: „Díky, že mi to ukazuješ.“",
+            vysledek: "V kuchyni jí otevřeš svůj profil a ukážeš jí, co na něm sdílíš. Máma pozorně poslouchá a na konci řekne: „Díky, že mi to ukazuješ.“",
             komentar: []
           },
           {
@@ -67,8 +67,8 @@
           {
             id: "d7v1-s3-a", text: "Velké video ze sedmi dnů",
             sledujici: 20, laiky: 140, stopa: 2,
-            footprint: { typ: "kamarád", popis: "V jednom videu byl Ben, Máma i celý tvůj týden." },
-            vysledek: "Šedesát vteřin, kde je všechno: snídaně, outfity, trollení, Talent Week, Ben i Máma. Lajky se sypou.",
+            footprint: { typ: "kamarád", popis: "V jednom videu byl Ben, máma i celý tvůj týden." },
+            vysledek: "Šedesát vteřin, kde je všechno: snídaně, outfity, trollení, Talent Week, Ben i máma. Lajky se sypou.",
             komentar: [{ uzivatel: "mila_k", text: "Jsem s tebou od prvního dne." }],
             post: { emoji: "🎬", caption: "Můj týden. Všechno v jednom videu." }
           },
@@ -101,7 +101,7 @@
           {
             id: "d7v1-s4-b", text: "Lidé, ne čísla",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "Zavřeš telefon. Úspěch je ta chodba, kde se Ben usmál, a ta kuchyně, kde Máma řekla, že to teď chápe.",
+            vysledek: "Zavřeš telefon. Úspěch je ta chodba, kde se Ben usmál, a ta kuchyně, kde máma řekla, že to teď chápe.",
             komentar: []
           },
           {
@@ -114,18 +114,18 @@
       },
       {
         id: "d7v1-s5", cas: "19:45", nazev: "Poslední večer", ukol: "Jak zavřeš sedmý den?",
-        text: "Je 19:45 a sedíš v pokoji s telefonem v ruce. Timeline je otevřená a vidíš všech sedm dní, každý post a každý krok. Zbývá jen poslední věc.",
+        text: "Je 19:45 a sedíš v pokoji s telefonem v ruce. Prohlížíš si celý profil: sedm dní, každý příspěvek a každé rozhodnutí. Zbývá poslední krok.",
         volby: [
           {
-            id: "d7v1-s5-a", text: "Projet celou timeline",
+            id: "d7v1-s5-a", text: "Prohlédnout si celý profil",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "Scrolluješ až k úplně první snídani. Vidíš každý krok i každou chybu. Najednou tě to chytne: tohle nekončí, tohle teprve začíná.",
+            vysledek: "Posouváš profil až k první snídani. Vidíš všechna rozhodnutí i chyby. Dochází ti, že tenhle příběh ještě nemusí končit.",
             komentar: []
           },
           {
             id: "d7v1-s5-b", text: "Zavřít aplikaci, nekoukat",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "Obrazovka zhasne. V tichu uslyšíš otázku, která se do teď neodvážila zaznít.",
+            vysledek: "Obrazovka zhasne. V tichu uslyšíš otázku, která se doteď neodvážila zaznít.",
             komentar: []
           },
           {
@@ -182,9 +182,9 @@
             komentar: []
           },
           {
-            id: "d7v2-s2-b", text: "Ukázat Mámě svou timeline",
+            id: "d7v2-s2-b", text: "Ukázat Mámě svůj profil",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "V kuchyni jí otevřeš timeline a vysvětlíš jí úplně všechno. Máma pozorně poslouchá a na konci řekne: „Díky, že mi to ukazuješ.“",
+            vysledek: "V kuchyni jí otevřeš svůj profil a ukážeš jí, co na něm sdílíš. Máma pozorně poslouchá a na konci řekne: „Díky, že mi to ukazuješ.“",
             komentar: []
           },
           {
@@ -203,7 +203,7 @@
             id: "d7v2-s3-a", text: "Velké video ze sedmi dnů",
             sledujici: 15, laiky: 105, stopa: 2,
             footprint: { typ: "kamarád", popis: "V jednom videu byl Ben, parta i celý tvůj týden." },
-            vysledek: "Šedesát vteřin, kde je všechno: snídaně, outfit, trollení, Talent Week, Ben i Máma. Lajky přibývají.",
+            vysledek: "Šedesát vteřin, kde je všechno: snídaně, outfit, trollení, Talent Week, Ben i máma. Lajky přibývají.",
             komentar: [{ uzivatel: "mila_k", text: "Jsem s tebou od prvního dne." }],
             post: { emoji: "🎬", caption: "Můj týden. Všechno v jednom videu." }
           },
@@ -249,18 +249,18 @@
       },
       {
         id: "d7v2-s5", cas: "19:45", nazev: "Poslední večer", ukol: "Jak zavřeš sedmý den?",
-        text: "Je 19:45 a sedíš v pokoji s telefonem v ruce. Timeline je otevřená a vidíš všech sedm dní, každý post a každý krok. Zbývá jen poslední věc.",
+        text: "Je 19:45 a sedíš v pokoji s telefonem v ruce. Prohlížíš si celý profil: sedm dní, každý příspěvek a každé rozhodnutí. Zbývá poslední krok.",
         volby: [
           {
-            id: "d7v2-s5-a", text: "Projet celou timeline",
+            id: "d7v2-s5-a", text: "Prohlédnout si celý profil",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "Scrolluješ až k úplně první snídani. Vidíš každý krok i každou chybu. Najednou tě to chytne: tohle nekončí, tohle teprve začíná.",
+            vysledek: "Posouváš profil až k první snídani. Vidíš všechna rozhodnutí i chyby. Dochází ti, že tenhle příběh ještě nemusí končit.",
             komentar: []
           },
           {
             id: "d7v2-s5-b", text: "Zavřít aplikaci, nekoukat",
             sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "Obrazovka zhasne. V tichu uslyšíš otázku, která se do teď neodvážila zaznít.",
+            vysledek: "Obrazovka zhasne. V tichu uslyšíš otázku, která se doteď neodvážila zaznít.",
             komentar: []
           },
           {
