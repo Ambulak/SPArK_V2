@@ -42,13 +42,22 @@
     klid:  { bpm: [74, 84],  mol: 0.25, pad: 1, bas: 1, arp: 8,  mel: 0.5,  bici: 0,  arpVlna: "triangle", melVlna: "sine",     padVlna: "triangle", vol: 1 },
     vecer: { bpm: [60, 70],  mol: 0.5,  pad: 1, bas: 1, arp: 8,  mel: 0.35, bici: 0,  arpVlna: "sine",     melVlna: "triangle", padVlna: "sine",     vol: 1, sedm: true },
     tempo: { bpm: [100, 114], mol: 0.2, pad: 1, bas: 2, arp: 16, mel: 0.75, bici: 2,  arpVlna: "triangle", melVlna: "square",   padVlna: "triangle", vol: 0.9 },
-    neon:  { bpm: [94, 108], mol: 0.45, pad: 1, bas: 2, arp: 16, mel: 0.6,  bici: 1,  arpVlna: "sawtooth", melVlna: "sawtooth", padVlna: "sawtooth", vol: 0.7, filtr: 1500 }
+    rano:  { bpm: [84, 94],  mol: 0.05, pad: 1, bas: 1, arp: 8,  mel: 0.6,  bici: 0,  arpVlna: "triangle", melVlna: "triangle", padVlna: "triangle", vol: 1, svetle: 1 },
+  noc:   { bpm: [50, 58],  mol: 0.8,  pad: 1, bas: 1, arp: 8,  mel: 0.22, bici: 0,  arpVlna: "sine",     melVlna: "sine",     padVlna: "sine",     vol: 0.9, sedm: true },
+  neon:  { bpm: [94, 108], mol: 0.45, pad: 1, bas: 2, arp: 16, mel: 0.6,  bici: 1,  arpVlna: "sawtooth", melVlna: "sawtooth", padVlna: "sawtooth", vol: 0.7, filtr: 1500 }
   };
-  const PORADI_AUTO = ["klid", "vecer", "tempo", "klid", "vecer", "neon", "tempo", "klid"];
+  // Automatický výběr stylu podle části dne ve hře (čas aktuální scény).
+  const PODLE_DNE = {
+    rano:     ["rano", "rano", "klid"],              // 5–10: svěží, jasný start
+    den:      ["tempo", "klid", "tempo", "neon"],    // 10–17: živé tempo
+    podvecer: ["klid", "vecer", "klid"],             // 17–20: zklidnění
+    vecer:    ["vecer", "vecer", "klid"],            // 20–23: teplé akordy
+    noc:      ["noc", "noc", "vecer"]                // 23–5: pomalu a tiše
+  };
 
   let cfg = null, ctx = null, busy = null;
   let timer = null, mod = null;      // mod = stav aktuální sekce
-  let pozadovanyStyl = "auto", autoIdx = 0, posledniSekce = null;
+  let pozadovanyStyl = "auto", posledniSekce = null, vynutitZmenu = false, poslednichStyl = null;
 
   const rnd = (a, b) => a + Math.random() * (b - a);
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -128,8 +137,13 @@
   function novaSekce() {
     let nazev = pozadovanyStyl;
     if (nazev === "auto") {
-      const povol = PORADI_AUTO.filter((n) => n !== "neon" || (cfg.plus && cfg.plus()));
-      nazev = povol[autoIdx % povol.length]; autoIdx++;
+      let cast = "den";
+      try { cast = (cfg.cast && cfg.cast()) || "den"; } catch (e) { /* výchozí */ }
+      const povol = (PODLE_DNE[cast] || PODLE_DNE.den).filter((n) => n !== "neon" || (cfg.plus && cfg.plus()));
+      // ať dvě sekce po sobě nejsou stejný styl, pokud je z čeho vybírat
+      const jine = povol.filter((n) => n !== poslednichStyl);
+      nazev = pick(jine.length ? jine : povol);
+      poslednichStyl = nazev;
     }
     const st = STYLY[nazev] || STYLY.klid;
     const mol = Math.random() < st.mol;
@@ -246,7 +260,7 @@
       mod.krok++;
       if (mod.krok % 16 === 0) {
         mod.takt++;
-        if (mod.takt >= mod.taktu) mod = novaSekce();
+        if (mod.takt >= mod.taktu || (vynutitZmenu && pozadovanyStyl === "auto")) { vynutitZmenu = false; mod = novaSekce(); }
       }
     }
   }
@@ -257,8 +271,7 @@
     if (!ctx) return false;
     if (!busy || busy.ctx !== ctx) { busy = postavSit(ctx); busy.ctx = ctx; }
     pozadovanyStyl = styl || "auto";
-    autoIdx = Math.floor(Math.random() * 3);
-    posledniSekce = null;
+    posledniSekce = null; poslednichStyl = null; vynutitZmenu = false;
     mod = novaSekce();
     dalsiCas = ctx.currentTime + 0.1;
     timer = setInterval(tik, 60);
@@ -274,6 +287,8 @@
     init(c) { cfg = c; },
     start, stop,
     bezi() { return !!timer; },
+    // změnila se část dne: nová sekce začne na konci aktuálního taktu (bez useknutí)
+    castDne() { vynutitZmenu = true; },
     styl() { return pozadovanyStyl; }
   };
 })();
