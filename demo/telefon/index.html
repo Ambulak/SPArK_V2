@@ -6,6 +6,7 @@
   <title>SPArK — telefon</title>
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="socialni.css" />
+  <link rel="stylesheet" href="scena.css" />
 </head>
 <body>
   <div class="backdrop" aria-hidden="true">
@@ -41,7 +42,7 @@
           <div class="day-kicker">DEN 1 · PRVNÍ KROK</div>
           <p class="start-tag" id="start-uvod"></p>
           <ul class="start-rules">
-            <li>📲 Prohledej si telefon — <b>notifikace tě vedou</b> dnem.</li>
+            <li>📲 Prozkoumej si telefon — <b>oznámení tě vedou</b> dnem.</li>
             <li>📷 Ve fotoaparátu <b>vyfoť něco a zveřejni to</b>.</li>
             <li>💬 Ben, komentáře i cizí zprávy — <b>reaguj, jak chceš</b>.</li>
           </ul>
@@ -86,7 +87,7 @@
             <span class="app-icon host-nast">⚙️</span><span class="app-name">Nastavení</span>
           </button>
         </div>
-        <p class="home-hint" id="home-hint">Klikni na aplikaci. Notifikace tě dovedou k dalšímu momentu.</p>
+        <p class="home-hint" id="home-hint">Otevři aplikaci. Oznámení tě upozorní na další události.</p>
         <button id="btn-pomoc" class="help-btn" type="button">❓ Jak to funguje</button>
         <button id="btn-pokoj-dole" class="btn-pokoj-dole hidden" type="button">🏠 Zpět do pokoje</button>
         <div id="tut-nabidka" class="tut-nabidka hidden" role="group" aria-label="Nabídka návodu">
@@ -183,6 +184,7 @@
           <span class="appbar-badge" id="cam-mode"></span>
         </header>
         <div class="scene-wrap">
+          <div class="cam-zadani hidden" id="cam-zadani"></div>
           <div class="scene" id="scene">
             <div class="scene-wall" aria-hidden="true"></div>
             <div class="scene-desk" aria-hidden="true"></div>
@@ -219,7 +221,7 @@
     </main>
 
     <!-- lišta domů -->
-    <div class="home-indicator" id="home-indicator" title="Klepni nebo táhni nahoru: domů / do pokoje" role="button" tabindex="0" aria-label="Domů, na ploše zpět do pokoje"></div>
+    <div class="home-indicator" id="home-indicator" title="Klepni nebo táhni nahoru: domů / do pokoje" role="button" tabindex="0" aria-label="Tlačítkem Domů se z plochy vrátíš do pokoje."></div>
 
     <!-- blesk -->
     <div id="flash" class="flash" aria-hidden="true"></div>
@@ -291,6 +293,13 @@
 
   <script src="avatary.js"></script>
   <script src="socialni.js"></script>
+  <script src="scena.js"></script>
+  <script src="sceny-den2.js"></script>
+  <script src="sceny-den3.js"></script>
+  <script src="sceny-den4.js"></script>
+  <script src="sceny-den5.js"></script>
+  <script src="sceny-den6.js"></script>
+  <script src="sceny-den7.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

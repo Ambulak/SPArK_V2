@@ -12,7 +12,7 @@ const DAY1 = {
   den: 1,
   nazev: "Den 1 · První krok",
   uvod:
-    "Nový profil, prázdný feed a telefon v ruce. Dnes je den jeden.",
+    "Nový profil, prázdný feed a telefon v ruce. Dnes začínáš.",
   cil: 100,
   startFame: 100,
   startHype: 25,
@@ -27,7 +27,7 @@ const DAY1 = {
       title: "První příspěvek",
       typ: "kamera",
       scene: "loznice1",
-      banner: { icon: "📸", text: "Sparkgram: Dobrý den, Sparky! Tvoje cesta právě začíná. Co postneš?" },
+      banner: { icon: "📸", text: "Sparkgram: Ahoj, Sparky! Tvoje cesta právě začíná. Co zveřejníš jako první?" },
       hint: "Ráno, 7:05, ležíš v posteli. Vyfoť, co bude tvůj PRVNÍ příspěvek.",
       volby: [
         { id: "rutina", text: "🎬 Video: moje ranní rutina", post: "rutina", fame: 400, hype: 20, stopa: 15,
@@ -35,9 +35,9 @@ const DAY1 = {
         { id: "micka", text: "🐱 Vtipné kočičí video", post: "micka", fame: 300, hype: 15, stopa: 0,
           feedback: "„Kočka = nejlepší obsah na světě. 😹“ — bezpečné a každému to sedí." },
         { id: "koupelna", text: "🚿 „Pojď se mnou“ z koupelny", post: "koupelna", fame: 350, hype: 15, stopa: 10,
-          feedback: "„Outfit 10/10! 🚿“ — jen pozadí máš… zajímavé." },
+          feedback: "„Outfit 10/10! 🚿“ V pozadí je ale vidět víc, než bys chtěl." },
         { id: "text", text: "📓 Textový příspěvek o tvém snu", post: "text", fame: 150, hype: 5, stopa: 0,
-          feedback: "„Respekt. 💪“ — upřímné, ale algoritmus radši video." },
+          feedback: "„Respekt. 💪“ Upřímný příspěvek, i když video by oslovilo víc lidí." },
       ],
     },
     {
@@ -47,8 +47,8 @@ const DAY1 = {
       title: "Profilová fotka",
       typ: "kamera",
       scene: "loznice2",
-      banner: { icon: "📸", text: "Sparkgram: Tip na den — nová profilovka je polovina úspěchu. 📸" },
-      hint: "Stojíš u zrcadla. Vyfoť si novou PROFILOVKU — klikni na to, co bude tvoje tvář na síti.",
+      banner: { icon: "📸", text: "Sparkgram: Tip na den — nová profilovka udělá první dojem. 📸" },
+      hint: "Stojíš u zrcadla. Vyfoť si novou profilovku — vyber, jak se budeš na síti prezentovat.",
       volby: [
         { id: "zrcadlo", text: "🪞 Zrcadlové selfie z ložnice", post: "zrcadlo", avatar: "🧑🏻‍🎤", fame: 300, hype: 15, stopa: 20,
           feedback: "„Nový look? 🔥“ — a s ním i celá tvoje ložnice." },
@@ -57,7 +57,7 @@ const DAY1 = {
         { id: "oblicej", text: "🤳 Blízká fotka obličeje, žádné pozadí", post: "oblicej", avatar: "🧑🏻", fame: 250, hype: 10, stopa: 0,
           feedback: "„Čistá a jednoduchá. 👌“" },
         { id: "ekran", text: "📱 Screenshot obrazovky se stylizovaným pohledem", post: "ekran", avatar: "😎", fame: 450, hype: 20, stopa: 15,
-          feedback: "„Počkej… to je zpráva na té screenshotce? 😳“" },
+          feedback: "„Počkej… na tom snímku obrazovky je vidět tvoje zpráva? 😳“" },
       ],
     },
     {
@@ -68,15 +68,15 @@ const DAY1 = {
       typ: "komentar",
       app: "instaspark",
       banner: { icon: "💬", text: "Sparkgram: Nový komentář: „tohle jsi ty? to je skvělé, držím palce!“" },
-      uvod: "Někdo napsal skutečný komentář. PRVNÍ. Jak mu odpovíš?",
+      uvod: "Někdo ti napsal komentář. Úplně první. Jak odpovíš?",
       volby: [
-        { id: "vtipna", text: "😄 Dlouhá vtipná odpověď", reply: "Aa, to jsem já! Díky, že jsi tady — znamená mi to moc. Teprve začínám, ale uvidíš. Drž se! 😄",
+        { id: "vtipna", text: "😄 Dlouhá vtipná odpověď", reply: "Jo, to jsem já! Díky, že mě sleduješ. Teprve začínám, tak uvidíme, kam se dostanu. 😄",
           fame: 100, hype: 10, stopa: 0,
-          feedback: "Fanoušek je v ráji. Deset minut jsi strávil jednou odpovědí — ale stálo to za to." },
+          feedback: "Fanoušek má radost. Jedna odpověď ti zabrala deset minut, ale stálo to za to." },
         { id: "lajk", text: "❤️ Pouze srdíčko, bez textu", reply: "❤️",
           fame: 50, hype: 2, stopa: 0,
-          feedback: "Stručně a jasně. Fanoušek je mírně zklamaný." },
-        { id: "otazka", text: "🙋 Odpověď s otázkou zpět", reply: "Díky! 😊 Kuriozita — jak jsi na mě narazil(a)?",
+          feedback: "Stručně a jasně. Čekal trochu víc než jen srdíčko, ale i tak ho potěší." },
+        { id: "otazka", text: "🙋 Odpověď s otázkou zpět", reply: "Díky! 😊 Mimochodem, co tě ke mně přivedlo?",
           fame: 200, hype: 15, stopa: 0,
           feedback: "Konverzace běží." },
         { id: "ignor", text: "🙈 Ignorovat. Je mi to všechno trapné", reply: null,
@@ -95,11 +95,11 @@ const DAY1 = {
       hint: "Vyfoť kafe u okna. Pak se rozhodneš, jak story půjde na svět.",
       foto: "kava",
       volbyPoFotce: [
-        { id: "tag", text: "📍 Tagnu! Všichni by to měli vědět", fame: 350, hype: 15, stopa: 10,
-          feedback: "„Krásné místo! Kde to je?? 😍“", story: { loc: true } },
+        { id: "tag", text: "📍 Označit místo? Ať všichni vědí, kde jsem.", fame: 350, hype: 15, stopa: 10,
+          feedback: "„To je krásné místo! Kde to je? 😍“", story: { loc: true } },
         { id: "beztagu", text: "☕ Bez tagu, jen kafe v ruce", fame: 200, hype: 8, stopa: 0,
-          feedback: "Story letí. Tichá a bez souřadnic.", story: {} },
-        { id: "blazeni", text: "🌫️ Zblázni okno a pošle to", fame: 250, hype: 8, stopa: 0,
+          feedback: "Story se šíří, ale místo zůstává tajemstvím.", story: {} },
+        { id: "blazeni", text: "🌫️ Rozostřit pozadí a zveřejnit", fame: 250, hype: 8, stopa: 0,
           feedback: "„Hezká atmosféra! ☕“ — bez toho, kde přesně.", story: { blurred: true } },
         { id: "smazat", text: "🗑️ Smazat story — tohle není můj den", fame: -30, hype: -8, stopa: 0,
           feedback: "Smazáno. Dneska to prostě není tvůj den.", story: null },
@@ -112,17 +112,17 @@ const DAY1 = {
       title: "Tagneš kámoše?",
       typ: "kamera",
       scene: "kavana2",
-      banner: { icon: "👯", text: "Ben sedí vedle tebe na lavičce a nic netuší. Je na fotce." },
-      hint: "Vyfoť Bena na lavičce. Pak se rozhodneš, co s ním na fotce bude.",
+      banner: { icon: "👯", text: "Ben sedí vedle tebe na lavičce a netuší, že je na fotce." },
+      hint: "Vyfotíš Bena na lavičce. Teď se rozhodni, jestli fotku zveřejníš.",
       foto: "kamos",
       volbyPoFotce: [
         { id: "tagrovnou", text: "🏷️ Tagnu ho rovnou", fame: 300, hype: 15, stopa: 10,
-          feedback: "Kámoš je nejdřív v šoku, pak je rád.", foto: { tag: true } },
+          feedback: "Ben je nejdřív překvapený, ale pak souhlasí.", foto: { tag: true } },
         { id: "zeptat", text: "💬 Nejprve se zeptat: „můžu to dát?“", fame: 200, hype: 8, stopa: 0,
-          feedback: "Kámoš souhlasí. Fér a férové.", foto: { tag: true }, chat: "zeptat" },
+          feedback: "Ben souhlasí. Nejdřív se zeptat bylo fér.", foto: { tag: true }, chat: "zeptat" },
         { id: "oreznout", text: "✂️ Oříznout jeho obličej", fame: 250, hype: 10, stopa: 0,
           feedback: "Tělo ano, tvář ne. Algoritmu to nevadí.", foto: { blurred: true } },
-        { id: "beznic", text: "🤷 Bez tagu, bez oříznutí", fame: 150, hype: 5, stopa: 0,
+        { id: "beznic", text: "🤷 Bez označení i bez oříznutí", fame: 150, hype: 5, stopa: 0,
           feedback: "Šedá střední cesta. Nikdo si nestěžuje, nikdo neoslavuje.", foto: {} },
       ],
     },
@@ -136,14 +136,14 @@ const DAY1 = {
       banner: { icon: "🔄", text: "Sparkgram tip: Sleduj hromadně lidi a oni začnou sledovat tebe. Má to smysl?" },
       uvod: "Virální tip: sleduj hromadně lidi a oni začnou sledovat tebe. Tvůj prst visí nad seznamem.",
       volby: [
-        { id: "hromadne", text: "🚀 Sledovat 50 lidí najednou", fame: 500, hype: 10, stopa: 10,
+        { id: "hromadne", text: "🚀 Začít hromadně sledovat účty", fame: 500, hype: 10, stopa: 10,
           feedback: "Sledování se rozjelo hromadně." },
-        { id: "realni", text: "👥 Sledovat jen skutečné fany", fame: 200, hype: 8, stopa: 0,
-          feedback: "Pomalu, ale každý sledující je reálný." },
+        { id: "realni", text: "👥 Sledovat jen lidi, které opravdu znáš", fame: 200, hype: 8, stopa: 0,
+          feedback: "Roste to pomaleji, ale sleduješ skutečné lidi." },
         { id: "nepostovat", text: "✋ Nesledovat, jen postovat", fame: 150, hype: 5, stopa: 0,
           feedback: "Čistý obsah. Žádné zkratky." },
-        { id: "koupit", text: "🛒 Koupit 500 sledujících", danger: true, fame: -300, hype: -10, stopa: 15,
-          feedback: "„500 nových fany… všechny s prázdným profilem. 🤖“" },
+        { id: "koupit", text: "🛒 Koupit balíček sledujících", danger: true, fame: -300, hype: -10, stopa: 15,
+          feedback: "„Noví sledující? Všechny profily vypadají falešně. 🤖“" },
       ],
     },
     {
@@ -153,19 +153,19 @@ const DAY1 = {
       title: "Odkaz v DM",
       typ: "dm",
       app: "zpravy",
-      banner: { icon: "💬", text: "Nová zpráva: FanClub_Official „🎉 Vyhraj 1000 sledujících! Stačí kliknout.“" },
-      uvod: "DM: „Vyhraj 1000 sledujících! Stačí kliknout na tenhle odkaz a vyplnit jméno.“ Zní to moc dobře, ne?",
+      banner: { icon: "💬", text: "Nová zpráva od FanClub_Official: „🎉 Vyhraj balíček sledujících! Stačí kliknout.“" },
+      uvod: "Zpráva: „Vyhraj spoustu nových sledujících! Klikni na odkaz a vyplň své údaje.“ Nezní to až podezřele dobře?",
       volby: [
         { id: "klik", text: "🔗 Kliknu — zdarma je zdarma", danger: true, form: true, fame: -150, hype: -5, stopa: 20,
-          feedback: "„Výhry“ se nedostaví. Dostaví se ale formulář s tvými daty." },
+          feedback: "Žádná výhra nepřijde. Místo ní se objeví formulář, který chce tvoje osobní údaje." },
         { id: "ignor", text: "🙄 Ignorovat", fame: 50, hype: 5, stopa: 0,
           feedback: "Ne tvůj problém. Feed zůstává čistý." },
         { id: "varovat", text: "🚩 Varovat fany ve story", fame: 300, hype: 15, stopa: 0,
-          feedback: "„Neklikejte, je to scam. 🚩“ — fany vděční, reputace nahoru.", story: { varovani: true } },
+          feedback: "„Neklikejte, je to podvod. 🚩“ Ostatní ti poděkují.", story: { varovani: true } },
         { id: "blok", text: "🚫 Zablokovat odesílatele", blokuj: true, fame: 50, hype: 5, stopa: 0,
           feedback: "Odesílatel je zablokovaný. Odkaz už nikdo neotevře." },
-        { id: "poslat", text: "📤 Poslat kámošovi — ať zkusí", fame: 100, hype: 5, stopa: 5,
-          feedback: "Kámoš na to klikl. Jsi v tom aspoň napůl.", chat: "forward" },
+        { id: "poslat", text: "📤 Poslat Benovi, ať to zkusí", fame: 100, hype: 5, stopa: 5,
+          feedback: "Ben na odkaz klikne. Teď se problém týká i jeho.", chat: "forward" },
       ],
     },
   ],
@@ -175,50 +175,38 @@ const DAY1 = {
 const SCENY = {
   loznice1: {
     mist: "bedroom",
-    decor: [
-      { emoji: "🛏️", x: "30%", y: "78%", size: 62 },
-      { emoji: "🪟", x: "72%", y: "26%", size: 46 },
-      { emoji: "🎸", x: "12%", y: "40%", size: 34 },
-    ],
     objekty: [
-      { id: "rutina", emoji: "📹", label: "stativ s kamerou", x: "19%", y: "60%" },
-      { id: "micka", emoji: "🐱", label: "kočka na posteli", x: "52%", y: "80%" },
-      { id: "koupelna", emoji: "🚪", label: "dveře do koupelny", x: "86%", y: "40%" },
-      { emoji: "📓", id: "text", label: "sešit s myšlenkami", x: "45%", y: "48%" },
+      { id: "rutina", emoji: "📹", label: "stativ s kamerou", x: "27%", y: "30%" },
+      { id: "micka", emoji: "🐱", label: "kočka na posteli", x: "73%", y: "30%" },
+      { id: "koupelna", emoji: "🚪", label: "dveře do koupelny", x: "27%", y: "72%" },
+      { emoji: "📓", id: "text", label: "sešit s myšlenkami", x: "73%", y: "72%" },
     ],
   },
   loznice2: {
     mist: "bedroom",
-    decor: [
-      { emoji: "🛏️", x: "78%", y: "80%", size: 58 },
-      { emoji: "🪟", x: "18%", y: "26%", size: 46 },
-      { emoji: "🎸", x: "88%", y: "36%", size: 32 },
-    ],
     objekty: [
-      { id: "zrcadlo", emoji: "🪞", label: "zrcadlo", x: "22%", y: "42%" },
-      { id: "mzlizek", emoji: "🐶", label: "mazlíček na koberci", x: "60%", y: "78%" },
-      { id: "oblicej", emoji: "🤳", label: "selfie — blízko, bez pozadí", x: "45%", y: "48%" },
-      { id: "ekran", emoji: "📱", label: "telefon se stylizovaným pohledem", x: "80%", y: "64%" },
+      { id: "zrcadlo", emoji: "🪞", label: "zrcadlo", x: "27%", y: "27%" },
+      { id: "mzlizek", emoji: "🐶", label: "mazlíček na koberci", x: "73%", y: "27%" },
+      { id: "oblicej", emoji: "🤳", label: "selfie bez pozadí", x: "27%", y: "75%" },
+      { id: "ekran", emoji: "📱", label: "stylizovaný telefon", x: "73%", y: "75%" },
     ],
   },
   kavana: {
     mist: "kavana",
-    decor: [
-      { emoji: "🥐", x: "20%", y: "64%", size: 34 },
-      { emoji: "🧢", x: "80%", y: "52%", size: 40 },
-    ],
     objekty: [
-      { id: "kava", emoji: "☕", label: "kafe u okna", x: "45%", y: "70%" },
+      { id: "kava", emoji: "☕", label: "kafe u okna", x: "27%", y: "30%" },
+      { id: "kava_croissant", emoji: "🥐", label: "croissant na talíři", x: "73%", y: "30%", foto: "kava_croissant" },
+      { id: "kava_cepice", emoji: "🧢", label: "čepice na stole", x: "27%", y: "72%", foto: "kava_cepice" },
+      { id: "kava_dort", emoji: "🍰", label: "kousek dortu", x: "73%", y: "72%", foto: "kava_dort" },
     ],
   },
   kavana2: {
     mist: "kavana",
-    decor: [
-      { emoji: "☕", x: "28%", y: "72%", size: 40 },
-      { emoji: "🥐", x: "16%", y: "62%", size: 30 },
-    ],
     objekty: [
-      { id: "kamos", emoji: "🧢", label: "Ben na lavičce", x: "68%", y: "56%" },
+      { id: "kamos", emoji: "🧢", label: "Ben na lavičce", x: "27%", y: "30%" },
+      { id: "kamos_kava", emoji: "☕", label: "kafe na lavičce", x: "73%", y: "30%", foto: "kamos_kava" },
+      { id: "kamos_croissant", emoji: "🥐", label: "svačina vedle Bena", x: "27%", y: "72%", foto: "kamos_croissant" },
+      { id: "kamos_dort", emoji: "🍰", label: "dortík na půl", x: "73%", y: "72%", foto: "kamos_dort" },
     ],
   },
 };
@@ -233,8 +221,15 @@ const FOTKY = {
   mzlizek: { bg: "foto-bg-mzlizek", emoji: "🐶", line: "s mazlíčkem", caption: "s mazlíčkem 🐕" },
   oblicej: { bg: "foto-bg-oblicej", emoji: "🧑🏻", line: "čistá a jednoduchá 👌", caption: "bez pozadí" },
   ekran: { bg: "foto-bg-ekran", special: "ekran", caption: "stylizovaný pohled" },
-  kava: { bg: "foto-bg-kava", special: "kava", caption: "kafe u okna" },
-  kamos: { bg: "foto-bg-kamos", special: "kamos", caption: "Ben na lavičce" },
+  kava: { bg: "foto-bg-kava", special: "kava", emoji: "☕", caption: "kafe u okna" },
+  kamos: { bg: "foto-bg-kamos", special: "kamos", emoji: "🧢", caption: "Ben na lavičce" },
+  /* varianty focení v kavárně: stejný stav jako původní foto (zakl), jiný předmět a popisek */
+  kava_croissant: { bg: "foto-bg-kava", special: "kava", zakl: "kava", emoji: "🥐", caption: "croissant na talíři" },
+  kava_cepice: { bg: "foto-bg-kava", special: "kava", zakl: "kava", emoji: "🧢", caption: "čepice na stole" },
+  kava_dort: { bg: "foto-bg-kava", special: "kava", zakl: "kava", emoji: "🍰", caption: "kousek dortu" },
+  kamos_kava: { bg: "foto-bg-kamos", special: "kamos", zakl: "kamos", emoji: "☕", caption: "kafe na lavičce" },
+  kamos_croissant: { bg: "foto-bg-kamos", special: "kamos", zakl: "kamos", emoji: "🥐", caption: "svačina vedle Bena" },
+  kamos_dort: { bg: "foto-bg-kamos", special: "kamos", zakl: "kamos", emoji: "🍰", caption: "dortík na půl" },
 };
 
 const TEXTOVY_POST =
@@ -386,6 +381,7 @@ function goHome() {
   }
   soundOpen();
   showScreen("home");
+  hostScenaPripomen();
 }
 
 function openApp(app) {
@@ -394,17 +390,18 @@ function openApp(app) {
     return;
   }
   soundOpen();
+  if (hostScenaObnov(app)) return;
   if (app === "sparkbook") window.SOCIALNI.renderBook(state.denCislo, state.vzhled);
   if (app === "snapspark") window.SOCIALNI.renderSnap(state.denCislo, state.vzhled);
   if (app === "kamera") {
     // běží-li fotící moment, scéna s objekty se musí obnovit (jinak by zůstal viset)
     const c = state.current;
-    if (c && c.typ === "kamera") { loadScene(c.scene, c.hint); $("#cam-mode").textContent = c.cas; }
+    if (c && c.typ === "kamera") { loadScene(c.scene, c.hint); zadaniMomentu(c); $("#cam-mode").textContent = c.cas; }
     else renderCameraIdle();
   }
   if (app === "instaspark") renderFeed();
   if (app === "zpravy") renderChat();
-  if (app === "den") renderDay();
+  if (app === "den") { renderDay(); hostUkolyBadge(false); }
   if (app === "galerie") renderGallery();
   showScreen(app);
 }
@@ -439,7 +436,7 @@ function fotoInner(fotoKey) {
     const city = 'class="foto-kava-city' + (state.story && state.story.blurred ? " blurred" : "") + '"';
     return (
       "<div " + city + ">🏢 🏬 🏦</div>" +
-      '<span class="foto-kava-cup">☕</span>' +
+      '<span class="foto-kava-cup">' + (f.emoji || "☕") + "</span>" +
       (state.story && state.story.loc
         ? '<div class="foto-badge-top" style="top:10px;right:12px;left:auto">📍 Kavárna u nádraží</div>'
         : "")
@@ -450,7 +447,7 @@ function fotoInner(fotoKey) {
     return (
       '<div class="foto-kava-city">🏢 🏬 🏦</div>' +
       '<span class="foto-kava-cup" style="left:16%">☕</span>' +
-      '<span class="foto-kamos-friend' + (k.blurred ? " blurred" : "") + '">🧢</span>' +
+      '<span class="foto-kamos-friend' + (k.blurred ? " blurred" : "") + '">' + (f.emoji || "🧢") + "</span>" +
       (k.tag ? '<span class="foto-kamos-tag">@ben</span>' : "")
     );
   }
@@ -562,7 +559,7 @@ const CHAT_EXTRA = {
   ],
   forward: [
     { who: "mine", text: "koukni, prý tuhle odměnu: bit.ly/fanwin-odmena", time: "18:01" },
-    { who: "theirs", text: "Klikl… ty blázne, co to bylo?! 🚨 Stáhli mi to, posílali mi spam.", time: "18:02" },
+    { who: "theirs", text: "„Klikl jsem… Co to bylo?! 🚨 Převzali mi účet a rozesílali spam.“", time: "18:02" },
   ],
 };
 
@@ -581,6 +578,9 @@ function renderChat(activeChat) {
   const hostOdesilatele = [];
   for (const z of state.hostZpravy) {
     if (z.od !== "Ben" && hostOdesilatele.indexOf(z.od) < 0) hostOdesilatele.push(z.od);
+  }
+  for (const od of Object.keys(scenaChaty)) {
+    if (od !== "Ben" && hostOdesilatele.indexOf(od) < 0) hostOdesilatele.push(od);
   }
   for (const od of hostOdesilatele) chats.push({ id: "host:" + od, label: od, jmeno: od });
   for (const c of chats) {
@@ -607,13 +607,14 @@ function renderChat(activeChat) {
   log.appendChild(kont);
 
   const hostMsgs = (od) => [{ sep: "dnes" }].concat(
-    state.hostZpravy.filter((z) => z.od === od).map((z) => ({ who: "theirs", text: z.text, time: "" }))
+    state.hostZpravy.filter((z) => z.od === od).map((z) => ({ who: "theirs", text: z.text, time: "" })),
+    scenaChaty[od] || []
   );
   const msgs = isFan
     ? CHAT_FANCLUB
     : isHost
       ? hostMsgs(hostOd)
-      : CHAT_BEN_BASE.concat(state.benChatExtra).concat(
+      : CHAT_BEN_BASE.concat(state.benChatExtra).concat(scenaChaty.Ben || []).concat(
           state.hostZpravy.filter((z) => z.od === "Ben").map((z) => ({ who: "theirs", text: z.text, time: "" }))
         );
   for (const m of msgs) {
@@ -666,7 +667,29 @@ function appendChatBubbles(kind) {
 
 let currentScene = null;
 
+/* zadání nad fotoaparátem: co je dnešní úkol, co dělat a proč */
+function ukazZadani(z) {
+  const box = $("#cam-zadani");
+  if (!z) { box.classList.add("hidden"); box.innerHTML = ""; return; }
+  box.innerHTML =
+    '<button type="button" class="cz-hlava"><span class="cz-stitek">ZADÁNÍ</span><span class="cz-ukol"></span><span class="cz-sip">▾</span></button>' +
+    '<div class="cz-telo"><p><b>Co děláš:</b> <span class="cz-co"></span></p><p><b>Proč:</b> <span class="cz-proc"></span></p></div>';
+  box.querySelector(".cz-ukol").textContent = z.ukol || "";
+  box.querySelector(".cz-co").textContent = z.co || "";
+  box.querySelector(".cz-proc").textContent = z.proc || "";
+  box.classList.remove("sbaleno", "hidden");
+  box.querySelector(".cz-hlava").addEventListener("click", () => {
+    box.classList.toggle("sbaleno");
+    box.querySelector(".cz-sip").textContent = box.classList.contains("sbaleno") ? "▸" : "▾";
+  });
+}
+
+function zadaniMomentu(m) {
+  ukazZadani({ ukol: m.title, co: m.hint, proc: m.banner && m.banner.text });
+}
+
 function renderCameraIdle() {
+  ukazZadani(null);
   // kamera mimo moment: dekorace poslední scény bez objektů
   const scene = $("#scene");
   scene.querySelectorAll(".scene-obj, .scene-decor").forEach((n) => n.remove());
@@ -674,7 +697,7 @@ function renderCameraIdle() {
   const s = SCENY[currentScene || "loznice1"];
   addDecor(s);
   $("#cam-mode").textContent = "";
-  $("#scene-hint").textContent = "Fotoaparát čeká. Další moment přinese notifikace.";
+  $("#scene-hint").textContent = "Fotoaparát čeká. Až přijde úkol s focením, objeví se tu předměty.";
   $("#scene-choices").classList.add("hidden");
 }
 
@@ -687,7 +710,7 @@ function setSceneMist(key) {
 
 function addDecor(s) {
   const scene = $("#scene");
-  for (const d of s.decor) {
+  for (const d of (s.decor || [])) {
     const el = document.createElement("div");
     el.className = "scene-decor";
     el.style.left = d.x;
@@ -749,8 +772,9 @@ function onSceneObject(id) {
   void flash.offsetWidth;
   flash.classList.add("go");
 
-  const foto = m.foto || (volba && volba.post);
+  // m4, m5: vyfocený předmět může mít vlastní záznam v FOTKY (obj.foto), stav se řídí m.foto
   const obj = (SCENY[m.scene].objekty.find((o) => o.id === id)) || null;
+  const foto = (obj && obj.foto) || m.foto || (volba && volba.post);
   // ulož do galerie
   const title = obj ? obj.label : (volba ? volba.text.replace(/^[^\s]+\s/, "") : "");
   if (!state.galerie.some((g) => g.foto === foto)) {
@@ -870,7 +894,7 @@ function radekKalendare(cas, emoji, titul, jdeKam, hotovo, aktivni) {
     '<span class="m-state">' + (jdeKam ? '<span class="m-go">›</span>' : hotovo ? "✓" : aktivni ? "●" : "⏳") + "</span>";
   const klik = () => {
     if (jdeKam) jdeKam();
-    else toast(aktivni ? "Tenhle moment právě běží." : "Tenhle moment teprve přijde.", 1800);
+    else toast(aktivni ? "Tahle událost právě probíhá." : "Tahle událost teprve přijde.", 1800);
   };
   li.addEventListener("click", klik);
   li.addEventListener("keydown", (e) => {
@@ -884,6 +908,7 @@ function renderDay() {
   list.innerHTML = "";
   const volny = hostRezim === "volny";
   $("#den-title").textContent = "Kalendář";
+  hostPlanRadky(list); // dny 2–7: dnešní úkoly od hry
   const h1 = document.createElement("li");
   h1.className = "den-nadpis";
   h1.textContent = "Den 1";
@@ -891,9 +916,14 @@ function renderDay() {
   DAY1.momenty.forEach((m, i) => {
     const hotovo = volny || i < state.momentIdx || state.ended;
     const aktivni = !volny && state.current && state.current.id === m.id;
+    const cekajici = !volny && !state.ended && !state.current && i === state.momentIdx &&
+      !$("#notif-banner").classList.contains("hidden");
     const cil = KAL_CIL[m.typ] || "galerie";
-    list.appendChild(radekKalendare(m.cas, m.emoji, m.title,
-      hotovo ? () => otevriZKalendare(m.id === "m5" ? "galerie" : cil) : null, hotovo, aktivni));
+    let jdeKam = null;
+    if (hotovo) jdeKam = () => otevriZKalendare(m.id === "m5" ? "galerie" : cil);
+    else if (aktivni) jdeKam = () => otevriZKalendare(cil);
+    else if (cekajici) jdeKam = () => { $("#notif-banner").classList.add("hidden"); activateMoment(i); };
+    list.appendChild(radekKalendare(m.cas, m.emoji, m.title, jdeKam, hotovo, aktivni || cekajici));
   });
   // další dny: příspěvky z pokoje (posílá hra)
   const dny = {};
@@ -919,7 +949,7 @@ const TUTORIAL = [
   { ikona: "📱", nadpis: "Tvůj telefon", text: "Tady žiješ online. Na ploše jsou aplikace, domů se vrátíš lištou dole." },
   { ikona: "🔔", nadpis: "Notifikace", text: "Nahoře vyskočí oznámení. Klepni na ně a dozvíš se, co se děje." },
   { ikona: "📷", nadpis: "Fotoaparát a Sparkgram", text: "Vyfoť, co chceš postnout. Příspěvky a komentáře pak najdeš ve Sparkgramu." },
-  { ikona: "📅", nadpis: "Kalendář a pokoj", text: "V Kalendáři se vrátíš k dřívějším chvílím. Tlačítko Pokoj tě vrátí do místnosti." }
+  { ikona: "📅", nadpis: "Kalendář a pokoj", text: "V Kalendáři najdeš dnešní úkoly. Klepnutím se otevře místo, kde ho splníš. Tlačítko Pokoj tě vrátí do místnosti." }
 ];
 let tutKrok = 0;
 let tutPrvni = false;
@@ -1013,6 +1043,10 @@ function showBanner(i) {
   if (i >= DAY1.momenty.length || state.ended) return;
   const m = DAY1.momenty[i];
   setClock(m.cas);
+  toHost({
+    type: "ukol", cas: m.cas, nazev: m.title, text: m.banner.text, co: m.hint || m.uvod || m.title,
+    kde: m.typ === "kamera" ? "📷 Fotoaparát" : m.typ === "dm" ? "💬 Zprávy" : "📸 Sparkgram"
+  });
   $("#notif-icon").textContent = m.banner.icon;
   $("#notif-text").textContent = m.banner.text;
   const banner = $("#notif-banner");
@@ -1039,6 +1073,7 @@ function activateMoment(i) {
   if (m.typ === "kamera") {
     $("#cam-mode").textContent = m.cas;
     loadScene(m.scene, m.hint);
+    zadaniMomentu(m);
     showScreen("kamera");
   } else if (m.typ === "komentar") {
     // fanouškov komentář se objeví v momentě, kdy se moment aktivuje
@@ -1268,7 +1303,7 @@ function submitForm() {
   $("#form-result").classList.remove("hidden");
   $("#form-result-text").textContent =
     "Jméno „" + jmeno + "\", věk " + vek + " a město „" + mesto +
-    "“ se právě odeslaly neznámým lidem. „Výhry“ se nedostaví. 🚨";
+    "“ právě odešly neznámým lidem. Žádná výhra nepřijde. 🚨";
   soundBad();
   const p = formPending;
   formPending = null;
@@ -1288,7 +1323,7 @@ function endDay() {
   state.ended = true;
   setClock(DAY1.casZaver);
   $("#zaver-icon").textContent = "🌙";
-  $("#zaver-title").textContent = "První den je za tebou.";
+  $("#zaver-title").textContent = "První den máš za sebou.";
   showScreen("zaver");
   soundDing();
   // hra spočítá dopady z rozhodnutí; telefon posílá jen volby a obsah galerie/feedu
@@ -1430,14 +1465,18 @@ function aplikujHostRezim(d) {
     showScreen("home");
   }
   hostRezim = d.mode;
-  $$(".app[data-app='kamera']").forEach((e) => e.classList.toggle("hidden", volny));
+  state.denPlan = d.denPlan || null;
+  hostScenaNastav(d.scena || null);
+  if (!$("#screen-den").classList.contains("hidden")) renderDay();
+  $$(".app[data-app='kamera']").forEach((e) => e.classList.remove("hidden")); // foťák je v telefonu vždy
   $$(".app.host-app").forEach((e) => e.classList.toggle("hidden", false));
   $("#btn-pokoj").classList.remove("hidden");
   $("#btn-pokoj-dole").classList.remove("hidden");
+  $("#den-app-name").textContent = "Kalendář";
   $("#ig-handle").textContent = volny ? "sedm dní na síti" : "první den na síti";
   $("#home-hint").textContent = volny
     ? "Aplikace, zprávy a fotky. Do pokoje se vrátíš tlačítkem nahoře."
-    : "Klikni na aplikaci. Notifikace tě dovedou k dalšímu momentu.";
+    : "Otevři aplikaci. Oznámení tě upozorní na další události.";
   renderFeed();
   updateStatsUI();
   const vid = (id) => !$("#screen-" + id).classList.contains("hidden");
@@ -1454,7 +1493,8 @@ window.addEventListener("message", (e) => {
     aplikujHostRezim(d);
     // ve volném režimu (načtená hra) se tutorial ukáže hned při prvním otevření
     if (prvni && d.mode === "volny" && d.tutorial) setTimeout(nabidniTutorial, 1400);
-  } else if (d.type === "baterie") ukazBateriu(d.value);
+  } else if (d.type === "scena-vysledek") hostVysledek(d);
+  else if (d.type === "baterie") ukazBateriu(d.value);
   else if (d.type === "tutorial-otevri") otevriTutorial(false);
   else if (d.type === "zvuk") nastavZvuk(!!d.zap);
   else if (d.type === "motiv") document.body.classList.toggle("motiv-neon", !!d.zap);

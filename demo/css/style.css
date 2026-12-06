@@ -1533,3 +1533,5 @@ html, body {
   .zaver-epilog { padding: 14px 16px; margin-top: 8px; }
   .zaver-shrnuti { margin: 8px 0 2px; }
 }
+
+#panel-text { white-space: pre-line; }

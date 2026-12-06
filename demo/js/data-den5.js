@@ -117,7 +117,7 @@
       },
       {
         id: "d5v1-s5", cas: "19:45", nazev: "Jen o lajcích?", ukol: "Odpověz na otázku",
-        text: "Jsi ve svém pokoji a na obrazovce svítí čísla. Díváš se na svůj profil. Pět dní postů: první ráno, profilovka, škola, Ben, Máma, @mika.v. A poprvé se ptáš, jestli je tohle celé jen o lajcích.",
+        text: "Jsi ve svém pokoji a na obrazovce svítí čísla. Díváš se na svůj profil. Pět dní postů: první ráno, profilovka, škola, Ben, máma, @mika.v. A poprvé se ptáš, jestli je tohle celé jen o lajcích.",
         volby: [
           {
             id: "d5v1-s5-a", text: "Postnout: „Jo, je to o lajcích“",
@@ -365,8 +365,8 @@
         ]
       },
       {
-        id: "d5v3-s4", cas: "17:00", nazev: "Wildcard", ukol: "Rozhodni o nabídce",
-        text: "Cestou domů ti zahučí telefon. Sparkgram: „Vybrali jsme tě do programu Sparkgram Partner jako wildcard Talent Weeku. Přijímáš?“ Přečteš si to dvakrát, ne kvůli slávě, ale protože tě vybrali právě za to, čím se lišíš.",
+        id: "d5v3-s4", cas: "17:00", nazev: "Divoká karta", ukol: "Rozhodni o nabídce",
+        text: "Cestou domů ti zahučí telefon. Sparkgram: „Vybrali jsme tě do programu Sparkgram Partner jako divokou kartu Talent Weeku. Přijímáš?“ Přečteš si to dvakrát, ne kvůli slávě, ale protože tě vybrali právě za to, čím se lišíš.",
         volby: [
           {
             id: "d5v3-s4-a", text: "Přijmout",

@@ -32,7 +32,7 @@
     { id: "b3b", den: 3, od: "tata", cas: "18:00", text: "Venku prší. Kdo chce, může jít na procházku. Nebo ne.", scena: "🌧️",
       like: 9, srdce: 1, kom: [{ od: "Máma", text: "Kdo chce, vezme deštník." }] },
 
-    { id: "b4a", den: 4, od: "mama", cas: "7:10", text: "Dvojka do školy už jede! Ráno bylo hektické, ale oběd bude dobrý. 🍲", scena: "🚌",
+    { id: "b4a", den: 4, od: "mama", cas: "7:10", text: "Autobus do školy už jede! Ráno bylo hektické, ale oběd bude dobrý. 🍲", scena: "🚌",
       like: 16, srdce: 11, kom: [{ od: "Teta Jana", text: "Přeju klidný den!" }] },
     { id: "b4b", den: 4, od: "tata", cas: "7:12", text: "Do školy autobusem. Ne v pyžamu. Bez diskuse. 🚌",
       like: 11, srdce: 0, kom: [{ od: "Ben", text: "To pyžamo bylo moje, nezlob se. 😅" }] },

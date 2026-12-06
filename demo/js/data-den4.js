@@ -58,7 +58,7 @@
             komentar: [],
             post: { emoji: "📊", caption: "Dnešek v číslech. Dotaženo do konce." } },
           { id: "d4v1-s4-b", text: "Dáš si přestávku", sledujici: 0, laiky: 0, stopa: 0, footprint: null,
-            vysledek: "Smažeš plánovaný post a Sparkgram se zeptá, jestli to opravdu chceš smazat. Timeline ztichne. Na chvíli ztichne i tvoje hlava.", komentar: [] },
+            vysledek: "Smažeš naplánovaný příspěvek. Sparkgram se ještě zeptá, jestli to myslíš vážně. Pak se uklidní profil i tvoje hlava.", komentar: [] },
           { id: "d4v1-s4-c", text: "Postneš selfie z únavy", sledujici: 6, laiky: 36, stopa: 1,
             footprint: { typ: "obličej", popis: "Na veřejnosti byl tvůj vyčerpaný obličej z učebny." },
             vysledek: "Ve čtyři odpoledne postneš selfie z učebny. Vypadáš, jako bys nespal několik dní. Někdo se ptá, jestli jsi v pohodě, a ty nevíš, co odpovědět.",
@@ -90,7 +90,7 @@
     sceny: [
       {
         id: "d4v2-s1", cas: "6:45", nazev: "Máma u stolu", ukol: "Odpověz Mámě",
-        text: "Je půl sedmé ráno a v kuchyni na tebe čeká Máma se sklenicí vody. Říká, že si všimla, že se poslední dny chováš jinak. Nejde prý o to, co děláš, ale jak se na to díváš.",
+        text: "Je půl sedmé ráno a v kuchyni na tebe čeká máma se sklenicí vody. Říká, že si všimla, že se poslední dny chováš jinak. Nejde prý o to, co děláš, ale jak se na to díváš.",
         volby: [
           { id: "d4v2-s1-a", text: "Řekneš jí pravdu", sledujici: 0, laiky: 0, stopa: 0, footprint: null,
             vysledek: "Řekneš jí o Talent Weeku a že je to pro tebe hodně. Máma tě požádá, ať mluvíš. Řekneš jí víc než kdykoli předtím a ona jen tiše naslouchá.", komentar: [] },

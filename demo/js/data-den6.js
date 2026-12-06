@@ -20,7 +20,7 @@
         cas: "8:00",
         nazev: "Vítěz týdne",
         ukol: "Zareaguj na výsledky",
-        text: "Sedíš v kuchyni u snídaně a telefon na stole pořád svítí. Přišlo oznámení ze Sparkgramu: Talent Week skončil a ty jsi vítězem týdne. Ve dveřích stojí Máma a všechno to viděla. Tichým hlasem řekne, že je to výhra.",
+        text: "Sedíš v kuchyni u snídaně a telefon na stole pořád svítí. Přišlo oznámení ze Sparkgramu: Talent Week skončil a ty jsi vítězem týdne. Ve dveřích stojí máma a všechno to viděla. Tichým hlasem řekne, že je to výhra.",
         volby: [
           {
             id: "d6v1-s1-a",
@@ -155,7 +155,7 @@
             laiky: 0,
             stopa: 0,
             footprint: null,
-            vysledek: "Sednete si vedle sebe a Máma listuje tvou timeline, všechno od první snídaně. Nakonec řekne, že teď už to chápe.",
+            vysledek: "Sednete si vedle sebe a máma si prohlíží tvůj profil — od první snídaně až po dnešek. Nakonec řekne, že teď už to chápe.",
             komentar: [],
             post: null
           },
@@ -188,7 +188,7 @@
         cas: "19:30",
         nazev: "Konec dne",
         ukol: "Zakonči den",
-        text: "Sedíš v pokoji s telefonem v ruce. Dnes šlo všechno podle plánu: čísla, výhra, Máma. Najednou ti dojde, že dneska nemusíš nic postovat. Ne z únavy, ale protože nechceš.",
+        text: "Sedíš v pokoji s telefonem v ruce. Dnes šlo všechno podle plánu: čísla, výhra, máma. Najednou ti dojde, že dneska nemusíš nic postovat. Ne z únavy, ale protože nechceš.",
         volby: [
           {
             id: "d6v1-s5-a",
@@ -208,7 +208,7 @@
             laiky: 0,
             stopa: 0,
             footprint: null,
-            vysledek: "Timeline tam pořád je, ale dnešek patří jen tobě.",
+            vysledek: "Profil tam pořád je, ale dnešek patří jen tobě.",
             komentar: [],
             post: null
           }
@@ -230,7 +230,7 @@
         cas: "8:00",
         nazev: "Druhé místo",
         ukol: "Odpověz Mámě",
-        text: "Sedíš v kuchyni u snídaně. Přišlo oznámení ze Sparkgramu: Talent Week skončil a tvoje místo je druhé. Ve dveřích stojí Máma a právě to viděla. Zeptá se tě, proč to není první místo.",
+        text: "Sedíš v kuchyni u snídaně. Přišlo oznámení ze Sparkgramu: Talent Week skončil a tvoje místo je druhé. Ve dveřích stojí máma a právě to viděla. Zeptá se tě, proč to není první místo.",
         volby: [
           {
             id: "d6v2-s1-a",
@@ -365,7 +365,7 @@
             laiky: 0,
             stopa: 0,
             footprint: null,
-            vysledek: "Sednete si vedle sebe a Máma listuje tvou timeline, všechno od první snídaně. Nakonec řekne, že teď už to chápe.",
+            vysledek: "Sednete si vedle sebe a máma si prohlíží tvůj profil — od první snídaně až po dnešek. Nakonec řekne, že teď už to chápe.",
             komentar: [],
             post: null
           },
@@ -398,7 +398,7 @@
         cas: "19:30",
         nazev: "Konec dne",
         ukol: "Zakonči den",
-        text: "Sedíš v pokoji s telefonem v ruce. Dnes šlo všechno podle plánu: čísla, hranice, Máma. Najednou ti dojde, že dneska nemusíš nic postovat. Ne z únavy, ale protože nechceš.",
+        text: "Sedíš v pokoji s telefonem v ruce. Dnes šlo všechno podle plánu: čísla, hranice, máma. Najednou ti dojde, že dneska nemusíš nic postovat. Ne z únavy, ale protože nechceš.",
         volby: [
           {
             id: "d6v2-s5-a",
@@ -418,7 +418,7 @@
             laiky: 0,
             stopa: 0,
             footprint: null,
-            vysledek: "Timeline tam pořád je, ale dnešek patří jen tobě.",
+            vysledek: "Profil tam pořád je, ale dnešek patří jen tobě.",
             komentar: [],
             post: null
           }
@@ -440,7 +440,7 @@
         cas: "7:30",
         nazev: "Divoká karta",
         ukol: "Zareaguj na výsledky",
-        text: "Telefon ti hoří dřív, než se stihneš probudit. Přišly výsledky Talent Weeku: na stupních vítězů jsou @velka_liga, @city_girl a @dance_machine. Ty tam nejsi, ale máš titul WILDCARD týdne. Oslavit to, nebo spát dál?",
+        text: "Telefon ti hoří dřív, než se stihneš probudit. Přišly výsledky Talent Weeku: na stupních vítězů jsou @velka_liga, @city_girl a @dance_machine. Ty tam nejsi, ale máš titul divoké karty týdne. Oslavit to, nebo spát dál?",
         volby: [
           {
             id: "d6v3-s1-a",
@@ -566,7 +566,7 @@
         cas: "18:00",
         nazev: "Máma u dveří",
         ukol: "Reaguj na Mámu",
-        text: "Přijdeš domů a Máma stojí u dveří tvého pokoje s rukama v kapsách. Ptá se, jestli může dovnitř, a prosí tě, ať jí ukážeš, co přesně děláš. Víš, že na celém profilu by uviděla všechno: pokoj, školu, ulici i Bena.",
+        text: "Přijdeš domů a máma stojí u dveří tvého pokoje s rukama v kapsách. Ptá se, jestli může dovnitř, a prosí tě, ať jí ukážeš, co přesně děláš. Víš, že na celém profilu by uviděla všechno: pokoj, školu, ulici i Bena.",
         volby: [
           {
             id: "d6v3-s4-a",
@@ -787,7 +787,7 @@
         cas: "18:00",
         nazev: "Máma u dveří",
         ukol: "Reaguj na Mámu",
-        text: "Přijdeš domů a Máma stojí u dveří tvého pokoje s rukama v kapsách. Ptá se, jestli může dovnitř. Chce se podívat na to, co přesně děláš.",
+        text: "Přijdeš domů a máma stojí u dveří tvého pokoje s rukama v kapsách. Ptá se, jestli může dovnitř. Chce se podívat na to, co přesně děláš.",
         volby: [
           {
             id: "d6v4-s4-a",
