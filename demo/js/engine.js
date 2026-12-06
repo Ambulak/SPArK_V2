@@ -336,10 +336,34 @@
       window.HUDBA.init({
         ctx: () => zvukCtx(),
         smi: () => hudbaPovolena(),
-        plus: () => !!(stav && stav.nakupy && stav.nakupy.indexOf("hudbaplus") >= 0)
+        plus: () => !!(stav && stav.nakupy && stav.nakupy.indexOf("hudbaplus") >= 0),
+        cast: () => castDne()
       });
     }
     return !!window.HUDBA;
+  }
+  // Část dne podle času aktuální scény (např. "8:00", "19:30"); závěr dne = noc.
+  function castDne() {
+    if (!stav) return "den";
+    if (stav.mode === "zaver") return "noc";
+    let cas = "";
+    try { const sc = dataDne().sceny[stav.scenaIdx]; cas = (sc && sc.cas) || ""; } catch (e) { /* bez času */ }
+    const m = /^(\d{1,2})\s*[:.]/.exec(String(cas));
+    if (!m) return "den";
+    const h = parseInt(m[1], 10);
+    if (h >= 23 || h < 5) return "noc";
+    if (h < 10) return "rano";
+    if (h < 17) return "den";
+    if (h < 20) return "podvecer";
+    return "vecer";
+  }
+  let posledniCast = null;
+  function hudbaPodleCasti() {
+    const c = castDne();
+    if (c === posledniCast) return;
+    const bylo = posledniCast;
+    posledniCast = c;
+    if (bylo !== null && autoHudbaBezi()) window.HUDBA.castDne();
   }
   function autoHudbaBezi() { return autoBezi && !!window.HUDBA && window.HUDBA.bezi(); }
   function autoHudbaStop() {
@@ -449,6 +473,7 @@
       }
       $("lihta-ukol").textContent = `${stitekDne(dataDne())} · ${scena.ukol}`;
       aktualizujListu();
+      hudbaPodleCasti();
       $("panel-text").textContent =
         typeof scena.text === "function" ? scena.text(stav) : scena.text;
 
@@ -1271,6 +1296,7 @@ Kam jít: ${d.kde} (klepni na oznámení nebo v Kalendáři na dnešní úkol)
 Co udělat: ${d.co}`;
     $("lihta-ukol").textContent = `${stitekDne(dataDne())} · ${d.nazev}`;
     aktualizujListu();
+    hudbaPodleCasti();
     $("telefon-fab").classList.add("novy-ukol");
   }
 
